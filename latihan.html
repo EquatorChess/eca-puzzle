@@ -717,16 +717,10 @@ function kuras(){if(kirimSibuk)return;const q=LS.get(ANTRE,[]);if(!q.length)retu
  fetch(API_URL,{method:'POST',body:JSON.stringify(badan)}).then(r=>r.json()).then(j=>{
   const q2=LS.get(ANTRE,[]);kirimSibuk=false;
   if(j&&j.keluar){try{localStorage.removeItem('eca.token');localStorage.removeItem('eca.profil')}catch(e){}LS.set(ANTRE,[]);return}
-<<<<<<< Updated upstream
-  if(j&&!j.ok&&/tidak dikenal/i.test(j.pesan||'')){return}/* API belum diperbarui: simpan antrean, coba lagi saat halaman dibuka berikutnya */
-  if(j&&j.sibuk&&q2.length&&(q2[0].c=(q2[0].c||0)+1)<=20){LS.set(ANTRE,q2);setTimeout(kuras,3000+Math.random()*5000);return}/* server sibuk: soal TETAP di antrean, kirim ulang (dulu dibuang) */
-  q2.shift();LS.set(ANTRE,q2);
-=======
   if(j&&!j.ok&&/tidak dikenal/i.test(j.pesan||'')){if(badan.aksi==='lot'){tanpaLot=true;kuras()}return}/* API belum diperbarui: simpan antrean, coba lagi saat halaman dibuka berikutnya */
   if(j&&j.sibuk&&q2.length&&(q2[0].c=(q2[0].c||0)+1)<=60){LS.set(ANTRE,q2);setTimeout(kuras,3000+Math.random()*5000);return}/* server sibuk: soal TETAP di antrean, kirim ulang (dulu dibuang) */
   if(badan.aksi==='lot'&&j&&!j.ok){tanpaLot=true;kuras();return}
   q2.splice(0,n);LS.set(ANTRE,q2);
->>>>>>> Stashed changes
   if(j&&j.ok&&j.rating!==undefined&&!q2.length){M.rating=j.rating;M.dasar=j.rating;M.n=j.soal;simpanM();
    const pf=LS.get('eca.profil',null);if(pf){pf.rating=j.rating;pf.soal=j.soal;if(j.gelar)pf.gelar=j.gelar;LS.set('eca.profil',pf)}}
   kuras()},()=>{kirimSibuk=false;setTimeout(kuras,8000)})}

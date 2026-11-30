@@ -94,12 +94,6 @@
   function kuras() {
     if (sibuk) return; var q = ls.get('eca.antre', []); if (!q.length) return;
     sibuk = true;
-<<<<<<< Updated upstream
-    fetch(API, { method: 'POST', body: JSON.stringify(q[0]) }).then(function (r) { return r.json(); }).then(function (j) {
-      var q2 = ls.get('eca.antre', []);
-      if (j && j.sibuk && q2.length && (q2[0].c = (q2[0].c || 0) + 1) <= 20) { ls.set('eca.antre', q2); sibuk = false; setTimeout(kuras, 3000 + Math.random() * 5000); return; }   // server sibuk: jawaban TETAP di antrean, kirim ulang (dulu dibuang)
-      q2.shift(); ls.set('eca.antre', q2); sibuk = false;
-=======
     /* Jawaban soal yang menumpuk di antrean dikirim BERKELOMPOK (maks 25): satu antre kunci dan satu tulis Sheet, jauh lebih cepat. */
     var n = 1, badan = q[0];
     if (!tanpaLot && q[0].aksi === 'soal') {
@@ -111,7 +105,6 @@
       if (j && j.sibuk && q2.length && (q2[0].c = (q2[0].c || 0) + 1) <= 60) { ls.set('eca.antre', q2); sibuk = false; setTimeout(kuras, 3000 + Math.random() * 5000); return; }   // server sibuk: jawaban TETAP di antrean, kirim ulang (dulu dibuang)
       if (badan.aksi === 'lot' && j && !j.ok && !j.keluar) { tanpaLot = true; sibuk = false; kuras(); return; }   // server lama: kirim satu per satu, jangan buang apa pun
       q2.splice(0, n); ls.set('eca.antre', q2); sibuk = false;
->>>>>>> Stashed changes
       if (j && j.keluar) { ls.del('eca.token'); ls.del('eca.profil'); token = profil = null; pita(); ls.set('eca.antre', []); gerbang(); return; }
       if (j && j.ok) terima(badan.aksi === 'lot' ? { aksi: 'soal' } : q[0], j);
       kuras();
