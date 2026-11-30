@@ -707,14 +707,26 @@ function antreSoal(me,rakId){if(!API_URL||API_URL.indexOf('__')===0||!M.id||!tok
  const res=me.lihat?'L':me.salah?'K':me.hint?'D':'M',q=LS.get(ANTRE,[]);
  q.push({aksi:'latihan',rak:rakId,soal:{id:me.p.id,rating:me.p.rating,tema:[].concat(me.p.tema||[]).join(','),res,hints:me.hint?1:0,miss:me.salah,detik:Math.round((Date.now()-me.t0)/1000)}});
  LS.set(ANTRE,q.slice(-300));kuras()}
+let tanpaLot=false;/* true bila server belum mengenal "lot": kirim satu per satu */
 function kuras(){if(kirimSibuk)return;const q=LS.get(ANTRE,[]);if(!q.length)return;const tk=tokenMurid();if(!tk){return}
  kirimSibuk=true;
- fetch(API_URL,{method:'POST',body:JSON.stringify(Object.assign({token:tk},q[0]))}).then(r=>r.json()).then(j=>{
+ /* Soal yang menumpuk di antrean dikirim BERKELOMPOK (maks 25): satu antre kunci dan satu tulis Sheet, jauh lebih cepat. */
+ let n=1,badan=Object.assign({token:tk},q[0]);
+ if(!tanpaLot&&q[0].aksi==='latihan'){while(n<q.length&&n<25&&q[n].aksi==='latihan')n++;
+  if(n>1)badan={aksi:'lot',token:tk,items:q.slice(0,n).map(x=>({aksi:'latihan',rak:x.rak,soal:x.soal}))}}
+ fetch(API_URL,{method:'POST',body:JSON.stringify(badan)}).then(r=>r.json()).then(j=>{
   const q2=LS.get(ANTRE,[]);kirimSibuk=false;
   if(j&&j.keluar){try{localStorage.removeItem('eca.token');localStorage.removeItem('eca.profil')}catch(e){}LS.set(ANTRE,[]);return}
+<<<<<<< Updated upstream
   if(j&&!j.ok&&/tidak dikenal/i.test(j.pesan||'')){return}/* API belum diperbarui: simpan antrean, coba lagi saat halaman dibuka berikutnya */
   if(j&&j.sibuk&&q2.length&&(q2[0].c=(q2[0].c||0)+1)<=20){LS.set(ANTRE,q2);setTimeout(kuras,3000+Math.random()*5000);return}/* server sibuk: soal TETAP di antrean, kirim ulang (dulu dibuang) */
   q2.shift();LS.set(ANTRE,q2);
+=======
+  if(j&&!j.ok&&/tidak dikenal/i.test(j.pesan||'')){if(badan.aksi==='lot'){tanpaLot=true;kuras()}return}/* API belum diperbarui: simpan antrean, coba lagi saat halaman dibuka berikutnya */
+  if(j&&j.sibuk&&q2.length&&(q2[0].c=(q2[0].c||0)+1)<=60){LS.set(ANTRE,q2);setTimeout(kuras,3000+Math.random()*5000);return}/* server sibuk: soal TETAP di antrean, kirim ulang (dulu dibuang) */
+  if(badan.aksi==='lot'&&j&&!j.ok){tanpaLot=true;kuras();return}
+  q2.splice(0,n);LS.set(ANTRE,q2);
+>>>>>>> Stashed changes
   if(j&&j.ok&&j.rating!==undefined&&!q2.length){M.rating=j.rating;M.dasar=j.rating;M.n=j.soal;simpanM();
    const pf=LS.get('eca.profil',null);if(pf){pf.rating=j.rating;pf.soal=j.soal;if(j.gelar)pf.gelar=j.gelar;LS.set('eca.profil',pf)}}
   kuras()},()=>{kirimSibuk=false;setTimeout(kuras,8000)})}
