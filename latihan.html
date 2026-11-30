@@ -713,6 +713,7 @@ function kuras(){if(kirimSibuk)return;const q=LS.get(ANTRE,[]);if(!q.length)retu
   const q2=LS.get(ANTRE,[]);kirimSibuk=false;
   if(j&&j.keluar){try{localStorage.removeItem('eca.token');localStorage.removeItem('eca.profil')}catch(e){}LS.set(ANTRE,[]);return}
   if(j&&!j.ok&&/tidak dikenal/i.test(j.pesan||'')){return}/* API belum diperbarui: simpan antrean, coba lagi saat halaman dibuka berikutnya */
+  if(j&&j.sibuk&&q2.length&&(q2[0].c=(q2[0].c||0)+1)<=20){LS.set(ANTRE,q2);setTimeout(kuras,3000+Math.random()*5000);return}/* server sibuk: soal TETAP di antrean, kirim ulang (dulu dibuang) */
   q2.shift();LS.set(ANTRE,q2);
   if(j&&j.ok&&j.rating!==undefined&&!q2.length){M.rating=j.rating;M.dasar=j.rating;M.n=j.soal;simpanM();
    const pf=LS.get('eca.profil',null);if(pf){pf.rating=j.rating;pf.soal=j.soal;if(j.gelar)pf.gelar=j.gelar;LS.set('eca.profil',pf)}}

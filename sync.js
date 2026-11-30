@@ -94,7 +94,9 @@
     if (sibuk) return; var q = ls.get('eca.antre', []); if (!q.length) return;
     sibuk = true;
     fetch(API, { method: 'POST', body: JSON.stringify(q[0]) }).then(function (r) { return r.json(); }).then(function (j) {
-      var q2 = ls.get('eca.antre', []); q2.shift(); ls.set('eca.antre', q2); sibuk = false;
+      var q2 = ls.get('eca.antre', []);
+      if (j && j.sibuk && q2.length && (q2[0].c = (q2[0].c || 0) + 1) <= 20) { ls.set('eca.antre', q2); sibuk = false; setTimeout(kuras, 3000 + Math.random() * 5000); return; }   // server sibuk: jawaban TETAP di antrean, kirim ulang (dulu dibuang)
+      q2.shift(); ls.set('eca.antre', q2); sibuk = false;
       if (j && j.keluar) { ls.del('eca.token'); ls.del('eca.profil'); token = profil = null; pita(); ls.set('eca.antre', []); gerbang(); return; }
       if (j && j.ok) terima(q[0], j);
       kuras();
