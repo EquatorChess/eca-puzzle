@@ -89,7 +89,11 @@
 
   /* ---------- antrean kirim ---------- */
   var sibuk = false;
-  function kirim(o) { var q = ls.get('eca.antre', []); q.push(o); ls.set('eca.antre', q); kuras(); }
+  /* 3 Des 2026: tiap kiriman punya ID unik (server mengabaikan kiriman ganda) dan ID sesi (server memakai rating di jawaban pertama sesi
+     sebagai Rating Awal, dan menolak ringkasan yang tidak punya jawaban). */
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  var SESI = uid();
+  function kirim(o) { if (o.aksi === 'soal' || o.aksi === 'set') { o.u = uid(); o.ss = SESI; } var q = ls.get('eca.antre', []); q.push(o); ls.set('eca.antre', q); kuras(); }
   var tanpaLot = false;   // true bila server belum mengenal "lot" (situs terbit lebih dulu dari API): kirim satu per satu
   function kuras() {
     if (sibuk) return; var q = ls.get('eca.antre', []); if (!q.length) return;
@@ -98,17 +102,23 @@
     var n = 1, badan = q[0];
     if (!tanpaLot && q[0].aksi === 'soal') {
       while (n < q.length && n < 25 && q[n].aksi === 'soal' && q[n].token === q[0].token) n++;
-      if (n > 1) badan = { aksi: 'lot', token: q[0].token, items: q.slice(0, n).map(function (x) { return { aksi: 'soal', kodePuzzle: x.kodePuzzle, soal: x.soal }; }) };
+      if (n > 1) badan = { aksi: 'lot', token: q[0].token, items: q.slice(0, n).map(function (x) { return { aksi: 'soal', kodePuzzle: x.kodePuzzle, soal: x.soal, u: x.u, ss: x.ss }; }) };
     }
     fetch(API, { method: 'POST', body: JSON.stringify(badan) }).then(function (r) { return r.json(); }).then(function (j) {
       var q2 = ls.get('eca.antre', []);
       if (j && j.sibuk && q2.length && (q2[0].c = (q2[0].c || 0) + 1) <= 60) { ls.set('eca.antre', q2); sibuk = false; setTimeout(kuras, 3000 + Math.random() * 5000); return; }   // server sibuk: jawaban TETAP di antrean, kirim ulang (dulu dibuang)
       if (badan.aksi === 'lot' && j && !j.ok && !j.keluar) { tanpaLot = true; sibuk = false; kuras(); return; }   // server lama: kirim satu per satu, jangan buang apa pun
-      q2.splice(0, n); ls.set('eca.antre', q2); sibuk = false;
-      if (j && j.keluar) { ls.del('eca.token'); ls.del('eca.profil'); token = profil = null; pita(); ls.set('eca.antre', []); gerbang(); return; }
+      q2 = buang(q2, q.slice(0, n)); ls.set('eca.antre', q2); sibuk = false;
+      if (j && j.keluar) { var tkSalah = q[0].token; ls.set('eca.antre', q2.filter(function (x) { return x.token !== tkSalah; }));
+        if (tkSalah === token) { ls.del('eca.token'); ls.del('eca.profil'); token = profil = null; pita(); gerbang(); } return; }
       if (j && j.ok) terima(badan.aksi === 'lot' ? { aksi: 'soal' } : q[0], j);
       kuras();
     }, function () { sibuk = false; setTimeout(kuras, 8000); });
+  }
+  /* buang item yang sudah terkirim: menurut ID kirim (aman bila tab lain menambah/mengirim antrean yang sama), item lama tanpa ID menurut urutan */
+  function buang(q2, dikirim) {
+    var u = {}, tanpa = 0; dikirim.forEach(function (x) { if (x.u) u[x.u] = 1; else tanpa++; });
+    return q2.filter(function (x) { if (x.u) return !u[x.u]; if (tanpa > 0) { tanpa--; return false; } return true; });
   }
   window.addEventListener('online', kuras);
 

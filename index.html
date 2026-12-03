@@ -1418,7 +1418,11 @@ function langkahBuatPin(kode,nama){
     if(v!==c.nilai()){$('#err').textContent='Kedua PIN belum sama. Coba lagi.';c.kosong();return}
     sibuk(b,true);api({aksi:'buatPin',kode:kode,pin:v,avatar:pilih.m+'-'+pilih.w,negara:pilih.n}).then(function(j){sibuk(b,false);if(!j.ok){$('#err').textContent=j.pesan;return}berhasil(j)},function(){sibuk(b,false);$('#err').textContent='Tidak tersambung. Coba lagi.'})};
 }
-function berhasil(j){token=j.token;profil=j.profil;ls.set('eca.token',token);ls.set('eca.profil',profil);tutup();
+/* 3 Des 2026: data latihan lokal (rating, soal gagal, rapor, peta) milik satu akun; dibuang saat keluar atau saat akun lain masuk di HP ini.
+   Antrean kiriman TIDAK dibuang: setiap item membawa token pemiliknya sendiri. */
+var LOKAL_AKUN=['eca.lat.murid','eca.lat.lihat','eca.lat.gagal','eca.lat.rating','eca.lat.tema','eca.lat.riwayat','eca.lat.hari','eca.lat.runtun','eca.lat.hero','eca.peta','eca.peta.pk','eca.per','eca.ligaK','eca.neg.tanya'];
+function bersihLokal(){LOKAL_AKUN.forEach(function(k){ls.del(k)});ls.del('eca.lat.milik')}
+function berhasil(j){if(ls.get('eca.lat.milik',null)!==j.profil.id)bersihLokal();ls.set('eca.lat.milik',j.profil.id);token=j.token;profil=j.profil;ls.set('eca.token',token);ls.set('eca.profil',profil);tutup();
   var balik=ls.get('eca.balik',null);if(balik){ls.del('eca.balik');location.href=balik;return}
   tampil();
   if(window.__sapa)window.__sapa('Hai, '+profil.nama+'!',sapaPR()||'Rating-mu '+profil.rating+'. Ayo kita latihan!');
@@ -1476,7 +1480,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(
 addEventListener('resize',function(){if(!root.classList.contains('kb'))kbH0=Math.max(innerHeight,kbTinggi())});
 addEventListener('pageshow',kbLepas);addEventListener('hashchange',kbLepas);
 document.addEventListener('visibilitychange',kbLepas);
-function keluarkan(){ls.del('eca.per');ls.del('eca.ligaK');ligaK=null;token=profil=null;ls.del('eca.token');ls.del('eca.profil');perJ=null;lihat('latihan',true);try{history.replaceState(null,'',location.pathname)}catch(e){}tampil()}
+function keluarkan(){ls.del('eca.per');ls.del('eca.ligaK');ligaK=null;token=profil=null;ls.del('eca.token');ls.del('eca.profil');bersihLokal();perJ=null;lihat('latihan',true);try{history.replaceState(null,'',location.pathname)}catch(e){}tampil()}
 /*cepat30*/function simpanan(k){var x=ls.get(k,null);return x&&x.j&&profil&&x.id===profil.id&&Date.now()-x.t<6048e5?x:null}
 function simpan(k,j){if(profil&&j&&j.ok)ls.set(k,{id:profil.id,t:Date.now(),j:j})}
 function infoSegar(box,t,gagal){if(!box)return;var e=box.querySelector('.segar-i');if(!e){e=document.createElement('p');e.className='segar-i';e.setAttribute('role','status');box.insertBefore(e,box.firstChild)}
