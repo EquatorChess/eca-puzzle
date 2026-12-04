@@ -250,7 +250,7 @@ textarea{width:100%;margin-top:8px;font:16px var(--body);padding:10px 12px;borde
 .rtc.pop{animation:pop .5s}
 .dl{font:800 17px/1 var(--head)}.dl.up{color:var(--ok)}.dl.dn{color:#AA3F3F}
 @media (prefers-color-scheme:dark){.dl.up{color:#9BE7A9}.dl.dn{color:#f5a8a1}}
-.stopb{flex:none;min-height:48px;padding:0 16px;border-radius:14px;border:3px solid var(--ink2);background:transparent;color:var(--ink);font:800 15px var(--head);letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:transform .07s,box-shadow .07s}.stopb.siap{border:2px solid var(--kunyit-d);background:var(--kunyit);color:#350911;box-shadow:0 4px 0 var(--kunyit-d)}.stopb.siap::before{content:"\2713\00a0"}.stopb.siap:active{transform:translateY(3px);box-shadow:0 1px 0 var(--kunyit-d)}
+.stopb{display:none;flex:none;min-height:48px;padding:0 16px;border-radius:14px;border:3px solid var(--ink2);background:transparent;color:var(--ink);font:800 15px var(--head);letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:transform .07s,box-shadow .07s}.stopb.siap{display:inline-flex;align-items:center;border:2px solid var(--kunyit-d);background:var(--kunyit);color:#350911;box-shadow:0 4px 0 var(--kunyit-d)}.stopb.siap::before{content:"\2713\00a0"}.stopb.siap:active{transform:translateY(3px);box-shadow:0 1px 0 var(--kunyit-d)}
 @media (max-width:339px){.meta2 .nsoal{display:none}}
 html.lite .rtc.pop{animation:none!important}
 html.lite .kudi.idle svg,html.lite .pill .pop,html.lite #dock.go .dk-in,html.lite .anarr,html.lite .boardwrap.flash,html.lite .boardwrap.flashno,html.lite .pawns .up{animation:none!important}
@@ -856,9 +856,9 @@ function warnaRak(){const k=IDX&&rakNow&&IDX.keluarga.find(k=>k.id===rakNow.kelu
  if(k){st.setProperty('--frame',k.tepi);st.setProperty('--frame-d',gelap(k.tepi));st.setProperty('--s',k.sisi)}
  else for(const v of['--frame','--frame-d','--s'])st.removeProperty(v)}
 let sesiT0=0,sesiR0=0,sesiSS='',stopSiap=false;
-/* 4 Des 2026 (keputusan coach): tombol Selesai tenang (garis saja) selama bermain; baru kuning dan mencolok setelah 100 soal ATAU 2 jam bermain aktif (tiap soal dihitung maks 3 menit, supaya jeda tidak ikut terhitung) */
-const STOP_SOAL=100,STOP_DETIK=7200;
-function stopUI(){const b=$('bStop');if(!b)return;const aktif=sesi.reduce((a,x)=>a+(x.d||0),0),siap=sesi.length>=STOP_SOAL||aktif>=STOP_DETIK;b.classList.toggle('siap',siap);if(siap&&!stopSiap){stopSiap=true;say(tx('stopSiap'))}if(!siap)stopSiap=false}
+/* 4 Des 2026 (keputusan coach): tombol Selesai TIDAK tampil sama sekali selama bermain (murid berhenti lewat Beranda); baru muncul (kuning) setelah 100 soal ATAU lebih dari 4 jam bermain aktif (tiap soal dihitung maks 3 menit, supaya jeda tidak ikut terhitung) */
+const STOP_SOAL=100,STOP_DETIK=14400;
+function stopUI(){const b=$('bStop');if(!b)return;const aktif=sesi.reduce((a,x)=>a+(x.d||0),0),siap=sesi.length>=STOP_SOAL||aktif>STOP_DETIK;b.classList.toggle('siap',siap);if(siap&&!stopSiap){stopSiap=true;say(tx('stopSiap'))}if(!siap)stopSiap=false}
 function mulaiSesi(list,dpn){run++;stopSiap=false;sesiT0=Date.now();sesiR0=M.rating;sesiSS=uid();sesi=[];antri=list.slice();depan=(dpn||[]).slice();pakai=new Set();isiJanji=null;memuat=false;cur=null;streak=0;best=0;skor=0;warnaRak();tampil('play');pillUI();pawnsUI();ratingUI(null);SX.wake();
  say(instruksi()||tx('mulai'));mulaiSoal()}
 const PIDX={1:'q',5:'n',0:'p'};
