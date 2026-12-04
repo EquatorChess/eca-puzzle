@@ -250,7 +250,7 @@ textarea{width:100%;margin-top:8px;font:16px var(--body);padding:10px 12px;borde
 .rtc.pop{animation:pop .5s}
 .dl{font:800 17px/1 var(--head)}.dl.up{color:var(--ok)}.dl.dn{color:#AA3F3F}
 @media (prefers-color-scheme:dark){.dl.up{color:#9BE7A9}.dl.dn{color:#f5a8a1}}
-.stopb{flex:none;min-height:48px;padding:0 16px;border-radius:14px;border:2px solid var(--kunyit-d);background:var(--kunyit);color:#350911;font:800 15px var(--head);letter-spacing:.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 var(--kunyit-d);transition:transform .07s,box-shadow .07s}.stopb::before{content:"\2713\00a0"}.stopb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--kunyit-d)}
+.stopb{flex:none;min-height:48px;padding:0 16px;border-radius:14px;border:3px solid var(--ink2);background:transparent;color:var(--ink);font:800 15px var(--head);letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:transform .07s,box-shadow .07s}.stopb.siap{border:2px solid var(--kunyit-d);background:var(--kunyit);color:#350911;box-shadow:0 4px 0 var(--kunyit-d)}.stopb.siap::before{content:"\2713\00a0"}.stopb.siap:active{transform:translateY(3px);box-shadow:0 1px 0 var(--kunyit-d)}
 @media (max-width:339px){.meta2 .nsoal{display:none}}
 html.lite .rtc.pop{animation:none!important}
 html.lite .kudi.idle svg,html.lite .pill .pop,html.lite #dock.go .dk-in,html.lite .anarr,html.lite .boardwrap.flash,html.lite .boardwrap.flashno,html.lite .pawns .up{animation:none!important}
@@ -608,7 +608,7 @@ id:{back:'Beranda',backPlay:'Beranda',hello:(n,r)=>'Halo, <b>'+n+'</b> · rating
  outT:'Keluar dari sesi?',outX:'Soal yang sudah selesai tetap tercatat.',outNo:'Tetap main',outYes:'Keluar',
  sumA:'Luar biasa!',sumB:'Selesai! Kerja bagus hari ini!',sumC:'Terus berlatih, ya!',tB:'Benar sendiri',tP:'Dengan petunjuk',tS:'Belum tepat',tSk:'Skor',tRun:'Beruntun terbaik',
  lagi:'Lanjut puzzle berikutnya',menu:'Ke beranda',rL:{1:'Benar',5:'Dengan petunjuk',0:'Belum tepat'},muatGagal:'Soal tidak bisa dimuat. Periksa sinyal, lalu coba lagi.',muatT:'Menyiapkan puzzle…',keBeranda:'Kembali ke beranda',sndL:'Suara',kvL:'Suara Kudi',kosong:'Belum ada soal yang cocok di sini.',
- mat:'Checkmate!',skak:'Check!',ulangNama:'Ulangi soal gagal',soalN:n=>n+' soal',stop:'Selesai'},
+ mat:'Checkmate!',skak:'Check!',ulangNama:'Ulangi soal gagal',soalN:n=>n+' soal',stop:'Selesai',stopSiap:'Sudah banyak! Mau lihat ringkasanmu?'},
 en:{back:'Home',backPlay:'Home',hello:(n,r)=>'Hi, <b>'+n+'</b> · rating '+r,helloTamu:'Choose your class:',heroS:'Today\'s Practice',heroP:'Puzzles that fit your level.',temaH:'Practice one theme',temaP:'Pick a theme to sharpen. Difficulty still follows your rating.',stR:'Rating',stH:'Today',stS:'Day streak',stHr:'days',go:'Start',chal:'Hard mode',
  ulangT:'Retry missed puzzles',ulangX:(a,b)=>a?a+' ready to retry':b+' waiting',foot:'Puzzles from the Lichess puzzle database. When you are signed in, results are saved and count toward your rating.',
  kel:{mat:'Checkmate',dasar:'Basic Tactics',garis:'Line Tactics',lanjut:'Advanced Tactics',akhir:'Endgames',buka:'Openings',pro:'Master Challenge'},judul:'Puzzle Practice',
@@ -624,7 +624,7 @@ en:{back:'Home',backPlay:'Home',hello:(n,r)=>'Hi, <b>'+n+'</b> · rating '+r,hel
  outT:'Leave this session?',outX:'Finished puzzles are still saved.',outNo:'Keep playing',outYes:'Leave',
  sumA:'Amazing!',sumB:'All done! Great work today!',sumC:'Keep practicing!',tB:'Solved alone',tP:'With a hint',tS:'Missed',tSk:'Score',tRun:'Best streak',
  lagi:'Next puzzles',menu:'Back to home',rL:{1:'Correct',5:'With a hint',0:'Missed'},muatGagal:'Puzzles could not be loaded. Check your connection and try again.',muatT:'Getting puzzles ready…',keBeranda:'Back to home',sndL:'Sound',kvL:'Kudi voice',kosong:'No puzzles fit here yet.',
- mat:'Checkmate!',skak:'Check!',ulangNama:'Retry missed puzzles',soalN:n=>n+(n===1?' puzzle':' puzzles'),stop:'Finish'}};
+ mat:'Checkmate!',skak:'Check!',ulangNama:'Retry missed puzzles',soalN:n=>n+(n===1?' puzzle':' puzzles'),stop:'Finish',stopSiap:'That is a lot! Want to see your summary?'}};
 const tx=(k,...a)=>{let s=I18N[LANG][k];if(s===undefined)s=I18N.id[k];return typeof s==='function'?s(...a):s};
 const fmt=v=>String(v).replace('.',LANG==='id'?',':'.');
 
@@ -855,15 +855,18 @@ function gelap(h){const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(St
 function warnaRak(){const k=IDX&&rakNow&&IDX.keluarga.find(k=>k.id===rakNow.keluarga),st=document.documentElement.style;
  if(k){st.setProperty('--frame',k.tepi);st.setProperty('--frame-d',gelap(k.tepi));st.setProperty('--s',k.sisi)}
  else for(const v of['--frame','--frame-d','--s'])st.removeProperty(v)}
-let sesiT0=0,sesiR0=0,sesiSS='';
-function mulaiSesi(list,dpn){run++;sesiT0=Date.now();sesiR0=M.rating;sesiSS=uid();sesi=[];antri=list.slice();depan=(dpn||[]).slice();pakai=new Set();isiJanji=null;memuat=false;cur=null;streak=0;best=0;skor=0;warnaRak();tampil('play');pillUI();pawnsUI();ratingUI(null);SX.wake();
+let sesiT0=0,sesiR0=0,sesiSS='',stopSiap=false;
+/* 4 Des 2026 (keputusan coach): tombol Selesai tenang (garis saja) selama bermain; baru kuning dan mencolok setelah 100 soal ATAU 2 jam bermain aktif (tiap soal dihitung maks 3 menit, supaya jeda tidak ikut terhitung) */
+const STOP_SOAL=100,STOP_DETIK=7200;
+function stopUI(){const b=$('bStop');if(!b)return;const aktif=sesi.reduce((a,x)=>a+(x.d||0),0),siap=sesi.length>=STOP_SOAL||aktif>=STOP_DETIK;b.classList.toggle('siap',siap);if(siap&&!stopSiap){stopSiap=true;say(tx('stopSiap'))}if(!siap)stopSiap=false}
+function mulaiSesi(list,dpn){run++;stopSiap=false;sesiT0=Date.now();sesiR0=M.rating;sesiSS=uid();sesi=[];antri=list.slice();depan=(dpn||[]).slice();pakai=new Set();isiJanji=null;memuat=false;cur=null;streak=0;best=0;skor=0;warnaRak();tampil('play');pillUI();pawnsUI();ratingUI(null);SX.wake();
  say(instruksi()||tx('mulai'));mulaiSoal()}
 const PIDX={1:'q',5:'n',0:'p'};
 /* deret pion bergulir: BARIS_PION hasil terakhir (+ pion soal yang sedang dikerjakan); hitungan seluruh soal di putaran ini ada di #vN */
 function pawnsUI(up){const P=$('pawns');P.innerHTML='';const now=!!cur&&!cur.done,tail=sesi.slice(-(now?BARIS_PION-1:BARIS_PION)),off=sesi.length-tail.length;
  tail.forEach((s,j)=>{const e=document.createElement('span'),k=s.r===1?1:s.r===.5?5:0;e.className=k?'':'ko';e.innerHTML=pcSvg(PIDX[k]);if(up===off+j)e.classList.add('up');P.appendChild(e)});
  if(now){const e=document.createElement('span');e.className='now';e.innerHTML=pcSvg('p');P.appendChild(e)}
- const t=tx('soalN',sesi.length);P.setAttribute('aria-label',t);$('vN').textContent=t}
+ const t=tx('soalN',sesi.length);P.setAttribute('aria-label',t);$('vN').textContent=t;stopUI()}
 /* angka rating: dari hitungan lokal (elo()), server mengoreksi diam-diam. ratingUI() = hanya angka; ratingUI(n) = angka + selisih n; ratingUI(null) = angka, selisih dihapus. Naik/turun ditandai panah dan tanda, bukan hanya warna. */
 function ratingUI(delta){const e=$('vR'),d=$('vD');if(!e)return;e.textContent=M.rating;if(delta===undefined)return;
  if(typeof delta==='number'&&delta!==0){d.textContent=(delta>0?'▲ +':'▼ −')+Math.abs(delta);d.className='dl '+(delta>0?'up':'dn');const c=$('rtc');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}else{d.textContent='';d.className='dl'}}
@@ -977,7 +980,7 @@ async function salah(me){me.salah++;if(streak){streak=0;pillUI()}SX.play('salah'
  setTimeout(()=>{if(cur===me&&me.msg===msg&&!me.done&&!me.lihat){me.msg=null;dockUI()}},4000)}
 
 function hasil(me){return me.lihat||me.salah?0:me.hint?.5:1}
-async function selesaiSoal(me,info){me.done=true;const r=hasil(me);sesi.push({p:me.p,r,l:!!me.lihat});skor+=r;const ulangan=new Set(LS.get(LIHAT,[])).has(me.p.id),r0=M.rating;tandai(me.p.id);catatHari(r);
+async function selesaiSoal(me,info){me.done=true;const r=hasil(me);sesi.push({p:me.p,r,l:!!me.lihat,d:Math.min(180,Math.round((Date.now()-me.t0)/1000))});skor+=r;const ulangan=new Set(LS.get(LIHAT,[])).has(me.p.id),r0=M.rating;tandai(me.p.id);catatHari(r);
  /* rating lokal langsung berubah hanya untuk percobaan pertama (sama dengan aturan server); soal yang pernah dikerjakan di HP ini tidak mengubah rating */
  let dR=null;if(rakNow.id==='ulang')ulangSelesai(me.p.id,r>0);else{if(r===0)catatGagal(me.p,rakNow.id);if(!ulangan){elo(me.p.rating,r);dR=M.rating-r0}}catatRapor(me.p,r);antreSoal(me,rakNow.id);
  if(r>0){streak++;best=Math.max(best,streak)}
