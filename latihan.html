@@ -708,7 +708,7 @@ const tokenMurid=()=>{try{return JSON.parse(localStorage.getItem('eca.token')||'
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 function antreSoal(me,rakId){if(!API_URL||API_URL.indexOf('__')===0||!M.id||!tokenMurid())return;
  const res=me.lihat?'L':me.salah?'K':me.hint?'D':'M',q=LS.get(ANTRE,[]);
- q.push({aksi:'latihan',tk:tokenMurid(),u:uid(),ss:sesiSS,rak:rakId,soal:{id:me.p.id,rating:me.p.rating,tema:[].concat(me.p.tema||[]).join(','),res,hints:me.hint?1:0,miss:me.salah,detik:Math.round((Date.now()-me.t0)/1000)}});
+ q.push({aksi:'latihan',tk:tokenMurid(),u:uid(),ss:sesiSS,rak:rakId,soal:{id:me.p.id,rating:me.p.rating,tema:[].concat(me.p.tema||[]).join(','),res,hints:me.hint?1:0,miss:me.salah,mv:me.wrong&&me.wrong[0]?me.wrong[0].j+':'+me.wrong[0].u:'',detik:Math.round((Date.now()-me.t0)/1000)}});
  LS.set(ANTRE,q.slice(-300));kuras()}
 let tanpaLot=false;/* true bila server belum mengenal "lot": kirim satu per satu */
 function kuras(){if(kirimSibuk)return;let q=LS.get(ANTRE,[]);
