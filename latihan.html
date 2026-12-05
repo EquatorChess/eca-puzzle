@@ -718,7 +718,7 @@ const simpanM=()=>LS.set('eca.lat.murid',M);
 /* ===== kirim hasil ke API (hanya murid yang sudah masuk; antrean offline eca.lat.antre) =====
    Rating resmi dihitung server (hanya percobaan pertama tiap soal). Rating lokal tetap dihitung langsung supaya terasa seketika,
    lalu diganti nilai server setelah antrean kosong. */
-const API_URL="https://script.google.com/macros/s/AKfycbzfJrZz2ydTg4rCd7BlUUnuMbHrJkSytESMJeKdrebcxwR4JmX-RZfgiTJk1IM8jxFMLQ/exec",ANTRE='eca.lat.antre';let kirimSibuk=false;
+const API_URL="https://eca-api.equatorchess.workers.dev/",ANTRE='eca.lat.antre';let kirimSibuk=false;
 const tokenMurid=()=>{try{return JSON.parse(localStorage.getItem('eca.token')||'null')}catch(e){return null}};
 /* 3 Des 2026: setiap item antrean membawa token pemiliknya (tk), ID kirim unik (u) dan ID sesi (ss). Dulu item tanpa pemilik terkirim
    memakai akun siapa pun yang sedang masuk di HP itu (ringkasan sesi murid lain pernah masuk ke akun lain). */

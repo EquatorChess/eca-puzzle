@@ -818,7 +818,7 @@ html.s-murid[data-v=tugas] #posisi,html.s-murid[data-v=tugas] #tugasBox,html.s-m
 /*ringan26*/html.lite .kudi,html.lite .eye,html.lite .pz.on .bob,html.lite .awan svg,html.lite .dengar.on svg path,html.lite .hl-to,html.lite .nf,html.lite .nf-ic::after{animation:none!important}html.lite .awan svg{will-change:auto}html.lite .floor{display:none}html.lite #temaPz .lp,html.lite #saranK .sk svg{filter:none}html.lite #temaPz .pz.sg .lift{filter:none}</style>
 <script>
 (function(){var d=document.documentElement;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
-window.ECA_ses=function(){var on='https://script.google.com/macros/s/AKfycbzfJrZz2ydTg4rCd7BlUUnuMbHrJkSytESMJeKdrebcxwR4JmX-RZfgiTJk1IM8jxFMLQ/exec'!=='',t=g('eca.token')&&g('eca.profil'),p=g('eca.pelatih'),c=!on?'s-terbuka':t?'s-murid':p?'s-pelatih':'s-tamu';d.className=d.className.replace(/\bs-\w+/g,'').trim()+' '+c;return c};window.ECA_ses();
+window.ECA_ses=function(){var on='https://eca-api.equatorchess.workers.dev/'!=='',t=g('eca.token')&&g('eca.profil'),p=g('eca.pelatih'),c=!on?'s-terbuka':t?'s-murid':p?'s-pelatih':'s-tamu';d.className=d.className.replace(/\bs-\w+/g,'').trim()+' '+c;return c};window.ECA_ses();
 var tb=location.hash.match(/tab=(tugas|peringkat|liga|saya)/);d.setAttribute('data-v',tb?tb[1]:'latihan')})();
 </script>
 <script>(function(){var RD=null;function sc(){if(RD)return RD;RD=[];for(var i=0;i<document.styleSheets.length;i++){var r;try{r=document.styleSheets[i].cssRules}catch(e){continue}for(var j=0;j<r.length;j++)if(r[j].type===4&&/prefers-color-scheme:\s*dark/.test(r[j].media.mediaText))RD.push(r[j])}return RD}
@@ -1327,7 +1327,7 @@ fetch('latihan/rak/indeks.json').then(function(r){if(!r.ok)throw 0;return r.json
 <script>
 /* ---------- Akun murid: masuk, PIN, avatar, rating, peringkat, kunci level ---------- */
 (function(){
-var API='https://script.google.com/macros/s/AKfycbzfJrZz2ydTg4rCd7BlUUnuMbHrJkSytESMJeKdrebcxwR4JmX-RZfgiTJk1IM8jxFMLQ/exec';if(!API)return;
+var API='https://eca-api.equatorchess.workers.dev/';if(!API)return;
 var $=function(s){return document.querySelector(s)};
 var ls={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var MASKOT=[['kudi','Kudi'],['pino','Pino'],['benteng','Benteng']],WARNA={merah:'#FF6B5B',biru:'#3DB8F5',ungu:'#A08BFF',hijau:'#3FD18A',kuning:'#FFC23D',pink:'#FF7EB6'}; /* warna avatar murid: bukan aksen situs */
@@ -1792,7 +1792,7 @@ if(token)api({aksi:'profil',token:token}).then(function(j){if(j.keluar){token=pr
 </script>
 <script>/* Peta Petualangan tab Latihan (26 Nov 2026). Posisi = rating puncak. Pulau = 200 rating, petak = 10 rating. */
 (function(){
-var API='https://script.google.com/macros/s/AKfycbzfJrZz2ydTg4rCd7BlUUnuMbHrJkSytESMJeKdrebcxwR4JmX-RZfgiTJk1IM8jxFMLQ/exec',d=document,R=d.documentElement,$=function(s){return d.getElementById(s)};if(!$('peta'))return;
+var API='https://eca-api.equatorchess.workers.dev/',d=document,R=d.documentElement,$=function(s){return d.getElementById(s)};if(!$('peta'))return;
 var LS={get:function(k,v){try{var x=localStorage.getItem(k);return x?JSON.parse(x):v}catch(e){return v}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var EN=window.ECA_L==='en';try{EN=localStorage.getItem('eca_lang')==='en'}catch(e){}function T(a,b){return EN?b:a}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

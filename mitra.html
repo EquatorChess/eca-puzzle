@@ -303,7 +303,7 @@ $('#kPilih').onchange=kelas;
 /* ====================================================================
    Tahap 3: koneksi (Admin Google atau Mitra kode+PIN), grup, tugas, akses puzzle, pelatih
    ==================================================================== */
-var MODE='mitra',TP=null,API_URL=null,API_PUB='https://script.google.com/macros/s/AKfycbzfJrZz2ydTg4rCd7BlUUnuMbHrJkSytESMJeKdrebcxwR4JmX-RZfgiTJk1IM8jxFMLQ/exec',ADM=false,TAB_AKTIF='beranda';
+var MODE='mitra',TP=null,API_URL=null,API_PUB='https://eca-api.equatorchess.workers.dev/',ADM=false,TAB_AKTIF='beranda';
 function gs(fn,args,ok,bad){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){if(bad)bad(e);else toast(e.message||String(e),true)});r[fn].apply(r,args||[])}
 function run(fn,args,ok){
   if(fn==='tokenPelatih'){gs(fn,args,ok);return}
