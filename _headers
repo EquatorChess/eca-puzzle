@@ -1,0 +1,19 @@
+# Aturan header untuk Cloudflare Pages (GitHub Pages mengabaikan berkas ini).
+# HTML dan JSON tidak diatur di sini: Cloudflare memakai bawaan max-age=0 + ETag,
+# jadi murid selalu mendapat versi terbaru setelah setiap push.
+# Aset di bawah jarang berubah, jadi boleh disimpan di HP agar halaman lebih cepat.
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+/sf/*
+  Cache-Control: public, max-age=604800
+
+/suara/*
+  Cache-Control: public, max-age=86400
+
+/bidak/*
+  Cache-Control: public, max-age=86400
+
+/maskot/*
+  Cache-Control: public, max-age=86400
