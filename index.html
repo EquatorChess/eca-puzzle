@@ -353,6 +353,25 @@ body{background-image:repeating-conic-gradient(rgba(90,15,26,.03) 0 25%,transpar
 .btn.big{font-size:1.2rem;padding:15px 22px;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn.big svg{width:22px;height:22px;flex:none}
 /* Tema Puzzle (murid, tab Latihan): bidak 2.5D -> laci tema */
+/* ===== Lawan Bot (PR 2, 10 Des 2026): kartu di beranda, DISEMBUNYIKAN sampai bendera ?bot=1 (disimpan di eca.bot); ?bot=0 mematikan ===== */
+#botKartu{display:none;padding:18px 0 4px}
+html.s-murid.bot-on:not([data-v=tugas]):not([data-v=peringkat]):not([data-v=saya]) #botKartu,html.s-pelatih.bot-on:not([data-v=tugas]):not([data-v=peringkat]):not([data-v=saya]) #botKartu{display:block}
+.bkk{position:relative;border-radius:22px;overflow:hidden;background:#5A0F1A;border:3px solid var(--maroon);box-shadow:0 6px 0 var(--maroon-d);max-width:460px;margin:0 auto;width:100%}
+html[data-tema=gelap] .bkk{background:#3A0A12}
+.bkk .bkt{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.bkk .bka{flex:none;width:96px;height:96px;border-radius:16px;border:3px solid #FFC800;box-shadow:0 3px 0 rgba(0,0,0,.3);background:#F2DBD5 center/cover no-repeat}
+.bkk .bki{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.bkk .bkl{display:inline-flex;align-items:center;gap:7px;background:#FFC800;color:#350911;border-radius:999px;padding:8px 16px 8px 12px;font:800 1.05rem/1 var(--hf);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 3px 0 rgba(0,0,0,.3)}.bkk .bkl svg{width:20px;height:20px;flex:none}
+.bkk .bki{gap:8px}.bkk .bki>b{font:800 1.7rem/1.1 var(--hf);color:#fff}
+.bkk .bkr{font:700 .9rem var(--bf);color:#E9DDD3}.bkk .bkr b{font:800 1.15rem var(--hf);color:#FFC800}
+.bkk .pt-main svg{width:20px;height:20px}.bkk .pt-a2 svg{width:18px;height:18px;flex:none}
+.bkk ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:700 .85rem var(--bf)}
+.bkk ul:empty{display:none}
+.bkk li{display:flex;align-items:center}
+.bkk li i{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;font:800 .8rem var(--hf);font-style:normal;border:2px solid #5A0F1A}
+.bkk li i.menang{background:#FFC800;color:#350911}.bkk li i.kalah{background:#fff;color:#5A0F1A}.bkk li i.remis{background:#F2DBD5;color:#5A0F1A}
+.bkk li.bl{margin-right:4px}
+.pt-sd .bkk{max-width:none;margin:0}
 #temaPz{display:none;padding:26px 0 8px}
 html.s-murid #temaPz,html.s-tamu #temaPz,html.s-terbuka #temaPz,html.s-pelatih #temaPz{display:block}
 html.s-murid[data-v=tugas] #temaPz,html.s-murid[data-v=peringkat] #temaPz,html.s-murid[data-v=liga] #temaPz,html.s-murid[data-v=saya] #temaPz{display:none}
@@ -441,6 +460,7 @@ html.s-pelatih .top nav .pelo{display:inline-block!important}
 #pelPanel h2{margin:18px 0 10px;font:800 15px/1.2 Gabarito,sans-serif;color:var(--gold);letter-spacing:.3px}
 #pelPanel .pp-r,#pelPanel .pp-c{display:flex;flex-wrap:wrap;gap:10px}
 #pelPanel .pp-b{flex:1 1 150px;min-height:54px;border-radius:16px;border:2px solid var(--gold);background:transparent;color:#F1ECE5;font:800 17px Gabarito,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 14px}
+#pelPanel #botPartaiPel{display:none}html.s-pelatih.bot-on #pelPanel #botPartaiPel{display:inline-flex}   /* Lawan Bot Tahap 2: hanya dengan bendera ?bot=1 */
 #pelPanel .pp-b.k{background:var(--gold);color:var(--maroon-d);box-shadow:0 5px 0 #B38C00}
 #pelPanel .pp-c a{flex:1 1 110px;min-height:46px;border-radius:14px;background:#F1ECE5;color:var(--maroon);font:800 15px Gabarito,sans-serif;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:2px solid #F1ECE5}
 html.s-murid #pr,html.s-murid #semua,html.s-murid .top nav a{display:none}
@@ -969,7 +989,7 @@ html.lite .nf-r .nf-ic,html.lite .nf-r.getar .nf-ic{animation:none}
 <section id="pelPanel" aria-labelledby="pelH"><div class="wrap"><div class="pp">
   <h1 id="pelH">Halo, Coach!</h1>
   <p>Mode pelatih aktif. Di bawah ini beranda seperti yang dilihat murid. Puzzle bisa kamu buka tanpa mencatat hasil.</p>
-  <div class="pp-r"><a class="pp-b k" href="https://script.google.com/macros/s/AKfycbyzEejXKvwDQqybbybzaSJHQOsYdBRrbKnkI34lZNwDXXmDG4fLQCj79YtcWXiae98k1g/exec" target="_blank" rel="noopener">Ruang Pelatih</a><button class="pp-b" type="button" id="pelKeluar">Keluar mode pelatih</button></div>
+  <div class="pp-r"><a class="pp-b k" href="https://script.google.com/macros/s/AKfycbyzEejXKvwDQqybbybzaSJHQOsYdBRrbKnkI34lZNwDXXmDG4fLQCj79YtcWXiae98k1g/exec" target="_blank" rel="noopener">Ruang Pelatih</a><a class="pp-b" href="partai.html" id="botPartaiPel">Partai murid (Lawan Bot)</a><button class="pp-b" type="button" id="pelKeluar">Keluar mode pelatih</button></div>
   <h2>Coba Latihan Puzzle seperti murid</h2>
   <div class="pp-c" id="pelKls"><a href="latihan.html?rak=campur&amp;kelas=Starter">Starter</a><a href="latihan.html?rak=campur&amp;kelas=Beginner">Beginner</a><a href="latihan.html?rak=campur&amp;kelas=Intermediate">Intermediate</a><a href="latihan.html?rak=campur&amp;kelas=Advanced">Advanced</a><a href="latihan.html?rak=campur&amp;kelas=Elite">Elite</a></div>
 </div></div></section>
@@ -1003,6 +1023,12 @@ html.lite .nf-r .nf-ic,html.lite .nf-r.getar .nf-ic{animation:none}
   <div class="pt-sd"><div class="pt-kt"><h2 id="ptDpH">Di depanmu</h2><div id="ptDp"></div></div><div class="pt-kt"><h2 id="ptAtH">Aturan peta</h2><p id="ptAt"></p></div></div>
 </div></section>
 <section id="saranK" aria-label="Saran Kudi" hidden><div class="wrap"><div class="sk" id="skBox"></div></div></section>
+<section id="botKartu" aria-labelledby="botNm" hidden><div class="wrap"><div class="bkk" id="botK">
+  <div class="bkt"><div class="bka" id="botAv" role="img" aria-label="Gordon"></div><div class="bki"><span class="bkl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 0 1 1 3.7V7h3a3 3 0 0 1 3 3v1h1.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H19v1a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-1H3.5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1H5v-1a3 3 0 0 1 3-3h3V5.7A2 2 0 0 1 12 2zM9 12.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z" fill="currentColor"/></svg><span id="botLbl">Lawan Bot</span></span><b id="botNm">Gordon</b><span class="bkr"><span id="botRtL">rating</span> <b id="botRt">1100</b></span></div></div>
+  <div class="pt-bw"><a class="pt-main" href="lawan-bot.html" id="botMain"><span id="botMainT">Main lawan Gordon</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></a>
+   <div class="pt-a2"><a href="lawan-bot.html" id="botPilih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg><span>Pilih bot lain</span></a><a href="lawan-bot.html?riwayat=1" id="botRw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Riwayat saya</span></a></div>
+   <ul id="botRiw" aria-label="Riwayat Lawan Bot"></ul></div>
+</div></div></section>
 <section id="temaPz" aria-labelledby="hTema"><div class="wrap">
   <h2 id="hTema">Tema Puzzle</h2>
   <p class="td">Kuasai satu jurus sampai jadi refleks. Pilih tema yang ingin kamu asah.</p>
@@ -2165,6 +2191,32 @@ window.__peta();
 var MO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>',SU='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
 function g(){var d=ECA_tema.efektif()==='gelap';b.innerHTML=d?SU:MO;var t=d?'Ganti ke mode terang':'Ganti ke mode gelap';b.setAttribute('aria-label',t);b.title=t}
 g();b.onclick=function(){ECA_tema.set(ECA_tema.efektif()==='gelap'?'terang':'gelap');g()}})();</script>
+<script>
+/* Lawan Bot: bendera ?bot=1 (eca.bot). Tanpa bendera tidak ada yang tampil dan tidak ada permintaan. Riwayat singkat dibaca dari cache yang
+   ditulis halaman lawan-bot.html (eca.bot.riw): beranda TIDAK memanggil server. */
+(function(){var d=document.documentElement;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+try{var m=location.search.match(/[?&]bot=([01])\b/);if(m){if(m[1]==='1')localStorage.setItem('eca.bot','1');else localStorage.removeItem('eca.bot')}}catch(e){}
+if(g('eca.bot')!=='1')return;d.classList.add('bot-on');
+var k=document.getElementById('botKartu');if(!k)return;k.hidden=false;
+var en=(g('eca_lang')==='en'),E=function(i){return document.getElementById(i)};
+if(en){E('botLbl').textContent='Play a Bot';E('botPilih').lastChild.textContent='Choose another bot';E('botRw').lastChild.textContent='My history'}
+var c=null;try{c=JSON.parse(g('eca.bot.riw')||'null')}catch(e){}var tk=null;try{tk=JSON.parse(g('eca.token')||'null')}catch(e){}
+var ul=E('botRiw'),slug='gordon',rt=1100;
+function nm(sl){return String(sl||'').replace(/-/g,' ').replace(/\b\w/g,function(a){return a.toUpperCase()})}
+if(c&&c.l&&c.l.length&&tk&&String(c.tk||'')===String(tk).split('.')[0]){
+ var B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+ if(/^[a-z-]+$/.test(String(c.l[0].b||''))){slug=c.l[0].b;rt=c.l[0].r}
+ var lb=document.createElement('li');lb.className='bl';lb.textContent=en?'Recent':'Terakhir';ul.appendChild(lb);
+ c.l.slice(0,5).forEach(function(x){var li=document.createElement('li'),i=document.createElement('i'),t=new Date(x.w);
+  i.className=x.h;i.textContent=x.h==='menang'?(en?'W':'M'):x.h==='kalah'?(en?'L':'K'):'R';
+  li.title=nm(x.b)+' ('+x.r+') · '+t.getDate()+' '+B[t.getMonth()];li.appendChild(i);ul.appendChild(li)})}
+E('botAv').style.backgroundImage='url('+((slug==='pino'||slug==='kudi')?'maskot/'+slug+'.svg':'bot/avatar/'+slug+'.webp')+')';
+E('botAv').setAttribute('aria-label',nm(slug));E('botNm').textContent=nm(slug);E('botRt').textContent=String(rt||'');
+E('botMainT').textContent=(en?'Play ':'Main lawan ')+nm(slug);E('botMain').href='lawan-bot.html?lawan='+encodeURIComponent(slug);
+/* desktop: kartu pindah ke kolom kanan peta (di atas "Di depanmu"); HP: tetap di bawah peta */
+var K=E('botK'),W=k.querySelector('.wrap'),mq=window.matchMedia&&matchMedia('(min-width:900px)');function taruh(){var sd=document.querySelector('.pt-sd');if(mq&&mq.matches&&sd){if(K.parentNode!==sd)sd.insertBefore(K,sd.firstChild);k.style.display='none'}else{if(K.parentNode!==W)W.appendChild(K);k.style.display=''}}
+taruh();if(mq){if(mq.addEventListener)mq.addEventListener('change',taruh);else if(mq.addListener)mq.addListener(taruh)}})();
+</script>
 <script>/* SFX klik halus untuk semua tombol/tautan (23 Nov 2026). Mandiri: dipakai di index.html (inline), halaman puzzle (lewat sync.js).
    Menghormati sakelar suara murid (localStorage eca_snd=0). Konteks audio dibuat/dibuka hanya saat ketukan. */
 (function(){if(window.__klik)return;window.__klik=1;var ctx=null,last=0;
