@@ -155,6 +155,23 @@ svg#bd{width:100%;height:100%;border-radius:12px}
 @keyframes ckp{0%,100%{opacity:.35}50%{opacity:.8}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html.lite .lawan .dot{animation:none}
+/* analisis partai: bar evaluasi + badge, disalin dari latihan/pemutar/tpl.html (Analisis Latihan) */
+.evb{position:relative;height:28px;border-radius:14px;background:#3F322F;overflow:hidden;border:2px solid var(--line);margin:8px 0 0}
+.evb i{position:absolute;left:0;top:0;bottom:0;width:50%;background:#F6F1EA;transition:width .35s ease}
+.evb b{position:absolute;top:0;bottom:0;left:10px;display:flex;align-items:center;font:800 14px var(--head);color:#3F322F}
+.evb.bl b{left:auto;right:10px;color:#F6F1EA}
+.anrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:32px;margin:6px 0 0;font:700 16px var(--body);color:var(--ink)}
+.anbadge{display:inline-block;padding:3px 11px;border-radius:999px;color:#fff;font:800 14px var(--head)}
+.anarr{animation:anin .25s ease-out}@keyframes anin{from{opacity:0}}
+html.lite .anarr{animation:none!important}
+.mk{display:inline-block;font:800 12px var(--head);border-radius:6px;padding:0 4px;margin-left:1px;color:#fff;vertical-align:1px}
+.mk.i{background:#7f5d05}.mk.m{background:#b4590f}.mk.x{background:#c0392b}
+.mk.ms{outline:2px solid var(--kunyit);outline-offset:0}
+.prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--maroon);transition:width .2s}
+@media (prefers-color-scheme:dark){.prog i{background:var(--kunyit)}}
+.anl{margin:10px 0 0;padding:12px;border-radius:16px;background:var(--info-bg);color:var(--info-ink)}
+.anl .btn{width:100%}.anl p{margin:0 0 8px}
+
 
 /* ===== halaman pelatih (Tahap 2): daftar partai, putar ulang, analisis, catatan ===== */
 #daftarP,#detail{max-width:760px;margin:6px auto 0}
@@ -181,9 +198,6 @@ html.lite .lawan .dot{animation:none}
 .graf .d{fill:#c0392b;stroke:#fff;stroke-width:1}
 .kls{margin:8px 0 0;padding:8px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);font:700 15px var(--body)}
 .kls.i{border-color:#c99a14}.kls.m{border-color:#dc7a1f}.kls.x{border-color:#c0392b}
-.mk{display:inline-block;font:800 12px var(--head);border-radius:6px;padding:0 4px;margin-left:1px;color:#fff;vertical-align:1px}
-.mk.i{background:#7f5d05}.mk.m{background:#b4590f}.mk.x{background:#c0392b}
-.mk.ms{outline:2px solid var(--kunyit);outline-offset:0}
 .langkah.p{max-height:220px}
 .catx{margin:12px 0 0;padding:12px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
 .catx h3{margin:0 0 4px;font:800 17px var(--head)}.catx .note{margin:0 0 6px}
@@ -191,10 +205,6 @@ html.lite .lawan .dot{animation:none}
 .catx .bar2{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}.catx .bar2 .btn{min-height:44px;padding:8px 16px}
 .catx .hit{margin-left:auto;font:700 13px var(--body);color:var(--ink2)}.catx .hit.lebih{color:#c0392b}
 .stat{margin-top:6px;font:700 14px var(--body)}.stat.ok{color:var(--ok-ink)}.stat.no{color:var(--no-ink)}
-.anl{margin:10px 0 0;padding:12px;border-radius:16px;background:var(--info-bg);color:var(--info-ink)}
-.anl .btn{width:100%}.anl p{margin:0 0 8px}
-.prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--maroon);transition:width .2s}
-@media (prefers-color-scheme:dark){.prog i{background:var(--kunyit)}}
 .hdr2{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 10px 6px 6px}
 .hdr2 img{width:46px;height:46px;border-radius:12px;background:var(--jambu);flex:none;object-fit:cover}.hdr2 b{font:800 17px/1.2 var(--head);display:block}.hdr2 small{color:var(--ink2);font-size:14px}
 .toast{bottom:20px}
@@ -232,6 +242,7 @@ ECA_tema.pasang()})();</script>
    <div class="stp" id="stp"><button type="button" id="s0" aria-label="Ke awal">⏮</button><button type="button" id="s1" aria-label="Mundur">◀</button><button type="button" id="s2" aria-label="Maju">▶</button><button type="button" id="s3" aria-label="Ke akhir">⏭</button><button type="button" id="sFlip" aria-label="Putar papan">⇅</button></div>
   </section>
   <section class="a-rest">
+   <div class="evb" id="evb" hidden><i id="evF"></i><b id="evN">…</b></div>
    <div class="kls" id="kls" hidden></div>
    <div class="ring" id="ring" hidden><div><b id="rM"></b><small id="rMn"></small></div><div><b id="rB"></b><small id="rBn"></small></div><div><b id="rK"></b><small>Kesalahan besar</small></div></div>
    <svg class="graf" id="graf" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Grafik evaluasi" hidden></svg>
@@ -626,10 +637,11 @@ function buatMesin(buat,opt){opt=opt||{};let tr=null,siap=null,tugas=null,rel=0;
      Win%(cp)      = 50 + 50 * (2 / (1 + exp(-0.00368208 * cp)) - 1)            (cp dipotong +-1000, seperti Lichess)
      akurasi gerak = 103.1668 * exp(-0.04354 * (Win% sebelum - Win% sesudah)) - 3.1669   (dibatasi 0..100)
    Selisih dengan Lichess: akurasi PARTAI di sini = rata-rata akurasi gerak (keputusan rancangan bagian 14), bukan rata-rata berbobot volatilitas + harmonik.
-   Klasifikasi dari KEHILANGAN Win% langkah itu (sudut pandang pemain yang melangkah): >= 10 inaccuracy, >= 20 mistake, >= 30 blunder.
+   Klasifikasi dari KEHILANGAN Win% langkah itu (sudut pandang pemain yang melangkah), SAMA dengan badge Analisis Latihan (latihan/pemutar/analisis.js):
+   >= 5 inaccuracy, >= 10 mistake, >= 20 blunder; < 1 atau langkah mesin = b (Best/Excellent), < 5 = g (Excellent/Good). Kelas lama (ambang 10/20/30) tetap terbaca: badge diturunkan dari cp tersimpan.
    Format tersimpan (dikirim ke Worker, partaiPelAnalisis): {v:1, d:kedalaman, a:cp posisi awal, e:[[cp, kelas, terbaik?], ...]} satu elemen per ply;
    cp dari sudut pandang Putih (mate = +-(10000 - jarak)); kelas b|g|i|m|x; terbaik = langkah UCI mesin, hanya untuk i/m/x. */
-const AN_AMBANG={i:10,m:20,x:30};     /* poin Win%; ambang awal, dapat disetel pelatih */
+const AN_AMBANG={i:5,m:10,x:20};      /* poin Win%; sama dengan badge Analisis Latihan (5/10/20) */
 const AN_CP_MAKS=10000,AN_CP_WIN=1000;
 const AN_DEPTH_NORMAL=12,AN_MS_NORMAL=2500,AN_DEPTH_LEMAH=9,AN_MS_LEMAH=1000;
 
@@ -668,6 +680,40 @@ async function analisaPartai(mesin,ucis,posisi,warnaMurid,opt){opt=opt||{};const
   if(opt.onProgres)opt.onProgres(i+1,n+1)}
  return susunAnalisis(cps,terbaik,ucis,warnaMurid,depth)}
 
+/* ===== badge langkah dan bar evaluasi (tampilan SAMA dengan Analisis Latihan; nama badge tetap Inggris seperti di sana) =====
+   Fungsi murni; bagian DOM-nya ada di analisis_tampil.js. an = {v,d,a,e:[[cp,kelas,terbaik?],...]}; i = indeks ply 0-based (langkah ke-i+1). */
+/* elemen ke-4 = warna pil (lebih gelap dari lingkaran di papan supaya teks putih lolos kontras WCAG AA 4,5:1; lingkaran memakai warna Analisis Latihan) */
+const LENCANA={best:['Best','\u2605','#2c7a3c','#2c7a3c'],excellent:['Excellent','!','#4f9a5e','#3c7f4a'],good:['Good','\u2713','#7d9a45','#5d7421'],inaccuracy:['Inaccuracy','?!','#c99a14','#8a6200'],mistake:['Mistake','?','#dc7a1f','#b0540c'],blunder:['Blunder','??','#c0392b','#c0392b']};
+const KELAS_LENCANA={i:'inaccuracy',m:'mistake',x:'blunder'};
+function kunciLencana(an,i){const e=an&&an.e[i];if(!e)return null;const k=KELAS_LENCANA[e[1]];if(k)return k;
+ const sisi=i%2===0?'w':'b',pra=i===0?an.a:an.e[i-1][0],s=sisi==='w'?1:-1,rugi=Math.max(0,winPct(s*pra)-winPct(s*e[0]));
+ return e[1]==='b'?(rugi<0.5?'best':'excellent'):(rugi<2?'excellent':'good')}
+/* lebar bar (persen putih) sama dengan Analisis Latihan: tanpa pemotongan +-1000 */
+const lebarBar=cp=>50+50*(2/(1+Math.exp(-0.00368208*anKlem(cp,-AN_CP_MAKS,AN_CP_MAKS)))-1);
+function teksCp(cp){if(Math.abs(cp)>=9000){const m=AN_CP_MAKS-Math.abs(cp);return m<=0?(cp>0?'1-0':'0-1'):(cp>0?'+':'\u2212')+'M'+m}return(cp>0?'+':cp<0?'\u2212':'')+(Math.abs(cp)/100).toFixed(1)}
+/* cp Putih setelah ply ke-i (i=0: posisi awal) */
+const cpDiPly=(an,i)=>i<=0?an.a:an.e[i-1][0];
+
+
+/* ===== Lawan Bot: tampilan analisis partai (dipakai halaman murid bot.js DAN halaman pelatih pelatih.js) =====
+   Bar evaluasi, badge langkah (lingkaran di papan + pil), dan panah langkah lebih baik: kode dan gaya disalin dari Analisis Latihan
+   (latihan/pemutar/analisis.js dan tpl.html) supaya tampil sama. Memakai LENCANA/kunciLencana/lebarBar/teksCp dari analisis_partai.js. */
+function barEval(cp){const f=$('evF'),n=$('evN'),bar=$('evb');if(cp===null||cp===undefined){n.textContent='…';return}
+ const tamat=Math.abs(cp)>=9000&&AN_CP_MAKS-Math.abs(cp)<=0;f.style.width=(tamat?(cp>0?100:0):lebarBar(cp)).toFixed(1)+'%';n.textContent=teksCp(cp);bar.classList.toggle('bl',cp<0)}
+/* panah gaya Lichess: tebal, ujung membulat, satu bentuk transparan */
+function arrowD(a,b){const[ax,ay]=xy(a),[bx,by]=xy(b),x0=ax+50,y0=ay+50,x1=bx+50,y1=by+50,dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+ const SW=11,HW=30,HL=40,ST=16,tipD=L-9,baseD=Math.max(ST+8,tipD-HL),pt=(d,o)=>[x0+ux*d+nx*o,y0+uy*d+ny*o];
+ const P=[pt(ST,SW),pt(baseD,SW),pt(baseD,HW),pt(tipD,0),pt(baseD,-HW),pt(baseD,-SW),pt(ST,-SW)];
+ return'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}
+/* papan: lingkaran badge di petak tujuan langkah ke-i (i>=1) dan, untuk kesalahan, panah langkah yang lebih baik di posisi sebelumnya. r = hasil bacaPgn */
+function gambarAnalisis(an,r,i){const G=view&&view.arr;if(!G)return;G.innerHTML='';if(!an||i<1)return;const e=an.e[i-1],m=r.langkah[i-1];if(!e||!m)return;
+ if(e[2]){const bm=findM(r.posisi[i-1],e[2]);if(bm){const g=mk('g',{opacity:.62,class:'anarr'},G);mk('path',{d:arrowD(bm.f,bm.t),fill:'#2f9a4c',stroke:'#2f9a4c','stroke-width':9,'stroke-linejoin':'round'},g)}}
+ const B=LENCANA[kunciLencana(an,i-1)],[x,y]=xy(m.t),g=mk('g',{class:'anarr'},G);mk('circle',{cx:x+85,cy:y+15,r:17,fill:B[2],stroke:'#fff','stroke-width':3},g);
+ const t=mk('text',{x:x+85,y:y+15,'text-anchor':'middle','dominant-baseline':'central','font-size':B[1].length>1?17:21,'font-family':'Gabarito,sans-serif','font-weight':800,fill:'#fff'},g);t.textContent=B[1]}
+/* pil badge (isi el diganti) */
+function pilLencana(el,kunci){el.innerHTML='';if(!kunci)return;const B=LENCANA[kunci],s=document.createElement('span');s.className='anbadge';s.style.background=B[3];s.textContent=B[1]+' '+B[0];el.appendChild(s)}
+/* tanda kecil di daftar langkah: hanya inaccuracy/mistake/blunder (kelas i/m/x), seperti sebelumnya */
+function tandaLangkah(an,k){const e=an&&an.e[k];if(!e||!KELAS_LENCANA[e[1]])return null;return{kls:e[1],tanda:LENCANA[KELAS_LENCANA[e[1]]][1],nama:LENCANA[KELAS_LENCANA[e[1]]][0]}}
 
 /* ===== Lawan Bot, Tahap 2: halaman pelatih "Partai Murid" =====
    P1 daftar partai (Terbaru semua murid, atau satu murid), P2 putar ulang + analisis otomatis + catatan pelatih.
@@ -685,7 +731,6 @@ const p2=n=>String(n).padStart(2,'0');
 const tgl=ms=>{const d=new Date(ms);return d.getDate()+' '+BULAN[d.getMonth()]+' '+p2(d.getHours())+'.'+p2(d.getMinutes())};
 const HASIL={menang:'Menang',kalah:'Kalah',remis:'Remis'};
 const SEBAB={skakmat:'skakmat',menyerah:'menyerah',pat:'pat',remis_sepakat:'remis disepakati',tiga_kali:'tiga kali posisi sama',lima_puluh:'lima puluh langkah',materi:'bidak tidak cukup',waktu:'waktu habis'};
-const KLS_NAMA={i:'Kesalahan kecil',m:'Kesalahan',x:'Kesalahan besar'},KLS_TANDA={i:'?!',m:'?',x:'??'};
 const MESIN=buatMesin(transportWorker(SF_JALUR));
 let mode='muat';
 function tampil(id){mode=id;for(const x of['muat','daftarP','detail'])$(x).hidden=x!==id;$('hdT').textContent=id==='detail'?'Partai murid':'Partai Murid';
@@ -727,7 +772,6 @@ $('tagX').onclick=()=>bukaDaftar(null,'');
 
 /* ===== P2 detail ===== */
 let D=null;   /* {p, r (bacaPgn), i (ply tampil), an (analisis tersimpan atau null), ucis, w ('w'|'b' warna murid), nama} */
-const fmtCp=cp=>{if(Math.abs(cp)>=9000){const m=10000-Math.abs(cp);return(cp>0?'+':'−')+'M'+m}return(cp>0?'+':cp<0?'−':'')+(Math.abs(cp)/100).toFixed(1)};
 async function bukaDetail(id,nama){tampil('muat');$('muatT').textContent='Membuka partai…';
  const j=await api({aksi:'partaiPelBaca',id});
  if(!j.ok){tampil('daftarP');renderDaftar();toast(pesanGalat(j));return}
@@ -747,7 +791,7 @@ function renderDetail(){const p=D.p,b=BOT_PER_SLUG[p.bot]||{nama:p.bot,slug:p.bo
 /* papan dan langkah */
 function posisi(i,anim){const r=D.r;i=Math.max(0,Math.min(r.langkah.length,i));const dari=D.i;
  if(anim&&i===dari+1){movePiece(r.langkah[dari],r.posisi[dari])}else loadPos(r.posisi[i]);
- D.i=i;showLast(i?r.langkah[i-1]:null);updateCheck(r.posisi[i]);gambarPanah();updateStep();renderLangkah();renderKelas();gambarGraf();
+ D.i=i;showLast(i?r.langkah[i-1]:null);updateCheck(r.posisi[i]);gambarPanah();renderBar();updateStep();renderLangkah();renderKelas();gambarGraf();
  const cb=$('langkah').querySelector('[aria-current]');if(cb&&cb.scrollIntoView)try{cb.scrollIntoView({block:'nearest'})}catch(e){}}
 function updateStep(){if(!D)return;const n=D.r.langkah.length;$('s0').disabled=$('s1').disabled=D.i<=0;$('s2').disabled=$('s3').disabled=D.i>=n;
  const t=bidakDitangkap(D.r.posisi[D.i]),me=D.w,lw=me==='w'?'b':'w',isi=s=>t[s].map(p=>'<svg viewBox="-10 -10 220 260"><use href="#'+s+p+'"/></svg>').join('');
@@ -757,27 +801,22 @@ $('s0').onclick=()=>kePly(0);$('s1').onclick=()=>kePly(D.i-1);$('s2').onclick=()
 $('sFlip').onclick=()=>{if(!D)return;flip=!flip;buildBoard();const i=D.i;loadPos(D.r.posisi[i]);showLast(i?D.r.langkah[i-1]:null);updateCheck(D.r.posisi[i]);gambarPanah()};
 addEventListener('keydown',e=>{if(mode!=='detail'||!D||/^(TEXTAREA|INPUT)$/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowLeft'){e.preventDefault();kePly(D.i-1)}else if(e.key==='ArrowRight'){e.preventDefault();kePly(D.i+1,true)}});
 
-/* panah langkah terbaik (gaya Lichess, sama dengan Analisis Latihan): ditampilkan di posisi SESUDAH langkah yang keliru, menunjuk langkah yang seharusnya */
-function arrowD(a,b){const[ax,ay]=xy(a),[bx,by]=xy(b),x0=ax+50,y0=ay+50,x1=bx+50,y1=by+50,dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
- const SW=11,HW=30,HL=40,ST=16,tipD=L-9,baseD=Math.max(ST+8,tipD-HL),pt=(d,o)=>[x0+ux*d+nx*o,y0+uy*d+ny*o];
- const P=[pt(ST,SW),pt(baseD,SW),pt(baseD,HW),pt(tipD,0),pt(baseD,-HW),pt(baseD,-SW),pt(ST,-SW)];
- return'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}
-function gambarPanah(){if(!view||!view.arr)return;view.arr.innerHTML='';if(!D||!D.an||D.i<1)return;const e=D.an.e[D.i-1];if(!e||!e[2])return;
- const m=findM(D.r.posisi[D.i-1],e[2]);if(!m)return;const g=mk('g',{opacity:.62},view.arr);mk('path',{d:arrowD(m.f,m.t),fill:'#2f9a4c',stroke:'#2f9a4c','stroke-width':9,'stroke-linejoin':'round'},g)}
+/* panah langkah yang lebih baik + lingkaran badge di papan: analisis_tampil.js (sama dengan Analisis Latihan) */
+function gambarPanah(){gambarAnalisis(D&&D.an,D&&D.r,D?D.i:0)}
+function renderBar(){const b=$('evb');b.hidden=!D||!D.an;if(D&&D.an)barEval(cpDiPly(D.an,D.i))}
 
 /* daftar langkah dengan tanda kesalahan */
-function renderLangkah(){const Ol=$('langkah');if(!D)return;Ol.innerHTML='';const san=D.r.g.san,e=D.an?D.an.e:null;
+function renderLangkah(){const Ol=$('langkah');if(!D)return;Ol.innerHTML='';const san=D.r.g.san;
  for(let k=0;k<san.length;k++){if(k%2===0){const n=document.createElement('span');n.className='no';n.textContent=(k/2+1)+'.';Ol.appendChild(n)}
   const li=document.createElement('li'),b=document.createElement('button');b.type='button';figInto(b,san[k],null,k%2===0?'w':'b');
-  const kl=e&&e[k]?e[k][1]:null;if(kl==='i'||kl==='m'||kl==='x'){const t=document.createElement('span');t.className='mk '+kl+(((k%2===0)===(D.w==='w'))?' ms':'');t.textContent=KLS_TANDA[kl];t.title=KLS_NAMA[kl];b.appendChild(t)}
+  const td=tandaLangkah(D.an,k);if(td){const t=document.createElement('span');t.className='mk '+td.kls+(((k%2===0)===(D.w==='w'))?' ms':'');t.textContent=td.tanda;t.title=td.nama;b.appendChild(t)}
   b.onclick=()=>kePly(k+1);if(k+1===D.i)b.setAttribute('aria-current','true');li.appendChild(b);Ol.appendChild(li)}}
 function renderKelas(){const K=$('kls');K.hidden=true;K.className='kls';K.textContent='';if(!D||!D.an||D.i<1)return;const e=D.an.e[D.i-1];if(!e)return;
- const sisi=(D.i-1)%2===0?'w':'b',murid=sisi===D.w,pos=D.r.posisi[D.i-1],m=D.r.langkah[D.i-1],pemain=murid?D.nama:(BOT_PER_SLUG[D.p.bot]||{nama:D.p.bot}).nama;
- const kl=e[1];K.hidden=false;
- if(kl==='i'||kl==='m'||kl==='x'){K.classList.add(kl);K.appendChild(document.createTextNode(KLS_NAMA[kl]+' oleh '+pemain+' (langkah '+Math.ceil(D.i/2)+'). '));
+ const sisi=(D.i-1)%2===0?'w':'b',murid=sisi===D.w,pos=D.r.posisi[D.i-1],pemain=murid?D.nama:(BOT_PER_SLUG[D.p.bot]||{nama:D.p.bot}).nama,kunci=kunciLencana(D.an,D.i-1),kl=e[1];K.hidden=false;
+ const pil=document.createElement('span');pilLencana(pil,kunci);K.appendChild(pil);K.appendChild(document.createTextNode(' '+pemain+' (langkah '+Math.ceil(D.i/2)+'). '));
+ if(KELAS_LENCANA[kl]){K.classList.add(kl);
   if(e[2]){const bm=findM(pos,e[2]);if(bm){K.appendChild(document.createTextNode('Lebih baik: '));const s=document.createElement('span');figInto(s,sanOf(pos,bm),null,sisi);K.appendChild(s);K.appendChild(document.createTextNode('. '))}}}
- else K.appendChild(document.createTextNode((kl==='b'?'Langkah baik':'Langkah bagus')+' oleh '+pemain+'. '));
- K.appendChild(document.createTextNode('Nilai: '+fmtCp(e[0])))}
+ K.appendChild(document.createTextNode('Nilai: '+teksCp(e[0])))}
 
 /* grafik evaluasi: peluang menang Putih tiap ply; titik merah = kesalahan besar murid; ketuk untuk loncat */
 function gambarGraf(){const G=$('graf');G.toggleAttribute('hidden',!D||!D.an);if(!D||!D.an)return;   /* SVG tidak punya properti .hidden: pakai atribut */
