@@ -2195,8 +2195,8 @@ g();b.onclick=function(){ECA_tema.set(ECA_tema.efektif()==='gelap'?'terang':'gel
 /* Lawan Bot: bendera ?bot=1 (eca.bot). Tanpa bendera tidak ada yang tampil dan tidak ada permintaan. Riwayat singkat dibaca dari cache yang
    ditulis halaman lawan-bot.html (eca.bot.riw): beranda TIDAK memanggil server. */
 (function(){var d=document.documentElement;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
-try{var m=location.search.match(/[?&]bot=([01])\b/);if(m){if(m[1]==='1')localStorage.setItem('eca.bot','1');else localStorage.removeItem('eca.bot')}}catch(e){}
-if(g('eca.bot')!=='1')return;d.classList.add('bot-on');
+try{var m=location.search.match(/[?&]bot=([01])\b/);if(m){if(m[1]==='0')localStorage.setItem('eca.bot','0');else localStorage.removeItem('eca.bot')}}catch(e){}
+if(g('eca.bot')==='0')return;d.classList.add('bot-on');
 var k=document.getElementById('botKartu');if(!k)return;k.hidden=false;
 var en=(g('eca_lang')==='en'),E=function(i){return document.getElementById(i)};
 if(en){E('botLbl').textContent='Play a Bot';E('botPilih').lastChild.textContent='Choose another bot';E('botRw').lastChild.textContent='My history'}
