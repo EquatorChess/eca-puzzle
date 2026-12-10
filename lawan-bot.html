@@ -623,12 +623,12 @@ function buatMesin(buat,opt){opt=opt||{};let tr=null,siap=null,tugas=null,rel=0;
    Fungsi murni terhadap dependensi yang dimasukkan (penyimpanan, fetch, jadwal), jadi bisa diuji di Node tanpa browser.
    Aturan balasan Worker:
      ok:true                       -> terkirim, item dibuang
-     batas:true                    -> kena batas laju (6/jam, 40/hari): item dibuang, murid diberi pesan
+     batas:true                    -> kena batas laju (20/jam, 60/hari): item TETAP di HP, dicoba lagi setelah `tunggu` detik (10 menit bila tak ada), maks 7 hari
      keluar:true                   -> token tidak sah lagi: item murid itu dibuang
      sibuk:true / bukan JSON/BEKU  -> ditahan, diulang nanti (sibuk maks 60 kali per item; BEKU/jaringan: sampai halaman ditutup)
      "belum dipindah"/"Aksi tidak dikenal" -> server belum siap: ditahan di HP, dicoba lagi saat halaman dibuka berikutnya
      ok:false lain (validasi)      -> ditolak permanen, item dibuang (kalau tidak, akan mengulang selamanya) */
-const ANTRE_KUNCI='eca.bot.antre',ANTRE_MAKS=30,ULANG_SIBUK_MAKS=60;
+const ANTRE_KUNCI='eca.bot.antre',ANTRE_MAKS=30,ULANG_SIBUK_MAKS=60,UMUR_MAKS_MS=7*864e5,TUNGGU_MIN=60,TUNGGU_MAKS=1800,TUNGGU_BAWAAN=600;
 const uidKirim=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);
 const serverBelumSiap=j=>!!j&&(j.belumDipindah===true||/^aksi tidak dikenal|belum dipindah/i.test(String(j.pesan||'')));
 
@@ -647,7 +647,8 @@ function buatAntrean(o){const K=o.kunci||ANTRE_KUNCI;let sibuk=false;const statu
    if(!j){lapor(it.u,'menunggu',{alasan:'beku'});o.tunda(kuras,8000);return}                                  /* BEKU / halaman galat: tahan dan ulangi */
    if(j.ok){buang(it.u);lapor(it.u,'tersimpan',{id:j.id,dup:!!j.dup,item:it});kuras();return}
    if(j.keluar){tulis(baca().filter(x=>x.tk!==it.tk));lapor(it.u,'keluar');kuras();return}
-   if(j.batas){buang(it.u);lapor(it.u,'batas',{pesan:j.pesan||''});kuras();return}
+   if(j.batas){if(Date.now()-(it.t||0)>UMUR_MAKS_MS){buang(it.u);lapor(it.u,'ditolak',{pesan:j.pesan||''});kuras();return}   /* terlalu lama: menyerah */
+    const dt=Math.min(TUNGGU_MAKS,Math.max(TUNGGU_MIN,Number(j.tunggu)||TUNGGU_BAWAAN));lapor(it.u,'batas',{pesan:j.pesan||'',tunggu:dt});o.tunda(kuras,dt*1000);return}   /* partai TIDAK dibuang: tetap di HP */
    if(j.sibuk){const q2=baca(),x=q2.find(z=>z.u===it.u);if(x&&(x.c=(x.c||0)+1)<=ULANG_SIBUK_MAKS){tulis(q2);lapor(it.u,'menunggu',{alasan:'sibuk'});o.tunda(kuras,3000+Math.random()*5000);return}
     buang(it.u);lapor(it.u,'ditolak',{pesan:j.pesan||''});kuras();return}
    if(serverBelumSiap(j)){lapor(it.u,'tertunda',{pesan:j.pesan||''});return}                                 /* tidak diulang otomatis; dicoba lagi saat halaman dibuka lagi */
@@ -773,7 +774,7 @@ id:{judul:'Lawan Bot',back:'Beranda',backMain:'Pilih bot',backRiw:'Kembali',siap
  menang:'Kamu menang!',kalahT:' menang kali ini.',kalahX:'Mau coba lagi?',remisT:'Remis',lawan:'Lawan',
  s_skakmat:'Skakmat dalam {n} langkah',s_menyerah:'Kamu menyerah',s_pat:'Pat: tidak ada langkah yang boleh',s_materi:'Bidak tidak cukup untuk skakmat',s_tiga_kali:'Posisi yang sama muncul tiga kali',
  s_lima_puluh:'Lima puluh langkah tanpa tangkapan atau gerak pion',s_remis_sepakat:'Remis disepakati',s_panjang:'Partai sudah sangat panjang, dinyatakan remis',
- simpanTunggu:'Menunggu jaringan… dikirim otomatis',simpanOk:'Tersimpan',simpanBatas:'Partai belum bisa disimpan: ',simpanTunda:'Partai aman di HP, belum bisa dikirim (server belum siap)',simpanTolak:'Partai tidak bisa disimpan',simpanPel:'Mode pelatih: tidak disimpan',simpanKeluar:'Masuk lagi untuk menyimpan partai',
+ simpanTunggu:'Menunggu jaringan… dikirim otomatis',simpanOk:'Tersimpan',simpanBatas:'Partai aman di HP. Sedang banyak partai, akan disimpan otomatis nanti.',simpanTunda:'Partai aman di HP, belum bisa dikirim (server belum siap)',simpanTolak:'Partai tidak bisa disimpan',simpanPel:'Mode pelatih: tidak disimpan',simpanKeluar:'Masuk lagi untuk menyimpan partai',
  lagi:'Main lagi',lihat:'Analisis partai',riwT:'Riwayat Lawan Bot',riwKet:'Riwayat ini tidak mengubah ratingmu. Menampilkan 20 partai terakhir.',riwKosong:'Belum ada partai. Ayo main!',muatLagi:'Muat lebih banyak',putarBtn:'Analisis',
  menunggu:'Menunggu dikirim',catT:'Catatan pelatih',catKet:'Ada catatan pelatih',langkahN:'{n} langkah',gagalRiw:'Riwayat belum bisa dimuat. Coba lagi nanti.',pgnRusak:'Partai ini tidak bisa diputar ulang.',
  s0:'Ke awal',s1:'Mundur',s2:'Maju',s3:'Ke akhir',anBtn:'Analisis partai',anNote:'Mesin di HP ini menilai tiap langkah (sekitar {m} menit). Hasilnya hanya tampil di sini.',anJalan:'Mesin sedang menilai tiap langkah. Biarkan halaman ini tetap terbuka.',anBatal:'Batal',anGagal:'Mesin analisis tidak bisa dimuat atau macet. Cek koneksi internet, lalu coba lagi.',anNilai:'Nilai',anLangkah:'langkah',lanjutT:'Ada partai yang belum selesai melawan {b}.',lanjutYa:'Lanjutkan',lanjutTdk:'Buang',gpl:'Mesin: Stockfish (GPL-3.0).',src:'kode sumber',lic:'lisensi',
@@ -788,7 +789,7 @@ en:{judul:'Play a Bot',back:'Home',backMain:'Choose bot',backRiw:'Back',siap:'Re
  menang:'You win!',kalahT:' wins this time.',kalahX:'Want to try again?',remisT:'Draw',lawan:'Opponent',
  s_skakmat:'Checkmate in {n} moves',s_menyerah:'You resigned',s_pat:'Stalemate: no legal moves',s_materi:'Not enough pieces to checkmate',s_tiga_kali:'Same position three times',
  s_lima_puluh:'Fifty moves without a capture or pawn move',s_remis_sepakat:'Draw agreed',s_panjang:'The game got very long, declared a draw',
- simpanTunggu:'Waiting for network… sends automatically',simpanOk:'Saved',simpanBatas:'The game could not be saved yet: ',simpanTunda:'Game is safe on this phone, but cannot be sent yet (server not ready)',simpanTolak:'The game could not be saved',simpanPel:'Coach mode: not saved',simpanKeluar:'Sign in again to save games',
+ simpanTunggu:'Waiting for network… sends automatically',simpanOk:'Saved',simpanBatas:'Game is safe on this phone. Lots of games lately, it will save automatically later.',simpanTunda:'Game is safe on this phone, but cannot be sent yet (server not ready)',simpanTolak:'The game could not be saved',simpanPel:'Coach mode: not saved',simpanKeluar:'Sign in again to save games',
  lagi:'Play again',lihat:'Analyze game',riwT:'Bot game history',riwKet:'This history does not change your rating. Shows your last 20 games.',riwKosong:'No games yet. Let\'s play!',muatLagi:'Load more',putarBtn:'Analyze',
  menunggu:'Waiting to send',catT:'Coach note',catKet:'Has a coach note',langkahN:'{n} moves',gagalRiw:'History could not be loaded. Try again later.',pgnRusak:'This game cannot be replayed.',
  s0:'Start',s1:'Back',s2:'Forward',s3:'End',anBtn:'Analyze game',anNote:'The engine on this device rates every move (about {m} min). Results show only here.',anJalan:'The engine is rating every move. Keep this page open.',anBatal:'Cancel',anGagal:'The analysis engine could not be loaded or got stuck. Check your internet connection and try again.',anNilai:'Eval',anLangkah:'move',lanjutT:'You have an unfinished game against {b}.',lanjutYa:'Resume',lanjutTdk:'Discard',gpl:'Engine: Stockfish (GPL-3.0).',src:'source code',lic:'license',
@@ -982,7 +983,7 @@ function renderHasil(){const me=cur;if(!me||!me.akhir)return;const b=me.bot;
  simpanUI()}
 function simpanUI(){const me=cur;if(!me)return;const e=$('simpan');let t,c='';const s=me.simpan,i=me.simpanInfo||{};
  if(s==='tersimpan'){t='✓ '+tx('simpanOk');c='ok'}else if(s==='pelatih'){t=tx('simpanPel')}else if(s==='keluar'){t=tx('simpanKeluar');c='no'}
- else if(s==='batas'){t=tx('simpanBatas')+(i.pesan||'');c='no'}else if(s==='tertunda'){t=tx('simpanTunda')}else if(s==='ditolak'){t=tx('simpanTolak')+(i.pesan?': '+i.pesan:'');c='no'}
+ else if(s==='batas'){t='⟳ '+tx('simpanBatas')}else if(s==='tertunda'){t=tx('simpanTunda')}else if(s==='ditolak'){t=tx('simpanTolak')+(i.pesan?': '+i.pesan:'');c='no'}
  else t='⟳ '+tx('simpanTunggu');e.className='simpan '+c;e.textContent=t}
 $('hasilLagi').onclick=()=>{const b=cur&&cur.bot;if(b){pilih.slug=b.slug;LS.set(KUNCI_PILIH,pilih)}cur=null;keList()};
 $('hasilRiw').onclick=()=>bukaRiwayat();
