@@ -181,7 +181,7 @@ ECA_tema.pasang()})();</script>
   <p class="foot"><span data-i="gpl"></span> <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener" data-i="src"></a> · <a href="sf/Copying.txt" target="_blank" rel="noopener" data-i="lic"></a></p>
   <div class="panel" id="panel"><div class="pn">
    <div class="sel"><img id="selImg" alt="" width="40" height="40"><div style="min-width:0"><b id="selN"></b><small id="selR"></small></div><button class="rw" id="bRiw" type="button"></button></div>
-   <div class="wr" id="wr" role="group" data-ia="warnaT"><button type="button" data-w="w" aria-pressed="false"><i class="w"></i><span data-i="putih"></span></button><button type="button" data-w="b" aria-pressed="false"><i class="b"></i><span data-i="hitam"></span></button><button type="button" data-w="a" aria-pressed="true"><i class="a"></i><span data-i="acak"></span></button></div>
+   <div class="wr" id="warnaPil" role="group" data-ia="warnaT"><button type="button" data-w="w" aria-pressed="false"><i class="w"></i><span data-i="putih"></span></button><button type="button" data-w="b" aria-pressed="false"><i class="b"></i><span data-i="hitam"></span></button><button type="button" data-w="a" aria-pressed="true"><i class="a"></i><span data-i="acak"></span></button></div>
    <button class="btn kun" id="bMulai" type="button"><span data-i="mulai"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
   </div></div>
  </section>
@@ -749,8 +749,8 @@ function renderPilih(){const q=($('cari').value||'').trim().toLowerCase(),D=$('d
  panelUI()}
 function panelUI(){const b=BOT_PER_SLUG[pilih.slug];if(!b)return;$('selImg').src=avatar(b.slug);$('selN').textContent=b.nama;
  $('selR').textContent=b.level+' · '+b.rating+(LOWEND&&b.rating>=1800?' · '+tx('lemahHp'):'');
- for(const x of $('wr').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.w===pilih.warna))}
-$('wr').onclick=e=>{const b=e.target.closest('button');if(!b)return;pilih.warna=b.dataset.w;LS.set(KUNCI_PILIH,pilih);panelUI()};
+ for(const x of $('warnaPil').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.w===pilih.warna))}
+$('warnaPil').onclick=e=>{const b=e.target.closest('button');if(!b)return;pilih.warna=b.dataset.w;LS.set(KUNCI_PILIH,pilih);panelUI()};
 $('cari').oninput=renderPilih;
 $('bRiw').onclick=()=>bukaRiwayat();
 function pilihAwal(){const s=LS.get(KUNCI_PILIH,null);if(s&&BOT_PER_SLUG[s.slug]){pilih={slug:s.slug,warna:s.warna||'a'};return}
