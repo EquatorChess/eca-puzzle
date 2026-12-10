@@ -47,6 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn{font:800 15px var(--head);letter-spacing:.5px;text-transform:uppercase;border:0;border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer;color:var(--accent-ink);background:var(--accent);box-shadow:0 5px 0 var(--accent-d);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--accent-d)}
 .btn:disabled{opacity:.45;cursor:default}.btn svg{width:20px;height:20px;flex:none}
+.ik-bintang{fill:var(--kunyit);stroke:var(--kunyit-d);stroke-width:1.6}
 .btn.kun{background:var(--kunyit);color:#350911;border:2px solid var(--kunyit-d);box-shadow:0 5px 0 var(--kunyit-d)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line);padding:10px 14px}
 .btn.no{background:#AA3F3F;color:#fff;box-shadow:0 5px 0 #7a2626}
@@ -229,8 +230,8 @@ ECA_tema.pasang()})();</script>
  <section id="hasil" hidden>
   <div class="hk" id="hasilK"></div><h2 id="hasilT"></h2><p class="ket" id="hasilX"></p><p class="lw" id="hasilL"></p>
   <div class="simpan" id="simpan" role="status" aria-live="polite"></div>
-  <div class="mini"><button class="btn ghost" id="hasilLihat" type="button" style="width:100%"></button></div>
-  <div class="hasil-b"><button class="btn kun" id="hasilLagi" type="button"></button><button class="btn ghost" id="hasilRiw" type="button"></button></div>
+  <div class="mini"><button class="btn ghost" id="hasilLihat" type="button" style="width:100%"><svg viewBox="0 0 24 24" class="ik-bintang" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 10l6.6-.9z" stroke-linejoin="round"/></svg><span></span></button></div>
+  <div class="hasil-b"><button class="btn kun" id="hasilLagi" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H1"/></svg><span></span></button><button class="btn ghost" id="hasilRiw" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg><span></span></button></div>
  </section>
  <section id="riwayat" hidden>
   <div class="note" id="riwKet"></div><div id="riwDaftar"></div>
@@ -821,7 +822,7 @@ function applyI18n(){document.documentElement.lang=LANG;
  $('bLang').textContent=LANG==='id'?'EN':'ID';svg.setAttribute('aria-label',LANG==='id'?'Papan catur':'Chess board');
  $('bRiw').textContent=tx('riw');$('snd').setAttribute('aria-label',tx('sndL'));$('langkah').dataset.kosong=tx('kosongLangkah');
  $('yakinH').textContent=tx('yakinT');$('yakinX').textContent=tx('yakinX');$('yakinNo').textContent=tx('tidak');$('yakinYa').textContent=tx('ya');
- $('hasilLihat').textContent=tx('lihat');$('hasilLagi').textContent=tx('lagi');$('hasilRiw').textContent=tx('riw');$('riwKet').textContent=tx('riwKet');$('riwLagi').textContent=tx('muatLagi');
+ $('hasilLihat').lastChild.textContent=tx('lihat');$('hasilLagi').lastChild.textContent=tx('lagi');$('hasilRiw').lastChild.textContent=tx('riw');$('riwKet').textContent=tx('riwKet');$('riwLagi').textContent=tx('muatLagi');
  $('lanjutYa').textContent=tx('lanjutYa');$('lanjutTdk').textContent=tx('lanjutTdk');$('muatGo').textContent=tx('coba');
  const bn=PELATIH()?tx('pelBn'):'';for(const i of['pelBn','pelBn2']){$(i).textContent=bn;$(i).hidden=!bn}
  if(mode==='pilih')renderPilih();if(mode==='main'||mode==='ulang')renderMain();if(mode==='hasil')renderHasil();if(mode==='riwayat')renderRiw();
@@ -1034,7 +1035,7 @@ function barisRiw(p,tunggu){const b=BOT_PER_SLUG[p.bot]||{nama:p.bot,slug:p.bot}
  const bt=r.querySelector('b');bt.appendChild(ch);bt.appendChild(document.createTextNode(' '+b.nama+' ('+p.rating_bot+')'));
  r.querySelector('small').textContent=(p.waktu?tgl(p.waktu)+' · ':'')+fmtT(tx('langkahN'),{n:Math.ceil(p.langkah/2)});
  if(p.catatan){const c=document.createElement('span');c.className='cc';c.textContent=tx('catKet');r.querySelector('small').appendChild(c)}
- const bn=document.createElement('button');bn.type='button';bn.className='btn';bn.textContent=tx('putarBtn');bn.onclick=()=>putarDariRiw(p,bn,tunggu);r.appendChild(bn);return r}
+ const bn=document.createElement('button');bn.type='button';bn.className='btn';bn.innerHTML='<svg viewBox="0 0 24 24" class="ik-bintang" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 10l6.6-.9z" stroke-linejoin="round"/></svg><span></span>';bn.lastChild.textContent=tx('putarBtn');bn.onclick=()=>putarDariRiw(p,bn,tunggu);r.appendChild(bn);return r}
 function renderRiw(){if(mode!=='riwayat')return;const D=$('riwDaftar');D.innerHTML='';const tk=tokenTeks();
  const tunggu=ANTRE.baca().filter(x=>x.tk===tk);
  for(const x of tunggu.slice().reverse()){const d=x.d;D.appendChild(barisRiw({bot:d.bot,rating_bot:d.rating_bot,hasil:d.hasil,langkah:plyPgn(d.pgn),waktu:x.t,pgn:d.pgn,warna:d.warna,sebab:d.sebab,catatan:false},true))}
