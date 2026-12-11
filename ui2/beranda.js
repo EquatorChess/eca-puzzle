@@ -1,5 +1,5 @@
 /* ============================================================
-   UI v2 — BERANDA MURID (index.html). Dimuat hanya dengan bendera ?ui=2 (lihat ui2/pasang_ui2.py).
+   UI v2 — BERANDA MURID (index.html). Dimuat di semua halaman (v2 = satu-satunya tampilan sejak 12 Des 2026) (lihat ui2/pasang_ui2.py).
    Prinsip: logika lama (masuk/PIN, profil, peringkat, liga, peta, tugas) TIDAK disalin atau diubah.
    Berkas ini hanya menata ulang tampilan:
      1. header  : logo negatif resmi, chip bahasa ID/EN, chip profil (avatar + nama), gembok tab tamu
