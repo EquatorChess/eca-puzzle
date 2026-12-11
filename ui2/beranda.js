@@ -136,29 +136,54 @@
     }
     K.innerHTML = H;
     K.classList.add('u2-kartu', 'u2-bot');
-    taruhBot(K, sek, tamu);
+    tata();
   }
-  /* desktop: kode lama memindah kartu ke kolom kanan peta (.pt-sd). Peta hanya tampil untuk murid,
-     jadi untuk tamu kartu dikembalikan ke tempat asalnya supaya tetap terlihat. */
-  function taruhBot(K, sek, tamu) {
-    if (!window.matchMedia || !matchMedia('(min-width:900px)').matches) return;
-    var sd = $('.pt-sd'), w = $('.wrap', sek);
-    if (tamu && w) { if (K.parentNode !== w) w.appendChild(K); sek.style.display = ''; }
-    else if (!tamu && sd && K.parentNode !== sd) { sd.insertBefore(K, sd.firstChild); sek.style.display = 'none'; }
+  /* Tempat kartu. Desktop (>=900px): kolom kanan peta (.pt-sd), urutan Kudi (tamu) lalu Lawan Bot.
+     HP: masing-masing di bagiannya sendiri di bawah peta. Peta kini tampil juga untuk tamu (petak 1). */
+  var mqBot = window.matchMedia && matchMedia('(min-width:900px)');
+  function tata() {
+    var sd = $('.pt-sd'), K = $('#botK'), sek = $('#botKartu'), kd = $('#u2Kudi'), st = $('#u2Tamu');
+    if (mqBot && mqBot.matches && sd) {
+      if (K && sek && K.parentNode !== sd) { sd.insertBefore(K, sd.firstChild); sek.style.display = 'none'; }
+      if (kd && kd.parentNode !== sd) sd.insertBefore(kd, sd.firstChild);
+    } else {
+      var w = sek && $('.wrap', sek), w2 = st && $('.wrap', st);
+      if (K && w && K.parentNode !== w) { w.appendChild(K); sek.style.display = ''; }
+      if (kd && w2 && kd.parentNode !== w2) w2.appendChild(kd);
+    }
   }
+  /* kartu sapaan Kudi + catatan untuk tamu (CSS menampilkannya hanya pada html.s-tamu, tab Latihan) */
+  function kartuTamu() {
+    var peta = $('#peta'), tema = $('#temaPz');
+    if (!peta || $('#u2Tamu')) return;
+    var st = d.createElement('section');
+    st.id = 'u2Tamu';
+    st.setAttribute('aria-label', t('Masuk', 'Sign in'));
+    st.innerHTML = '<div class="wrap"><div class="u2-kartu u2-kudi" id="u2Kudi"><div class="u2-kudi-hd"><img src="maskot/kudi.svg" alt="" width="72" height="72">' +
+      '<div><h2>' + t('Halo! Aku Kudi.', 'Hi! I am Kudi.') + '</h2><p>' +
+      t('Masuk dengan kode dari pelatihmu supaya rating, petak pulau, dan tugasmu tersimpan.', 'Sign in with the code from your coach so your rating, island tile and homework are saved.') +
+      '</p></div></div><button type="button" class="u2-tombol u2-tombol--emas" id="u2Masuk">' + t('Masuk', 'Sign in') + '</button></div></div>';
+    peta.parentNode.insertBefore(st, peta.nextSibling);
+    $('#u2Masuk').onclick = function () { var b = $('#bMasuk'); if (b) b.click(); };
+    if (tema) {
+      var c = d.createElement('p');
+      c.id = 'u2Catatan';
+      c.textContent = t('Tanpa masuk, hasil latihan hanya tersimpan di perangkat ini.', 'Without signing in, practice results stay on this device only.');
+      tema.parentNode.insertBefore(c, tema.nextSibling);
+    }
+  }
+  kartuTamu();
   kartuBot();
   /* kode lama memindah kartu lagi setiap kali lebar layar melewati 900px; pendengar ini terdaftar
      setelahnya, jadi penempatan v2 selalu menang */
-  var mqBot = window.matchMedia && matchMedia('(min-width:900px)');
   if (mqBot) {
-    var ulangTaruh = function () { var K = $('#botK'), sek = $('#botKartu'); if (K && sek) taruhBot(K, sek, /\bs-tamu\b/.test(root.className)); };
-    if (mqBot.addEventListener) mqBot.addEventListener('change', ulangTaruh); else if (mqBot.addListener) mqBot.addListener(ulangTaruh);
+    if (mqBot.addEventListener) mqBot.addEventListener('change', tata); else if (mqBot.addListener) mqBot.addListener(tata);
   }
   /* setelah masuk/keluar, kelas s-tamu/s-murid berganti: gambar ulang kartu */
   var sesi = root.className.match(/\bs-\w+/);
   if (window.MutationObserver) new MutationObserver(function () {
     var s = root.className.match(/\bs-\w+/);
-    if (String(s) !== String(sesi)) { sesi = s; kartuBot(); }
+    if (String(s) !== String(sesi)) { sesi = s; kartuBot(); if (/tamu/.test(String(s)) && window.__peta) window.__peta(); }
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
   /* ---------- 3. rak Tema Puzzle ---------- */

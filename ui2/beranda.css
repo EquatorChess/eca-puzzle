@@ -61,6 +61,7 @@ html.ui2 .u2-gembok .u2-ikon{width:14px;height:14px}
 
 /* ---------- 4. peta pulau: ilustrasi TETAP, panel bawah = warna kartu ---------- */
 html.ui2 .pt-k{border:1.5px solid var(--u2-bd);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);border-radius:var(--u2-r-kartu);background:var(--u2-card)}
+html.ui2 .pt-sc{background:var(--pt-sky,#9AD6F3)}   /* langit pulau tetap (warna per pulau dari kode lama) */
 html.ui2 .pt-bw{background:var(--u2-card);color:var(--u2-on);border-top:0;padding:14px}
 html.ui2 .pt-b1 b{color:var(--u2-on);font-family:var(--u2-hf)}
 html.ui2 .pt-b1,html.ui2 .pt-b1 .rt small,html.ui2 .pt-b2,html.ui2 #ptKur{color:var(--u2-on-2)}
@@ -141,7 +142,22 @@ html.ui2 #temaPz .laci .tl .ti{background:var(--u2-cream-2);border:0}
 html.ui2 #temaPz .laci .tl .pl{color:var(--u2-ink);background:var(--u2-gold);border-radius:50%;padding:8px;width:34px;height:34px;box-shadow:inset 0 -3px 0 var(--u2-gold-e)}
 html.ui2 #temaPz .laci .tl.sg{opacity:.6;box-shadow:none}
 
-/* ---------- 7. tamu: Posisi contoh sebagai kartu (peta pulau butuh akun) ---------- */
+/* ---------- 7. tamu: peta pulau di petak 1 (rating 400) + kartu Kudi + Lawan Bot bergembok ---------- */
+/* hero lama "Contoh posisi" diganti peta; peta tamu digambar kode lama lewat tambalan "ui2-peta" di pasang_ui2.py */
+html.ui2.s-tamu #posisi{display:none!important}
+html.ui2.s-tamu:not([data-v=tugas]):not([data-v=peringkat]):not([data-v=liga]):not([data-v=saya]) #peta{display:block}
+html.ui2.s-tamu .pt-kt{display:none}
+@media(min-width:900px){html.ui2.s-tamu .pt-hint:not([hidden]){display:flex!important}}
+#u2Tamu,#u2Catatan,#u2Kudi{display:none}
+html.ui2.s-tamu:not([data-v=tugas]):not([data-v=peringkat]):not([data-v=liga]):not([data-v=saya]) #u2Tamu{display:block;padding:12px 0 4px}
+html.ui2.s-tamu:not([data-v=tugas]):not([data-v=peringkat]):not([data-v=liga]):not([data-v=saya]) #u2Catatan{display:block}
+html.ui2.s-tamu #u2Kudi{display:block}
+html.ui2 .u2-kudi-hd{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+html.ui2 .u2-kudi-hd img{width:72px;height:72px;flex:none}
+html.ui2 .u2-kudi-hd h2{font-family:var(--u2-hf);font-size:1.25rem;color:var(--u2-on);margin:0 0 2px}
+html.ui2 .u2-kudi-hd p{margin:0;color:var(--u2-on-2);font-size:.95rem;line-height:1.5}
+html.ui2 #u2Masuk{width:100%}
+html.ui2 #u2Catatan{text-align:center;color:var(--u2-on-2);font-size:.88rem;margin:8px auto 18px;padding:0 16px;max-width:var(--u2-maks)}
 /* tamu juga melihat menu (bergembok); kode lama membuka jendela Masuk saat tab diketuk */
 @media(max-width:899.98px){
   html.ui2.s-tamu .tabbar{display:flex;gap:4px;position:fixed;left:0;right:0;bottom:0;z-index:25}
