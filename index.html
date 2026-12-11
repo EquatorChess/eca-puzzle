@@ -11,6 +11,7 @@ function st(){try{localStorage.setItem('eca.__t','1');localStorage.removeItem('e
 if(!st()){box('st','Penyimpanan data situs diblokir / Site data is blocked','Hasil dan login tidak bisa tersimpan. Matikan "Blokir cookie" di pengaturan browser atau keluar dari Mode Rahasia, lalu muat ulang. / Turn off cookie blocking or leave Private mode, then reload.')}
 })();</script>
 <meta charset="utf-8">
+<script>/*ui2-bendera*/(function(){try{var L=localStorage,m=location.search.match(/[?&]ui=(\d)(?!\d)/);if(m){if(m[1]==='2')L.setItem('eca.ui','2');else L.removeItem('eca.ui')}if(L.getItem('eca.ui')==='2'&&!(L.getItem('eca.pelatih')&&!L.getItem('eca.token'))){window.ECA_UI2={aktif:1};document.documentElement.classList.add('ui2')}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
@@ -842,7 +843,7 @@ window.ECA_ses=function(){var on='https://eca-api.equatorchess.workers.dev/'!=='
 var tb=location.hash.match(/tab=(tugas|peringkat|liga|saya)/);d.setAttribute('data-v',tb?tb[1]:'latihan')})();
 </script>
 <script>(function(){var RD=null;function sc(){if(RD)return RD;RD=[];for(var i=0;i<document.styleSheets.length;i++){var r;try{r=document.styleSheets[i].cssRules}catch(e){continue}for(var j=0;j<r.length;j++)if(r[j].type===4&&/prefers-color-scheme:\s*dark/.test(r[j].media.mediaText))RD.push(r[j])}return RD}
-window.ECA_tema={get:function(){try{return localStorage.getItem('eca.tema')||''}catch(e){return ''}},
+window.ECA_tema={get:function(){if(window.ECA_UI2)return 'terang';/*ui2-tema*/try{return localStorage.getItem('eca.tema')||''}catch(e){return ''}},
 efektif:function(){var m=this.get();return m||(matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang')},
 set:function(m){try{if(m)localStorage.setItem('eca.tema',m);else localStorage.removeItem('eca.tema')}catch(e){}this.pasang()},
 pasang:function(){var m=this.get();sc().forEach(function(x){x.media.mediaText=m==='gelap'?'all':m==='terang'?'not all':'(prefers-color-scheme: dark)'});var e=this.efektif();document.documentElement.setAttribute('data-tema',e);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',e==='gelap'?'#161C47':'#F1ECE5')}};
@@ -972,6 +973,7 @@ html.lite .nf-r .nf-ic,html.lite .nf-r.getar .nf-ic{animation:none}
 @media(prefers-reduced-motion:reduce){.nf-r .nf-ic{animation:none!important}}
 </style>
 <style>/*kb27css*/@media(min-width:560px){#temaPz .trow{flex-wrap:wrap;row-gap:14px;max-width:100%}}/*cepat30*/.segar-i{font-size:.82rem;opacity:.72;margin:0 0 .6rem;text-align:center}</style>
+<script>/*ui2-aset*/if(window.ECA_UI2)document.write('<link rel="stylesheet" href="ui2/token.css?v=1d421ede"><link rel="stylesheet" href="ui2/komponen.css?v=331d036a"><link rel="stylesheet" href="ui2/beranda.css?v=9a86032f"><script src="ui2/ikon.js?v=68041747" defer><\/script><script src="ui2/beranda.js?v=c3f6f824" defer><\/script>');</script>
 </head>
 <body>
 <div class="lbar" id="langBar"><div class="wrap"><span class="lb-t">Bahasa</span><div class="lb-g" role="group" aria-label="Language / Bahasa"><button type="button" data-l="id" aria-pressed="true">Indonesia</button><button type="button" data-l="en" aria-pressed="false">English</button></div></div></div>
@@ -1861,7 +1863,7 @@ function tema(p){return PU[Math.min(p,11)]}
 var lihatP=0,data=null,muat=false,gulirK='';
 function rtLokal(pf){var s=LS.get('eca.lat.murid',null);return s&&s.id===pf.id&&s.dasar===pf.rating?s.rating:pf.rating}
 function info(){
-  var pf=LS.get('eca.profil',null);if(!pf)return null;
+  var pf=LS.get('eca.profil',null);if(!pf){/*ui2-peta*/if(!(window.ECA_UI2&&/\bs-tamu\b/.test(R.className)))return null;return{pf:{tamu:1,id:'',nama:T('Kamu','You'),avatar:'kudi-merah'},rt:400,pk:400,ps:pos(400)}}
   var rt=Number(rtLokal(pf))||0,pk=Math.max(Number(pf.puncak)||0,Number(pf.rating)||0,rt),lk=LS.get('eca.peta.pk',null);
   if(lk&&lk.id===pf.id)pk=Math.max(pk,Number(lk.p)||0);
   if(data&&data.id===pf.id)pk=Math.max(pk,Number(data.puncak)||0);
@@ -1922,7 +1924,7 @@ function gambar(){
   $('ptBar').style.width=isi+'%';$('ptKur').textContent='+'+kur+' '+T('rating ke ','rating to ')+tuju;
   $('ptSr').textContent=T('Kamu di ','You are on ')+namaPulau(ps.p)+', '+T('petak ','tile ')+noPetak(ps.p,ps.n)+'. '+T('Rating puncak ','Peak rating ')+I.pk+', '+T('rating sekarang ','current rating ')+I.rt+'.';
   var nm=esc(String(I.pf.nama||'').split(' ')[0]);
-  $('ptHintL').innerHTML=T('Ayo, '+nm+'! Geser ke bawah ya, masih ada tantangan lain.','Go, '+nm+'! Scroll down, there are more challenges.');$('ptHintS').textContent=T('Geser ke bawah, masih ada tantangan.','Scroll down, more challenges below.');
+  $('ptHintL').innerHTML=I.pf.tamu?T('Mulai dari petak 1. Tiap 10 rating, kudamu maju satu petak.','Start on tile 1. Every 10 rating, your knight moves one tile.'):T('Ayo, '+nm+'! Geser ke bawah ya, masih ada tantangan lain.','Go, '+nm+'! Scroll down, there are more challenges.');$('ptHintS').textContent=T('Geser ke bawah, masih ada tantangan.','Scroll down, more challenges below.');
   $('ptHint').hidden=!!LS.get('eca.peta.gl',0);
   var pnx=$('ptK').classList.contains('penuh');$('ptExT').textContent=pnx?T('Perkecil peta','Shrink map'):T('Lihat seluruh pulau','See whole island');$('ptEx').setAttribute('aria-label',pnx?T('Perkecil peta','Shrink map'):T('Lihat seluruh pulau','See whole island'));$('ptEx').setAttribute('aria-expanded',pnx);
   var g=LS.get('eca.lat.gagal',[]),u=$('ptUlang');u.hidden=!g.length;$('ptUlangT').textContent=T('Ulangi ','Retry ')+g.length;u.setAttribute('aria-label',T('Ulangi '+g.length+' soal yang belum tepat','Retry '+g.length+' missed puzzles'));
@@ -1936,7 +1938,7 @@ function segar(paksa){
   muat=true;fetch(API,{method:'POST',body:JSON.stringify({aksi:'peta',token:tk})}).then(function(r){return r.json()}).then(function(j){muat=false;
     if(j&&j.ok){data={id:pf.id,t:Date.now(),puncak:j.puncak,lain:j.lain||[]};LS.set('eca.peta',data);if(ses())gambar()}},function(){muat=false})}
 function ses(){return /\bs-murid\b/.test(R.className)}
-window.__peta=function(){if(!ses())return;gambar();segar()};
+window.__peta=function(){if(!ses()&&!(window.ECA_UI2&&/\bs-tamu\b/.test(R.className)))return;gambar();segar()};
 $('ptPrev').onclick=function(){if(lihatP>1){lihatP--;gambar()}};
 $('ptNext').onclick=function(){lihatP++;gambar()};
 if(EN){$('ptMainT').textContent='Play Puzzle';$('ptHardT').textContent='Hard mode';$('ptHard').title='Puzzles 200 points harder than your rating';$('ptPrev').setAttribute('aria-label','Previous island');$('ptNext').setAttribute('aria-label','Next island');$('ptDpH').textContent='Ahead of you';$('ptAtH').textContent='Map rules';$('ptH').textContent='Adventure Map'}
