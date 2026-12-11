@@ -1,0 +1,261 @@
+/* ============================================================
+   UI v2 — RUANG PELATIH + RUANG MITRA
+   Satu berkas untuk dua halaman yang DOM-nya sama:
+     - Ruang Pelatih (Apps Script, gas/pelatih/Halaman.html), aset dimuat dari SITUS
+     - Ruang Mitra (mitra.html di situs, dibangun dari Halaman.html yang sama)
+   Aktif hanya dengan <html class="ui2"> (bendera ?ui=2). Butuh token.css + komponen.css lebih dulu.
+   Pasangan JS: ruang.js (header, menu samping/tab bawah, beranda, daftar murid, tugas, dialog Beri tugas).
+   Bagian:
+     1. dasar + pemetaan variabel lama ke token
+     2. header
+     3. tata letak: menu samping (desktop) / tab bawah + lembar Lainnya (HP)
+     4. kepala halaman (.u2r-kepala)
+     5. kartu, tombol, isian, pil, tabel lama (diwarnai ulang)
+     6. baris daftar baru (.u2r-*) : statistik, perlu dibantu, hasil, murid, tugas, partai
+     7. modal (panel murid, dialog) + dialog Beri tugas
+     8. masuk Mitra, toast, memuat
+   ============================================================ */
+
+/* ---------- 1. dasar ---------- */
+@font-face{font-family:Gabarito;font-weight:800;font-display:swap;src:url(../fonts/gabarito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
+html.ui2{font-size:17px;background:var(--u2-field);
+  /* variabel lama Halaman.html -> token v2 (banyak gaya sebaris ikut berganti tanpa diubah) */
+  --bg:var(--u2-field);--line:var(--u2-line);--text:var(--u2-on);--muted:var(--u2-on-2);--maroon:var(--u2-on);
+  --gold:var(--u2-gold);--ok:var(--u2-win);--bad:var(--u2-loss);--soft:var(--u2-card-2)}
+html.ui2 body{background:var(--u2-field);color:var(--u2-on);font:400 1rem/1.5 var(--u2-bf)}
+html.ui2 h1,html.ui2 h2,html.ui2 h3{color:var(--u2-on);font-family:var(--u2-hf);font-weight:800}
+html.ui2 h2{font-size:1.3rem}html.ui2 h3{font-size:var(--u2-fs-kartu)}
+html.ui2 .muted{color:var(--u2-on-2)}
+html.ui2 .small{font-size:.85rem}
+html.ui2 a{color:var(--u2-on)}
+html.ui2 .up{color:var(--u2-win)}html.ui2 .down{color:var(--u2-loss)}
+
+/* ---------- 2. header ---------- */
+html.ui2 .top{background:var(--u2-bar);color:var(--u2-on);box-shadow:none}
+html.ui2 .top .w{max-width:none;min-height:var(--u2-h-header);padding:0 16px;gap:10px}
+html.ui2 .top .w>b{display:none}   /* judul lama diganti logo + label (ruang.js) */
+html.ui2 .u2r-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--u2-on);min-width:0}
+html.ui2 .u2r-logo img{height:38px;width:auto;display:block}
+html.ui2 .u2r-logo span{font:800 .8rem/1 var(--u2-bf);letter-spacing:.14em;text-transform:uppercase;color:var(--u2-on-2);white-space:nowrap}
+html.ui2 .top .btn{min-height:var(--u2-h-sentuh);border-radius:var(--u2-r-pil);padding:0 16px;font:800 .95rem/1 var(--u2-hf);
+  background:var(--u2-card-2);color:var(--u2-on);border:0;box-shadow:none;display:inline-flex;align-items:center;gap:8px}
+html.ui2 .top .btn.k{background:transparent;border:1.5px solid var(--u2-line);color:var(--u2-on)}
+html.ui2 .top a{color:var(--u2-gold);font-weight:700}
+html.ui2 #bSitus,html.ui2 #bKeluar{display:none!important}   /* ada di menu samping / lembar Lainnya */
+html.ui2 #siapa{display:inline-flex;align-items:center;gap:8px;min-height:var(--u2-h-sentuh);padding:0 14px 0 6px;border-radius:var(--u2-r-pil);
+  background:var(--u2-card-2);font:800 .95rem/1 var(--u2-hf);color:var(--u2-on);white-space:nowrap}
+html.ui2 #siapa:empty{display:none}
+html.ui2 #siapa .u2r-inisial{width:32px;height:32px;font-size:.9rem}
+@media(max-width:899px){
+  html.ui2 .top .btn,html.ui2 #siapa small{display:none!important}   /* di HP: Segarkan/Lihat sebagai murid/Keluar ada di lembar Lainnya */
+  html.ui2 #siapa{padding:0 6px;font-size:0}
+  html.ui2 .u2r-logo img{height:34px}
+}
+
+/* ---------- 3. tata letak ---------- */
+html.ui2 body>.w{max-width:1280px;padding:0 16px}
+html.ui2 section{padding:20px 0 40px}
+html.ui2 nav.tabs{margin:0}
+html.ui2 nav.tabs button{border:0;background:transparent;color:var(--u2-on);border-radius:12px;font:800 1rem/1.2 var(--u2-hf);
+  display:flex;align-items:center;gap:12px;min-height:var(--u2-h-sentuh);padding:0 12px;cursor:pointer;text-align:left}
+html.ui2 nav.tabs button[aria-pressed=true]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+html.ui2 nav.tabs .u2-ikon{width:20px;height:20px}
+html.ui2 nav.tabs .u2r-lbl{font:800 .72rem/1 var(--u2-bf);letter-spacing:.14em;text-transform:uppercase;color:var(--u2-on-2);padding:14px 12px 6px}
+html.ui2 nav.tabs .u2r-lbl:first-child{padding-top:4px}
+html.ui2 .u2r-titik{width:9px;height:9px;border-radius:50%;background:var(--u2-loss);margin-left:auto;flex:none}
+html.ui2 .u2r-angka{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--u2-loss);color:#fff;font:800 .75rem/22px var(--u2-bf);text-align:center}
+@media(min-width:900px){
+  html.ui2 body>.w{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:28px;align-items:start;padding-top:24px}
+  html.ui2 body>.w>*{grid-column:2}
+  html.ui2 nav#tabs{grid-column:1;grid-row:1/span 30;position:sticky;top:calc(var(--u2-h-header) + 16px);display:flex;flex-direction:column;gap:2px;
+    background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);padding:14px 12px;box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+  html.ui2 section{padding-top:0}
+  html.ui2 .u2r-bawah{display:none!important}
+}
+@media(max-width:899px){
+  html.ui2 nav#tabs{display:none}
+  html.ui2 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  html.ui2 .u2r-bawah{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;flex-wrap:nowrap;gap:4px;background:var(--u2-bar);
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  html.ui2 .u2r-bawah button{flex:1;flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:0 2px;font-size:.8rem;text-align:center;position:relative}
+  html.ui2 .u2r-bawah .u2-ikon{width:24px;height:24px}
+  html.ui2 .u2r-bawah .u2r-titik{position:absolute;top:8px;left:calc(50% + 8px);margin:0}
+  html.ui2.u2r-modal-buka .u2r-bawah{display:none}
+}
+/* lembar "Lainnya" (HP) */
+html.ui2 .u2r-lembar h2{color:var(--u2-ink);margin:2px 0 8px}
+html.ui2 .u2r-lembar .u2r-pegangan{width:64px;height:6px;border-radius:3px;background:var(--u2-cream-e);margin:0 auto 12px}
+html.ui2 .u2r-menu{list-style:none;margin:0;padding:0}
+html.ui2 .u2r-menu button{width:100%;display:flex;align-items:center;gap:14px;min-height:56px;border:0;border-bottom:1px solid var(--u2-cream-e);
+  background:transparent;color:var(--u2-ink);font:800 1.05rem/1.2 var(--u2-hf);text-align:left;padding:0 4px;cursor:pointer}
+html.ui2 .u2r-menu li:last-child button{border-bottom:0}
+html.ui2 .u2r-menu .u2-ikon:last-child{margin-left:auto;width:18px;height:18px}
+
+/* ---------- 4. kepala halaman ---------- */
+html.ui2 .u2r-kepala{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+html.ui2 .u2r-kepala>div:first-child{flex:1 1 260px;min-width:0}
+html.ui2 .u2r-kepala h1{margin:0;font-size:var(--u2-fs-judul);line-height:1.15}
+html.ui2 .u2r-kepala p{margin:6px 0 0;color:var(--u2-on-2);font-size:.92rem}
+html.ui2 .u2r-kepala .btn{flex:none}
+@media(min-width:900px){html.ui2 .u2r-kepala h1{font-size:1.7rem}}
+
+/* ---------- 5. komponen lama diwarnai ulang ---------- */
+html.ui2 .card{background:var(--u2-card);color:var(--u2-on);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);
+  padding:var(--u2-pad);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+html.ui2 .card .card{background:var(--u2-card-2);box-shadow:none;border-color:transparent}
+html.ui2 .grid{gap:16px}
+html.ui2 .mt{margin-top:16px}
+html.ui2 .stat b{color:var(--u2-on);font:800 2rem/1.1 var(--u2-hf)}
+html.ui2 .stat span{color:var(--u2-on-2)}
+html.ui2 .btn{min-height:var(--u2-h-sentuh);border:0;border-radius:12px;padding:0 16px;font:800 .95rem/1.1 var(--u2-hf);cursor:pointer;
+  background:var(--u2-card-2);color:var(--u2-on);box-shadow:inset 0 -4px 0 var(--u2-lip);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+html.ui2 .btn:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 var(--u2-lip)}
+html.ui2 .btn.pri{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+html.ui2 .btn.pri:active{box-shadow:inset 0 -2px 0 var(--u2-gold-e)}
+html.ui2 .btn.warn{color:#FFB4AC}
+html.ui2 .btn[disabled]{opacity:.55;cursor:default}
+html.ui2 .btn .u2-ikon{width:18px;height:18px}
+html.ui2 input,html.ui2 select,html.ui2 textarea{background:var(--u2-card-2);color:var(--u2-on);border:1.5px solid transparent;border-radius:12px;
+  min-height:var(--u2-h-sentuh);padding:8px 12px;font:400 1rem/1.3 var(--u2-bf)}
+html.ui2 input::placeholder,html.ui2 textarea::placeholder{color:var(--u2-on-2);opacity:.75}
+html.ui2 input:focus,html.ui2 select:focus,html.ui2 textarea:focus{border-color:var(--u2-gold);outline:0}
+html.ui2 input[type=checkbox],html.ui2 input[type=radio]{min-height:0;accent-color:var(--u2-gold)}
+html.ui2 select option,html.ui2 select optgroup{background:var(--u2-card);color:var(--u2-on)}
+html.ui2 label{color:var(--u2-on)}
+html.ui2 .pill{background:var(--u2-card-2);color:var(--u2-on);font:800 .72rem/1 var(--u2-bf);padding:5px 9px;letter-spacing:.03em}
+html.ui2 .pill.ok{background:rgba(61,187,110,.22);color:#BFF0D1}
+html.ui2 .pill.bad{background:rgba(226,87,76,.25);color:#FFC9C3}
+html.ui2 .pill.mid{background:rgba(255,200,0,.2);color:var(--u2-gold)}
+html.ui2 .bar{background:var(--u2-card-2);border-radius:6px}
+html.ui2 .bar i{background:var(--u2-win)}html.ui2 .bar i.d{background:var(--u2-gold)}
+html.ui2 .empty{color:var(--u2-on-2);border:1.5px dashed var(--u2-line);border-radius:16px}
+html.ui2 .kode{background:var(--u2-card-2);color:var(--u2-gold)}
+html.ui2 table{color:var(--u2-on)}
+html.ui2 th{color:var(--u2-on-2);border-bottom:1.5px solid var(--u2-line);font:800 .72rem/1.2 var(--u2-bf);letter-spacing:.06em;text-transform:uppercase}
+html.ui2 td{border-bottom:1px solid var(--u2-line)}
+html.ui2 tr.klik:hover td,html.ui2 tr.sel td{background:rgba(255,255,255,.05)}
+html.ui2 tr.sel td{box-shadow:inset 0 -2px 0 var(--u2-gold)}
+html.ui2 .wa-r{border-bottom-color:var(--u2-line)}
+html.ui2 .wa-b a{background:var(--u2-card-2);border:0;color:var(--u2-on);min-height:40px;display:inline-flex;align-items:center;border-radius:10px}
+html.ui2 .wa-b a.sudah{background:rgba(61,187,110,.25);color:#BFF0D1}
+html.ui2 pre{background:var(--u2-card-2)!important;color:var(--u2-on)}
+html.ui2 .chk{min-height:var(--u2-h-sentuh);align-items:center}
+html.ui2 .chk input{margin-top:0}
+html.ui2 #akses .row[style*=sticky]{background:var(--u2-field)!important;border-top-color:var(--u2-line)!important}
+@media(max-width:899px){   /* tabel lebar tetap terbaca di HP: digeser ke samping di dalam kartunya */
+  html.ui2 section table,html.ui2 .modal table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  html.ui2 .g2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- 6. baris daftar baru ---------- */
+html.ui2 .u2r-inisial{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 1.05rem/1 var(--u2-hf);color:var(--u2-on);background:var(--u2-card-2)}
+html.ui2 .u2r-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+html.ui2 .u2r-av img{width:84%;margin-bottom:-6%}
+html.ui2 .u2r-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+@media(min-width:900px){html.ui2 .u2r-stat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html.ui2 .u2r-stat>div{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);padding:14px;box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+html.ui2 .u2r-stat b{display:block;font:800 2rem/1.05 var(--u2-hf)}
+html.ui2 .u2r-stat span{display:block;margin-top:6px;color:var(--u2-on-2);font-size:.9rem;line-height:1.3}
+/* dua kolom mandiri (bukan baris grid) supaya kartu pendek tidak meninggalkan ruang kosong (komentar Rahma) */
+html.ui2 .u2r-kolom{display:flex;flex-direction:column;gap:18px}
+html.ui2 .u2r-kolom>.card{margin:0}
+html.ui2 .u2r-dua{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media(min-width:1100px){html.ui2 .u2r-dua{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+html.ui2 .u2r-kartu-kepala{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}
+html.ui2 .u2r-kartu-kepala h3{margin:0}
+html.ui2 .u2r-kartu-kepala small{color:var(--u2-on-2);font-weight:700}
+html.ui2 .u2r-kartu-kepala .u2r-kanan{margin-left:auto}
+html.ui2 .u2r-tautan{background:none;border:0;padding:6px 0;color:var(--u2-on);font:800 .9rem/1 var(--u2-hf);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html.ui2 .u2r-jml{font:800 .75rem/1 var(--u2-bf);padding:5px 9px;border-radius:999px;background:rgba(226,87,76,.25);color:#FFC9C3}
+html.ui2 .u2r-baris{list-style:none;margin:0;padding:0}
+html.ui2 .u2r-baris>li{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--u2-line)}
+html.ui2 .u2r-baris>li:last-child{border-bottom:0}
+html.ui2 .u2r-baris>li.klik,html.ui2 .u2r-baris>li[data-m],html.ui2 .u2r-baris>li[data-d],html.ui2 .u2r-baris>li[data-sl],html.ui2 .u2r-baris>li[data-pt]{cursor:pointer}
+html.ui2 .u2r-tx{flex:1;min-width:0}
+html.ui2 .u2r-tx b{font:800 1.05rem/1.25 var(--u2-hf)}
+html.ui2 .u2r-tx small{display:block;color:var(--u2-on-2);font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
+html.ui2 .u2r-ang{flex:none;text-align:right}
+html.ui2 .u2r-ang b{display:block;font:800 1.05rem/1.2 var(--u2-hf)}
+html.ui2 .u2r-ang small{display:block;color:var(--u2-on-2);font:700 .8rem/1.2 var(--u2-bf)}
+html.ui2 .u2r-baris .u2-ikon.u2r-chev{width:18px;height:18px;color:var(--u2-on-2);flex:none}
+html.ui2 .u2r-tanda{display:inline-block;vertical-align:2px;margin-left:6px;font:800 .7rem/1 var(--u2-bf);padding:4px 8px;border-radius:999px;background:rgba(255,200,0,.2);color:var(--u2-gold)}
+html.ui2 .u2r-tanda.bad{background:rgba(226,87,76,.25);color:#FFC9C3}
+html.ui2 .u2r-tanda.ok{background:rgba(61,187,110,.22);color:#BFF0D1}
+html.ui2 .u2r-hasil{position:relative}
+html.ui2 .u2r-hasil .u2-hasil{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;font-size:.72rem;border:2px solid var(--u2-card)}
+html.ui2 .u2r-hasil img{width:44px;height:44px;border-radius:12px;display:block;object-fit:cover;background:var(--u2-card-2)}
+html.ui2 details.u2r-cara{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);padding:0 var(--u2-pad);margin-top:18px}
+html.ui2 details.u2r-cara summary{min-height:56px;display:flex;align-items:center;gap:10px;font:800 1.05rem/1 var(--u2-hf);cursor:pointer;list-style:none}
+html.ui2 details.u2r-cara summary::-webkit-details-marker{display:none}
+html.ui2 details.u2r-cara ol{margin:0 0 16px;padding-left:20px;color:var(--u2-on-2)}
+/* chip penyaring (kelas murid) */
+html.ui2 .u2r-chip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:12px 0 4px;scrollbar-width:none}
+html.ui2 .u2r-chip::-webkit-scrollbar{display:none}
+html.ui2 .u2r-chip button{flex:none;min-height:var(--u2-h-sentuh);padding:0 16px;border-radius:999px;border:1.5px solid var(--u2-line);background:transparent;color:var(--u2-on);font:800 .95rem/1 var(--u2-hf);cursor:pointer}
+html.ui2 .u2r-chip button[aria-pressed=true]{background:var(--u2-gold);border-color:var(--u2-gold);color:var(--u2-ink)}
+html.ui2 .u2r-cari{display:flex;gap:10px;flex-wrap:wrap}
+html.ui2 .u2r-cari input{flex:1 1 200px}
+/* tugas */
+html.ui2 .u2r-tugas>li{flex-wrap:wrap}
+html.ui2 .u2r-tugas .u2r-maju{flex:1 1 180px;min-width:160px}
+html.ui2 .u2r-tugas .u2-bilah{margin:4px 0 4px}
+html.ui2 .u2r-tugas .u2r-aksi{display:flex;gap:8px;flex-wrap:wrap}
+html.ui2 .u2r-tugas li.sdh{opacity:.62}
+
+/* ---------- 7. modal ---------- */
+html.ui2 .modal{background:var(--u2-scrim);padding:24px 12px;z-index:40}
+html.ui2 .modal .box{background:var(--u2-field);color:var(--u2-on);border-radius:24px;padding:20px 18px 24px;max-width:1100px}
+html.ui2 .modal .x{width:48px;height:44px;padding:0;font-size:0;border-radius:12px;right:14px;top:14px}
+html.ui2 .modal .x .u2-ikon{width:22px;height:22px}
+html.ui2 .modal .box>#mIsi>h2:first-child{padding-right:60px}
+@media(max-width:899px){
+  html.ui2 .modal{padding:0}
+  html.ui2 .modal .box{border-radius:0;min-height:100vh;padding:16px 14px calc(110px + env(safe-area-inset-bottom))}
+}
+/* dialog Beri tugas v2 */
+html.ui2 .u2r-dlg-kepala{display:flex;align-items:flex-start;gap:12px;margin:-4px 0 16px;padding-right:60px}
+html.ui2 .u2r-dlg-kepala h2{margin:0;font-size:1.45rem}
+html.ui2 .u2r-dlg-kepala p{margin:4px 0 0;color:var(--u2-on-2)}
+html.ui2 .u2r-seg{display:flex;gap:10px}
+html.ui2 .u2r-seg button{flex:1;min-height:52px;border:0;border-radius:14px;background:var(--u2-card-2);color:var(--u2-on);font:800 1.05rem/1 var(--u2-hf);cursor:pointer;box-shadow:inset 0 -5px 0 var(--u2-lip)}
+html.ui2 .u2r-seg button[aria-pressed=true]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-gold-e)}
+html.ui2 .u2r-dlg .u2-lbl{display:block;margin:16px 0 8px}
+html.ui2 .u2r-dlg .u2-lbl:first-child{margin-top:0}
+html.ui2 .u2r-dlg select,html.ui2 .u2r-dlg input[type=search],html.ui2 .u2r-dlg input[type=number],html.ui2 .u2r-dlg textarea{width:100%;min-height:52px}
+html.ui2 .u2r-dlg .card+.card{margin-top:18px}
+html.ui2 .u2r-pz{max-height:none;margin-top:10px}
+html.ui2 .u2r-pz .gp>b{display:block;margin:12px 0 4px;color:var(--u2-on-2)}
+html.ui2 .u2r-pz .chk.pz{border-radius:12px;padding:8px;gap:12px;flex-wrap:nowrap}
+html.ui2 .u2r-pz .chk.pz:has(input:checked){background:rgba(255,200,0,.14)}
+html.ui2 .u2r-pz .chk.pz input{width:24px;height:24px}
+/* kartu tema Latihan: bidak tema seperti beranda (bukan Kudi) */
+html.ui2 .u2r-tema{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+html.ui2 .u2r-tema button{flex:0 0 150px;border:1.5px solid var(--u2-bd);border-radius:18px;background:var(--u2-card-2);color:var(--u2-on);padding:10px;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--u2-lip)}
+html.ui2 .u2r-tema button[aria-pressed=true]{border:3px solid var(--u2-gold);padding:8.5px}
+html.ui2 .u2r-tema .u2r-bidak{display:grid;place-items:center;height:76px;border-radius:12px;background:var(--u2-card)}
+html.ui2 .u2r-tema .u2-ikon{width:52px;height:52px;--u2-pf:var(--u2-cream);color:var(--u2-pe)}
+html.ui2 .u2r-tema button[aria-pressed=true] .u2-ikon{--u2-pf:var(--u2-gold)}
+html.ui2 .u2r-tema b{display:block;margin-top:8px;font:800 1rem/1.2 var(--u2-hf)}
+html.ui2 .u2r-tema small{display:block;color:var(--u2-on-2);font-size:.82rem}
+html.ui2 .u2r-topik{display:flex;flex-wrap:wrap;gap:8px}
+html.ui2 .u2r-topik button{min-height:var(--u2-h-sentuh);padding:0 14px;border-radius:999px;border:1.5px solid var(--u2-line);background:transparent;color:var(--u2-on);font:800 .95rem/1 var(--u2-hf);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+html.ui2 .u2r-topik button[aria-pressed=true]{background:var(--u2-gold);border-color:var(--u2-gold);color:var(--u2-ink)}
+html.ui2 .u2r-topik .u2-ikon{width:16px;height:16px}
+html.ui2 .u2r-kirim{position:sticky;bottom:0;margin:18px -18px -24px;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:var(--u2-bar);border-radius:0 0 24px 24px}
+@media(max-width:899px){html.ui2 .u2r-kirim{position:fixed;left:0;right:0;margin:0;border-radius:0;z-index:45}}
+html.ui2 .u2r-kirim .u2-tombol{max-width:620px;margin:0 auto}
+
+/* ---------- 8. masuk Mitra, toast, memuat ---------- */
+html.ui2 #masuk .card{margin:40px auto;padding:22px}
+html.ui2 #masuk .u2r-masuk-logo{display:block;height:56px;margin:0 auto 14px}
+html.ui2 #masuk h2{text-align:center}
+html.ui2 #masuk input{min-height:54px;font-size:1.1rem}
+html.ui2 #masuk .btn{min-height:var(--u2-h-tombol);font-size:1.1rem}
+html.ui2 #lSapa{color:var(--u2-gold)!important}
+html.ui2 #lPesan{color:#FFB4AC!important}
+html.ui2 #toast{border-radius:14px;font:800 1rem/1.3 var(--u2-hf);padding:12px 18px;bottom:calc(96px + env(safe-area-inset-bottom));box-shadow:0 4px 0 rgba(0,0,0,.25);max-width:calc(100% - 24px)}
+@media(min-width:900px){html.ui2 #toast{bottom:24px}}
+html.ui2 .load{color:var(--u2-on-2)}
+html.ui2 #fKelas{display:none}   /* diganti chip kelas (ruang.js) */
