@@ -1,0 +1,91 @@
+/* ============================================================
+   UI v2 — PARTAI MURID, SISI PELATIH (partai.html)
+   Aktif hanya dengan <html class="ui2">. Butuh token.css + komponen.css lebih dulu. Pasangan: partai.js.
+   Halaman lama memakai variabel CSS (--bg, --card, --ink, ...): di sini variabel itu dipetakan ke token
+   Kopi Susu, jadi papan, putar ulang, analisis, grafik, dan catatan ikut berganti warna tanpa diubah satu per satu.
+   Bagian: 1. pemetaan variabel  2. header  3. daftar partai  4. detail (papan, analisis, catatan)
+   ============================================================ */
+
+/* ---------- 1. pemetaan variabel lama -> token ---------- */
+html.ui2{background:var(--u2-field);color-scheme:dark;
+  --bg:var(--u2-field);--card:var(--u2-card);--ink:var(--u2-on);--ink2:var(--u2-on-2);--line:var(--u2-line);
+  --accent:var(--u2-gold);--accent-d:var(--u2-gold-e);--accent-ink:var(--u2-ink);
+  --kunyit:var(--u2-gold);--kunyit-d:var(--u2-gold-e);--jambu:var(--u2-card-2);--maroon:var(--u2-gold);--maroon-d:var(--u2-gold-e);
+  --info-bg:var(--u2-card-2);--info-ink:var(--u2-on);
+  --ok-bg:rgba(61,187,110,.22);--ok-ink:#BFF0D1;--no-bg:rgba(226,87,76,.25);--no-ink:#FFC9C3;
+  --sq-l:var(--u2-sq-l);--sq-d:var(--u2-sq-d);--frame:var(--u2-sq-frame);--frame-d:var(--u2-lip);
+  --head:var(--u2-hf);--body:var(--u2-bf)}
+html.ui2 body{background:var(--u2-field);color:var(--u2-on)}
+
+/* ---------- 2. header ---------- */
+html.ui2 .hd{background:var(--u2-bar);padding:0 14px;padding-top:env(safe-area-inset-top)}
+html.ui2 .hd .bar{min-height:var(--u2-h-header);gap:12px;max-width:1120px}
+html.ui2 .u2p-logo{display:flex;align-items:center;gap:10px;flex:none}
+html.ui2 .u2p-logo img{height:36px;width:auto;display:block}
+html.ui2 .hdt{flex:1;font:800 .8rem/1 var(--u2-bf);letter-spacing:.14em;text-transform:uppercase;color:var(--u2-on-2)}
+html.ui2 .back{order:3;border:0;background:var(--u2-card-2);border-radius:999px;height:var(--u2-h-sentuh);padding:0 16px 0 10px;color:var(--u2-on);font:800 .95rem/1 var(--u2-hf)}
+@media(max-width:560px){html.ui2 .hdt{display:none}html.ui2 .u2p-logo{flex:1}}
+
+/* ---------- 3. daftar partai ---------- */
+html.ui2 main{max-width:1120px;padding:14px 16px 30px}
+html.ui2 .jdl{font:800 var(--u2-fs-judul)/1.15 var(--u2-hf);margin:6px 0 4px}
+html.ui2 .sub{color:var(--u2-on-2)}
+html.ui2 .cari{background:var(--u2-card-2);border:1.5px solid transparent;border-radius:14px;min-height:52px;color:var(--u2-on);padding-left:44px;
+  background-image:none}
+html.ui2 .cari:focus{border-color:var(--u2-gold);outline:0}
+html.ui2 .fil{position:relative}
+html.ui2 .u2p-cariIk{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--u2-on-2);pointer-events:none;z-index:1}
+html.ui2 .tag{background:var(--u2-gold);color:var(--u2-ink)}html.ui2 .tag button{background:var(--u2-ink);color:var(--u2-gold)}
+html.ui2 .u2p-chip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:6px 0 2px;scrollbar-width:none}
+html.ui2 .u2p-chip::-webkit-scrollbar{display:none}
+html.ui2 .u2p-chip button{flex:none;min-height:var(--u2-h-sentuh);padding:0 16px;border-radius:999px;border:1.5px solid var(--u2-line);background:transparent;color:var(--u2-on);font:800 .95rem/1 var(--u2-hf);cursor:pointer}
+html.ui2 .u2p-chip button[aria-pressed=true]{background:var(--u2-gold);border-color:var(--u2-gold);color:var(--u2-ink)}
+/* daftar = satu kartu berisi baris; SELURUH baris bisa diketuk (catatan Rahma) */
+html.ui2 #barisP{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);padding:4px var(--u2-pad);margin-top:8px}
+html.ui2 #barisP:empty{display:none}
+html.ui2 #barisP .pr-row{background:transparent;border:0;border-bottom:1px solid var(--u2-line);border-radius:0;margin:0;padding:14px 0;gap:14px;align-items:center}
+html.ui2 #barisP .pr-row:last-child{border-bottom:0}
+html.ui2 #barisP .pr-row:hover{background:rgba(255,255,255,.04)}
+html.ui2 #barisP.f-belum .pr-row[data-an="1"],html.ui2 #barisP.f-catatan .pr-row[data-cat="0"]{display:none}
+html.ui2 .u2p-av{position:relative;flex:none}
+html.ui2 .u2p-av img{width:56px;height:56px;border-radius:14px;display:block;object-fit:cover;background:var(--u2-card-2)}
+html.ui2 .u2p-av .u2-hasil{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border:2.5px solid var(--u2-card)}
+html.ui2 .pr-row .tx b{font:800 1.08rem/1.25 var(--u2-hf)}
+html.ui2 .pr-row .tx b span{color:var(--u2-on-2);font-size:.92rem}
+html.ui2 .pr-row .nm{color:var(--u2-on);text-decoration:none}
+html.ui2 .pr-row .tx small{color:var(--u2-on-2);font-size:.92rem;margin-top:2px}
+html.ui2 .u2p-tanda{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+html.ui2 .u2p-tanda>span{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font:800 .8rem/1 var(--u2-bf);background:var(--u2-card-2);color:var(--u2-on)}
+html.ui2 .u2p-tanda .u2-ikon{width:15px;height:15px}
+html.ui2 .u2p-tanda .m-easy{background:rgba(61,187,110,.25);color:#BFF0D1}
+html.ui2 .u2p-tanda .m-normal{background:rgba(255,200,0,.22);color:var(--u2-gold)}
+html.ui2 .u2p-tanda .m-hard{background:var(--u2-marun);color:var(--u2-on)}
+html.ui2 .u2p-tanda .pakai{background:transparent;padding:0 4px}
+html.ui2 .u2p-tanda .an{background:rgba(61,187,110,.22);color:#BFF0D1}
+html.ui2 .u2p-tanda .cat{background:var(--u2-gold);color:var(--u2-ink)}
+html.ui2 .pr-row .u2r-chev,html.ui2 .pr-row>.u2-ikon{width:20px;height:20px;color:var(--u2-on-2);flex:none}
+html.ui2 .btn{border-radius:var(--u2-r-tombol);text-transform:none;letter-spacing:0;font:800 1rem/1.1 var(--u2-hf);box-shadow:inset 0 -5px 0 var(--accent-d);min-height:var(--u2-h-tombol-2)}
+html.ui2 .btn.ghost{background:var(--u2-cream);color:var(--u2-ink);border:0;box-shadow:inset 0 -5px 0 var(--u2-cream-e);width:100%;max-width:none}
+html.ui2 .btn.kun{border:0}
+html.ui2 .foot,html.ui2 .foot a{color:var(--u2-on-2)}
+html.ui2 .spin{border-color:var(--u2-card-2);border-top-color:var(--u2-gold)}
+html.ui2 .err{background:rgba(226,87,76,.25);color:#FFC9C3}
+
+/* ---------- 4. detail ---------- */
+html.ui2 .hdr2,html.ui2 .ring div,html.ui2 .graf,html.ui2 .kls,html.ui2 .langkah,html.ui2 .catx,html.ui2 .anl{background:var(--u2-card);border:1.5px solid var(--u2-bd);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+html.ui2 .hdr2,html.ui2 .catx,html.ui2 .anl{border-radius:var(--u2-r-kartu);padding:12px 14px}
+html.ui2 .ring div,html.ui2 .kls,html.ui2 .langkah{border-radius:16px}
+html.ui2 .ring{gap:10px;margin-top:12px}
+html.ui2 .graf{border-radius:16px;background:var(--u2-bar);margin-top:14px}
+html.ui2 .graf .a{fill:var(--u2-cream)}html.ui2 .graf .g{stroke:var(--u2-cream)}html.ui2 .graf .t{stroke:var(--u2-line)}html.ui2 .graf .c{stroke:var(--u2-gold)}
+html.ui2 .langkah{margin-top:14px}
+html.ui2 .langkah button[aria-current=true]{background:var(--u2-gold);color:var(--u2-ink)}
+html.ui2 .stp{gap:8px}
+html.ui2 .stp button{border:0;background:var(--u2-card);color:var(--u2-on);border-radius:14px;min-height:50px;box-shadow:inset 0 -5px 0 var(--u2-lip)}
+html.ui2 .catx{margin-top:16px}
+html.ui2 .catx h3{font:800 var(--u2-fs-kartu) var(--u2-hf)}
+html.ui2 .catx textarea{background:var(--u2-card-2);border:1.5px solid transparent;color:var(--u2-on)}
+html.ui2 .catx textarea:focus{border-color:var(--u2-gold);outline:0}
+html.ui2 .evb{border-color:var(--u2-bd)}
+html.ui2 .boardwrap{background:var(--u2-sq-frame);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+html.ui2 .toast{background:var(--u2-bar)}

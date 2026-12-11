@@ -94,6 +94,6 @@ html.ui2 .tts input{accent-color:var(--u2-gold-e)}
 html.ui2 .diag{background:var(--u2-cream);color:var(--u2-ink);border-radius:14px}
 
 /* ---- pita status dari sync.js (gaya inline, jadi perlu !important): batang espresso + tombol Beranda 44px ---- */
-html.ui2 body>div[role=status]{background:var(--u2-bar)!important;color:var(--u2-on-2)!important;border:0!important;font-family:var(--u2-bf)!important}
-html.ui2 body>div[role=status] a{color:var(--u2-gold)!important}
+html.ui2 body>div[role=status]:not(.sheet){background:var(--u2-bar)!important;color:var(--u2-on-2)!important;border:0!important;font-family:var(--u2-bf)!important}
+html.ui2 body>div[role=status]:not(.sheet) a{color:var(--u2-gold)!important}
 html.ui2 #ecaBeranda{background:var(--u2-card-2)!important;color:var(--u2-on)!important;min-height:44px;display:inline-flex!important;align-items:center;padding:0 16px!important;font-family:var(--u2-hf)!important;font-size:.95rem!important;box-shadow:inset 0 -3px 0 var(--u2-lip)}

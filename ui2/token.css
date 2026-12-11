@@ -31,6 +31,8 @@ html.ui2{
   --u2-m1:#F5C542;--u2-m2:#D6DAE3;--u2-m3:#E9B98C;
   /* bidak tema satu warna (emas saat dipilih) */
   --u2-pf:#FFF8EC;--u2-pe:#2A1708;
+  /* papan catur (partai pelatih; ditambah tahap 4) */
+  --u2-sq-l:#F1E1C6;--u2-sq-d:#A9805B;--u2-sq-frame:#3B2B24;
   /* lapisan gelap di belakang modal */
   --u2-scrim:rgba(30,18,10,.66);
 

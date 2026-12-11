@@ -1,0 +1,55 @@
+/* ============================================================
+   UI v2 — BERANDA MODE PELATIH (index.html, kelas html.s-pelatih). Pasangan: pelatih.js.
+   Perangkat pelatih (eca.pelatih tanpa akun murid) melihat beranda murid sebagai pratinjau.
+   Panel "Halo, Coach!" (#pelPanel) ditata ulang seperti mockup: kartu Kudi, Ruang Pelatih, Partai murid,
+   Keluar mode pelatih, kartu Memberi tugas, chip kelas Latihan, judul "Pratinjau beranda murid",
+   dan tab bawah HP khusus pelatih (Beranda, Partai, Ruang).
+   Katalog Homework lama (siap kirim WA) tetap mati, sesuai keputusan Rahma 11 Des 2026.
+   ============================================================ */
+html.ui2.s-pelatih #pelPanel{padding:16px 0 4px}
+html.ui2 #pelPanel .pp{background:none;box-shadow:none;padding:0;max-width:760px;color:var(--u2-on);display:flex;flex-direction:column;gap:18px}
+html.ui2 #pelPanel .u2-kartu{display:flex;flex-direction:column;gap:12px}
+/* kartu sapaan: Kudi + teks, pita papan di bawah */
+html.ui2 .u2p-halo{display:flex;align-items:center;gap:14px;background:var(--u2-card-2);border-radius:16px;padding:16px 16px 26px;position:relative;overflow:hidden}
+html.ui2 .u2p-halo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
+  background:repeating-linear-gradient(90deg,var(--u2-cream-e) 0 28px,var(--u2-lip) 28px 56px)}
+html.ui2 .u2p-halo img{width:88px;height:88px;flex:none}
+html.ui2 #pelPanel h1{margin:0 0 4px;font:800 1.7rem/1.1 var(--u2-hf);color:var(--u2-on)}
+html.ui2 #pelPanel p{margin:0;color:var(--u2-on-2)}
+html.ui2 #pelPanel h2{margin:0;font:800 var(--u2-fs-kartu)/1.2 var(--u2-hf);color:var(--u2-on);letter-spacing:0}
+html.ui2 #pelPanel h2::after{display:none}
+html.ui2 #pelPanel .pp-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.ui2 #pelPanel .pp-b{flex:none;width:100%;min-height:var(--u2-h-tombol);border:0;border-radius:var(--u2-r-tombol);gap:10px;
+  font:800 1.05rem/1.1 var(--u2-hf);background:var(--u2-cream);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-cream-e)}
+html.ui2 #pelPanel .pp-b.k{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-gold-e)}
+html.ui2 #pelPanel #pelKeluar{grid-column:1/-1;background:transparent;color:var(--u2-on);border:1.5px solid var(--u2-line);box-shadow:none;min-height:var(--u2-h-tombol-2)}
+html.ui2 #pelPanel .pp-b .u2-ikon{width:20px;height:20px}
+html.ui2 #pelPanel .u2p-beri{align-self:flex-start;width:auto;padding:0 18px;text-decoration:none}
+/* chip kelas Latihan: satu baris digeser di HP */
+html.ui2 #pelPanel .pp-c{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+html.ui2 #pelPanel .pp-c::-webkit-scrollbar{display:none}
+html.ui2 #pelPanel .pp-c a{flex:none;min-height:var(--u2-h-sentuh);padding:0 18px;border-radius:999px;border:1.5px solid var(--u2-line);
+  background:transparent;color:var(--u2-on);font:800 1rem/1 var(--u2-hf)}
+html.ui2 #pelPanel .pp-c a::after{content:" \203A"}
+html.ui2 .u2p-pratinjau{margin:6px 0 -4px;font:800 var(--u2-fs-kartu)/1.2 var(--u2-hf);color:var(--u2-on)}
+/* header: pil "Mode pelatih" */
+html.ui2 .u2p-mode{display:none}
+html.ui2.s-pelatih .u2p-mode{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--u2-gold);color:var(--u2-ink);
+  font:800 .95rem/1 var(--u2-hf);box-shadow:inset 0 -4px 0 var(--u2-gold-e);white-space:nowrap}
+/* tab bawah HP khusus pelatih */
+html.ui2 .u2p-tab{display:none}
+@media(max-width:899px){
+  html.ui2.s-pelatih .u2p-tab{display:flex;gap:4px;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--u2-bar);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+  html.ui2.s-pelatih body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  html.ui2 .u2p-tab a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;border-radius:14px;
+    color:rgba(255,248,236,.8);font:700 .78rem var(--u2-bf);text-decoration:none}
+  html.ui2 .u2p-tab a[aria-current=page]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+  html.ui2 .u2p-tab .u2-ikon{width:24px;height:24px}
+}
+
+/* pratinjau beranda murid: peta pulau petak 1 seperti tamu, bukan hero lama "Contoh posisi" (Rahma, 12 Des 2026).
+   Peta digambar kode lama lewat tambalan "ui2-peta" (pasang_ui2.py, TAMU_JS menerima s-pelatih). */
+html.ui2.s-pelatih #posisi{display:none!important}
+html.ui2.s-pelatih:not([data-v=tugas]):not([data-v=peringkat]):not([data-v=liga]):not([data-v=saya]) #peta{display:block}
+html.ui2.s-pelatih .pt-kt{display:none}
+@media(min-width:900px){html.ui2.s-pelatih .pt-hint:not([hidden]){display:flex!important}}

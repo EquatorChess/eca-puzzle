@@ -11,7 +11,7 @@ function st(){try{localStorage.setItem('eca.__t','1');localStorage.removeItem('e
 if(!st()){box('st','Penyimpanan data situs diblokir / Site data is blocked','Hasil dan login tidak bisa tersimpan. Matikan "Blokir cookie" di pengaturan browser atau keluar dari Mode Rahasia, lalu muat ulang. / Turn off cookie blocking or leave Private mode, then reload.')}
 })();</script>
 <meta charset="utf-8">
-<script>/*ui2-bendera*/(function(){try{var L=localStorage,m=location.search.match(/[?&]ui=(\d)(?!\d)/);if(m){if(m[1]==='2')L.setItem('eca.ui','2');else L.removeItem('eca.ui')}if(L.getItem('eca.ui')==='2'&&!(L.getItem('eca.pelatih')&&!L.getItem('eca.token'))){window.ECA_UI2={aktif:1};document.documentElement.classList.add('ui2')}}catch(e){}})();</script>
+<script>/*ui2-bendera*/(function(){try{var L=localStorage,m=location.search.match(/[?&]ui=(\d)(?!\d)/),p=m?m[1]:/*ui2-param*/'';if(p){if(p==='2')L.setItem('eca.ui','2');else L.removeItem('eca.ui')}if(L.getItem('eca.ui')==='2'){window.ECA_UI2={aktif:1,dasar:/*ui2-situs*/''};document.documentElement.classList.add('ui2')}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5A0F1A">
 <meta name="color-scheme" content="light dark">
@@ -272,7 +272,7 @@ efektif:function(){var m=this.get();return m||(matchMedia('(prefers-color-scheme
 set:function(m){try{if(m)localStorage.setItem('eca.tema',m);else localStorage.removeItem('eca.tema')}catch(e){}this.pasang()},
 pasang:function(){var m=this.get();sc().forEach(function(x){x.media.mediaText=m==='gelap'?'all':m==='terang'?'not all':'(prefers-color-scheme: dark)'});var e=this.efektif();document.documentElement.setAttribute('data-tema',e);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',e==='gelap'?'#161C47':'#F1ECE5')}};
 ECA_tema.pasang()})();</script>
-<script>/*ui2-aset*/if(window.ECA_UI2)document.write('<link rel="stylesheet" href="ui2/token.css?v=1d421ede"><link rel="stylesheet" href="ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="ui2/sesi.css?v=51023efb"><link rel="stylesheet" href="ui2/latihan.css?v=5f70aada"><script src="ui2/ikon.js?v=584c1374" defer><\/script><script src="ui2/sesi.js?v=abcef7fc" defer><\/script><script src="ui2/latihan.js?v=d70ae727" defer><\/script>');</script>
+<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/sesi.css?v=51023efb"><link rel="stylesheet" href="'+b+'ui2/latihan.css?v=5f70aada"><script src="'+b+'ui2/ikon.js?v=584c1374" defer><\/script><script src="'+b+'ui2/sesi.js?v=abcef7fc" defer><\/script><script src="'+b+'ui2/latihan.js?v=d70ae727" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="hd"><div class="bar">

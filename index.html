@@ -11,7 +11,7 @@ function st(){try{localStorage.setItem('eca.__t','1');localStorage.removeItem('e
 if(!st()){box('st','Penyimpanan data situs diblokir / Site data is blocked','Hasil dan login tidak bisa tersimpan. Matikan "Blokir cookie" di pengaturan browser atau keluar dari Mode Rahasia, lalu muat ulang. / Turn off cookie blocking or leave Private mode, then reload.')}
 })();</script>
 <meta charset="utf-8">
-<script>/*ui2-bendera*/(function(){try{var L=localStorage,m=location.search.match(/[?&]ui=(\d)(?!\d)/);if(m){if(m[1]==='2')L.setItem('eca.ui','2');else L.removeItem('eca.ui')}if(L.getItem('eca.ui')==='2'&&!(L.getItem('eca.pelatih')&&!L.getItem('eca.token'))){window.ECA_UI2={aktif:1};document.documentElement.classList.add('ui2')}}catch(e){}})();</script>
+<script>/*ui2-bendera*/(function(){try{var L=localStorage,m=location.search.match(/[?&]ui=(\d)(?!\d)/),p=m?m[1]:/*ui2-param*/'';if(p){if(p==='2')L.setItem('eca.ui','2');else L.removeItem('eca.ui')}if(L.getItem('eca.ui')==='2'){window.ECA_UI2={aktif:1,dasar:/*ui2-situs*/''};document.documentElement.classList.add('ui2')}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
@@ -973,7 +973,7 @@ html.lite .nf-r .nf-ic,html.lite .nf-r.getar .nf-ic{animation:none}
 @media(prefers-reduced-motion:reduce){.nf-r .nf-ic{animation:none!important}}
 </style>
 <style>/*kb27css*/@media(min-width:560px){#temaPz .trow{flex-wrap:wrap;row-gap:14px;max-width:100%}}/*cepat30*/.segar-i{font-size:.82rem;opacity:.72;margin:0 0 .6rem;text-align:center}</style>
-<script>/*ui2-aset*/if(window.ECA_UI2)document.write('<link rel="stylesheet" href="ui2/token.css?v=1d421ede"><link rel="stylesheet" href="ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="ui2/beranda.css?v=9a86032f"><script src="ui2/ikon.js?v=584c1374" defer><\/script><script src="ui2/beranda.js?v=9c61b481" defer><\/script>');</script>
+<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/beranda.css?v=9a86032f"><link rel="stylesheet" href="'+b+'ui2/pelatih.css?v=05c48fff"><script src="'+b+'ui2/ikon.js?v=584c1374" defer><\/script><script src="'+b+'ui2/ikon-pelatih.js?v=c702ad49" defer><\/script><script src="'+b+'ui2/beranda.js?v=9c61b481" defer><\/script><script src="'+b+'ui2/pelatih.js?v=4a135988" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <div class="lbar" id="langBar"><div class="wrap"><span class="lb-t">Bahasa</span><div class="lb-g" role="group" aria-label="Language / Bahasa"><button type="button" data-l="id" aria-pressed="true">Indonesia</button><button type="button" data-l="en" aria-pressed="false">English</button></div></div></div>
@@ -1863,7 +1863,7 @@ function tema(p){return PU[Math.min(p,11)]}
 var lihatP=0,data=null,muat=false,gulirK='';
 function rtLokal(pf){var s=LS.get('eca.lat.murid',null);return s&&s.id===pf.id&&s.dasar===pf.rating?s.rating:pf.rating}
 function info(){
-  var pf=LS.get('eca.profil',null);if(!pf){/*ui2-peta*/if(!(window.ECA_UI2&&/\bs-tamu\b/.test(R.className)))return null;return{pf:{tamu:1,id:'',nama:T('Kamu','You'),avatar:'kudi-merah'},rt:400,pk:400,ps:pos(400)}}
+  var pf=LS.get('eca.profil',null);if(!pf){/*ui2-peta*/if(!(window.ECA_UI2&&/\bs-(tamu|pelatih)\b/.test(R.className)))return null;return{pf:{tamu:1,id:'',nama:T('Kamu','You'),avatar:'kudi-merah'},rt:400,pk:400,ps:pos(400)}}
   var rt=Number(rtLokal(pf))||0,pk=Math.max(Number(pf.puncak)||0,Number(pf.rating)||0,rt),lk=LS.get('eca.peta.pk',null);
   if(lk&&lk.id===pf.id)pk=Math.max(pk,Number(lk.p)||0);
   if(data&&data.id===pf.id)pk=Math.max(pk,Number(data.puncak)||0);
@@ -1938,7 +1938,7 @@ function segar(paksa){
   muat=true;fetch(API,{method:'POST',body:JSON.stringify({aksi:'peta',token:tk})}).then(function(r){return r.json()}).then(function(j){muat=false;
     if(j&&j.ok){data={id:pf.id,t:Date.now(),puncak:j.puncak,lain:j.lain||[]};LS.set('eca.peta',data);if(ses())gambar()}},function(){muat=false})}
 function ses(){return /\bs-murid\b/.test(R.className)}
-window.__peta=function(){if(!ses()&&!(window.ECA_UI2&&/\bs-tamu\b/.test(R.className)))return;gambar();segar()};
+window.__peta=function(){if(!ses()&&!(window.ECA_UI2&&/\bs-(tamu|pelatih)\b/.test(R.className)))return;gambar();segar()};
 $('ptPrev').onclick=function(){if(lihatP>1){lihatP--;gambar()}};
 $('ptNext').onclick=function(){lihatP++;gambar()};
 if(EN){$('ptMainT').textContent='Play Puzzle';$('ptHardT').textContent='Hard mode';$('ptHard').title='Puzzles 200 points harder than your rating';$('ptPrev').setAttribute('aria-label','Previous island');$('ptNext').setAttribute('aria-label','Next island');$('ptDpH').textContent='Ahead of you';$('ptAtH').textContent='Map rules';$('ptH').textContent='Adventure Map'}
