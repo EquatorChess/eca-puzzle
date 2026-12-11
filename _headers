@@ -2,9 +2,11 @@
 # HTML dan JSON tidak diatur di sini: Cloudflare memakai bawaan max-age=0 + ETag,
 # jadi murid selalu mendapat versi terbaru setelah setiap push.
 # Aset di bawah jarang berubah, jadi boleh disimpan di HP agar halaman lebih cepat.
+# /fonts/* boleh diambil lintas asal: Ruang Pelatih (Apps Script) memuat huruf UI v2 dari situs ini.
 
 /fonts/*
   Cache-Control: public, max-age=604800
+  Access-Control-Allow-Origin: *
 
 /sf/*
   Cache-Control: public, max-age=604800
