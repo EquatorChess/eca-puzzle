@@ -46,3 +46,10 @@ html.ui2 .u2p-tab{display:none}
   html.ui2 .u2p-tab a[aria-current=page]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
   html.ui2 .u2p-tab .u2-ikon{width:24px;height:24px}
 }
+
+/* pratinjau beranda murid: peta pulau petak 1 seperti tamu, bukan hero lama "Contoh posisi" (Rahma, 12 Des 2026).
+   Peta digambar kode lama lewat tambalan "ui2-peta" (pasang_ui2.py, TAMU_JS menerima s-pelatih). */
+html.ui2.s-pelatih #posisi{display:none!important}
+html.ui2.s-pelatih:not([data-v=tugas]):not([data-v=peringkat]):not([data-v=liga]):not([data-v=saya]) #peta{display:block}
+html.ui2.s-pelatih .pt-kt{display:none}
+@media(min-width:900px){html.ui2.s-pelatih .pt-hint:not([hidden]){display:flex!important}}

@@ -49,4 +49,7 @@
   tab.firstChild.onclick = function (e) { e.preventDefault(); window.scrollTo(0, 0); };
   var tr = tab.querySelector('.u2p-ruang'); tr.href = href; if (luar) { tr.target = luar; tr.rel = 'noopener'; }
   d.body.appendChild(tab);
+
+  /* pratinjau: gambar peta pulau petak 1 (kode lama, tambalan ui2-peta mengenali s-pelatih) */
+  if (window.__peta) window.__peta();
 })();
