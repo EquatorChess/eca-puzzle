@@ -981,7 +981,7 @@ function pt(e){const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.w
 let drag=null;
 svg.addEventListener('touchstart',e=>{if(e.touches.length!==1||!aktif())return;const r=svg.getBoundingClientRect(),t=e.touches[0],s=sqAt((t.clientX-r.left)/r.width*800,(t.clientY-r.top)/r.height*800);if(s>=0&&own(s))e.preventDefault()},{passive:false});
 svg.addEventListener('pointerdown',e=>{if(!aktif())return;const[x,y]=pt(e),s=sqAt(x,y);if(s<0)return;
- if(cur.sel>=0&&cur.sel!==s&&!own(s)){tryMove(cur.sel,s);return}
+ if(cur.sel>=0&&cur.sel!==s&&(!own(s)||rokadeKe(cur.sel,s)>=0)){tryMove(cur.sel,s);return}
  if(own(s)){select(s);const pc=view.pieces.find(p=>p.sq===s);if(pc){drag={pc,s,sx:x,sy:y,moved:false};pc.el.classList.add('drag');pc.el.parentNode.appendChild(pc.el);try{svg.setPointerCapture(e.pointerId)}catch(_){}}}else select(-1)});
 svg.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);if(Math.hypot(x-drag.sx,y-drag.sy)>8)drag.moved=true;if(drag.moved)drag.pc.el.style.transform='translate('+(x-50)+'px,'+(y-50)+'px)'});
 svg.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.pc.el.classList.remove('drag');const[x,y]=pt(e),tq=sqAt(x,y),[ox,oy]=xy(d.s);d.pc.el.style.transform='translate('+ox+'px,'+oy+'px)';if(d.moved&&tq>=0&&tq!==d.s)tryMove(d.s,tq)});
@@ -994,7 +994,9 @@ function askPromo(side){return new Promise(res=>{const o=document.createElement(
  for(const t of['q','r','b','n']){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tx('pn')[t]);
   b.innerHTML='<svg viewBox="-10 -10 220 260" aria-hidden="true"><use href="#'+side+t+'"/></svg><span></span>';b.lastChild.textContent=tx('pn')[t];b.onclick=e=>{e.stopPropagation();if(!ok(e))return;fin(t)};row.appendChild(b)}
  o.addEventListener('pointerdown',()=>{armed=true},true);o.addEventListener('click',e=>{if(e.target===o&&ok(e))fin(null)});o.tabIndex=-1;$('bw').appendChild(o);try{o.focus({preventScroll:true})}catch(e){}})}
-async function tryMove(f,t){const me=cur,C=legal(me.g.pos).filter(m=>m.f===f&&m.t===t);
+/* rokade dengan menyeret/mengetuk raja ke BENTENG sendiri (seperti chess.com): dipetakan ke petak tujuan raja (g/c) bila rokade itu sah */
+function rokadeKe(f,t){const r=legal(cur.g.pos).find(m=>m.f===f&&m.castle&&t===(m.castle==='K'?(m.t>>3)*8+7:(m.t>>3)*8));return r?r.t:-1}
+async function tryMove(f,t){const me=cur,rk=rokadeKe(f,t);if(rk>=0)t=rk;const C=legal(me.g.pos).filter(m=>m.f===f&&m.t===t);
  if(!C.length){select(-1);boardFx('shake');toast(tx('illegal'));buzz(30);return}
  let m=C[0];
  if(C.length>1&&C[0].p){me.lock=true;const pp=await askPromo(me.g.pos.turn);if(cur!==me)return;me.lock=false;if(!pp){select(-1);return}m=C.find(x=>x.p===pp)}
