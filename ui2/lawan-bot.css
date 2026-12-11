@@ -217,10 +217,12 @@ html.ui2 .spin{border:5px solid rgba(255,255,255,.2);border-top-color:var(--u2-g
 @media(min-width:900px){
   html.ui2 .u2-logo{display:block}
   html.ui2 .hd .bar{gap:12px}
-  html.ui2 .stage{gap:10px 32px;grid-template-columns:minmax(0,680px) 400px;grid-template-areas:"top rest" "board rest";grid-template-rows:auto 1fr;padding-top:0}
+  /* --u2-bd = sisi papan: mengikuti tinggi layar (min 460px agar tidak mengecil di jendela pendek), maks 680px, dan tidak melebihi lebar sisa */
+  html.ui2 .stage{--u2-bd:min(clamp(460px,calc(100vh - 150px),680px),calc(100vw - 500px));gap:10px 32px;grid-template-columns:calc(var(--u2-bd) + 24px) 380px;justify-content:center;
+    grid-template-areas:"top rest" "board rest";grid-template-rows:auto 1fr;padding-top:0}
   html.ui2 .a-board{grid-area:board;position:static}
-  html.ui2 .boardwrap{max-width:min(640px,max(380px,calc(100vh - 210px)))}
-  html.ui2 .u2-papan{max-width:calc(min(640px,max(380px,calc(100vh - 210px))) + 24px)}
+  html.ui2 .boardwrap{max-width:var(--u2-bd)}
+  html.ui2 .u2-papan{max-width:none}
   html.ui2 .a-rest{padding-top:6px}
   html.ui2 #pilih{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:20px;align-items:start;max-width:none;padding-bottom:30px}
   html.ui2 #pilih>*{grid-column:1}
