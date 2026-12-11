@@ -1,0 +1,206 @@
+/* ============================================================
+   UI v2 — BERANDA MURID (index.html). Dimuat hanya dengan bendera ?ui=2 (lihat ui2/pasang_ui2.py).
+   Prinsip: logika lama (masuk/PIN, profil, peringkat, liga, peta, tugas) TIDAK disalin atau diubah.
+   Berkas ini hanya menata ulang tampilan:
+     1. header  : logo negatif resmi, chip bahasa ID/EN, chip profil (avatar + nama), gembok tab tamu
+     2. kartu Lawan Bot gaya chess.com: avatar, nama, rating, Ganti bot, tombol main, 4 riwayat + analisis
+     3. rak Tema Puzzle: bidak satu warna + nama Indonesia, laci lama tetap dipakai
+     4. modal masuk: maskot Benteng tampil sebagai "Beni"
+   Sisanya murni CSS (beranda.css). Semua teks baru dua bahasa lewat t(id, en).
+   ============================================================ */
+(function () {
+  'use strict';
+  var U = window.ECA_UI2;
+  if (!U || !document.documentElement.classList.contains('ui2')) return;
+  var d = document, root = d.documentElement;
+  var EN = window.ECA_L === 'en';
+  function t(id, en) { return EN ? en : id; }
+  function $(s, r) { return (r || d).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+  function ls(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var ikon = U.ikon;
+  /* jalankan fn sekarang dan setiap kali isi elemen el berubah (kode lama menggambar ulang lewat innerHTML) */
+  function amati(el, fn, opsi) {
+    if (!el) return;
+    var sibuk = false;
+    function jalan() { if (sibuk) return; sibuk = true; try { fn(); } finally { sibuk = false; } }
+    jalan();
+    if (window.MutationObserver) new MutationObserver(jalan).observe(el, opsi || { childList: true });
+  }
+
+  /* ---------- 0. warna bilah browser HP ---------- */
+  var tc = $('meta[name=theme-color]');
+  if (tc) tc.setAttribute('content', '#3B2B24');
+
+  /* ---------- 1. header ---------- */
+  var logo = $('.top .brand img');
+  if (logo) { logo.src = 'logo.svg'; logo.width = 120; logo.height = 34; }
+
+  var nav = $('.top nav');
+  if (nav && !$('#u2Bahasa')) {
+    var b = d.createElement('button');
+    b.type = 'button'; b.id = 'u2Bahasa'; b.className = 'u2-chip';
+    b.textContent = EN ? 'EN' : 'ID';
+    b.setAttribute('aria-label', t('Bahasa: Indonesia. Ketuk untuk English', 'Language: English. Tap for Bahasa Indonesia'));
+    b.onclick = function () {   /* sama dengan bilah bahasa lama: simpan lalu muat ulang */
+      try { localStorage.setItem('eca_lang', EN ? 'id' : 'en'); } catch (e) {}
+      location.reload();
+    };
+    nav.insertBefore(b, nav.firstChild);
+  }
+
+  /* chip profil: avatar + nama depan (kode lama mengisi avatar + gelar + rating) */
+  var akun = $('#bAkun');
+  amati(akun, function () {
+    var p = ls('eca.profil', null);
+    if (!p || !akun.firstChild || $('.u2-nm', akun)) return;
+    var s = d.createElement('span');
+    s.className = 'u2-nm';
+    s.textContent = String(p.nama || '').split(' ')[0];
+    akun.appendChild(s);
+  });
+
+  /* gembok di tab Tugas dan Saya untuk tamu (CSS menampilkannya hanya pada html.s-tamu) */
+  $$('.tbtn[data-go=tugas], .tbtn[data-go=saya]').forEach(function (b) {
+    if ($('.u2-gembok', b)) return;
+    var g = d.createElement('span');
+    g.className = 'u2-gembok';
+    g.innerHTML = ikon('kunci');
+    b.appendChild(g);
+  });
+
+  /* tab aktif mengikuti data-v. Kode lama hanya memperbaruinya saat tab diketuk, sehingga membuka
+     langsung index.html#tab=peringkat masih menyorot Latihan (bug lama, diperbaiki di v2 saja). */
+  function sorotTab() {
+    var v = root.getAttribute('data-v') || 'latihan';
+    $$('.tbtn[data-go]').forEach(function (b) {
+      if (b.getAttribute('data-go') === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
+  sorotTab();
+  if (window.MutationObserver) new MutationObserver(sorotTab).observe(root, { attributes: true, attributeFilter: ['data-v'] });
+
+  /* ---------- 2. kartu Lawan Bot ---------- */
+  var BULAN = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  function namaBot(slug) { return String(slug || '').replace(/-/g, ' ').replace(/\b\w/g, function (a) { return a.toUpperCase(); }); }
+  function gambarBot(slug) { return (slug === 'pino' || slug === 'kudi') ? 'maskot/' + slug + '.svg' : 'bot/avatar/' + slug + '.webp'; }
+  function kapan(w) {
+    var x = new Date(w), h = new Date(), k = new Date(Date.now() - 864e5);
+    if (isNaN(x)) return '';
+    if (x.toDateString() === h.toDateString()) return t('hari ini', 'today');
+    if (x.toDateString() === k.toDateString()) return t('kemarin', 'yesterday');
+    return x.getDate() + ' ' + BULAN[x.getMonth()];
+  }
+  var HASIL = { menang: ['menang', 'M', 'W', 'Menang', 'Won'], kalah: ['kalah', 'K', 'L', 'Kalah', 'Lost'] };
+  function barisRiwayat(x) {
+    var h = HASIL[x.h] || ['seri', 'S', 'D', 'Seri', 'Draw'], nm = namaBot(x.b), n = +x.n || 0;
+    /* x.n = jumlah ply (setengah langkah) dari halaman Lawan Bot -> langkah = ceil(ply/2) */
+    var lk = n ? Math.ceil(n / 2) + ' ' + t('langkah', 'moves') + ' · ' : '';
+    return '<li><span class="u2-hasil u2-hasil--' + h[0] + '" title="' + t(h[3], h[4]) + '">' + t(h[1], h[2]) + '</span>' +
+      '<img src="' + esc(gambarBot(x.b)) + '" alt="" width="32" height="32" loading="lazy">' +
+      '<span class="u2-tt"><b>' + esc(nm) + (x.r ? ' (' + esc(x.r) + ')' : '') + '</b><small>' + lk + esc(kapan(x.w)) + '</small></span>' +
+      /* TODO(lawan-bot): cache eca.bot.riw belum menyimpan id partai, jadi tombol membuka daftar riwayat.
+         Setelah bot.js menyimpan id (simpanCacheRiw) dan lawan-bot.html menerima ?partai=<id>, ganti href di sini. */
+      '<a class="u2-ib" href="lawan-bot.html?riwayat=1" aria-label="' + esc(t('Analisis partai lawan ' + nm, 'Analyse game against ' + nm)) + '">' + ikon('analisis') + '</a></li>';
+  }
+  function kartuBot() {
+    var sek = $('#botKartu'), K = $('#botK');
+    if (!sek || !K || !root.classList.contains('bot-on')) return;   /* ?bot=0 = murid memilih tidak memakai */
+    var tamu = /\bs-tamu\b/.test(root.className);
+    var c = ls('eca.bot.riw', null), tk = ls('eca.token', null), list = [];
+    if (c && c.l && c.l.length && tk && String(c.tk || '') === String(tk).split('.')[0]) list = c.l;
+    var pilih = ls('eca.bot.pilih', null);
+    var slug = (list[0] && /^[a-z-]+$/.test(String(list[0].b || ''))) ? list[0].b : (pilih && /^[a-z-]+$/.test(String(pilih.slug || '')) ? pilih.slug : 'gordon');
+    var rt = list[0] && list[0].b === slug ? list[0].r : ($('#botRt') && $('#botRt').textContent) || '';
+    if (slug === 'gordon' && !rt) rt = 1100;
+    var nm = namaBot(slug), H;
+    if (tamu) {
+      H = '<div class="u2-bot-hd"><img class="u2-bot-av u2-redup" src="bot/avatar/gordon.webp" alt="" width="64" height="64">' +
+        '<div class="u2-bot-id"><div class="u2-lbl">' + t('Lawan Bot', 'Play a Bot') + '</div><h2 class="u2-bot-nm" id="botNm">' + t('31 bot menunggumu', '31 bots are waiting') + '</h2></div></div>' +
+        '<div class="u2-bot-kosong"><span class="u2-ib">' + ikon('kunci') + '</span><p><b>' + t('Khusus murid ECA.', 'For ECA students.') + '</b> ' +
+        t('Masuk dulu untuk main lawan bot dan menyimpan analisis partaimu.', 'Sign in to play the bots and keep your game analysis.') + '</p></div>';
+    } else {
+      H = '<div class="u2-bot-hd"><img class="u2-bot-av" src="' + esc(gambarBot(slug)) + '" alt="" width="64" height="64">' +
+        '<div class="u2-bot-id"><div class="u2-lbl">' + t('Lawan Bot', 'Play a Bot') + '</div><h2 class="u2-bot-nm" id="botNm">' + esc(nm) + (rt ? ' <small id="botRt">' + esc(rt) + '</small>' : '') + '</h2></div>' +
+        '<a class="u2-bot-ganti" href="lawan-bot.html">' + ikon('ganti') + t('Ganti bot', 'Change bot') + '</a></div>' +
+        '<a class="u2-tombol u2-tombol--krem" id="botMain" href="lawan-bot.html?lawan=' + encodeURIComponent(slug) + '">' + esc(t('Main lawan ', 'Play ') + nm) + ikon('main') + '</a>';
+      if (list.length) {
+        H += '<ul class="u2-baris u2-riw" aria-label="' + t('Partai terakhir', 'Recent games') + '">' + list.slice(0, 4).map(barisRiwayat).join('') + '</ul>' +
+          '<a class="u2-semua" href="lawan-bot.html?riwayat=1">' + t('Lihat semua riwayat', 'See all history') + ikon('kanan') + '</a>';
+      } else {
+        H += '<div class="u2-bot-kosong"><img src="maskot/pino.svg" alt="" width="46" height="46"><p><b>' + t('Belum ada partai.', 'No games yet.') + '</b> ' +
+          esc(t('Main sekali lawan ' + nm + '. Hasil dan analisisnya akan muncul di sini.', 'Play ' + nm + ' once. Results and analysis will show up here.')) + '</p></div>';
+      }
+    }
+    K.innerHTML = H;
+    K.classList.add('u2-kartu', 'u2-bot');
+    taruhBot(K, sek, tamu);
+  }
+  /* desktop: kode lama memindah kartu ke kolom kanan peta (.pt-sd). Peta hanya tampil untuk murid,
+     jadi untuk tamu kartu dikembalikan ke tempat asalnya supaya tetap terlihat. */
+  function taruhBot(K, sek, tamu) {
+    if (!window.matchMedia || !matchMedia('(min-width:900px)').matches) return;
+    var sd = $('.pt-sd'), w = $('.wrap', sek);
+    if (tamu && w) { if (K.parentNode !== w) w.appendChild(K); sek.style.display = ''; }
+    else if (!tamu && sd && K.parentNode !== sd) { sd.insertBefore(K, sd.firstChild); sek.style.display = 'none'; }
+  }
+  kartuBot();
+  /* kode lama memindah kartu lagi setiap kali lebar layar melewati 900px; pendengar ini terdaftar
+     setelahnya, jadi penempatan v2 selalu menang */
+  var mqBot = window.matchMedia && matchMedia('(min-width:900px)');
+  if (mqBot) {
+    var ulangTaruh = function () { var K = $('#botK'), sek = $('#botKartu'); if (K && sek) taruhBot(K, sek, /\bs-tamu\b/.test(root.className)); };
+    if (mqBot.addEventListener) mqBot.addEventListener('change', ulangTaruh); else if (mqBot.addListener) mqBot.addListener(ulangTaruh);
+  }
+  /* setelah masuk/keluar, kelas s-tamu/s-murid berganti: gambar ulang kartu */
+  var sesi = root.className.match(/\bs-\w+/);
+  if (window.MutationObserver) new MutationObserver(function () {
+    var s = root.className.match(/\bs-\w+/);
+    if (String(s) !== String(sesi)) { sesi = s; kartuBot(); }
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+
+  /* ---------- 3. rak Tema Puzzle ---------- */
+  var NAMA_TEMA = { mat: ['Skakmat', 'Checkmates'], dasar: ['Taktik Dasar', 'Basic Tactics'], garis: ['Taktik Garis', 'Line Tactics'],
+    lanjut: ['Taktik Lanjut', 'Advanced Tactics'], buka: ['Pembukaan', 'Openings'], akhir: ['Akhir Permainan', 'Endgames'], pro: ['Tantangan Master', 'Master Challenge'] };
+  var URUT = ['mat', 'dasar', 'garis', 'lanjut', 'buka', 'akhir', 'pro'];   /* = urutan FAM di skrip Tema Puzzle lama */
+  var jumlahTopik = {};
+  var rak = $('#trow');
+  function rapikanRak() {
+    $$('.pz', rak).forEach(function (b) {
+      if (b.getAttribute('data-u2')) return;
+      var id = URUT[+b.getAttribute('data-i')];
+      if (!id) return;
+      var nm = NAMA_TEMA[id], segera = b.classList.contains('sg'), n = jumlahTopik[id];
+      var kecil = EN ? (segera ? 'Coming soon' : (n ? n + ' topics' : '')) : (nm[1] + ' · ' + (segera ? 'Segera' : (n ? n + ' topik' : '')));
+      b.setAttribute('data-u2', '1');
+      b.classList.add('u2-tc');
+      b.innerHTML = (segera ? '<span class="u2-pil u2-tc-pita">' + t('Segera', 'Soon') + '</span>' : '') +
+        '<span class="u2-tc-pic">' + ikon('bidak-' + id) + '</span><span class="u2-tc-tx"><b>' + esc(EN ? nm[1] : nm[0]) + '</b><small>' + esc(kecil.replace(/ · $/, '')) + '</small></span>';
+    });
+  }
+  if (rak) {
+    /* jumlah topik per keluarga: indeks yang sama dengan yang dibaca kode lama (sudah ada di cache browser) */
+    fetch('latihan/rak/indeks.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.rak) return;
+      j.rak.forEach(function (r) { if (r.tahap <= 3) jumlahTopik[r.keluarga] = (jumlahTopik[r.keluarga] || 0) + 1; });
+      $$('.pz', rak).forEach(function (b) { b.removeAttribute('data-u2'); });
+      rapikanRak();
+    }, function () {});
+    amati(rak, rapikanRak);
+    var h2 = $('#hTema');
+    if (h2 && !$('.u2-jml', h2.parentNode)) {
+      var j = d.createElement('span');
+      j.className = 'u2-jml';
+      j.textContent = t('7 tema', '7 themes');
+      h2.parentNode.insertBefore(j, h2.nextSibling);
+    }
+  }
+
+  /* ---------- 4. modal masuk: maskot Benteng bernama Beni ---------- */
+  var mb = $('#mbody');
+  amati(mb, function () {
+    $$('#avs button[data-m=benteng] div', mb).forEach(function (x) { if (x.textContent !== 'Beni') x.textContent = 'Beni'; });
+  });
+})();

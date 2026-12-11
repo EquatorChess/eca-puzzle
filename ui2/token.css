@@ -1,0 +1,54 @@
+/* ============================================================
+   UI v2 "Kopi Susu Sedang" — TOKEN DESAIN (satu-satunya sumber warna/ukuran/huruf)
+   Acuan: rancangan-ui/sistem-desain.md (disetujui Rahma, 11 Des 2026).
+   Hanya aktif bila <html class="ui2"> (bendera ?ui=2). Semua token berawalan --u2-
+   supaya tidak bertabrakan dengan variabel lama (--line, --gold, --panel, ...).
+   Aturan: JANGAN menulis warna hex di berkas lain; pakai token di sini.
+   ============================================================ */
+html.ui2{
+  /* permukaan */
+  --u2-field:#7A6153;      /* latar halaman */
+  --u2-card:#6A5347;       /* kartu */
+  --u2-card-2:#5B463C;     /* isian di dalam kartu: tombol ikon, jalur bilah */
+  --u2-bar:#3B2B24;        /* header, tab bawah, menu */
+  --u2-lip:#4C3A31;        /* bibir bawah kartu (box-shadow 0 6px 0) */
+  --u2-bd:rgba(255,255,255,.10);   /* garis tepi kartu 1,5px */
+  --u2-line:rgba(255,255,255,.14); /* pemisah baris */
+  /* teks */
+  --u2-on:#FFF8EC;         /* teks utama (krem); kontras di atas --u2-field 5,4:1 */
+  --u2-on-2:#EBD9CC;       /* teks kedua */
+  --u2-ink:#2A1708;        /* teks di atas emas/krem */
+  --u2-ink-2:#6E5A52;      /* teks kedua di atas krem */
+  /* aksen: emas HANYA untuk aksi utama, tab aktif, kemajuan, terpilih */
+  --u2-gold:#FFC800;--u2-gold-e:#C79200;
+  --u2-cream:#FFF8EC;--u2-cream-e:#D9C7AE;--u2-cream-2:#F2E7D6;
+  --u2-marun:#5A0F1A;--u2-marun-e:#3E0911;   /* hanya logo + tombol Hard mode */
+  /* status hasil (menang/kalah/seri, benar/salah) */
+  --u2-win:#3DBB6E;--u2-win-ink:#08210F;
+  --u2-loss:#E2574C;
+  --u2-draw:#9AA3A0;--u2-draw-ink:#1B1F1E;
+  /* medali peringkat */
+  --u2-m1:#F5C542;--u2-m2:#D6DAE3;--u2-m3:#E9B98C;
+  /* bidak tema satu warna (emas saat dipilih) */
+  --u2-pf:#FFF8EC;--u2-pe:#2A1708;
+  /* lapisan gelap di belakang modal */
+  --u2-scrim:rgba(30,18,10,.66);
+
+  /* huruf: Gabarito 800 judul/angka, Atkinson isi */
+  --u2-hf:Gabarito,system-ui,sans-serif;
+  --u2-bf:Atkinson,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --u2-fs-judul:1.5rem;    /* judul halaman HP 22-24px */
+  --u2-fs-kartu:1.15rem;   /* judul kartu 16-18px */
+  --u2-fs-isi:1rem;        /* isi 16-17px (root 17px) */
+  --u2-fs-kecil:.8rem;     /* teks kecil, minimal 12,5px */
+
+  /* ukuran */
+  --u2-r-kartu:20px;--u2-r-tombol:14px;--u2-r-ikon:10px;--u2-r-pil:999px;
+  --u2-pad:14px;
+  --u2-h-tombol:54px;      /* tombol utama */
+  --u2-h-tombol-2:46px;    /* tombol kedua */
+  --u2-h-sentuh:44px;      /* target sentuh minimum */
+  --u2-h-header:58px;
+  --u2-bibir:6px;          /* tebal bibir bawah kartu */
+  --u2-maks:1120px;        /* lebar konten maksimum */
+}
