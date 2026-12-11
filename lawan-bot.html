@@ -11,6 +11,7 @@ function st(){try{localStorage.setItem('eca.__t','1');localStorage.removeItem('e
 if(!st()){box('st','Penyimpanan data situs diblokir / Site data is blocked','Hasil dan login tidak bisa tersimpan. Matikan "Blokir cookie" di pengaturan browser atau keluar dari Mode Rahasia, lalu muat ulang. / Turn off cookie blocking or leave Private mode, then reload.')}
 })();</script>
 <meta charset="utf-8">
+<script>/*ui2-bendera*/(function(){try{var L=localStorage,m=location.search.match(/[?&]ui=(\d)(?!\d)/);if(m){if(m[1]==='2')L.setItem('eca.ui','2');else L.removeItem('eca.ui')}if(L.getItem('eca.ui')==='2'&&!(L.getItem('eca.pelatih')&&!L.getItem('eca.token'))){window.ECA_UI2={aktif:1};document.documentElement.classList.add('ui2')}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5A0F1A">
 <meta name="color-scheme" content="light dark">
@@ -176,11 +177,12 @@ html.lite .anarr{animation:none!important}
 
 </style>
 <script>(function(){var RD=null;function sc(){if(RD)return RD;RD=[];for(var i=0;i<document.styleSheets.length;i++){var r;try{r=document.styleSheets[i].cssRules}catch(e){continue}for(var j=0;j<r.length;j++)if(r[j].type===4&&/prefers-color-scheme:\s*dark/.test(r[j].media.mediaText))RD.push(r[j])}return RD}
-window.ECA_tema={get:function(){try{return localStorage.getItem('eca.tema')||''}catch(e){return ''}},
+window.ECA_tema={get:function(){if(window.ECA_UI2)return 'terang';/*ui2-tema*/try{return localStorage.getItem('eca.tema')||''}catch(e){return ''}},
 efektif:function(){var m=this.get();return m||(matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang')},
 set:function(m){try{if(m)localStorage.setItem('eca.tema',m);else localStorage.removeItem('eca.tema')}catch(e){}this.pasang()},
 pasang:function(){var m=this.get();sc().forEach(function(x){x.media.mediaText=m==='gelap'?'all':m==='terang'?'not all':'(prefers-color-scheme: dark)'});var e=this.efektif();document.documentElement.setAttribute('data-tema',e);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',e==='gelap'?'#161C47':'#F1ECE5')}};
 ECA_tema.pasang()})();</script>
+<script>/*ui2-aset*/if(window.ECA_UI2)document.write('<link rel="stylesheet" href="ui2/token.css?v=1d421ede"><link rel="stylesheet" href="ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="ui2/lawan-bot.css?v=6e5fdb44"><script src="ui2/lawan-bot.js?v=f4ab6305" defer><\/script>');</script>
 </head>
 <body>
 <header class="hd"><div class="bar">
