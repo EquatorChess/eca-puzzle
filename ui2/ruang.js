@@ -341,18 +341,20 @@
     function gambarPz() { W.pilihPuzzle($('#dPuzzle'), $('#dCari').value, S.sel, null, label); }
     function gambarTema(j) {
       if (!j) { $('#u2dFam').innerHTML = '<div class="empty small">Tema belum bisa dimuat. Coba tutup lalu buka lagi.</div>'; return; }
-      var fams = [{ id: 'campur', nama: 'Campuran' }].concat(j.keluarga), rakF = {};
+      /* istilah catur selalu bahasa Inggris (keputusan Rahma): pakai nama_en dari indeks rak */
+      var fams = [{ id: 'campur', nama_en: 'Mixed' }].concat(j.keluarga), rakF = {};
+      function nmEn(x) { return x.nama_en || x.nama || x.id; }
       j.rak.forEach(function (r) { (rakF[r.keluarga] = rakF[r.keluarga] || []).push(r); });
       fams = fams.filter(function (f) { return rakF[f.id]; });
       if (!S.fam) { var awal = Object.keys(S.rak)[0]; S.fam = awal ? (j.rak.filter(function (r) { return r.id === awal; })[0] || {}).keluarga : null; }
       $('#u2dFam').innerHTML = fams.map(function (f) {
         var n = rakF[f.id].filter(function (r) { return S.rak[r.id]; }).length, ik = U.adaIkon('bidak-' + f.id) ? 'bidak-' + f.id : 'latihan';
-        return '<button type="button" data-f="' + esc(f.id) + '" aria-pressed="' + (S.fam === f.id) + '"><span class="u2r-bidak">' + ikon(ik) + '</span><b>' + esc(f.nama) + '</b><small>' +
+        return '<button type="button" data-f="' + esc(f.id) + '" aria-pressed="' + (S.fam === f.id) + '"><span class="u2r-bidak">' + ikon(ik) + '</span><b>' + esc(nmEn(f)) + '</b><small>' +
           (n ? n + ' topik dipilih' : rakF[f.id].length + ' topik') + '</small></button>';
       }).join('');
-      var T = S.fam ? rakF[S.fam] || [] : [], fn = (fams.filter(function (f) { return f.id === S.fam; })[0] || {}).nama;
+      var T = S.fam ? rakF[S.fam] || [] : [], fn = nmEn(fams.filter(function (f) { return f.id === S.fam; })[0] || {});
       $('#u2dTopikL').textContent = S.fam ? 'Topik spesifik (' + fn + ', boleh pilih lebih dari satu)' : 'Pilih tema dulu';
-      $('#u2dTopik').innerHTML = T.map(function (r) { var on = !!S.rak[r.id]; return '<button type="button" data-r="' + esc(r.id) + '" aria-pressed="' + on + '">' + (on ? ikon('cek') : '') + esc(r.nama) + '</button>'; }).join('');
+      $('#u2dTopik').innerHTML = T.map(function (r) { var on = !!S.rak[r.id]; return '<button type="button" data-r="' + esc(r.id) + '" aria-pressed="' + on + '">' + (on ? ikon('cek') : '') + esc(nmEn(r)) + '</button>'; }).join('');
       label();
     }
     $('#u2dTipe').onclick = function (e) { var b = e.target.closest('button'); if (b) tipe(b.dataset.v); };
