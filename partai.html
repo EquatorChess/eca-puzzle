@@ -217,7 +217,7 @@ efektif:function(){var m=this.get();return m||(matchMedia('(prefers-color-scheme
 set:function(m){try{if(m)localStorage.setItem('eca.tema',m);else localStorage.removeItem('eca.tema')}catch(e){}this.pasang()},
 pasang:function(){var m=this.get();sc().forEach(function(x){x.media.mediaText=m==='gelap'?'all':m==='terang'?'not all':'(prefers-color-scheme: dark)'});var e=this.efektif();document.documentElement.setAttribute('data-tema',e);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',e==='gelap'?'#161C47':'#F1ECE5')}};
 ECA_tema.pasang()})();</script>
-<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/partai.css?v=ce3cb86c"><script src="'+b+'ui2/ikon.js?v=68041747" defer><\/script><script src="'+b+'ui2/ikon-pelatih.js?v=c702ad49" defer><\/script><script src="'+b+'ui2/partai.js?v=8becd69b" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/partai.css?v=ce3cb86c"><script src="'+b+'ui2/ikon.js?v=584c1374" defer><\/script><script src="'+b+'ui2/ikon-pelatih.js?v=c702ad49" defer><\/script><script src="'+b+'ui2/partai.js?v=8becd69b" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="hd"><div class="bar">
