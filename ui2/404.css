@@ -1,0 +1,12 @@
+@font-face{font-family:Gabarito;font-weight:800;font-display:swap;src:url(../fonts/gabarito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
+/* UI v2 — 404.html. Satu kartu coklat di tengah, tombol emas. Dimuat setelah token.css + komponen.css. */
+html.ui2 body{background:var(--u2-field);color:var(--u2-on);font-family:var(--u2-bf);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0}
+html.ui2 .u2-hd{background:var(--u2-bar);height:var(--u2-h-header);flex:none;display:flex;align-items:center;padding:0 16px}
+html.ui2 .u2-hd img{height:34px;width:auto;display:block}
+html.ui2 .kartu{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);color:var(--u2-on);box-sizing:border-box;max-width:420px;width:calc(100% - 32px);margin:auto;padding:26px 22px;text-align:center}
+html.ui2 .kartu .u2-kudi{width:120px;height:auto;margin:0 auto 6px;display:block}
+html.ui2 .kartu h1{color:var(--u2-on);font:800 1.7rem/1.15 var(--u2-hf);margin:0}
+html.ui2 .kartu p{color:var(--u2-on-2);margin:10px 0 18px}
+html.ui2 .kartu a#pulang{background:var(--u2-gold);color:var(--u2-ink);border-radius:var(--u2-r-tombol);min-height:var(--u2-h-tombol);display:flex;align-items:center;justify-content:center;font:800 1.1rem var(--u2-hf);text-decoration:none;box-shadow:inset 0 -5px 0 var(--u2-gold-e);padding:0}
+html.ui2 .kartu .en{color:var(--u2-on-2);margin:14px 0 0;font-size:.9rem}

@@ -103,6 +103,26 @@ var IKON={
 "-10 -10 220 260",
 "<path d=\"M100.0 34.0 L120.0 84.5 L174.2 87.9 L132.3 122.5 L145.8 175.1 L100.0 146.0 L54.2 175.1 L67.7 122.5 L25.8 87.9 L80.0 84.5 Z\" stroke-width=\"11.2\" stroke-linejoin=\"round\" style=\"fill:var(--u2-pe,#2A1708);stroke:var(--u2-pe,#2A1708)\"/><path d=\"M70 168 H130 V204 H70 Z\" stroke-width=\"14\" stroke-linejoin=\"round\" style=\"fill:var(--u2-pe,#2A1708);stroke:var(--u2-pe,#2A1708)\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" stroke-width=\"14\" stroke-linejoin=\"round\" style=\"fill:var(--u2-pe,#2A1708);stroke:var(--u2-pe,#2A1708)\"/><path d=\"M100.0 34.0 L120.0 84.5 L174.2 87.9 L132.3 122.5 L145.8 175.1 L100.0 146.0 L54.2 175.1 L67.7 122.5 L25.8 87.9 L80.0 84.5 Z\" style=\"fill:var(--u2-pf,#FFF8EC)\"/><path d=\"M70 168 H130 V204 H70 Z\" style=\"fill:var(--u2-pf,#FFF8EC)\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" style=\"fill:var(--u2-pf,#FFF8EC)\"/><circle cx=\"85\" cy=\"118\" r=\"7.5\" style=\"fill:var(--u2-pe,#2A1708)\"/><circle cx=\"87.5\" cy=\"115.5\" r=\"2.4\" fill=\"#fff\"/><circle cx=\"115\" cy=\"118\" r=\"7.5\" style=\"fill:var(--u2-pe,#2A1708)\"/><circle cx=\"117.5\" cy=\"115.5\" r=\"2.4\" fill=\"#fff\"/>"
 ],
+"awal": [
+"0 0 24 24",
+"<path d=\"M6 5v14M19 5l-9 7 9 7z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+],
+"mundur": [
+"0 0 24 24",
+"<path d=\"M17 5l-9 7 9 7z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+],
+"maju": [
+"0 0 24 24",
+"<path d=\"M7 5l9 7-9 7z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+],
+"akhir": [
+"0 0 24 24",
+"<path d=\"M18 5v14M5 5l9 7-9 7z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+],
+"balik": [
+"0 0 24 24",
+"<path d=\"M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+],
 "tutup": [
 "0 0 24 24",
 "<path d=\"M6 6l12 12M18 6L6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>"

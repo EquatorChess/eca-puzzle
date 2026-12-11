@@ -1,0 +1,122 @@
+/* ============================================================
+   UI v2 — LATIHAN (latihan.html): menu mulai, sesi puzzle, mode analisis, ringkasan.
+   Dimuat SETELAH token.css, komponen.css, sesi.css. Semua selektor diawali html.ui2.
+   Kelas html.u2-an dipasang sesi-latihan.js saat panel analisis (#an) terbuka; dipakai untuk tata letak
+   satu layar: bilah evaluasi DI ATAS papan, kontrol di bawah, tombol Selesai menempel di dasar.
+   ============================================================ */
+
+/* ---- header dua baris: logo + suara di batang espresso, lalu "Beranda" + judul di atas latar halaman ---- */
+html.ui2 .hd{position:static;padding:0 16px;background:linear-gradient(var(--u2-bar) 58px,transparent 58px)}
+html.ui2 .bar{max-width:var(--u2-maks);flex-wrap:wrap;row-gap:12px;padding-bottom:12px}
+html.ui2 .bar::before{content:"";order:2;flex:1 0 100%;height:0}
+html.ui2 .u2-logo{order:0;margin:12px auto 12px 0}
+html.ui2 #bLang,html.ui2 #snd{order:1;margin-top:0}
+html.ui2 #bBack{order:3}
+html.ui2 .hdt{order:4;font:800 1.35rem/1.15 var(--u2-hf);color:var(--u2-on)}
+html.ui2 main{max-width:var(--u2-maks);padding:0 16px calc(var(--dock) + 26px)}
+
+/* ---- menu mulai (#home): hero kartu coklat, tombol emas, rak tema ---- */
+html.ui2 #home{max-width:640px}
+html.ui2 .hello{color:var(--u2-on-2)}html.ui2 .hello b{color:var(--u2-on)}
+html.ui2 .kls button,html.ui2 .fm{border:0;background:var(--u2-card-2);color:var(--u2-on);box-shadow:inset 0 -3px 0 var(--u2-lip);border-radius:12px}
+html.ui2 .fm{border-radius:99px}
+html.ui2 .kls button[aria-pressed=true],html.ui2 .fm[aria-pressed=true]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -3px 0 var(--u2-gold-e)}
+html.ui2 .hero{background:var(--u2-card);color:var(--u2-on);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+html.ui2 .hero::after{display:none}
+html.ui2 .hero h2{color:var(--u2-on);font-size:1.9rem}
+html.ui2 .hero p{color:var(--u2-on-2)}
+html.ui2 .lvl{background:var(--u2-gold);color:var(--u2-ink)}
+html.ui2 .hst div{background:var(--u2-card-2);border-radius:14px}
+html.ui2 .hst b,html.ui2 .hst b small{color:var(--u2-on)}
+html.ui2 .hst span{color:var(--u2-on-2)}
+html.ui2 .hst.done div:nth-child(2) b{color:var(--u2-win)}
+html.ui2 .btn.chal{background:var(--u2-card-2);color:var(--u2-on);border:0;box-shadow:inset 0 -5px 0 var(--u2-lip);font-size:.95rem}
+html.ui2 .ulang{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);color:var(--u2-on)}
+html.ui2 .ulang .ui{background:var(--u2-gold);color:var(--u2-ink)}
+html.ui2 .temas h2{color:var(--u2-on)}html.ui2 .temas .sub,html.ui2 .foot{color:var(--u2-on-2)}
+html.ui2 .tl{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-left:6px solid var(--s);border-radius:14px;color:var(--u2-on);box-shadow:0 4px 0 var(--u2-lip)}
+
+/* ---- sesi: bilah kemajuan segmen, rating besar, tombol Selesai ---- */
+html.ui2 .kudi{width:64px}
+html.ui2 .bubble{padding:10px 14px;min-height:64px}
+html.ui2 .turn{font-size:.78rem}
+html.ui2 .say{font-size:.98rem;line-height:1.35}
+html.ui2 .meta{gap:10px;margin:10px 0 2px}
+html.ui2 .pawns{height:16px;gap:4px;align-items:center;justify-content:flex-start}
+html.ui2 .pawns span{flex:1 1 0;max-width:26px;height:16px;border-radius:6px;background:var(--u2-win);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+html.ui2 .pawns span svg{display:none}
+html.ui2 .pawns span::after{display:none}
+html.ui2 .pawns .ko{background:var(--u2-loss)}
+html.ui2 .pawns .now{background:var(--u2-card-2);box-shadow:0 0 0 2px var(--u2-on)}
+html.ui2 .pill{height:36px;padding:0 12px;border:0;border-radius:99px;background:var(--u2-card-2);color:var(--u2-on);font:800 1rem var(--u2-hf)}
+html.ui2 .pill.hot{border:0;box-shadow:inset 0 0 0 2px var(--u2-gold)}
+html.ui2 .pill .fl,html.ui2 .pill.hot .fl{color:var(--u2-gold)}
+html.ui2 .meta2{margin:8px 0 0;min-height:0;align-items:flex-end}
+html.ui2 .rtc{display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:10px;row-gap:0;padding:0;overflow:visible}
+html.ui2 .rtc .rtl{grid-column:1/-1;font:800 .72rem/1.2 var(--u2-bf);letter-spacing:.12em;color:var(--u2-on-2)}
+html.ui2 .rtc b{font:800 2.2rem/1 var(--u2-hf);color:var(--u2-on);letter-spacing:-.5px}
+html.ui2 .dl{height:30px;min-width:30px;padding:0 10px;border-radius:99px;background:var(--u2-card-2);display:inline-flex;align-items:center;font:800 1.05rem var(--u2-hf);justify-self:start}
+html.ui2 .dl:empty{display:none}
+html.ui2 .dl.up{color:var(--u2-win)}html.ui2 .dl.dn{color:#FF8D82}
+html.ui2 .meta2 .nsoal{font:400 .95rem var(--u2-bf);color:var(--u2-on-2)}
+html.ui2 .stopb.siap{border:0;background:var(--u2-card-2);color:var(--u2-on);box-shadow:inset 0 -5px 0 var(--u2-lip);border-radius:14px;min-height:46px;text-transform:none;letter-spacing:0;font:800 1rem var(--u2-hf)}
+
+/* ---- kartu tema + tombol alat (ulang, analisis, lainnya) ---- */
+html.ui2 .tema{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);padding:12px 12px 12px 14px;margin-top:12px;gap:8px;position:relative}
+html.ui2 .tema .tx b{font:800 1.05rem var(--u2-hf);color:var(--u2-on)}
+html.ui2 .tema .tx small{color:var(--u2-on-2);font-size:.88rem}
+html.ui2 .sq{border:0;border-radius:var(--u2-r-ikon);background:var(--u2-card-2);color:var(--u2-on);min-width:48px;min-height:48px;box-shadow:inset 0 -3px 0 var(--u2-lip)}
+html.ui2 .sq .ll{font:800 .7rem/1.1 var(--u2-hf);color:inherit}
+html.ui2 .sq[aria-expanded=true],html.ui2 .sq[aria-pressed=true]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -3px 0 var(--u2-gold-e)}
+
+/* ---- langkah ulang (#stp) dan kontrol analisis (#an): 5 tombol 54px, ikon SVG ---- */
+html.ui2 .stp{gap:8px;margin-top:12px}
+html.ui2 .stp button,html.ui2 .anctl button{flex:1;min-width:0;min-height:54px;padding:0;border:0;border-radius:14px;background:var(--u2-card-2);color:var(--u2-on);
+  box-shadow:inset 0 -4px 0 var(--u2-lip);display:grid;place-items:center;font-size:1.1rem}
+html.ui2 .stp button:disabled,html.ui2 .anctl button:disabled{opacity:.4}
+html.ui2 .stp button svg,html.ui2 .anctl button svg{width:24px;height:24px;margin:0}
+html.ui2 #a2,html.ui2 #s2{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+html.ui2 .stp .mvt{color:var(--u2-on-2)}
+html.ui2 .anctl{gap:8px}
+html.ui2 .an{gap:10px}
+html.ui2 .evb{height:32px;border-radius:10px;background:var(--u2-ink);border:0;box-shadow:0 4px 0 var(--u2-lip)}
+html.ui2 .evb i{background:var(--u2-cream)}
+html.ui2 .anrow{font:800 1.3rem var(--u2-hf);color:var(--u2-on);gap:8px}
+html.ui2 .anmv{color:var(--u2-on-2);font:400 1rem var(--u2-bf)}
+html.ui2 #anBest{font:700 1rem var(--u2-bf);color:var(--u2-on-2)}
+html.ui2 .anbadge{font:800 .8rem var(--u2-hf)}
+html.ui2 .chip{border:0;background:var(--u2-card-2);color:var(--u2-on);box-shadow:inset 0 -3px 0 var(--u2-lip);border-radius:12px;font:800 .95rem var(--u2-hf)}
+html.ui2 .chip.no{box-shadow:inset 0 -3px 0 var(--u2-loss)}
+html.ui2 .ancr{color:var(--u2-on-2)}
+
+/* baris langkah yang bisa digeser (dibuat sesi-latihan.js dari AN.line) */
+html.ui2 .u2-mvl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;align-items:center;-webkit-overflow-scrolling:touch}
+html.ui2 .u2-mvl::-webkit-scrollbar{display:none}
+html.ui2 .u2-mvl button{flex:none;height:44px;min-width:48px;padding:0 12px;border:0;border-radius:12px;background:var(--u2-card-2);color:var(--u2-on);
+  font:800 .95rem var(--u2-hf);box-shadow:inset 0 -3px 0 var(--u2-lip);cursor:pointer}
+html.ui2 .u2-mvl button.cur{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -3px 0 var(--u2-gold-e)}
+html.ui2 .u2-mvl i{flex:none;font:700 .85rem var(--u2-bf);color:var(--u2-on-2);font-style:normal}
+
+/* ---- MODE ANALISIS satu layar di HP (html.u2-an) ---- */
+html.ui2 .u2-antop{display:none}
+@media (max-width:899px){
+  html.ui2.u2-an .a-top,html.ui2.u2-an #rev,html.ui2.u2-an #stp{display:none!important}
+  html.ui2.u2-an .stage{gap:10px;padding-top:4px}
+  html.ui2.u2-an .a-rest,html.ui2.u2-an .an{display:contents}
+  html.ui2.u2-an #evb{order:-1}
+  html.ui2.u2-an .a-board{order:0}
+  html.ui2.u2-an .u2-mvl{order:1}html.ui2.u2-an .anrow{order:2}html.ui2.u2-an #anWr{order:3}
+  html.ui2.u2-an .anctl{order:4}html.ui2.u2-an .ancr{order:5}
+  html.ui2.u2-an .u2-antop{display:flex;order:-2;align-items:center;gap:10px;margin-top:4px}
+  html.ui2.u2-an .u2-antop b{font:800 1.5rem var(--u2-hf);flex:1}
+  html.ui2.u2-an #dock{display:none!important}
+  html.ui2.u2-an main{padding-bottom:96px}
+  /* Selesai = aX: tombol emas penuh di dasar layar */
+  html.ui2.u2-an #aX{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:21;min-height:54px;width:auto;border-radius:14px;
+    background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-gold-e);font:800 1.1rem var(--u2-hf)}
+}
+html.ui2.u2-an #aX{font:800 1.05rem var(--u2-hf)}
+@media (min-width:900px){
+  html.ui2 .u2-antop{display:none!important}
+  html.ui2 #aX{flex:1.4;background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+}
