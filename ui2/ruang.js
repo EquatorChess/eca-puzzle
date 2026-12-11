@@ -1,6 +1,6 @@
 /* ============================================================
    UI v2 — RUANG PELATIH (Apps Script) + RUANG MITRA (mitra.html)
-   Dimuat hanya dengan bendera ?ui=2 (lihat ui2/pasang_ui2.py dan gas/pelatih/Kode.gs doGet).
+   Dimuat di semua halaman (v2 = satu-satunya tampilan sejak 12 Des 2026) (lihat ui2/pasang_ui2.py dan gas/pelatih/Kode.gs doGet).
    Prinsip sama dengan beranda.js: data, panggilan server (run/beriTugas/...), dan penangan klik lama
    TIDAK disalin. Berkas ini hanya mengganti cara menggambar beberapa bagian:
      1. header      : logo negatif resmi + label RUANG PELATIH/MITRA, chip nama

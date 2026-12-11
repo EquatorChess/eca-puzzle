@@ -13,7 +13,7 @@ if(!st()){box('st','Penyimpanan data situs diblokir / Site data is blocked','Has
 <title>Ruang Mitra ECA</title>
 <base target="_top">
 <meta charset="utf-8">
-<script>/*ui2-bendera*/(function(){try{var L=localStorage,m=location.search.match(/[?&]ui=(\d)(?!\d)/),p=m?m[1]:/*ui2-param*/'';if(p){if(p==='2')L.setItem('eca.ui','2');else L.removeItem('eca.ui')}if(L.getItem('eca.ui')==='2'){window.ECA_UI2={aktif:1,dasar:/*ui2-situs*/''};document.documentElement.classList.add('ui2')}}catch(e){}})();</script>
+<script>/*ui2-bendera*/(function(){"/*ui2-param*/".slice(13);try{localStorage.removeItem('eca.ui')}catch(e){}window.ECA_UI2={aktif:1,dasar:"/*ui2-situs*/".slice(13)};var r=document.documentElement;r.classList.add('ui2','u2-tunggu');try{var s=document.createElement('style');s.textContent='html.u2-tunggu body{visibility:hidden}';document.head.appendChild(s)}catch(e){}var t=0,b=function(){if(!t){t=1;r.classList.remove('u2-tunggu')}};document.addEventListener('DOMContentLoaded',b);setTimeout(b,2500)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <style>
@@ -89,7 +89,7 @@ h2{font-size:20px}h3{font-size:16px}
 #masuk input{width:100%;margin-top:10px;font-size:18px}
 #masuk .btn{width:100%;margin-top:14px}
 </style>
-<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/ruang.css?v=64dc88ac"><script src="'+b+'ui2/ikon.js?v=584c1374" defer><\/script><script src="'+b+'ui2/ikon-pelatih.js?v=c702ad49" defer><\/script><script src="'+b+'ui2/ruang.js?v=25b81028" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/ruang.css?v=64dc88ac"><script src="'+b+'ui2/ikon.js?v=7bf486c2" defer><\/script><script src="'+b+'ui2/ikon-pelatih.js?v=c702ad49" defer><\/script><script src="'+b+'ui2/ruang.js?v=3552a32f" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="top"><div class="w"><b>Ruang Pelatih ECA</b><span class="sp"></span><span id="siapa" class="small"></span><a id="kesitus" href="#" target="_blank" style="display:none">Buka situs puzzle</a><button class="btn" id="bSitus" title="Membuka situs dalam mode pelatih: beranda seperti yang dilihat murid, puzzle bisa dicoba tanpa mencatat hasil">Lihat sebagai murid</button><button class="btn k" id="bKeluar" style="display:none">Keluar</button></div></header>

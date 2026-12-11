@@ -1,4 +1,4 @@
-/* UI v2 — IKON SVG (satu sumber). Dimuat hanya dengan bendera ?ui=2.
+/* UI v2 — IKON SVG (satu sumber). Dimuat di semua halaman (v2 = satu-satunya tampilan sejak 12 Des 2026).
    Pakai di JS: ECA_UI2.ikon('analisis')  -> '<svg class="u2-ikon" ...><use href="#u2-i-analisis"/></svg>'
    Sprite <svg> disisipkan sekali ke <body>. Id berawalan u2-i- supaya TIDAK sama dengan id elemen
    atau simbol bidak lama (wp..bk, matF, kudiS). Ikon garis memakai currentColor.

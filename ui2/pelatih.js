@@ -1,5 +1,5 @@
 /* ============================================================
-   UI v2 — BERANDA MODE PELATIH (index.html). Dimuat hanya dengan bendera ?ui=2. Pasangan: pelatih.css.
+   UI v2 — BERANDA MODE PELATIH (index.html). Dimuat di semua halaman (v2 = satu-satunya tampilan sejak 12 Des 2026). Pasangan: pelatih.css.
    Hanya menata ulang #pelPanel milik beranda lama; tombol lama (Ruang Pelatih/Mitra, Partai murid,
    Keluar mode pelatih, chip kelas) DIPINDAH, bukan dibuat ulang, jadi penangan dan tautan lamanya tetap
    (termasuk tautan Ruang Mitra untuk token mitra). Teks baru dua bahasa lewat t(id, en).

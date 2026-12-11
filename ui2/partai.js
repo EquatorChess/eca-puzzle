@@ -1,5 +1,5 @@
 /* ============================================================
-   UI v2 — PARTAI MURID, SISI PELATIH (partai.html). Dimuat hanya dengan bendera ?ui=2.
+   UI v2 — PARTAI MURID, SISI PELATIH (partai.html). Dimuat di semua halaman (v2 = satu-satunya tampilan sejak 12 Des 2026).
    Logika lama (masuk pelatih, daftar, putar ulang, analisis, catatan) tidak diubah. Berkas ini:
      1. header: logo negatif resmi + label PARTAI MURID
      2. baris daftar gaya mockup: avatar bot + kotak M/K/S, "Murid vs Bot (rating)", tanda mode Easy/Normal/Hard,
