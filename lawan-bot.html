@@ -111,6 +111,7 @@ svg#bd{width:100%;height:100%;border-radius:12px}
 .aksi{display:flex;gap:6px;margin:8px 0 2px}
 .aksi button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 13px/1.05 var(--head);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px}
 .aksi button svg{width:22px;height:22px}.aksi button:disabled{opacity:.45}.aksi button[aria-pressed=false]{opacity:.6}
+.aksi.bantu{margin-top:6px}.aksi button[hidden]{display:none}.aksi button b{font:800 13px var(--head)}.aksi.bantu button{border-color:var(--accent);}.modeKet{margin:0;color:var(--ink2);font-size:13px;line-height:1.25}#modePil{margin-bottom:2px}
 .aksi .menyerah{border-color:#AA3F3F;color:#AA3F3F}@media (prefers-color-scheme:dark){.aksi .menyerah{color:#f5a8a1;border-color:#f5a8a1}}
 .langkah{margin:8px 0 0;padding:8px 10px;background:var(--card);border:2px solid var(--line);border-radius:14px;max-height:150px;overflow:auto;font:700 15.5px/1.6 var(--body);list-style:none}
 .langkah li{display:inline}.langkah .no{color:var(--ink2);margin:0 4px 0 6px;font-weight:400}
@@ -199,6 +200,8 @@ ECA_tema.pasang()})();</script>
   <p class="foot"><span data-i="gpl"></span> <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener" data-i="src"></a> · <a href="sf/Copying.txt" target="_blank" rel="noopener" data-i="lic"></a></p>
   <div class="panel" id="panel"><div class="pn">
    <div class="sel"><img id="selImg" alt="" width="40" height="40"><div style="min-width:0"><b id="selN"></b><small id="selR"></small></div><button class="rw" id="bRiw" type="button"></button></div>
+   <div class="wr" id="modePil" role="group" data-ia="modeT"><button type="button" data-m="easy" aria-pressed="false"><span data-i="mEasy"></span></button><button type="button" data-m="normal" aria-pressed="true"><span data-i="mNormal"></span></button><button type="button" data-m="hard" aria-pressed="false"><span data-i="mHard"></span></button></div>
+   <p class="modeKet" id="selB"></p>
    <div class="wr" id="warnaPil" role="group" data-ia="warnaT"><button type="button" data-w="w" aria-pressed="false"><i class="w"></i><span data-i="putih"></span></button><button type="button" data-w="b" aria-pressed="false"><i class="b"></i><span data-i="hitam"></span></button><button type="button" data-w="a" aria-pressed="true"><i class="a"></i><span data-i="acak"></span></button></div>
    <button class="btn kun" id="bMulai" type="button"><span data-i="mulai"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
   </div></div>
@@ -215,6 +218,7 @@ ECA_tema.pasang()})();</script>
   </section>
   <section class="a-rest">
    <div class="giliran" id="giliran" aria-live="polite"></div>
+   <div class="aksi bantu" id="aksiBantuan" hidden><button type="button" id="bHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span><span data-i="hint"></span> <b id="nmHint"></b></span></button><button type="button" id="bUndo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span><span data-i="undo"></span> <b id="nmUndo"></b></span></button></div>
    <div class="aksi" id="aksi">
     <button type="button" id="bRemis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg><span data-i="remis"></span></button>
     <button type="button" id="bFlip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4"/></svg><span data-i="putar"></span></button>
@@ -478,6 +482,9 @@ function akhirOtomatis(g){const pos=g.pos,L=legal(pos);
 function jalankan(g,m){const x=g.pos.b[m.f],san=sanOf(g.pos,m),reset=x.toLowerCase()==='p'||!!g.pos.b[m.t]||!!m.ep;
  g.setengah=reset?0:g.setengah+1;g.pos=applyM(g.pos,m);g.langkah.push(m);g.san.push(san);g.kunci.push(kunciUlang(g.pos));g.selesai=akhirOtomatis(g);return g}
 
+/* partai baru dari daftar langkah (objek langkah) sampai n ply pertama; dipakai undo. Langkah dicari ulang dari posisi (bukan dipakai ulang) */
+function ulangiSampai(langkah,n){const g=buatPartai();for(let i=0;i<n&&i<langkah.length;i++){const m=findM(g.pos,uciOf(langkah[i]));if(!m)return null;jalankan(g,m)}return g}
+
 /* hasil dari sisi murid. warna murid 'w'/'b'; akhir = {sebab,pemenang} atau {sebab:'menyerah',pemenang:warna lawan} */
 function hasilMurid(akhir,warna){if(!akhir.pemenang)return'remis';return akhir.pemenang===warna?'menang':'kalah'}
 /* hasil PGN di ujung teks */
@@ -571,6 +578,18 @@ function pilihLangkah(kandidat,p,acak){if(!kandidat.length)return null;let d=kan
 const TERIMA_REMIS_CP=-30;
 const terimaRemis=cpBot=>cpBot!=null&&cpBot<=TERIMA_REMIS_CP;
 
+/* ===== Mode bantuan (petunjuk dan undo): murid memilih SATU dari 3 mode untuk bot mana pun, sebelum partai dimulai =====
+   hint/undo = jumlah maksimal per partai; null = tanpa batas; 0 = tidak tersedia (tombolnya disembunyikan).
+   Easy: tanpa batas. Normal: 3 petunjuk dan 3 undo. Hard: tidak ada. Mode tidak mengubah kekuatan bot.
+   Petunjuk = langkah terbaik Stockfish kekuatan penuh (panah di papan). Undo = tarik balik langkahmu + balasan bot. Partai tetap disimpan dan dinilai seperti biasa;
+   mode dan jumlah pemakaian ikut tersimpan (bantuan_mode, bantuan_hint, bantuan_undo) supaya pelatih melihatnya. */
+const MODE_LIST=['easy','normal','hard'],MODE_BAWAAN='normal';
+const BANTUAN={easy:{hint:null,undo:null},normal:{hint:3,undo:3},hard:{hint:0,undo:0}};
+const modeSah=m=>MODE_LIST.includes(m)?m:MODE_BAWAAN;
+const bantuanMode=m=>BANTUAN[modeSah(m)];
+/* sisa jatah: {hint,undo} (null = tanpa batas), dari jumlah yang sudah dipakai */
+const sisaBantuan=(mode,pakaiHint,pakaiUndo)=>{const b=bantuanMode(mode),f=(m,u)=>m===null?null:Math.max(0,m-u);return{hint:f(b.hint,pakaiHint),undo:f(b.undo,pakaiUndo)}};
+
 
 
 /* ===== Lawan Bot: pembungkus mesin Stockfish (rancangan bagian 5.1) =====
@@ -611,10 +630,14 @@ function buatMesin(buat,opt){opt=opt||{};let tr=null,siap=null,tugas=null,rel=0;
   tr.kirim('position startpos'+(ucis.length?' moves '+ucis.join(' '):''));tr.kirim('go depth '+depth+' movetime '+ms)},(l,ok)=>{
   const x=uraiInfo(l);if(x&&x.rank===1)r=x;
   if(l.slice(0,8)==='bestmove'){const b=l.split(' ')[1];ok({cp:r?r.cp:0,mate:r?r.mate:null,best:b&&b!=='(none)'?b:null})}},ms+4000)});
+ /* petunjuk untuk murid: langkah terbaik kekuatan penuh dari posisi ini; setelah itu pengaturan bot dikembalikan (partai berlanjut dengan kekuatan bot). {best (UCI)|null} */
+ const petunjuk=(ucis,p)=>boot().then(()=>{let r=null;return tugasBaru(()=>{['setoption name UCI_LimitStrength value false','setoption name MultiPV value 1','setoption name Skill Level value 20'].forEach(s=>tr.kirim(s));
+  tr.kirim('position startpos'+(ucis.length?' moves '+ucis.join(' '):''));tr.kirim('go depth 12 movetime '+(p.ms>700?900:600))},(l,ok)=>{
+  if(l.slice(0,8)==='bestmove'){const b=l.split(' ')[1];opsiUci(p).forEach(s=>tr.kirim(s));ok({best:b&&b!=='(none)'?b:null})}},5500)});
  const tahan=()=>clearTimeout(rel);
  const tutup=()=>{clearTimeout(rel);try{tr&&tr.tutup()}catch(e){}tr=null;siap=null;tugas=null};
  const lepas=()=>{clearTimeout(rel);rel=setTimeout(()=>{if(!tugas)tutup()},opt.lepasMs||SF_LEPAS_MS)};
- return{boot,atur,langkah,nilai,analisa,tahan,lepas,tutup,get siap(){return !!siap}}}
+ return{boot,atur,langkah,nilai,analisa,petunjuk,tahan,lepas,tutup,get siap(){return !!siap}}}
 
 
 /* ===== Lawan Bot: antrean simpan partai (rancangan bagian 2.1 langkah 5, 8) =====
@@ -778,6 +801,8 @@ id:{judul:'Lawan Bot',back:'Beranda',backMain:'Pilih bot',backRiw:'Kembali',siap
  lagi:'Main lagi',lihat:'Analisis partai',riwT:'Riwayat Lawan Bot',riwKet:'Riwayat ini tidak mengubah ratingmu. Menampilkan 20 partai terakhir.',riwKosong:'Belum ada partai. Ayo main!',muatLagi:'Muat lebih banyak',putarBtn:'Analisis',
  menunggu:'Menunggu dikirim',catT:'Catatan pelatih',catKet:'Ada catatan pelatih',langkahN:'{n} langkah',gagalRiw:'Riwayat belum bisa dimuat. Coba lagi nanti.',pgnRusak:'Partai ini tidak bisa diputar ulang.',
  s0:'Ke awal',s1:'Mundur',s2:'Maju',s3:'Ke akhir',anBtn:'Analisis partai',anNote:'Mesin di HP ini menilai tiap langkah (sekitar {m} menit). Hasilnya hanya tampil di sini.',anJalan:'Mesin sedang menilai tiap langkah. Biarkan halaman ini tetap terbuka.',anBatal:'Batal',anGagal:'Mesin analisis tidak bisa dimuat atau macet. Cek koneksi internet, lalu coba lagi.',anNilai:'Nilai',anLangkah:'langkah',lanjutT:'Ada partai yang belum selesai melawan {b}.',lanjutYa:'Lanjutkan',lanjutTdk:'Buang',gpl:'Mesin: Stockfish (GPL-3.0).',src:'kode sumber',lic:'lisensi',
+ hint:'Petunjuk',undo:'Undo',hintHitung:'Mencari langkah terbaik…',hintGagal:'Petunjuk belum bisa dihitung. Coba lagi.',hintT:'Petunjuk',undoOk:'Langkah ditarik balik.',
+ modeT:'Mode bantuan',mEasy:'Easy',mNormal:'Normal',mHard:'Hard',kEasy:'Easy: petunjuk dan undo tanpa batas.',kNormal:'Normal: 3 petunjuk dan 3 undo per partai.',kHard:'Hard: tanpa petunjuk dan tanpa undo.',bnPakai:'Bantuan: {a}',n_petunjuk:'{n} petunjuk',n_undo:'{n} undo',
  sndL:'Suara',bulan:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],cadangan:'Mesin sempat macet; bot memainkan langkah cadangan.'},
 en:{judul:'Play a Bot',back:'Home',backMain:'Choose bot',backRiw:'Back',siap:'Ready to play chess?',siapX:'Pick an opponent and a colour, then press Start. Results do not change your rating.',cari:'Search bots…',
  putih:'White',hitam:'Black',acak:'Random',warnaT:'Your colour',mulai:'Start game',riw:'My history',sulit:'Very hard',lemahHp:'On this phone the big bots may play weaker.',
@@ -793,6 +818,8 @@ en:{judul:'Play a Bot',back:'Home',backMain:'Choose bot',backRiw:'Back',siap:'Re
  lagi:'Play again',lihat:'Analyze game',riwT:'Bot game history',riwKet:'This history does not change your rating. Shows your last 20 games.',riwKosong:'No games yet. Let\'s play!',muatLagi:'Load more',putarBtn:'Analyze',
  menunggu:'Waiting to send',catT:'Coach note',catKet:'Has a coach note',langkahN:'{n} moves',gagalRiw:'History could not be loaded. Try again later.',pgnRusak:'This game cannot be replayed.',
  s0:'Start',s1:'Back',s2:'Forward',s3:'End',anBtn:'Analyze game',anNote:'The engine on this device rates every move (about {m} min). Results show only here.',anJalan:'The engine is rating every move. Keep this page open.',anBatal:'Cancel',anGagal:'The analysis engine could not be loaded or got stuck. Check your internet connection and try again.',anNilai:'Eval',anLangkah:'move',lanjutT:'You have an unfinished game against {b}.',lanjutYa:'Resume',lanjutTdk:'Discard',gpl:'Engine: Stockfish (GPL-3.0).',src:'source code',lic:'license',
+ hint:'Hint',undo:'Undo',hintHitung:'Finding the best move…',hintGagal:'Could not calculate a hint. Try again.',hintT:'Hint',undoOk:'Move taken back.',
+ modeT:'Help mode',mEasy:'Easy',mNormal:'Normal',mHard:'Hard',kEasy:'Easy: unlimited hints and undo.',kNormal:'Normal: 3 hints and 3 undos per game.',kHard:'Hard: no hints and no undo.',bnPakai:'Help used: {a}',n_petunjuk:'{n} hints',n_undo:'{n} undo',
  sndL:'Sound',bulan:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],cadangan:'The engine stalled; the bot played a backup move.'}};
 const tx=k=>{const v=I18N[LANG][k];return v===undefined?I18N.id[k]:v};
 const fmtT=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]);
@@ -800,7 +827,7 @@ const tgl=ms=>{const d=new Date(ms);return d.getDate()+' '+tx('bulan')[d.getMont
 
 /* ===== kondisi ===== */
 let cur=null;                  /* partai yang sedang dimainkan atau diputar ulang */
-let pilih={slug:null,warna:'a'};
+let pilih={slug:null,warna:'a',mode:MODE_BAWAAN};
 let mode='muat';               /* muat | pilih | main | hasil | riwayat | ulang */
 const MESIN=buatMesin(transportWorker(SF_JALUR));
 /* token murid: disimpan app sebagai string (eca.token); objek lama pun diterima */
@@ -852,18 +879,21 @@ function renderPilih(){const q=($('cari').value||'').trim().toLowerCase(),D=$('d
   D.appendChild(g)}
  if(!ada){const p=document.createElement('p');p.className='kosong';p.textContent='—';D.appendChild(p)}
  panelUI()}
+const teksMode=m=>tx('k'+m.charAt(0).toUpperCase()+m.slice(1));
 function panelUI(){const b=BOT_PER_SLUG[pilih.slug];if(!b)return;$('selImg').src=avatar(b.slug);$('selN').textContent=b.nama;
- $('selR').textContent=b.level+' · '+b.rating+(LOWEND&&b.rating>=1800?' · '+tx('lemahHp'):'');
+ $('selR').textContent=b.level+' · '+b.rating+(LOWEND&&b.rating>=1800?' · '+tx('lemahHp'):'');$('selB').textContent=teksMode(modeSah(pilih.mode));
+ for(const x of $('modePil').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.m===modeSah(pilih.mode)));
  for(const x of $('warnaPil').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.w===pilih.warna))}
+$('modePil').onclick=e=>{const b=e.target.closest('button');if(!b)return;pilih.mode=b.dataset.m;LS.set(KUNCI_PILIH,pilih);panelUI()};
 $('warnaPil').onclick=e=>{const b=e.target.closest('button');if(!b)return;pilih.warna=b.dataset.w;LS.set(KUNCI_PILIH,pilih);panelUI()};
 $('cari').oninput=renderPilih;
 $('bRiw').onclick=()=>bukaRiwayat();
-function pilihAwal(){const s=LS.get(KUNCI_PILIH,null);if(s&&BOT_PER_SLUG[s.slug]){pilih={slug:s.slug,warna:s.warna||'a'};return}
- const r=nilaiMurid()||400;let b=BOTS[0];for(const x of BOTS)if(x.rating<=r)b=x;pilih={slug:b.slug,warna:'a'}}
+function pilihAwal(){const s=LS.get(KUNCI_PILIH,null);if(s&&BOT_PER_SLUG[s.slug]){pilih={slug:s.slug,warna:s.warna||'a',mode:modeSah(s.mode)};return}
+ const r=nilaiMurid()||400;let b=BOTS[0];for(const x of BOTS)if(x.rating<=r)b=x;pilih={slug:b.slug,warna:'a',mode:MODE_BAWAAN}}
 function keList(){cur=null;$('cari').value='';tampil('pilih');renderPilih();cekLanjut()}
 
 /* ===== cadangan partai yang belum selesai ===== */
-function simpanCadangan(me){if(!me||me.selesai)return;LS.set(KUNCI_MAIN,{v:1,bot:me.bot.slug,w:me.w,u:me.g.langkah.map(uciOf),mulai:me.t0,tok:tokenTeks()||'',dur:Math.round((Date.now()-me.t0)/1000)})}
+function simpanCadangan(me){if(!me||me.selesai)return;LS.set(KUNCI_MAIN,{v:1,bot:me.bot.slug,w:me.w,u:me.g.langkah.map(uciOf),mulai:me.t0,tok:tokenTeks()||'',dur:Math.round((Date.now()-me.t0)/1000),hn:me.nHint||0,un:me.nUndo||0,md:me.mode})}
 function cekLanjut(){const s=LS.get(KUNCI_MAIN,null);const ok=s&&s.v===1&&BOT_PER_SLUG[s.bot]&&s.u&&s.u.length&&(s.tok||'')===(tokenTeks()||'');
  if(!ok){if(s)LS.del(KUNCI_MAIN);$('lanjut').hidden=true;return}$('lanjut').hidden=false;lanjutUI()}
 function lanjutUI(){const s=LS.get(KUNCI_MAIN,null);if(!s)return;$('lanjutT').textContent=fmtT(tx('lanjutT'),{b:BOT_PER_SLUG[s.bot].nama})}
@@ -871,7 +901,7 @@ $('lanjutTdk').onclick=()=>{LS.del(KUNCI_MAIN);$('lanjut').hidden=true};
 $('lanjutYa').onclick=()=>{const s=LS.get(KUNCI_MAIN,null);if(!s)return;const g=buatPartai();let ok=true;
  for(const u of s.u){const m=findM(g.pos,u);if(!m){ok=false;break}jalankan(g,m)}
  if(!ok||g.selesai){LS.del(KUNCI_MAIN);$('lanjut').hidden=true;return}
- mulaiPartai(BOT_PER_SLUG[s.bot],s.w,g,Date.now()-(s.dur||0)*1000)};
+ mulaiPartai(BOT_PER_SLUG[s.bot],s.w,g,Date.now()-(s.dur||0)*1000,{h:s.hn||0,u:s.un||0,m:modeSah(s.md)})};
 
 /* ===== M2 papan ===== */
 function setStatusBot(t){$('lwS').textContent=t||'';$('lawan').classList.toggle('mikir',!!t)}
@@ -892,24 +922,46 @@ function giliranUI(){if(!cur)return;const t=cur.g.pos.turn,e=$('giliran');
  if(mode==='ulang'){e.innerHTML='<i class="'+cur.w+'"></i><span></span>';e.lastChild.textContent=tx(cur.w==='w'?'kamuW':'kamuB');return}
  const mine=t===cur.w;e.innerHTML='<i class="'+t+'"></i><span></span>';e.lastChild.textContent=cur.selesai?'':(mine?tx('gilMu'):tx('gilBot'))+' · '+tx(cur.w==='w'?'kamuW':'kamuB')}
 function renderMain(){if(!cur)return;const b=cur.bot;$('lwImg').src=avatar(b.slug);$('lwN').textContent=b.nama+' · '+b.rating;
- $('hdT').textContent=b.nama;$('aksi').hidden=mode==='ulang';$('stp').hidden=mode!=='ulang';
+ $('hdT').textContent=b.nama;$('aksi').hidden=mode==='ulang';bantuanUI();$('stp').hidden=mode!=='ulang';
  if(mode==='main'){setStatusBot(cur.bergiliran?b.nama+' '+tx('berpikir'):'');remisUI()}else setStatusBot('');
  renderTangkap();renderLangkah(mode==='ulang'?cur.i:0);giliranUI();
  anUI();$('cat').hidden=!(mode==='ulang'&&cur.catatan);if(!$('cat').hidden)$('catP').textContent=cur.catatan}
-function remisUI(){const bt=$('bRemis');if(!cur)return;bt.disabled=cur.selesai||cur.lock||cur.g.langkah.length<2}
+function remisUI(){const bt=$('bRemis');if(!cur)return;bt.disabled=cur.selesai||cur.lock||cur.g.langkah.length<2;bantuanUI()}
+/* ===== bantuan: petunjuk dan undo menurut level bot (tingkat.js BANTUAN) ===== */
+const bisaUndoLangkah=me=>me.g.langkah.length>=(me.w==='w'?2:3);   /* tarik balik langkah murid + balasan bot; langkah pertama bot (murid Hitam) tidak ikut */
+function bantuanUI(){const me=cur,A=$('aksiBantuan');if(!me||mode!=='main'){A.hidden=true;return}
+ const b=bantuanMode(me.mode);A.hidden=b.hint===0&&b.undo===0;if(A.hidden)return;
+ const s=sisaBantuan(me.mode,me.nHint,me.nUndo),ada=aktif();
+ $('bHint').hidden=b.hint===0;$('bUndo').hidden=b.undo===0;$('nmHint').textContent=s.hint===null?'∞':s.hint;$('nmUndo').textContent=s.undo===null?'∞':s.undo;
+ $('bHint').disabled=!ada||(s.hint===0&&!(me.hintU&&me.hintPly===me.g.langkah.length));$('bUndo').disabled=!ada||s.undo===0||!bisaUndoLangkah(me)}
+function hapusPanah(){if(view&&view.arr)view.arr.innerHTML=''}
+function tampilHint(me){const m=findM(me.g.pos,me.hintU);if(!m)return;hapusPanah();const g=mk('g',{opacity:.7,class:'anarr'},view.arr);mk('path',{d:arrowD(m.f,m.t),fill:'#2a6fdb',stroke:'#2a6fdb','stroke-width':9,'stroke-linejoin':'round'},g);toast(tx('hintT')+': '+sanOf(me.g.pos,m))}
+$('bHint').onclick=async()=>{const me=cur;if(!aktif())return;const ply=me.g.langkah.length;
+ if(me.hintU&&me.hintPly===ply){tampilHint(me);return}   /* posisi yang sama: tampil lagi tanpa memakai jatah */
+ if(sisaBantuan(me.mode,me.nHint,me.nUndo).hint===0)return;
+ me.lock=true;bantuanUI();setStatusBot(tx('hintHitung'));let u=null;
+ try{const r=await MESIN.petunjuk(me.g.langkah.map(uciOf),me.p);u=r.best}catch(e){u=null}
+ if(cur!==me||me.selesai)return;me.lock=false;setStatusBot('');
+ if(!u||!findM(me.g.pos,u)){toast(tx('hintGagal'));bantuanUI();return}   /* gagal: jatah tidak dipakai */
+ me.nHint++;me.hintU=u;me.hintPly=ply;simpanCadangan(me);bantuanUI();tampilHint(me)};
+$('bUndo').onclick=()=>{const me=cur;if(!aktif()||!bisaUndoLangkah(me))return;if(sisaBantuan(me.mode,me.nHint,me.nUndo).undo===0)return;
+ const g=ulangiSampai(me.g.langkah,me.g.langkah.length-2);if(!g)return;
+ me.nUndo++;me.g=g;me.sel=-1;me.hintU=null;me.hintPly=-1;me.tawar=-99;view.dots.innerHTML='';hapusPanah();
+ loadPos(g.pos);showLast(g.langkah[g.langkah.length-1]||null);updateCheck(g.pos);AU.play('move');
+ renderTangkap();renderLangkah(0);giliranUI();simpanCadangan(me);remisUI();toast(tx('undoOk'))};
 function bukaPapan(me){cur=me;flip=me.w==='b';buildBoard();loadPos(me.g.pos);showLast(me.g.langkah[me.g.langkah.length-1]||null);updateCheck(me.g.pos);renderMain()}
 
-async function mulaiPartai(bot,w,g0,t0){tampil('muat');$('muatS').hidden=false;$('muatE').hidden=true;$('muatGo').hidden=true;$('muatT').textContent=tx('memuatMesin');
+async function mulaiPartai(bot,w,g0,t0,pakai){tampil('muat');$('muatS').hidden=false;$('muatE').hidden=true;$('muatGo').hidden=true;$('muatT').textContent=tx('memuatMesin');
  const p=paramBot(bot.rating,LOWEND);
  try{MESIN.tahan();await MESIN.atur(p)}catch(e){$('muatS').hidden=true;$('muatT').textContent='';$('muatE').textContent=tx('muatGagal');$('muatE').hidden=false;$('muatGo').hidden=false;
-  $('muatGo').onclick=()=>mulaiPartai(bot,w,g0,t0);return}
- const me={bot,w,p,g:g0||buatPartai(),t0:t0||Date.now(),lock:true,sel:-1,selesai:false,u:null,simpan:null,tawar:-99,cadangan:0};
+  $('muatGo').onclick=()=>mulaiPartai(bot,w,g0,t0,pakai);return}
+ const me={bot,w,p,g:g0||buatPartai(),t0:t0||Date.now(),lock:true,sel:-1,selesai:false,u:null,simpan:null,tawar:-99,cadangan:0,mode:modeSah(pakai&&pakai.m||pilih.mode),nHint:(pakai&&pakai.h)||0,nUndo:(pakai&&pakai.u)||0,hintU:null,hintPly:-1};
  tampil('main');bukaPapan(me);AU.wake();sndUI();
  if(me.g.pos.turn!==w)giliranBot(me);else{me.lock=false;remisUI()}}
-$('bMulai').onclick=()=>{const b=BOT_PER_SLUG[pilih.slug];if(!b)return;let w=pilih.warna;if(w==='a')w=Math.random()<.5?'w':'b';LS.del(KUNCI_MAIN);mulaiPartai(b,w)};
+$('bMulai').onclick=()=>{const b=BOT_PER_SLUG[pilih.slug];if(!b)return;let w=pilih.warna;if(w==='a')w=Math.random()<.5?'w':'b';LS.del(KUNCI_MAIN);mulaiPartai(b,w,null,null,{h:0,u:0,m:modeSah(pilih.mode)})};
 
 function sfx(info){AU.play(info.mate?'mate':info.castle?'castle':info.promo?'promo':info.chk?'check':info.cap?'cap':'move')}
-function lakukan(me,m,anim){const info=moveInfo(me.g.pos,m),pos=me.g.pos;movePiece(m,pos);jalankan(me.g,m);showLast(m);updateCheck(me.g.pos);sfx(info);
+function lakukan(me,m,anim){hapusPanah();me.hintU=null;const info=moveInfo(me.g.pos,m),pos=me.g.pos;movePiece(m,pos);jalankan(me.g,m);showLast(m);updateCheck(me.g.pos);sfx(info);
  renderTangkap();renderLangkah(0);giliranUI();simpanCadangan(me);return info}
 function langkahCadangan(pos){const L=legal(pos),caps=L.filter(m=>pos.b[m.t]||m.ep);const A=caps.length&&Math.random()<.6?caps:L;return A[Math.floor(Math.random()*A.length)]}
 async function giliranBot(me){me.lock=true;me.bergiliran=true;setStatusBot(me.bot.nama+' '+tx('berpikir'));remisUI();const t0=Date.now();let u=null;
@@ -968,7 +1020,7 @@ $('bMenyerah').onclick=async()=>{const me=cur;if(!me||me.selesai||me.g.langkah.l
 const lamaDetik=me=>Math.max(0,Math.min(86400,Math.round((Date.now()-me.t0)/1000)));
 async function selesaiPartai(me,akhir){if(me.selesai)return;me.selesai=true;me.lock=true;me.akhir=akhir;me.hasil=hasilMurid(akhir,me.w);me.bergiliran=false;setStatusBot('');LS.del(KUNCI_MAIN);
  me.pgn=tulisPgn(me.g.san,hasilPgn(akhir));me.durasi=lamaDetik(me);MESIN.lepas();renderMain();
- const d={warna:me.w==='w'?'p':'h',bot:me.bot.slug,rating_bot:me.bot.rating,hasil:me.hasil,sebab:akhir.sebab,durasi:me.durasi,mesin:'sf19-lite',pgn:me.pgn};
+ const d={warna:me.w==='w'?'p':'h',bot:me.bot.slug,rating_bot:me.bot.rating,hasil:me.hasil,sebab:akhir.sebab,durasi:me.durasi,mesin:'sf19-lite',pgn:me.pgn,mode:me.mode,hint:me.nHint||0,undo:me.nUndo||0};
  me.d=d;
  if(PELATIH()){me.simpan='pelatih'}else if(!tokenTeks()){me.simpan='keluar'}else{me.u=ANTRE.tambah(d);me.simpan=me.u?'menunggu':'keluar'}
  if(me.hasil==='menang'){AU.play('solved');confetti(60,1)}else if(me.hasil==='kalah')AU.play('no');else AU.play('finish');
@@ -979,7 +1031,8 @@ function renderHasil(){const me=cur;if(!me||!me.akhir)return;const b=me.bot;
  const s=me.akhir.sebab,n=Math.ceil(me.g.san.length/2);
  $('hasilX').textContent=me.hasil==='kalah'&&s!=='menyerah'?(s==='skakmat'?fmtT(tx('s_skakmat'),{n}):tx('s_'+s))+' · '+tx('kalahX'):(s==='remis_sepakat'&&me.g.langkah.length>=PLY_MAKS_PARTAI?tx('s_panjang'):s==='skakmat'?fmtT(tx('s_skakmat'),{n}):tx('s_'+s));
  const m=Math.floor(me.durasi/60),dt=me.durasi%60;
- $('hasilL').textContent=tx('lawan')+': '+b.nama+' ('+b.rating+') · '+(m?m+':'+String(dt).padStart(2,'0')+' min':dt+' dtk');
+ const pk=[me.nHint?fmtT(tx('n_petunjuk'),{n:me.nHint}):'',me.nUndo?fmtT(tx('n_undo'),{n:me.nUndo}):''].filter(Boolean).join(', ');
+ $('hasilL').textContent=tx('lawan')+': '+b.nama+' ('+b.rating+') · '+(m?m+':'+String(dt).padStart(2,'0')+' min':dt+' dtk')+' · '+tx('m'+me.mode.charAt(0).toUpperCase()+me.mode.slice(1))+(pk?' ('+pk+')':'');
  simpanUI()}
 function simpanUI(){const me=cur;if(!me)return;const e=$('simpan');let t,c='';const s=me.simpan,i=me.simpanInfo||{};
  if(s==='tersimpan'){t='✓ '+tx('simpanOk');c='ok'}else if(s==='pelatih'){t=tx('simpanPel')}else if(s==='keluar'){t=tx('simpanKeluar');c='no'}

@@ -110,6 +110,7 @@ svg#bd{width:100%;height:100%;border-radius:12px}
 .aksi{display:flex;gap:6px;margin:8px 0 2px}
 .aksi button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 13px/1.05 var(--head);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px}
 .aksi button svg{width:22px;height:22px}.aksi button:disabled{opacity:.45}.aksi button[aria-pressed=false]{opacity:.6}
+.aksi.bantu{margin-top:6px}.aksi button[hidden]{display:none}.aksi button b{font:800 13px var(--head)}.aksi.bantu button{border-color:var(--accent);}.modeKet{margin:0;color:var(--ink2);font-size:13px;line-height:1.25}#modePil{margin-bottom:2px}
 .aksi .menyerah{border-color:#AA3F3F;color:#AA3F3F}@media (prefers-color-scheme:dark){.aksi .menyerah{color:#f5a8a1;border-color:#f5a8a1}}
 .langkah{margin:8px 0 0;padding:8px 10px;background:var(--card);border:2px solid var(--line);border-radius:14px;max-height:150px;overflow:auto;font:700 15.5px/1.6 var(--body);list-style:none}
 .langkah li{display:inline}.langkah .no{color:var(--ink2);margin:0 4px 0 6px;font-weight:400}
@@ -492,6 +493,9 @@ function akhirOtomatis(g){const pos=g.pos,L=legal(pos);
 function jalankan(g,m){const x=g.pos.b[m.f],san=sanOf(g.pos,m),reset=x.toLowerCase()==='p'||!!g.pos.b[m.t]||!!m.ep;
  g.setengah=reset?0:g.setengah+1;g.pos=applyM(g.pos,m);g.langkah.push(m);g.san.push(san);g.kunci.push(kunciUlang(g.pos));g.selesai=akhirOtomatis(g);return g}
 
+/* partai baru dari daftar langkah (objek langkah) sampai n ply pertama; dipakai undo. Langkah dicari ulang dari posisi (bukan dipakai ulang) */
+function ulangiSampai(langkah,n){const g=buatPartai();for(let i=0;i<n&&i<langkah.length;i++){const m=findM(g.pos,uciOf(langkah[i]));if(!m)return null;jalankan(g,m)}return g}
+
 /* hasil dari sisi murid. warna murid 'w'/'b'; akhir = {sebab,pemenang} atau {sebab:'menyerah',pemenang:warna lawan} */
 function hasilMurid(akhir,warna){if(!akhir.pemenang)return'remis';return akhir.pemenang===warna?'menang':'kalah'}
 /* hasil PGN di ujung teks */
@@ -585,6 +589,18 @@ function pilihLangkah(kandidat,p,acak){if(!kandidat.length)return null;let d=kan
 const TERIMA_REMIS_CP=-30;
 const terimaRemis=cpBot=>cpBot!=null&&cpBot<=TERIMA_REMIS_CP;
 
+/* ===== Mode bantuan (petunjuk dan undo): murid memilih SATU dari 3 mode untuk bot mana pun, sebelum partai dimulai =====
+   hint/undo = jumlah maksimal per partai; null = tanpa batas; 0 = tidak tersedia (tombolnya disembunyikan).
+   Easy: tanpa batas. Normal: 3 petunjuk dan 3 undo. Hard: tidak ada. Mode tidak mengubah kekuatan bot.
+   Petunjuk = langkah terbaik Stockfish kekuatan penuh (panah di papan). Undo = tarik balik langkahmu + balasan bot. Partai tetap disimpan dan dinilai seperti biasa;
+   mode dan jumlah pemakaian ikut tersimpan (bantuan_mode, bantuan_hint, bantuan_undo) supaya pelatih melihatnya. */
+const MODE_LIST=['easy','normal','hard'],MODE_BAWAAN='normal';
+const BANTUAN={easy:{hint:null,undo:null},normal:{hint:3,undo:3},hard:{hint:0,undo:0}};
+const modeSah=m=>MODE_LIST.includes(m)?m:MODE_BAWAAN;
+const bantuanMode=m=>BANTUAN[modeSah(m)];
+/* sisa jatah: {hint,undo} (null = tanpa batas), dari jumlah yang sudah dipakai */
+const sisaBantuan=(mode,pakaiHint,pakaiUndo)=>{const b=bantuanMode(mode),f=(m,u)=>m===null?null:Math.max(0,m-u);return{hint:f(b.hint,pakaiHint),undo:f(b.undo,pakaiUndo)}};
+
 
 
 /* ===== Lawan Bot: pembungkus mesin Stockfish (rancangan bagian 5.1) =====
@@ -625,10 +641,14 @@ function buatMesin(buat,opt){opt=opt||{};let tr=null,siap=null,tugas=null,rel=0;
   tr.kirim('position startpos'+(ucis.length?' moves '+ucis.join(' '):''));tr.kirim('go depth '+depth+' movetime '+ms)},(l,ok)=>{
   const x=uraiInfo(l);if(x&&x.rank===1)r=x;
   if(l.slice(0,8)==='bestmove'){const b=l.split(' ')[1];ok({cp:r?r.cp:0,mate:r?r.mate:null,best:b&&b!=='(none)'?b:null})}},ms+4000)});
+ /* petunjuk untuk murid: langkah terbaik kekuatan penuh dari posisi ini; setelah itu pengaturan bot dikembalikan (partai berlanjut dengan kekuatan bot). {best (UCI)|null} */
+ const petunjuk=(ucis,p)=>boot().then(()=>{let r=null;return tugasBaru(()=>{['setoption name UCI_LimitStrength value false','setoption name MultiPV value 1','setoption name Skill Level value 20'].forEach(s=>tr.kirim(s));
+  tr.kirim('position startpos'+(ucis.length?' moves '+ucis.join(' '):''));tr.kirim('go depth 12 movetime '+(p.ms>700?900:600))},(l,ok)=>{
+  if(l.slice(0,8)==='bestmove'){const b=l.split(' ')[1];opsiUci(p).forEach(s=>tr.kirim(s));ok({best:b&&b!=='(none)'?b:null})}},5500)});
  const tahan=()=>clearTimeout(rel);
  const tutup=()=>{clearTimeout(rel);try{tr&&tr.tutup()}catch(e){}tr=null;siap=null;tugas=null};
  const lepas=()=>{clearTimeout(rel);rel=setTimeout(()=>{if(!tugas)tutup()},opt.lepasMs||SF_LEPAS_MS)};
- return{boot,atur,langkah,nilai,analisa,tahan,lepas,tutup,get siap(){return !!siap}}}
+ return{boot,atur,langkah,nilai,analisa,petunjuk,tahan,lepas,tutup,get siap(){return !!siap}}}
 
 
 /* ===== Lawan Bot, Tahap 2: analisis partai di browser pelatih =====
@@ -749,6 +769,10 @@ async function muatDaftar(sebelum){if(L.muat)return;L.muat=true;L.galat=null;ren
  const j=await api({aksi:'partaiPelDaftar',id_murid:L.murid||undefined,sebelum_id:sebelum||undefined});L.muat=false;
  if(!j.ok)L.galat=pesanGalat(j);else{L.items=L.items.concat(j.partai);L.ada=!!j.ada_lagi;L.sebelum=j.sebelum_id}
  if(mode==='daftarP')renderDaftar()}
+/* mode bantuan yang dipilih murid + pemakaian (petunjuk/undo). Data lama (mode null dan tanpa pemakaian) = tidak ditandai */
+const NAMA_MODE={easy:'Easy',normal:'Normal',hard:'Hard'};
+function teksBantuanPakai(p){const h=p.hint||0,u=p.undo||0,m=NAMA_MODE[p.mode]||'';if(!m&&!h&&!u)return'';
+ const pk=[h?h+' petunjuk':'',u?u+' undo':''].filter(Boolean).join(', ');return 'mode '+(m||'?')+(pk?' · '+pk:(p.mode==='hard'?'':' · tanpa bantuan'))}
 function barisPartai(p){const b=BOT_PER_SLUG[p.bot]||{nama:p.bot,slug:p.bot},r=document.createElement('div');r.className='pr-row';r.tabIndex=0;r.setAttribute('role','button');
  r.innerHTML='<img alt="" width="44" height="44" loading="lazy"><div class="tx"><b></b><small></small></div><div class="ak"></div>';r.firstChild.src=avatar(b.slug||p.bot);
  const bt=r.querySelector('b'),ch=document.createElement('span');ch.className='chip '+p.hasil;ch.textContent=HASIL[p.hasil]||p.hasil;bt.appendChild(ch);
@@ -757,6 +781,7 @@ function barisPartai(p){const b=BOT_PER_SLUG[p.bot]||{nama:p.bot,slug:p.bot},r=d
  bt.appendChild(nm);bt.appendChild(document.createTextNode(' vs '+b.nama+' ('+p.rating_bot+')'));
  const sm=r.querySelector('small');sm.textContent=tgl(p.waktu)+' · murid '+(p.warna==='h'?'Hitam':'Putih')+' · '+Math.ceil(p.langkah/2)+' langkah · '+(SEBAB[p.sebab]||p.sebab);
  if(p.catatan){const c=document.createElement('span');c.className='bdg';c.textContent='ada catatan';sm.appendChild(c)}
+ const tb=teksBantuanPakai(p);if(tb){const c=document.createElement('span');c.className='bdg bantu';c.textContent=tb;sm.appendChild(c)}
  const ak=r.querySelector('.ak');if(p.analisis&&p.akurasi!==null){ak.textContent=p.akurasi+'%';const s=document.createElement('small');s.style.display='block';s.textContent='akurasi';ak.appendChild(s)}
  else{ak.style.color='var(--ink2)';ak.style.fontWeight='700';ak.textContent='belum';const s=document.createElement('small');s.style.display='block';s.textContent='dianalisis';ak.appendChild(s)}
  const buka=()=>bukaDetail(p.id,p.nama||L.nama);r.onclick=buka;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();buka()}};return r}
@@ -785,7 +810,7 @@ function ringkasDaftar(){/* perbarui baris di daftar setelah analisis/catatan di
  const x=L.items.find(q=>q.id===D.p.id);if(!x)return;x.analisis=!!D.an;x.akurasi=D.p.akurasi;x.kesalahan_besar=D.p.kesalahan_besar;x.catatan=!!(D.p.catatan_teks||'').length}
 function renderDetail(){const p=D.p,b=BOT_PER_SLUG[p.bot]||{nama:p.bot,slug:p.bot};
  $('dImg').src=avatar(b.slug||p.bot);$('dJ').textContent=D.nama+' vs '+b.nama+' ('+p.rating_bot+')';
- $('dK').textContent=HASIL[p.hasil]+' ('+(SEBAB[p.sebab]||p.sebab)+') · murid '+(D.w==='b'?'Hitam':'Putih')+' · '+tgl(p.waktu)+(p.durasi?' · '+Math.floor(p.durasi/60)+' mnt':'');
+ $('dK').textContent=HASIL[p.hasil]+' ('+(SEBAB[p.sebab]||p.sebab)+') · murid '+(D.w==='b'?'Hitam':'Putih')+' · '+tgl(p.waktu)+(p.durasi?' · '+Math.floor(p.durasi/60)+' mnt':'')+(teksBantuanPakai(p)?' · '+teksBantuanPakai(p)+(p.undo?' (langkah yang ditarik balik tidak tampak di PGN; analisis menilai partai akhir)':''):'');
  renderAnalisis();renderLangkah();renderCatatan();updateStep()}
 
 /* papan dan langkah */
