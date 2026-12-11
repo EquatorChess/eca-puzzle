@@ -98,12 +98,14 @@
     var h = HASIL[x.h] || ['seri', 'S', 'D', 'Seri', 'Draw'], nm = namaBot(x.b), n = +x.n || 0;
     /* x.n = jumlah ply (setengah langkah) dari halaman Lawan Bot -> langkah = ceil(ply/2) */
     var lk = n ? Math.ceil(n / 2) + ' ' + t('langkah', 'moves') + ' · ' : '';
-    return '<li><span class="u2-hasil u2-hasil--' + h[0] + '" title="' + t(h[3], h[4]) + '">' + t(h[1], h[2]) + '</span>' +
+    /* seluruh baris = satu tautan (target sentuh penuh); ikon kaca pembesar hanya penanda */
+    return '<li><a class="u2-baris-a" href="lawan-bot.html?riwayat=1" aria-label="' + esc(t('Analisis partai lawan ' + nm, 'Analyse game against ' + nm)) + '">' +
+      '<span class="u2-hasil u2-hasil--' + h[0] + '" title="' + t(h[3], h[4]) + '">' + t(h[1], h[2]) + '</span>' +
       '<img src="' + esc(gambarBot(x.b)) + '" alt="" width="32" height="32" loading="lazy">' +
       '<span class="u2-tt"><b>' + esc(nm) + (x.r ? ' (' + esc(x.r) + ')' : '') + '</b><small>' + lk + esc(kapan(x.w)) + '</small></span>' +
-      /* TODO(lawan-bot): cache eca.bot.riw belum menyimpan id partai, jadi tombol membuka daftar riwayat.
+      /* TODO(lawan-bot): cache eca.bot.riw belum menyimpan id partai, jadi baris membuka daftar riwayat.
          Setelah bot.js menyimpan id (simpanCacheRiw) dan lawan-bot.html menerima ?partai=<id>, ganti href di sini. */
-      '<a class="u2-ib" href="lawan-bot.html?riwayat=1" aria-label="' + esc(t('Analisis partai lawan ' + nm, 'Analyse game against ' + nm)) + '">' + ikon('analisis') + '</a></li>';
+      '<span class="u2-ib" aria-hidden="true">' + ikon('analisis') + '</span></a></li>';
   }
   function kartuBot() {
     var sek = $('#botKartu'), K = $('#botK');
