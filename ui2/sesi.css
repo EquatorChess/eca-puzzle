@@ -1,0 +1,123 @@
+/* ============================================================
+   UI v2 — SESI PUZZLE, bagian BERSAMA (latihan.html + halaman materi m1-01 .. p1-04)
+   Cara kerja: variabel warna lama halaman (--bg, --card, --accent, --maroon, ...) DIPETAKAN ke token
+   token.css, jadi kebanyakan komponen lama berganti warna tanpa disentuh. Di bawahnya hanya aturan
+   untuk bentuk yang berbeda: header, tombol chunky, papan, gelembung Kudi, bilah umpan balik (dock/sheet),
+   modal krem, menu, ringkasan. Semua selektor diawali html.ui2. Logika halaman TIDAK diubah.
+   Berkas khusus halaman: latihan.css, materi.css. Acuan desain: rancangan-ui/mockup-semua/latihan.html.
+   ============================================================ */
+
+/* 1. variabel lama -> token (menang atas :root dan blok prefers-color-scheme lama) */
+html.ui2{
+  --bg:var(--u2-field);--card:var(--u2-card);--ink:var(--u2-on);--ink2:var(--u2-on-2);--line:var(--u2-line);
+  --maroon:var(--u2-bar);--maroon-d:var(--u2-lip);--krem:var(--u2-cream);--jambu:var(--u2-cream);--mm:var(--u2-on-2);
+  --accent:var(--u2-gold);--accent-d:var(--u2-gold-e);--accent-ink:var(--u2-ink);
+  --kunyit:var(--u2-gold);--kunyit-d:var(--u2-gold-e);--kopi:var(--u2-ink);--hd:var(--u2-gold);--lb:var(--u2-on-2);
+  --ok:var(--u2-win);--ok-d:#2E8F52;--ok-bg:#E2F5E7;--ok-ink:#2A1708;
+  --no:var(--u2-loss);--bata:var(--u2-loss);--no-d:#B13A2F;--no-bg:#FBE3DF;--no-ink:#2A1708;
+  --info-bg:var(--u2-cream);--info-ink:var(--u2-ink);
+  --sq-l:#F0DFCB;--sq-d:#B58B6F;--frame:var(--u2-bar);--frame-d:var(--u2-lip);
+  color-scheme:dark;
+}
+html.ui2 body{background:var(--u2-field);color:var(--u2-on);font-family:var(--u2-bf)}
+
+/* 2. header: batang espresso 58px + logo negatif resmi (disisipkan sesi.js) */
+html.ui2 .hd{background:var(--u2-bar);border:0;box-shadow:none}
+html.ui2 .u2-logo{height:34px;width:auto;flex:none;display:block}
+html.ui2 .hd .logo{display:none}                       /* logo lama (materi) diganti logo negatif */
+html.ui2 .ibtn{width:44px;height:44px;border-radius:99px;border:0;background:rgba(255,255,255,.12);color:var(--u2-on)}
+html.ui2 .ibtn.lb{width:auto;min-width:44px;height:44px;padding:0 12px;border-radius:99px;flex-direction:row;gap:6px}
+html.ui2 .ibtn .ll{display:none}
+html.ui2 .ibtn[aria-pressed=false]{opacity:.7}
+html.ui2 .back{height:44px;border-radius:99px;border:0;background:var(--u2-card-2);color:var(--u2-on);padding:0 16px 0 10px;font:800 1rem var(--u2-hf)}
+
+/* 3. tombol chunky: 54px, radius 14, bibir dalam 5px (emas = aksi utama, krem = kedua, gelap = alat) */
+html.ui2 .btn{min-height:var(--u2-h-tombol);border:0;border-radius:var(--u2-r-tombol);padding:0 18px;font:800 1.08rem/1.1 var(--u2-hf);
+  letter-spacing:0;text-transform:none;background:var(--u2-cream);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-cream-e)}
+html.ui2 .btn:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 -3px 0 var(--u2-cream-e)}
+html.ui2 .btn.kun,html.ui2 .btn.ok{background:var(--u2-gold);color:var(--u2-ink);border:0;box-shadow:inset 0 -5px 0 var(--u2-gold-e)}
+html.ui2 .btn.kun:active:not(:disabled),html.ui2 .btn.ok:active:not(:disabled){box-shadow:inset 0 -3px 0 var(--u2-gold-e)}
+html.ui2 .btn.no{background:var(--u2-marun);color:var(--u2-on);box-shadow:inset 0 -5px 0 var(--u2-marun-e)}
+html.ui2 .btn.ghost{background:var(--u2-card-2);color:var(--u2-on);border:0;padding:0 16px;box-shadow:inset 0 -5px 0 var(--u2-lip)}
+html.ui2 .btn:disabled{opacity:.5}
+html.ui2 .btn .cnt{background:rgba(42,23,8,.16);color:inherit;font:800 .8rem var(--u2-hf)}
+html.ui2 button:focus-visible,html.ui2 a:focus-visible,html.ui2 input:focus-visible,html.ui2 textarea:focus-visible,html.ui2 summary:focus-visible{outline:3px solid var(--u2-gold);outline-offset:3px}
+
+/* 4. papan: bingkai espresso 8px + bibir; petak krem/coklat dari variabel */
+html.ui2 .boardwrap{background:var(--u2-bar);padding:8px;border-radius:18px;box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+html.ui2 svg#bd{border-radius:8px}
+html.ui2 .boardwrap.hot{box-shadow:0 var(--u2-bibir) 0 var(--u2-lip),0 0 0 4px rgba(255,200,0,.6),0 0 22px 4px rgba(255,200,0,.5)}
+
+/* 5. Kudi + gelembung krem; hijau/merah muda saat benar/salah diatur oleh halaman (latihan.css/materi.css) */
+html.ui2 .bubble{background:var(--u2-cream);color:var(--u2-ink);border:0;border-radius:18px;box-shadow:inset 0 -4px 0 var(--u2-cream-e)}
+html.ui2 .bubble::before{background:var(--u2-cream);border:0;left:-7px;width:14px;height:14px}
+html.ui2 .turn{font:800 .78rem var(--u2-bf);letter-spacing:.1em;text-transform:uppercase;color:#6E5646;margin-bottom:2px}
+html.ui2 .turn i{border-color:var(--u2-ink);width:14px;height:14px}
+html.ui2 .turn i.w{background:#fff}html.ui2 .turn i.b{background:var(--u2-ink)}
+html.ui2 .say{color:#6E5646}
+html.ui2 .spk{background:var(--u2-gold);color:var(--u2-ink);border:0;border-radius:12px;box-shadow:inset 0 -3px 0 var(--u2-gold-e)}
+
+/* 6. bilah bawah (#dock): netral = espresso; benar = hijau muda; salah = merah muda; info = krem; sudut atas bulat */
+html.ui2 #dock{background:var(--u2-bar);border-top:0;border-radius:24px 24px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 0 var(--u2-lip);color:var(--u2-on)}
+html.ui2 #dock.ok{background:#E2F5E7;color:var(--u2-ink);box-shadow:0 -4px 0 #A9D9B8}
+html.ui2 #dock.no{background:#FBE3DF;color:var(--u2-ink);box-shadow:0 -4px 0 #EDB3AB}
+html.ui2 #dock.info{background:var(--u2-cream);color:var(--u2-ink);box-shadow:0 -4px 0 var(--u2-cream-e)}
+html.ui2 .dk-in{width:100%;max-width:var(--u2-maks);margin:0 auto}
+html.ui2 .dk-b{width:100%}
+html.ui2 .dk-b.solo .btn{flex:1 1 100%}
+@media (min-width:900px){html.ui2 .dk-b.solo .btn{flex:1 1 auto}}
+html.ui2 .dk-msg b{font:800 1.5rem/1.1 var(--u2-hf)}
+html.ui2 #dock.ok .dk-msg b{color:#1D7A44}html.ui2 #dock.no .dk-msg b{color:#B13A2F}
+html.ui2 .dk-msg small{font-size:1rem;color:#4A3428}
+html.ui2 .dk-msg .ic{width:34px;height:34px;font-size:1.1rem}
+html.ui2 #dock.no .ic{background:var(--u2-loss)}html.ui2 #dock.info .ic{background:var(--u2-bar)}
+/* tombol alat di dalam dock: Petunjuk emas, lainnya gelap; di dock merah muda jadi krem putih */
+html.ui2 .dk-b .btn.tool{border:0;border-radius:var(--u2-r-tombol);background:var(--u2-card-2);color:var(--u2-on);box-shadow:inset 0 -5px 0 var(--u2-lip);min-height:56px}
+html.ui2 .dk-b .btn.tool svg{color:currentColor}
+html.ui2 .dk-b .btn.tool.hint{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-gold-e);flex:2 1 0}
+html.ui2 .dk-b .btn.tool .cnt{background:var(--u2-ink);color:var(--u2-gold)}
+html.ui2 #dock.no .dk-b .btn.tool,html.ui2 #dock.ok .dk-b .btn.tool{background:#fff;color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-cream-e)}
+html.ui2 #dock.no .dk-b .btn.tool.hint{background:var(--u2-gold);box-shadow:inset 0 -5px 0 var(--u2-gold-e)}
+html.ui2 #dock[data-inl]{border:0;border-radius:20px;box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+html.ui2 #dock[data-inl].ok{box-shadow:0 var(--u2-bibir) 0 #A9D9B8}html.ui2 #dock[data-inl].no{box-shadow:0 var(--u2-bibir) 0 #EDB3AB}
+html.ui2 #dock[data-inl].info{box-shadow:0 var(--u2-bibir) 0 var(--u2-cream-e)}
+
+/* 7. modal krem (lapor soal, keluar, peta soal): variabel lokal supaya isi lama terbaca di atas krem */
+html.ui2 .modal{background:var(--u2-scrim)}
+html.ui2 .mcard{--ink:var(--u2-ink);--ink2:#6E5646;--card:#fff;--line:var(--u2-cream-e);--bg:var(--u2-cream);--maroon:var(--u2-ink);--lb:#6E5646;--hd:#6E5646;
+  background:var(--u2-cream);color:var(--u2-ink);border:0;border-radius:24px;box-shadow:0 6px 0 var(--u2-cream-e)}
+html.ui2 .mcard h3,html.ui2 .mh h3{color:var(--u2-ink)}
+html.ui2 .mcard .btn.ghost{background:#fff;color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-cream-e)}
+html.ui2 .opt,html.ui2 textarea{background:#fff;border:1.5px solid var(--u2-cream-e);color:var(--u2-ink);border-radius:12px}
+html.ui2 .opt input{accent-color:var(--u2-gold-e)}
+
+/* 8. menu titik tiga */
+html.ui2 .menu{background:var(--u2-cream);color:var(--u2-ink);border:0;border-radius:16px;box-shadow:0 6px 0 var(--u2-cream-e),0 10px 24px rgba(0,0,0,.3)}
+html.ui2 .menu a,html.ui2 .menu button{color:var(--u2-ink)}
+html.ui2 .menu a:hover,html.ui2 .menu button:hover{background:var(--u2-cream-2);color:var(--u2-ink)}
+
+/* 9. ringkasan sesi (#sum): kartu coklat, ubin isian, tombol emas + krem */
+html.ui2 #sum{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);padding:18px 16px 16px;margin-top:12px}
+html.ui2 #sum h2{color:var(--u2-on);font:800 1.9rem/1.1 var(--u2-hf)}
+html.ui2 .stat,html.ui2 .tiles{gap:10px}
+html.ui2 .stat div,html.ui2 .tile{background:var(--u2-card-2);border:0;border-radius:14px;padding:12px 6px}
+html.ui2 .stat b,html.ui2 .tile b{font:800 1.7rem/1.1 var(--u2-hf)}
+html.ui2 .stat span,html.ui2 .tile span{color:var(--u2-on-2);text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:400}
+html.ui2 .rl{border-color:var(--u2-line)}
+html.ui2 .note{color:var(--u2-on-2)}
+html.ui2 #sum .mrow{display:grid;gap:10px;margin-top:14px}
+html.ui2 #sum .mrow .btn{width:100%}
+html.ui2 #sum .mrow .btn.ghost{background:var(--u2-cream);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-cream-e)}
+html.ui2 .err{background:#FBE3DF;color:#7A231A;border-radius:14px}
+html.ui2 .toast{background:var(--u2-bar);color:var(--u2-on);border-radius:14px}
+
+/* 10. bahasa Inggris/Indonesia tidak diubah; gerak dihormati */
+@media (prefers-reduced-motion:reduce){html.ui2 *{animation:none!important;transition:none!important}}
+
+/* 11. baris yang bisa diklik: SELURUH baris menjadi area ketuk (permintaan Rahma 11 Des 2026), bukan hanya tautan/ikon kecil di ujung.
+   Pola: baris position:relative, tautan di dalamnya memperluas ::after ke seluruh baris. Berlaku untuk baris ringkasan (.rl). */
+html.ui2 .rl{position:relative;min-height:54px}
+html.ui2 .rl a{color:var(--u2-on-2);text-decoration:none;font-size:.9rem;padding:8px 4px}
+html.ui2 .rl a::after{content:"";position:absolute;inset:0}
+html.ui2 .rl:has(a):active{background:rgba(255,255,255,.06)}
