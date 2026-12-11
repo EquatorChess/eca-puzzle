@@ -1,0 +1,231 @@
+/* ============================================================
+   UI v2 "Kopi Susu Sedang" — halaman LAWAN BOT (lawan-bot.html), semua mode:
+   pilih bot, papan, hasil, riwayat, putar ulang + analisis (partai murid), muat/galat.
+   Lapisan tampilan di atas CSS halaman (bot/halaman/tpl.html): semua selektor diawali `html.ui2`.
+   Logika dan DOM halaman TIDAK disalin; perubahan DOM kecil ada di lawan-bot.js.
+   Warna HANYA dari token.css, KECUALI yang dicatat di docs/ui-v2/README.md (status kualitas langkah,
+   bar evaluasi, petak papan, warna petunjuk-panah).
+   Daftar bagian: 0 variabel · 1 header · 2 tombol · 3 pilih bot · 4 papan · 5 aksi + langkah ·
+   6 putar ulang/analisis · 7 hasil · 8 riwayat · 9 modal/toast/muat · 10 desktop
+   ============================================================ */
+
+/* ---------- 0. variabel lama dipetakan ke token baru (satu tema, tanpa gelap) ---------- */
+html.ui2{
+  color-scheme:light;
+  --bg:var(--u2-field);--card:var(--u2-card);--ink:var(--u2-on);--ink2:var(--u2-on-2);--line:var(--u2-line);
+  --accent:var(--u2-gold);--accent-d:var(--u2-gold-e);--accent-ink:var(--u2-ink);
+  --info-bg:var(--u2-card-2);--info-ink:var(--u2-on);
+  --ok-bg:rgba(61,187,110,.2);--ok-ink:#9DE8BA;--no-bg:rgba(226,87,76,.2);--no-ink:#FFB4AB;
+  --jambu:var(--u2-card-2);--maroon:var(--u2-bar);--kunyit:var(--u2-gold);--kunyit-d:var(--u2-gold-e);
+  --frame:var(--u2-bar);--frame-d:var(--u2-lip);
+  /* petak papan (di luar token, dicatat di README) */
+  --sq-l:#EFDDC6;--sq-d:#A97F63;
+  --head:var(--u2-hf);--body:var(--u2-bf);
+  --u2-sisa:"sisa ";--u2-lbl-langkah:"LANGKAH";
+}
+html.ui2 body{background:var(--u2-field);color:var(--u2-on);font:17px/1.5 var(--u2-bf);-webkit-font-smoothing:antialiased}
+html.ui2 main{max-width:var(--u2-maks);padding:12px 16px 40px}
+html.ui2 .note,html.ui2 .foot{color:var(--u2-on-2)}
+html.ui2 .foot a{color:inherit}
+
+/* ---------- 1. header espresso ---------- */
+html.ui2 .hd{background:var(--u2-bar);padding:0 12px;padding-top:env(safe-area-inset-top)}
+html.ui2 .hd .bar{max-width:var(--u2-maks);height:var(--u2-h-header);gap:10px;padding:0 4px}
+html.ui2 .hdt{font:800 1.2rem var(--u2-hf);color:var(--u2-on)}
+html.ui2 .back{height:40px;padding:0 14px 0 8px;border:0;border-radius:99px;background:rgba(255,255,255,.12);color:var(--u2-on);font:800 .95rem var(--u2-hf)}
+html.ui2 .ibtn{min-width:44px;height:40px;border:0;border-radius:99px;background:rgba(255,255,255,.12);color:var(--u2-on);font:800 .95rem var(--u2-hf);padding:0 12px}
+html.ui2 #snd{width:44px;padding:0}
+html.ui2 .u2-logo{display:none;line-height:0;flex:none}
+html.ui2 .u2-logo img{height:34px;width:auto;display:block}
+
+/* ---------- 2. tombol chunky (.btn lama -> gaya v2) ---------- */
+html.ui2 .btn{min-height:var(--u2-h-tombol);border-radius:var(--u2-r-tombol);font:800 1.1rem/1.1 var(--u2-hf);letter-spacing:0;text-transform:none;
+  background:var(--u2-card-2);color:var(--u2-on);border:0;box-shadow:inset 0 -5px 0 var(--u2-lip);padding:0 18px}
+html.ui2 .btn:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 -3px 0 var(--u2-lip)}
+html.ui2 .btn.kun{background:var(--u2-gold);color:var(--u2-ink);border:0;box-shadow:inset 0 -5px 0 var(--u2-gold-e)}
+html.ui2 .btn.kun:active:not(:disabled){box-shadow:inset 0 -3px 0 var(--u2-gold-e)}
+html.ui2 .btn.ghost{background:transparent;color:var(--u2-on);border:1.5px solid var(--u2-line);box-shadow:none;min-height:var(--u2-h-sentuh);padding:0 14px;font-size:.95rem}
+html.ui2 .btn.no{background:var(--u2-loss);color:#fff;box-shadow:inset 0 -5px 0 #A93A30}
+html.ui2 .btn.krem{background:var(--u2-cream);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-cream-e)}
+html.ui2 .btn svg{width:20px;height:20px}
+html.ui2 .err{background:var(--no-bg);color:var(--no-ink);border-radius:14px}
+html.ui2 button:focus-visible,html.ui2 a:focus-visible,html.ui2 input:focus-visible{outline:3px solid var(--u2-gold);outline-offset:3px}
+
+/* ---------- 3. pilih bot ---------- */
+html.ui2 #pilih{max-width:none;padding-bottom:calc(var(--panel) + 24px)}
+html.ui2 .sapa{margin:4px 0 14px;gap:10px}
+html.ui2 .sapa .bubble{background:var(--u2-cream);color:var(--u2-ink);border:0;border-radius:16px;padding:10px 14px;box-shadow:0 4px 0 var(--u2-cream-e)}
+html.ui2 .sapa .bubble::before{background:var(--u2-cream);border:0;left:-7px;width:14px;height:14px}
+html.ui2 .sapa b{font:800 1.12rem/1.2 var(--u2-hf)}
+html.ui2 .sapa small{color:var(--u2-ink-2);font-size:.9rem}
+html.ui2 .bn-pel,html.ui2 .lanjut{background:var(--u2-card);color:var(--u2-on);border:1.5px solid var(--u2-bd);border-radius:16px;box-shadow:0 4px 0 var(--u2-lip)}
+html.ui2 .lanjut .btn{min-height:44px;padding:0 14px;font-size:.95rem}
+html.ui2 .cari{height:50px;padding:0 14px;border-radius:14px;background:var(--u2-card-2);border:1.5px solid var(--u2-bd);color:var(--u2-on);margin:2px 0 8px;font:1rem var(--u2-bf)}
+html.ui2 .cari::placeholder{color:var(--u2-on-2);opacity:.8}
+html.ui2 .cari:focus{border-color:var(--u2-gold);outline:0}
+html.ui2 .lv{top:var(--u2-h-header);background:var(--u2-field);margin:10px 0 8px;padding:6px 0;border-bottom:1.5px solid var(--u2-line);color:var(--u2-on-2)}
+html.ui2 .lv span{font:800 1.05rem var(--u2-hf);letter-spacing:.08em}
+html.ui2 .lv small{font:700 .85rem var(--u2-bf);color:var(--u2-on-2)}
+html.ui2 .bots{gap:10px}
+html.ui2 .bt{min-height:68px;padding:8px 10px;gap:10px;border-radius:16px;background:var(--u2-card);color:var(--u2-on);border:1.5px solid var(--u2-bd);box-shadow:0 4px 0 var(--u2-lip)}
+html.ui2 .bt img{width:48px;height:48px;background:var(--u2-card-2)}
+html.ui2 .bt b{font:800 1.02rem/1.1 var(--u2-hf)}
+html.ui2 .bt small{font:700 .88rem var(--u2-hf);color:var(--u2-on-2)}
+html.ui2 .bt[aria-pressed=true]{border-color:var(--u2-gold);background:#76594B;box-shadow:0 0 0 2px var(--u2-gold),0 5px 0 var(--u2-gold-e)}
+html.ui2 .bt .sl{background:var(--u2-loss);font-family:var(--u2-hf)}
+html.ui2 .kosong{color:var(--u2-on-2)}
+/* lembar bawah (HP) = kartu espresso; desktop jadi kolom kanan lengket (bagian 10) */
+html.ui2 .panel{background:var(--u2-bar);border:0;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.28);padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+html.ui2 .pn{gap:0}
+html.ui2 .pn .sel img{width:52px;height:52px;border-radius:13px;border:3px solid var(--u2-gold);background:var(--u2-card-2);object-fit:cover}
+html.ui2 .pn .sel b{font:800 1.2rem/1.1 var(--u2-hf)}
+html.ui2 .pn .sel small{color:var(--u2-on-2);font-size:.9rem}
+html.ui2 .pn .sel .rw{color:var(--u2-on-2);font:800 .9rem var(--u2-hf);text-underline-offset:3px;min-height:44px}
+html.ui2 .pn .sel::after{content:none}
+html.ui2 .wr{gap:8px}
+html.ui2 .wr button{min-height:46px;border-radius:12px;border:0;background:var(--u2-card-2);color:var(--u2-on);font:800 .98rem var(--u2-hf);box-shadow:inset 0 -4px 0 var(--u2-lip)}
+html.ui2 .wr button[aria-pressed=true]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+html.ui2 .wr i{width:16px;height:16px;border-width:2px}
+html.ui2 .wr i.w{background:transparent}html.ui2 .wr i.b{background:currentColor}
+html.ui2 .wr i.a{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+html.ui2 .pn .u2-lbl{margin:12px 0 6px}
+html.ui2 .modeKet{color:var(--u2-on-2);font-size:.9rem;line-height:1.35;margin:8px 0 0}
+html.ui2 .pn .btn{margin-top:12px}
+
+/* ---------- 4. papan ---------- */
+html.ui2 .stage{gap:10px}
+html.ui2 .lawan{background:transparent;border:0;border-radius:0;padding:0;gap:12px}
+html.ui2 .lawan img{width:46px;height:46px;border-radius:12px;background:var(--u2-card-2)}
+html.ui2 .lawan b{font:800 1.12rem/1.15 var(--u2-hf)}
+html.ui2 .lawan small{color:var(--u2-on-2);font-size:.9rem}
+html.ui2 .lawan.mikir small{color:var(--u2-gold)}
+html.ui2 .lawan .dot{background:var(--u2-gold)}
+html.ui2 .u2-rt{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:8px;border-radius:99px;background:var(--u2-card-2);font:800 .78rem/1 var(--u2-hf);vertical-align:2px}
+html.ui2 .tang{color:var(--u2-on-2);font-family:var(--u2-hf);margin:2px 4px 0}
+html.ui2 .tang:empty{display:none}
+html.ui2 .boardwrap{background:var(--u2-bar);padding:3px;border-radius:15px;box-shadow:0 6px 0 var(--u2-lip)}
+html.ui2 svg#bd{border-radius:12px}
+html.ui2 .giliran{font:800 1.15rem/1.2 var(--u2-hf);min-height:40px;margin:2px 0 0}
+html.ui2 .giliran i{border-color:var(--u2-on);width:20px;height:20px;border-width:3px}
+html.ui2 .giliran i.w{background:transparent}html.ui2 .giliran i.b{background:var(--u2-on)}
+
+/* ---------- 5. aksi (satu baris 5 tombol) + kartu Langkah ---------- */
+/* #aksiBantuan dan #aksi memakai display:contents supaya Petunjuk, Undo, Remis, Putar, Menyerah sebaris;
+   atribut [hidden] halaman tetap menyembunyikan (aturan global [hidden]{display:none!important}). */
+html.ui2 .a-rest{display:flex;flex-wrap:wrap;gap:10px 6px;align-content:flex-start}
+html.ui2 .a-rest>*{flex:0 0 100%;min-width:0}
+html.ui2 .aksi,html.ui2 .aksi.bantu{display:contents}
+html.ui2 .aksi button{flex:1 1 0;width:0;min-width:0;min-height:64px;margin:0;padding:6px 2px;gap:3px;border-radius:14px;border:1.5px solid var(--u2-bd);background:var(--u2-card);color:var(--u2-on);
+  box-shadow:0 4px 0 var(--u2-lip);font:800 .8rem/1.1 var(--u2-hf);text-align:center}
+html.ui2 .aksi button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--u2-lip)}
+html.ui2 .aksi button svg{width:22px;height:22px}
+html.ui2 .aksi button:disabled{opacity:.45;box-shadow:none}
+html.ui2 .aksi button[aria-pressed=false]{opacity:.6}
+html.ui2 #bHint{background:var(--u2-cream);color:var(--u2-ink);border-color:var(--u2-cream);box-shadow:0 4px 0 var(--u2-cream-e)}
+html.ui2 #bHint:disabled{box-shadow:none}
+html.ui2 #bHint>span,html.ui2 #bUndo>span{display:flex;flex-direction:column;align-items:center;gap:1px}
+html.ui2 #bHint b,html.ui2 #bUndo b{font:700 .72rem var(--u2-bf);color:var(--u2-on-2)}
+html.ui2 #bHint b{color:var(--u2-ink-2)}
+html.ui2 #bHint b::before,html.ui2 #bUndo b::before{content:var(--u2-sisa)}
+html.ui2 #bHint b::after,html.ui2 #bUndo b::after{content:var(--u2-sisa-akhir)}
+html.ui2 .aksi .menyerah{color:#FFB4AB;border-color:var(--u2-bd)}
+html.ui2 .langkah{margin:0;padding:12px 14px;background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 6px 0 var(--u2-lip);
+  max-height:190px;font:700 1rem/1.7 var(--u2-bf)}
+html.ui2 .langkah::before{content:var(--u2-lbl-langkah);display:block;font:800 .72rem/1.2 var(--u2-bf);letter-spacing:.12em;color:var(--u2-on-2);margin-bottom:4px}
+html.ui2 .langkah:empty::before{content:var(--u2-lbl-langkah)}
+html.ui2 .langkah .no{color:var(--u2-on-2)}
+html.ui2 .langkah button{border-radius:7px}
+html.ui2 .langkah button[aria-current=true]{background:var(--u2-gold);color:var(--u2-ink)}
+html.ui2 .cat{background:var(--u2-cream);color:var(--u2-ink);border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 var(--u2-cream-e)}
+html.ui2 .cat b{font:800 .72rem var(--u2-bf);letter-spacing:.12em;color:#7A4A18}
+html.ui2 .promo{background:var(--u2-scrim);border-radius:12px}
+html.ui2 .promo button{background:var(--u2-cream);border:0;box-shadow:inset 0 -4px 0 var(--u2-cream-e);color:var(--u2-ink)}
+html.ui2 .promo button:hover,html.ui2 .promo button:focus-visible{background:var(--u2-gold);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+
+/* ---------- 6. putar ulang + analisis (partai murid) ---------- */
+/* kontrol 5 tombol: ikon SVG (dipasang lawan-bot.js), bukan karakter teks */
+html.ui2 .stp{gap:8px;margin:0}
+html.ui2 .stp button{min-height:48px;border-radius:12px;border:1.5px solid var(--u2-bd);background:var(--u2-card);box-shadow:0 4px 0 var(--u2-lip);color:var(--u2-on);display:grid;place-items:center;padding:0}
+html.ui2 .stp button:disabled{opacity:.35;box-shadow:none}
+html.ui2 .stp svg{width:22px;height:22px}
+/* bar evaluasi tegak di kiri papan (lawan-bot.js memindahkan #evb ke .u2-papan); tinggi diisi lewat --u2-ev */
+html.ui2 .u2-papan{display:flex;gap:8px;align-items:stretch}
+html.ui2 .u2-papan>.boardwrap{flex:1;min-width:0;margin:0}
+html.ui2 .u2-papan>.evb{flex:none;width:16px;height:auto;margin:0;border-radius:8px;background:#2A1D18;border:1.5px solid var(--u2-bd)}
+html.ui2 .evb i{left:0;right:0;top:auto;bottom:0;width:auto!important;height:var(--u2-ev,50%);background:var(--u2-cream)}
+html.ui2 .evb b{display:none}
+html.ui2 .anrow{font:800 1.05rem var(--u2-hf);color:var(--u2-on);margin:0}
+html.ui2 .anbadge{height:30px;padding:0 12px;display:inline-flex;align-items:center;font:800 .92rem var(--u2-hf)}
+html.ui2 .anl{background:var(--u2-card);color:var(--u2-on);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 6px 0 var(--u2-lip);margin:0}
+html.ui2 .prog{background:var(--u2-card-2);height:12px}
+html.ui2 .prog i{background:var(--u2-gold)}
+html.ui2 .mk.ms{outline-color:var(--u2-gold)}
+
+/* ---------- 7. hasil ---------- */
+html.ui2 #hasil{max-width:460px;margin:0 auto;padding-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px}
+html.ui2 #hasil .mini,html.ui2 #hasil .hasil-b{display:contents}
+html.ui2 .hk{width:132px;height:132px;border-radius:30px;border:4px solid var(--u2-gold);background:var(--u2-card-2);box-shadow:0 6px 0 var(--u2-lip)}
+html.ui2 #hasil.m .hk{border-color:var(--u2-win)}html.ui2 #hasil.k .hk{border-color:var(--u2-loss)}html.ui2 #hasil.s .hk{border-color:var(--u2-draw)}
+html.ui2 #hasil h2{font:800 2rem/1.1 var(--u2-hf);margin:12px 0 0}
+html.ui2 #hasil .ket{color:var(--u2-on-2)}
+html.ui2 #hasil .lw{font:800 1rem var(--u2-hf);margin:4px 0 0}
+html.ui2 .simpan{height:38px;padding:0 14px;border:0;border-radius:99px;background:var(--u2-card-2);color:var(--u2-on);font:800 .95rem var(--u2-hf);margin:8px 0 10px}
+html.ui2 .simpan.ok{background:rgba(61,187,110,.2);color:#9DE8BA}
+html.ui2 .simpan.no{background:var(--no-bg);color:var(--no-ink)}
+html.ui2 #hasilLihat,html.ui2 #hasilLagi,html.ui2 #hasilRiw{width:100%;max-width:460px;margin-top:4px}
+html.ui2 #hasilLihat{order:1;background:var(--u2-cream);color:var(--u2-ink);border:0;box-shadow:inset 0 -5px 0 var(--u2-cream-e);min-height:var(--u2-h-tombol);font-size:1.1rem}
+html.ui2 #hasilLagi{order:2}
+html.ui2 #hasilRiw{order:3}
+html.ui2 .u2-catatan-hasil{order:4;color:var(--u2-on-2);font-size:.95rem;margin:10px 0 0}
+
+/* ---------- 8. riwayat ---------- */
+html.ui2 #riwayat{max-width:760px;margin:0 auto}
+html.ui2 .riwb{gap:10px;min-height:72px;padding:10px 12px;margin-top:10px;background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 6px 0 var(--u2-lip);color:var(--u2-on)}
+html.ui2 .riwb img{width:50px;height:50px;border-radius:14px;background:var(--u2-card-2);object-fit:cover}
+html.ui2 .riwb b{font:800 1.02rem/1.25 var(--u2-hf);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html.ui2 .riwb small{color:var(--u2-on-2);font-size:.85rem}
+/* chip hasil = kotak M/K/S (huruf dipasang lawan-bot.js; kata penuh ada di aria-label) */
+html.ui2 .chip{flex:none;width:26px;height:26px;margin:0;padding:0;border-radius:7px;display:inline-grid;place-items:center;font:800 .8rem var(--u2-hf);color:#fff}
+html.ui2 .chip.menang{background:var(--u2-win);color:var(--u2-win-ink)}
+html.ui2 .chip.kalah{background:var(--u2-loss);color:#fff}
+html.ui2 .chip.remis{background:var(--u2-draw);color:var(--u2-draw-ink)}
+html.ui2 .chip.tunggu{width:auto;padding:0 9px;font-size:.72rem;background:var(--u2-card-2);color:var(--u2-on)}
+html.ui2 .cc{background:var(--u2-gold);color:var(--u2-ink);font:800 .72rem var(--u2-hf);padding:2px 9px}
+/* seluruh baris riwayat = area klik: tombol ikon meluaskan ::after ke baris (permintaan Rahma 11 Des); tombol tetap elemen yang fokus/dibaca layar */
+html.ui2 .riwb{position:relative;cursor:pointer}
+/* sebuah transform pada tombol akan menjadikannya blok acuan ::after (area klik menciut saat ditekan): matikan */
+html.ui2 .riwb .btn,html.ui2 .riwb .btn:active:not(:disabled){position:static;transform:none;box-shadow:none}
+html.ui2 .riwb .btn::after{content:"";position:absolute;inset:0;border-radius:var(--u2-r-kartu)}
+html.ui2 .riwb:active{transform:translateY(2px);box-shadow:0 4px 0 var(--u2-lip)}
+html.ui2 .riwb:has(.btn:focus-visible){outline:3px solid var(--u2-gold);outline-offset:3px}
+html.ui2 .riwb .btn:focus-visible{outline:0}
+/* tombol putar di baris riwayat = tombol ikon krem 44x44 (teks disembunyikan, ikon dipasang lawan-bot.js) */
+html.ui2 .riwb .btn{flex:none;width:44px;min-height:44px;height:44px;padding:0;border-radius:12px;background:var(--u2-cream);color:var(--u2-ink);box-shadow:none;font-size:0;gap:0}
+html.ui2 .riwb .btn svg{width:20px;height:20px}
+
+/* ---------- 9. modal, toast, memuat ---------- */
+html.ui2 .modal{background:var(--u2-scrim)}
+html.ui2 .mcard{background:var(--u2-cream);color:var(--u2-ink);border:0;border-radius:22px;box-shadow:0 6px 0 var(--u2-cream-e),0 20px 40px rgba(0,0,0,.35)}
+html.ui2 .mcard h3{font:800 1.4rem var(--u2-hf)}
+html.ui2 .mcard p{color:var(--u2-ink-2)}
+html.ui2 .mcard .btn.ghost{color:var(--u2-ink);border-color:var(--u2-cream-e);background:#fff}
+html.ui2 .toast{background:var(--u2-cream);color:var(--u2-ink);font:800 .98rem var(--u2-hf);border-radius:14px;box-shadow:0 4px 0 var(--u2-cream-e),0 10px 24px rgba(0,0,0,.3)}
+html.ui2 .muat h2{font:800 1.5rem var(--u2-hf)}
+html.ui2 .spin{border:5px solid rgba(255,255,255,.2);border-top-color:var(--u2-gold);width:44px;height:44px}
+
+/* ---------- 10. desktop ---------- */
+@media(min-width:900px){
+  html.ui2 .u2-logo{display:block}
+  html.ui2 .hd .bar{gap:12px}
+  html.ui2 .stage{gap:10px 32px;grid-template-columns:minmax(0,680px) 400px;grid-template-areas:"top rest" "board rest";grid-template-rows:auto 1fr;padding-top:0}
+  html.ui2 .a-board{grid-area:board;position:static}
+  html.ui2 .boardwrap{max-width:min(640px,max(380px,calc(100vh - 210px)))}
+  html.ui2 .u2-papan{max-width:calc(min(640px,max(380px,calc(100vh - 210px))) + 24px)}
+  html.ui2 .a-rest{padding-top:6px}
+  html.ui2 #pilih{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:20px;align-items:start;max-width:none;padding-bottom:30px}
+  html.ui2 #pilih>*{grid-column:1}
+  html.ui2 #pilih>.panel{grid-column:2;grid-row:1/span 12}
+  html.ui2 .panel{position:sticky;top:78px;left:auto;right:auto;bottom:auto;border-radius:20px;box-shadow:0 6px 0 var(--u2-lip);border:1.5px solid var(--u2-bd);padding:16px}
+  html.ui2 .bots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html.ui2 .toast{left:50%;right:auto;transform:translateX(-50%);max-width:420px}
+}
