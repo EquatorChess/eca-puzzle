@@ -17,7 +17,7 @@
   ],
   "turnamen": [
     { "no": 1, "tgl": "2026-11-28", "jam": "18:30", "kontrol": "10+3", "babak": 5, "format": "Swiss", "swiss": "https://lichess.org/swiss/1UQbg7Zl", "tentatif": false },
-    { "no": 2, "tgl": "2026-12-12", "jam": "18:30", "kontrol": "10+3", "babak": 5, "format": "Swiss", "swiss": "https://lichess.org/swiss/d5naTmPJ", "tentatif": false },
+    { "no": 2, "tgl": "2026-12-12", "jam": "18:30", "kontrol": "10+3", "babak": 5, "format": "Swiss", "swiss": "https://lichess.org/swiss/d5naTmPJ", "tentatif": false, "hadir": 10 },
     { "no": 3, "tgl": "2026-12-26", "jam": "18:30", "kontrol": "10+3", "babak": 5, "format": "Swiss", "swiss": "", "tentatif": true },
     { "no": 4, "tgl": "2027-01-09", "jam": "18:30", "kontrol": "10+3", "babak": 5, "format": "Swiss", "swiss": "", "tentatif": true },
     { "no": 5, "tgl": "2027-01-23", "jam": "18:30", "kontrol": "10+3", "babak": 5, "format": "Swiss", "swiss": "", "tentatif": true },
