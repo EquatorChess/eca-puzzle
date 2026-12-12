@@ -70,8 +70,27 @@ function riwayat(){var d=$('riwDaftar');if(!d)return;
  d.querySelectorAll('.riwb .btn').forEach(function(b){if(b.dataset.u2)return;b.dataset.u2='1';
  var s=b.querySelector('span');var nama=s?s.textContent:'';b.setAttribute('aria-label',nama);b.innerHTML=IK.cari+'<span hidden></span>'})}
 
+/* lembar pilih bot (HP): tertutup = bar kecil (bot + Mulai main); terbuka = kartu penuh dengan scrim, tombol X, ketuk luar, geser ke bawah, Esc */
+function lembar(){
+ var pn=$('panel'),pl=$('pilih'),sel=pn&&pn.querySelector('.sel');if(!pn||!pl||!sel||pn.dataset.u2)return;pn.dataset.u2='1';
+ var sc=D.createElement('div');sc.className='u2-scrim';sc.hidden=true;pl.insertBefore(sc,pn);
+ var x=D.createElement('button');x.type='button';x.className='u2-x';x.setAttribute('aria-label',t('Tutup','Close'));
+ x.innerHTML=svg('<path d="M6 6l12 12M18 6L6 18"/>');sel.appendChild(x);
+ function buka(b){pn.classList.toggle('u2-buka',b);sc.hidden=!b}
+ x.onclick=function(e){e.stopPropagation();buka(false)};
+ sc.onclick=function(){buka(false)};
+ sel.addEventListener('click',function(e){if(!pn.classList.contains('u2-buka')&&!e.target.closest('.rw'))buka(true)});
+ var dft=$('daftar');if(dft)dft.addEventListener('click',function(e){if(e.target.closest('.bt'))buka(true)});
+ D.addEventListener('keydown',function(e){if(e.key==='Escape')buka(false)});
+ var y0=null;
+ pn.addEventListener('touchstart',function(e){y0=pn.classList.contains('u2-buka')&&e.target.closest('.sel')?e.touches[0].clientY:null},{passive:true});
+ pn.addEventListener('touchmove',function(e){if(y0!==null&&e.touches[0].clientY-y0>48){y0=null;buka(false)}},{passive:true});
+ /* layar lain (main/hasil) menyembunyikan #pilih; pastikan tertutup saat kembali */
+ new MutationObserver(function(){if(pl.hidden)buka(false)}).observe(pl,{attributes:true,attributeFilter:['hidden']});
+}
+
 function mulai(){
- pasangSekali();teks();
+ pasangSekali();teks();lembar();
  new MutationObserver(function(){teks();kelasHasil()}).observe(H,{attributes:true,attributeFilter:['lang']});
  var h=$('hasil');if(h)new MutationObserver(kelasHasil).observe(h,{attributes:true,attributeFilter:['hidden']});
  var ht=$('hasilT');if(ht)new MutationObserver(kelasHasil).observe(ht,{childList:true,characterData:true,subtree:true});

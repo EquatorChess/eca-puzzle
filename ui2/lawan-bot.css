@@ -92,6 +92,22 @@ html.ui2 .pn .u2-lbl{margin:12px 0 6px}
 html.ui2 .modeKet{color:var(--u2-on-2);font-size:.9rem;line-height:1.35;margin:8px 0 0}
 html.ui2 .pn .btn{margin-top:12px}
 
+/* lembar pilih bot di HP: tertutup = bar kecil; terbuka = kartu bergulir maks 78% layar di atas scrim */
+html.ui2{--panel:128px}
+html.ui2 .u2-scrim{position:fixed;inset:0;z-index:19;background:var(--u2-scrim)}
+html.ui2 .u2-scrim[hidden]{display:none}
+html.ui2 .u2-x{display:none;flex:none;width:44px;height:44px;margin-left:4px;border:0;border-radius:50%;background:var(--u2-card-2);color:var(--u2-on);cursor:pointer;align-items:center;justify-content:center}
+html.ui2 .u2-x svg{width:20px;height:20px}
+@media(max-width:899px){
+ html.ui2 .panel{z-index:20;max-height:78vh;max-height:78dvh;overflow-y:auto;overscroll-behavior:contain}
+ html.ui2 .panel:not(.u2-buka) .wr,html.ui2 .panel:not(.u2-buka) .modeKet,html.ui2 .panel:not(.u2-buka) .u2-lbl{display:none}
+ html.ui2 .panel:not(.u2-buka) .pn .sel{cursor:pointer;min-height:56px}
+ html.ui2 .panel:not(.u2-buka) .pn .btn{margin-top:8px}
+ html.ui2 .panel.u2-buka .u2-x{display:inline-flex}
+ html.ui2 .panel.u2-buka .pn .sel{cursor:default}
+}
+@media(min-width:900px){html.ui2 .u2-scrim,html.ui2 .u2-x{display:none!important}}
+
 /* ---------- 4. papan ---------- */
 html.ui2 .stage{gap:10px}
 html.ui2 .lawan{background:transparent;border:0;border-radius:0;padding:0;gap:12px}
