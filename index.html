@@ -1696,7 +1696,7 @@ function isiLiga(){var h=$('#hLiga'),box=$('#ligaBody');if(h)h.textContent='Liga
   box.innerHTML='<p>'+lg('Memuat…','Loading…')+'</p>';
   muatLiga(function(){if(V==='liga')gambarLiga(box)},function(){if(V==='liga')box.innerHTML='<p>'+lg('Tidak tersambung. Coba lagi nanti.','Could not connect. Try again later.')+'</p>'})}
 var LG_PANAH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-function lgSeri(C){var K={juara1:lg('jumlah juara 1','most 1st places'),sb:lg('total Sonneborn-Berger','total Sonneborn-Berger')};
+function lgSeri(C){var K={tp:lg('total Tournament Points','total Tournament Points'),sb:lg('total Sonneborn-Berger','total Sonneborn-Berger'),playoff:lg('play-off blitz 5 menit','5-minute blitz play-off')};
   return (C.seri||[]).map(function(x){return K[x]||x}).join(lg(', lalu ',', then '))}
 function lgLabel(sel,adaNext,isNext){return sel<0?lg('Selesai','Done'):sel===0?lg('Hari ini','Today'):isNext?lg('Berikutnya','Next'):lg('Akan datang','Upcoming')}
 function gambarLiga(box){var C=ligaC,neg=(profil&&profil.negara)||'',T=C.turnamen,n=T.length,i=lgBerikut(C),H='',t,sel;
@@ -1742,7 +1742,7 @@ function gambarKl(b,j){
   L.forEach(function(r){if(r.saya)sy=r});
   function baris(r){var per=(r.per||[]).map(function(x,k){return x==null?null:'T'+(k+1)+': '+x}).filter(Boolean).join(' · ');
     return '<li class="'+(r.saya?'me':'')+(r.pos===5&&L.length>5?' zona':'')+'"><span class="no'+(r.pos<4?' m'+r.pos:'')+'">'+r.pos+'</span>'+(r.avatar?av(r.avatar):'<span class="ph"></span>')+
-      '<span class="nm"><b>'+esc(r.nama)+(r.saya?' ('+lg('kamu','you')+')':'')+'</b><small>@'+esc(r.user)+(per?' · '+esc(per):'')+'</small></span>'+lgBendera(r.negara)+'<span class="pt">'+r.poin+'<small>'+lg('poin','pts')+'</small></span></li>'}
+      '<span class="nm"><b>'+esc(r.nama)+(r.saya?' ('+lg('kamu','you')+')':'')+'</b><small>@'+esc(r.user)+(per?' · '+esc(per):'')+(r.po?' · play-off':'')+'</small></span>'+lgBendera(r.negara)+'<span class="pt">'+r.poin+'<small>'+lg('poin','pts')+'</small></span></li>'}
   H='<p>'+lg('Setelah '+sel+' dari '+tot+' turnamen. Dihitung otomatis dari hasil di Lichess. Poin seri: '+lgSeri(C)+'.','After '+sel+' of '+tot+' tournaments. Calculated automatically from the Lichess results. Tie-break: '+lgSeri(C)+'.')+'</p><ol class="lg-kt">'+tampil.map(baris).join('')+'</ol>';
   if(!ligaKSemua&&sy&&sy.pos>10)H+='<p class="lg-kd" aria-hidden="true">…</p><ol class="lg-kt">'+baris(sy)+'</ol>';
   if(L.length>10)H+='<button type="button" class="lg-kb" id="lgKlSemua">'+(ligaKSemua?lg('Tampilkan 10 besar','Show top 10'):lg('Tampilkan semua ('+L.length+')','Show all ('+L.length+')'))+'</button>';
