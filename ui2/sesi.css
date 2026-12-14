@@ -17,7 +17,7 @@ html.ui2{
   --no:var(--u2-loss);--bata:var(--u2-loss);--no-d:#B13A2F;--no-bg:#FBE3DF;--no-ink:#2A1708;
   --info-bg:var(--u2-cream);--info-ink:var(--u2-ink);
   --sq-l:#F0DFCB;--sq-d:#B58B6F;--frame:var(--u2-bar);--frame-d:var(--u2-lip);
-  color-scheme:dark;
+  color-scheme:only light;
 }
 html.ui2 body{background:var(--u2-field);color:var(--u2-on);font-family:var(--u2-bf)}
 
