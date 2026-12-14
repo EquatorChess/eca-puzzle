@@ -11,7 +11,7 @@
 
 /* ---------- 0. variabel lama dipetakan ke token baru (satu tema, tanpa gelap) ---------- */
 html.ui2{
-  color-scheme:only light;
+  color-scheme:light;
   --bg:var(--u2-field);--card:var(--u2-card);--ink:var(--u2-on);--ink2:var(--u2-on-2);--line:var(--u2-line);
   --accent:var(--u2-gold);--accent-d:var(--u2-gold-e);--accent-ink:var(--u2-ink);
   --info-bg:var(--u2-card-2);--info-ink:var(--u2-on);
