@@ -7,7 +7,7 @@
    ============================================================ */
 
 /* ---------- 1. pemetaan variabel lama -> token ---------- */
-html.ui2{background:var(--u2-field);color-scheme:dark;
+html.ui2{background:var(--u2-field);color-scheme:only light;
   --bg:var(--u2-field);--card:var(--u2-card);--ink:var(--u2-on);--ink2:var(--u2-on-2);--line:var(--u2-line);
   --accent:var(--u2-gold);--accent-d:var(--u2-gold-e);--accent-ink:var(--u2-ink);
   --kunyit:var(--u2-gold);--kunyit-d:var(--u2-gold-e);--jambu:var(--u2-card-2);--maroon:var(--u2-gold);--maroon-d:var(--u2-gold-e);
