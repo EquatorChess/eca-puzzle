@@ -6,9 +6,10 @@
      1. header      : logo negatif resmi + label RUANG PELATIH/MITRA, chip nama
      2. menu        : menu samping desktop berkelompok + tab bawah HP (Beranda, Murid, Tugas, Kelas, Lainnya)
      3. kepala      : judul tiap halaman, tombol utama dipindah ke kanan judul
-     4. beranda     : sapaan, 4 statistik, Perlu dibantu, Hasil terbaru, Latihan terbaru, Partai lawan bot
+     4. beranda     : sapaan, 4 statistik, Latihan terbaru (utama, kolom kiri lebar), Jawaban homework terbaru,
+                      Partai lawan bot, Perlu dibantu (ringkas, kanan bawah) (permintaan Rahma 19 Des)
      5. murid       : daftar baris + chip kelas
-     6. tugas       : daftar baris dengan bilah kemajuan
+     6. tugas       : daftar baris dengan bilah kemajuan; ketuk baris = tinjau jawaban murid (19 Des)
      7. Beri tugas  : dialog baru (Jenis, Untuk default Murid, tema Latihan + topik spesifik)
    Fungsi lama di-"bungkus" lewat window.<nama> (deklarasi function tingkat atas = properti window),
    jadi semua pemanggil lama otomatis memakai versi v2. Halaman Mitra yang lebih lama (tanpa fungsi
@@ -178,10 +179,13 @@
     var gridLama = cBuntu.parentNode, cCara = $$('.card', gridLama).filter(function (c) { return c !== cBuntu; })[0];
     var dua_ = d.createElement('div'); dua_.className = 'u2r-dua';
     var k1 = d.createElement('div'), k2 = d.createElement('div'); k1.className = k2.className = 'u2r-kolom';
-    k1.appendChild(cBuntu); if (cLat) k1.appendChild(cLat); k2.appendChild(cHasil);
+    /* Kiri (lebar): Latihan terbaru lalu Jawaban homework. Kanan: Partai lawan bot lalu Perlu dibantu (ringkas).
+       Di HP urutannya sama: Latihan, Homework, Partai, Perlu dibantu (paling jarang diperiksa, catatan Rahma 19 Des). */
+    if (cLat) { cLat.id = 'u2rLatK'; k1.appendChild(cLat); } cHasil.id = 'u2rHasilK'; k1.appendChild(cHasil);
     var cP = d.createElement('div'); cP.className = 'card'; cP.id = 'u2rPartaiK';
     cP.innerHTML = kartuKepala('Partai lawan bot', '', '<button class="u2r-tautan" type="button" data-s2="partai">Buka ↗</button>') + '<div id="u2rPartai" class="load">Memuat…</div>';
-    k2.appendChild(cP); dua_.appendChild(k1); dua_.appendChild(k2);
+    cBuntu.id = 'u2rBuntuK'; cBuntu.classList.add('u2r-kartu-ringkas');
+    k2.appendChild(cP); k2.appendChild(cBuntu); dua_.appendChild(k1); dua_.appendChild(k2);
     sec.innerHTML = ''; sec.appendChild(kep); sec.appendChild(stat); sec.appendChild(dua_);
     if (cCara) { var ol = $('ol', cCara), det = d.createElement('details'); det.className = 'u2r-cara'; det.innerHTML = '<summary>' + ikon('info') + 'Cara pakai singkat</summary>'; if (ol) { ol.removeAttribute('style'); det.appendChild(ol); } sec.appendChild(det); }
     $('#u2rBeri').onclick = function () { W.dialogTugas(null); };
@@ -198,36 +202,43 @@
     var nb = (x.buntu || []).length, a = $('#u2rBuntu'), t = $('#u2rTitik');
     if (a) { a.hidden = !nb; a.textContent = nb; } if (t) t.hidden = !nb;
   }
+  /* Perlu dibantu: kartu ringkas, 3 murid dulu (jarang diperiksa, jangan memakan ruang); "Semua" membuka sisanya */
+  var BUNTU_SEMUA = false, BUNTU_N = 3;
   function gambarBuntu() {
     var x = D(), M = petaM(), L = x.buntu || [], c = $('#buntu'), card = c.closest('.card'), h = $('h3', card);
-    if (h && !$('.u2r-kartu-kepala', card)) h.outerHTML = kartuKepala('Perlu dibantu', '7 hari terakhir', '<span class="u2r-jml" id="u2rBuntuJ"></span>');
+    if (h && !$('.u2r-kartu-kepala', card)) h.outerHTML = kartuKepala('Perlu dibantu', '7 hari terakhir', '<span class="u2r-jml" id="u2rBuntuJ"></span><button class="u2r-tautan" type="button" id="u2rBuntuS"></button>');
     var j = $('#u2rBuntuJ'); if (j) { j.textContent = L.length + ' murid'; j.hidden = !L.length; }
-    c.className = ''; c.innerHTML = L.length ? '<ul class="u2r-baris">' + L.map(function (b) {
+    var tb = $('#u2rBuntuS'); if (tb) { tb.hidden = L.length <= BUNTU_N; tb.textContent = BUNTU_SEMUA ? 'Ringkas' : 'Semua'; tb.onclick = function () { BUNTU_SEMUA = !BUNTU_SEMUA; gambarBuntu(); }; }
+    var V = BUNTU_SEMUA ? L : L.slice(0, BUNTU_N);
+    c.className = ''; c.innerHTML = V.length ? '<ul class="u2r-baris u2r-ringkas">' + V.map(function (b) {
       var tanda = /^Akurasi/.test(b.alasan) ? 'Sulit' : /jawaban/i.test(b.alasan) ? 'Lihat jawaban' : '';
-      return '<li data-m="' + esc(b.id) + '">' + av(M[b.id], b.nama) + '<div class="u2r-tx"><b>' + esc(b.nama) + '</b>' + (tanda ? '<span class="u2r-tanda bad">' + tanda + '</span>' : '') + '<small>' + esc(b.alasan) + '</small></div><span class="btn" aria-hidden="true">Lihat</span></li>';
-    }).join('') + '</ul>' : '<div class="empty small">Tidak ada. Semua murid berjalan baik.</div>';
+      return '<li data-m="' + esc(b.id) + '" role="button" tabindex="0">' + av(M[b.id], b.nama) + '<div class="u2r-tx"><b>' + esc(b.nama) + '</b>' + (tanda ? '<span class="u2r-tanda bad">' + tanda + '</span>' : '') + '<small>' + esc(b.alasan) + '</small></div>' + ikon('kanan', 'u2r-chev') + '</li>';
+    }).join('') + '</ul>' + (!BUNTU_SEMUA && L.length > BUNTU_N ? '<p class="u2r-lagi small muted">+' + (L.length - BUNTU_N) + ' murid lagi</p>' : '') : '<div class="empty small">Tidak ada. Semua murid berjalan baik.</div>';
   }
   var HASIL_SEMUA = false;
   function gambarHasil() {
     var x = D(), M = petaM(), L = x.hasil || [], c = $('#hasil'), card = c.closest('.card'), h = $('h3', card);
-    if (h && !$('.u2r-kartu-kepala', card)) h.outerHTML = kartuKepala('Hasil terbaru', '', '<button class="u2r-tautan" type="button" id="u2rHasilS"></button>');
+    if (h && !$('.u2r-kartu-kepala', card)) h.outerHTML = kartuKepala('Jawaban homework terbaru', '', '<button class="u2r-tautan" type="button" id="u2rHasilS"></button>');
     var tb = $('#u2rHasilS'); if (tb) { tb.hidden = L.length <= 6; tb.textContent = HASIL_SEMUA ? 'Ringkas' : 'Semua'; tb.onclick = function () { HASIL_SEMUA = !HASIL_SEMUA; gambarHasil(); }; }
     var V = HASIL_SEMUA ? L : L.slice(0, 6);
     c.className = ''; c.innerHTML = V.length ? '<ul class="u2r-baris">' + V.map(function (r) {
-      return '<li data-d="' + esc(r.id) + '|' + esc(r.kode) + '|' + esc(r.nama) + '|' + esc(r.waktu) + '">' + av(M[r.id], r.nama) +
+      return '<li data-d="' + esc(r.id) + '|' + esc(r.kode) + '|' + esc(r.nama) + '|' + esc(r.waktu) + '" role="button" tabindex="0">' + av(M[r.id], r.nama) +
         '<div class="u2r-tx"><b>' + esc(r.nama) + '</b><small>' + esc(String(r.kode).toUpperCase()) + ' ' + esc(r.judul) + '</small></div>' +
         '<div class="u2r-ang"><b>' + esc(r.M) + '/' + esc(r.n) + '</b><small>' + kapan(r.waktu) + '</small></div></li>';
-    }).join('') + '</ul>' : '<div class="empty">Belum ada hasil. Hasil muncul setelah murid menyelesaikan satu set puzzle.</div>';
+    }).join('') + '</ul>' : '<div class="empty">Belum ada jawaban homework. Muncul setelah murid menyelesaikan satu set puzzle.</div>';
   }
+  /* Latihan terbaru: kartu UTAMA beranda (paling sering diperiksa Rahma), 8 sesi dulu, "Semua" = 15 sesi dari server */
+  var LAT_SEMUA = false, LAT_N = 8;
   function gambarLat() {
     var c = $('#latTerbaru'); if (!c) return;
     var card = c.closest('.card'), h = $('h3', card), ket = $('p.small', card);
-    if (h && !$('.u2r-kartu-kepala', card)) h.outerHTML = kartuKepala('Latihan terbaru');
+    if (h && !$('.u2r-kartu-kepala', card)) h.outerHTML = kartuKepala('Latihan terbaru', '', '<button class="u2r-tautan" type="button" id="u2rLatS"></button>');
     if (ket) ket.remove();
     var x = D(), M = petaM(), L = x.latihan || [];
-    c.className = ''; c.innerHTML = L.length ? '<ul class="u2r-baris">' + L.slice(0, 6).map(function (s) {
+    var tb = $('#u2rLatS'); if (tb) { tb.hidden = L.length <= LAT_N; tb.textContent = LAT_SEMUA ? 'Ringkas' : 'Semua'; tb.onclick = function () { LAT_SEMUA = !LAT_SEMUA; gambarLat(); }; }
+    c.className = ''; c.innerHTML = L.length ? '<ul class="u2r-baris">' + (LAT_SEMUA ? L : L.slice(0, LAT_N)).map(function (s) {
       var ak = s.n ? Math.round(s.M / s.n * 100) : 0, mn = W.menitAktif ? W.menitAktif(s) : Math.max(1, Math.round((s.detik || 0) / 60));
-      return '<li data-sl="' + esc(s.id) + '|' + esc(s.mulai) + '|' + esc(s.nama || '') + '">' + av(M[s.id], s.nama) +
+      return '<li data-sl="' + esc(s.id) + '|' + esc(s.mulai) + '|' + esc(s.nama || '') + '" role="button" tabindex="0">' + av(M[s.id], s.nama) +
         '<div class="u2r-tx"><b>' + esc(s.nama) + '</b><small>Sesi Latihan · ' + esc(s.n) + ' soal · ' + mn + ' menit · ' + kapan(s.mulai) + '</small></div>' +
         '<div class="u2r-ang"><b>' + ak + '%</b><small>akurasi</small></div></li>';
     }).join('') + '</ul>' : '<div class="empty">Belum ada soal Latihan baru-baru ini.</div>';
@@ -285,17 +296,74 @@
   if (ASLI.gambarTugas) W.gambarTugas = function () {
     var x = D(); if (!x || typeof W.petaPuzzle !== 'function') return ASLI.gambarTugas.apply(this, arguments);
     var P = W.petaPuzzle(), A = x.tugas.filter(function (t) { return t.status !== 'Selesai'; }), R = x.tugas.length - A.length, V = W.TG_SEMUA ? x.tugas : A;
-    var sub = $('#u2rSub-tugas'); if (sub) sub.textContent = A.length + ' tugas aktif' + (R ? ' · ' + R + ' sudah ditinjau' : '') + '. Setelah kamu periksa, ketuk "Sudah ditinjau".';
+    var sub = $('#u2rSub-tugas'); if (sub) sub.textContent = A.length + ' tugas aktif' + (R ? ' · ' + R + ' sudah ditinjau' : '') + '. Ketuk baris untuk melihat jawaban murid, lalu "Sudah ditinjau".';
     var bar = R ? '<label class="chk small" style="justify-content:flex-end"><input type="checkbox" id="tSemua"' + (W.TG_SEMUA ? ' checked' : '') + '> Tampilkan yang sudah ditinjau</label>' : '';
     $('#tDaftar').innerHTML = bar + (V.length ? '<ul class="u2r-baris u2r-tugas">' + V.map(function (t) {
       var p = P[t.kode] || { kode: t.kode, judul: '', soal: '' }, pc = t.dari ? Math.round(t.selesai / t.dari * 100) : 0, sdh = t.status === 'Selesai', siap = !sdh && t.dari > 0 && t.selesai >= t.dari;
-      return '<li' + (sdh ? ' class="sdh"' : '') + '><div class="u2r-tx" style="flex:1 1 260px"><b>' + esc(t.namaTarget) + '</b><span class="u2r-tanda">' + esc(t.jenis) + '</span>' +
+      return '<li data-tg="' + esc(t.id) + '" role="button" tabindex="0" aria-label="Tinjau tugas ' + esc(t.namaTarget) + '"' + (sdh ? ' class="sdh"' : '') + '><div class="u2r-tx" style="flex:1 1 260px"><b>' + esc(t.namaTarget) + '</b><span class="u2r-tanda">' + esc(t.jenis) + '</span>' +
         (siap ? '<span class="u2r-tanda ok">Siap ditinjau</span>' : '') + '<small>' + W.labelPuzzle(p) + '</small><small>' + kapan(t.waktu) + (t.pemberi ? ' · oleh ' + esc(String(t.pemberi).split(' (')[0]) : '') + (t.catatan ? ' · ' + esc(t.catatan) : '') + '</small></div>' +
         '<div class="u2r-maju"><div class="u2-bilah"><i style="width:' + pc + '%"></i></div><small class="muted">' + t.selesai + ' dari ' + t.dari + ' murid selesai</small></div>' +
         '<div class="u2r-aksi">' + (sdh ? '<button class="btn" data-ts="' + esc(t.id) + '" data-on="0">Buka lagi</button>' : '<button class="btn pri" data-ts="' + esc(t.id) + '" data-on="1">' + ikon('cek') + 'Sudah ditinjau</button>') +
-        '<button class="btn warn" data-bt="' + esc(t.id) + '">Batalkan</button></div></li>';
+        '<button class="btn warn" data-bt="' + esc(t.id) + '">Batalkan</button></div>' + ikon('kanan', 'u2r-chev') + '</li>';
     }).join('') + '</ul>' : '<div class="empty">' + (x.tugas.length ? 'Semua tugas sudah ditinjau. Ketuk "Beri tugas" untuk tugas baru.' : 'Belum ada tugas aktif. Ketuk "Beri tugas".') + '</div>');
   };
+
+  /* ---------- 6b. tinjau tugas: SATU BARIS PENUH bisa diketuk (catatan Rahma 19 Des) ----------
+     Satu murid  -> langsung jawaban per soal (puzzle) atau panel murid (Latihan).
+     Grup/Kelas  -> daftar murid penerima; ketuk murid = jawabannya, dengan tombol kembali ke daftar.
+     Tombol di dalam baris (Sudah ditinjau, Batalkan) tetap berjalan sendiri dan tidak membuka tinjauan. */
+  function penerima(t) {
+    var x = D();
+    if (t.jenis === 'Murid') return [t.target];
+    if (t.jenis === 'Grup') { var g = (x.grup || []).filter(function (g) { return g.id === t.target; })[0]; return g ? g.anggota.slice() : []; }
+    return (x.murid || []).filter(function (m) { return m.kelas === t.target && m.status !== 'Nonaktif'; }).map(function (m) { return m.id; });
+  }
+  /* hasil set puzzle terbaru murid untuk tugas ini (sejak tugas diberikan) dari D.hasil (80 terbaru, jadi bisa tidak lengkap) */
+  function hasilTugas(t, id) {
+    var w = new Date(t.waktu).getTime() || 0, kd = String(t.kode).toLowerCase();
+    return (D().hasil || []).filter(function (r) { return r.id === id && String(r.kode).toLowerCase() === kd && (new Date(r.waktu).getTime() || 0) >= w; })[0] || null;
+  }
+  function tombolKembali(id) {
+    var mi = $('#mIsi'); if (!mi || $('.u2r-kembali', mi)) return;
+    var b = d.createElement('button'); b.type = 'button'; b.className = 'btn u2r-kembali'; b.innerHTML = ikon('kanan', 'u2r-balik') + '<span>Kembali ke tugas</span>';
+    b.onclick = function () { tinjauTugas(id); };
+    mi.insertBefore(b, mi.firstChild);
+  }
+  function bukaJawaban(t, idM, kembali) {
+    var m = petaM()[idM] || { nama: idM }, lat = /^lat:/i.test(t.kode);
+    if (lat) { if (typeof W.panelMurid !== 'function') return; W.panelMurid(idM); }
+    else { if (typeof W.detailJawaban !== 'function') return; W.detailJawaban(idM, String(t.kode).toUpperCase(), m.nama); }
+    if (kembali) tombolKembali(t.id);
+  }
+  function tinjauTugas(id) {
+    var x = D(); if (!x) return;
+    var t = (x.tugas || []).filter(function (t) { return String(t.id) === String(id); })[0]; if (!t) return;
+    var ids = penerima(t), lat = /^lat:/i.test(t.kode), M = petaM();
+    if (t.jenis === 'Murid' && ids.length === 1) return bukaJawaban(t, ids[0], false);
+    var p = (typeof W.petaPuzzle === 'function' ? W.petaPuzzle()[t.kode] : null) || { kode: t.kode, judul: '', soal: '' };
+    var sdh = t.status === 'Selesai';
+    var baris = ids.map(function (i) {
+      var m = M[i] || { nama: i }, h = lat ? null : hasilTugas(t, i);
+      return '<li data-tgm="' + esc(i) + '" role="button" tabindex="0">' + av(M[i], m.nama) + '<div class="u2r-tx"><b>' + esc(m.nama) + '</b>' +
+        (h ? '<span class="u2r-tanda ok">Selesai</span>' : '') + '<small>' + (h ? esc(h.M) + '/' + esc(h.n) + ' benar sendiri · ' + kapan(h.waktu) : lat ? 'Lihat sesi Latihan murid' : 'Lihat jawaban per soal') + '</small></div>' + ikon('kanan', 'u2r-chev') + '</li>';
+    }).join('');
+    W.modal('<div class="u2r-tinjau"><h2>Tinjau tugas</h2><p class="small">' + (W.labelPuzzle ? W.labelPuzzle(p) : esc(t.kode)) + '</p>' +
+      '<p class="small muted">' + esc(t.jenis) + ' ' + esc(t.namaTarget) + ' · ' + t.selesai + ' dari ' + t.dari + ' murid selesai · diberikan ' + kapan(t.waktu) + (t.catatan ? ' · ' + esc(t.catatan) : '') + '</p>' +
+      (ids.length ? '<ul class="u2r-baris" id="u2rTgM">' + baris + '</ul>' : '<div class="empty small">Tidak ada murid penerima yang bisa kamu lihat.</div>') +
+      '<div class="u2r-aksi mt">' + (sdh ? '<button class="btn" data-ts="' + esc(t.id) + '" data-on="0">Buka lagi</button>' : '<button class="btn pri" data-ts="' + esc(t.id) + '" data-on="1">' + ikon('cek') + 'Sudah ditinjau</button>') + '</div></div>');
+    var ul = $('#u2rTgM'); if (ul) ul.addEventListener('click', function (e) { var li = e.target.closest('[data-tgm]'); if (li) bukaJawaban(t, li.dataset.tgm, true); });
+    var ts = $('.u2r-tinjau [data-ts]'); if (ts) ts.addEventListener('click', function () { setTimeout(function () { $('#modal').classList.remove('on'); }, 0); });
+  }
+  W.u2rTinjauTugas = tinjauTugas;
+  d.addEventListener('click', function (e) {
+    var li = e.target.closest('#tDaftar li[data-tg]'); if (!li || e.target.closest('button, a, input, label, select')) return;
+    tinjauTugas(li.dataset.tg);
+  });
+  /* Enter/Spasi pada baris yang bisa diketuk (role=button) = klik */
+  d.addEventListener('keydown', function (e) {
+    if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches || !e.target.matches('.u2r-baris > li[role="button"]')) return;
+    e.preventDefault(); e.target.click();
+  });
 
   /* ---------- 7. dialog Beri tugas ---------- */
   var RAKJ = null;

@@ -162,7 +162,8 @@ html.ui2 .u2r-stat span{display:block;margin-top:6px;color:var(--u2-on-2);font-s
 html.ui2 .u2r-kolom{display:flex;flex-direction:column;gap:18px}
 html.ui2 .u2r-kolom>.card{margin:0}
 html.ui2 .u2r-dua{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
-@media(min-width:1100px){html.ui2 .u2r-dua{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* kolom kiri lebih lebar: Latihan terbaru = kartu utama; kanan: Partai + Perlu dibantu ringkas (catatan Rahma 19 Des) */
+@media(min-width:1100px){html.ui2 .u2r-dua{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
 html.ui2 .u2r-kartu-kepala{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}
 html.ui2 .u2r-kartu-kepala h3{margin:0}
 html.ui2 .u2r-kartu-kepala small{color:var(--u2-on-2);font-weight:700}
@@ -172,7 +173,23 @@ html.ui2 .u2r-jml{font:800 .75rem/1 var(--u2-bf);padding:5px 9px;border-radius:9
 html.ui2 .u2r-baris{list-style:none;margin:0;padding:0}
 html.ui2 .u2r-baris>li{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--u2-line)}
 html.ui2 .u2r-baris>li:last-child{border-bottom:0}
-html.ui2 .u2r-baris>li.klik,html.ui2 .u2r-baris>li[data-m],html.ui2 .u2r-baris>li[data-d],html.ui2 .u2r-baris>li[data-sl],html.ui2 .u2r-baris>li[data-pt]{cursor:pointer}
+html.ui2 .u2r-baris>li.klik,html.ui2 .u2r-baris>li[data-m],html.ui2 .u2r-baris>li[data-d],html.ui2 .u2r-baris>li[data-sl],html.ui2 .u2r-baris>li[data-pt],html.ui2 .u2r-baris>li[data-tg],html.ui2 .u2r-baris>li[data-tgm]{cursor:pointer}
+/* baris yang bisa diketuk: seluruh baris menyala saat disentuh/diarahkan */
+html.ui2 .u2r-baris>li[role=button]{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;transition:background .12s}
+html.ui2 .u2r-baris>li[role=button]:hover{background:rgba(255,255,255,.06)}
+html.ui2 .u2r-baris>li[role=button]:focus-visible{outline:3px solid var(--u2-gold);outline-offset:-3px}
+/* Perlu dibantu ringkas: baris lebih pendek, avatar kecil */
+html.ui2 .u2r-ringkas>li{min-height:52px;padding-top:6px;padding-bottom:6px}
+html.ui2 .u2r-ringkas .u2r-av,html.ui2 .u2r-ringkas .u2r-inisial{width:36px;height:36px;flex-basis:36px}
+html.ui2 .u2r-ringkas .u2r-tx b{font-size:.98rem}
+html.ui2 .u2r-ringkas .u2r-tx small{font-size:.84rem}
+html.ui2 .u2r-lagi{margin:6px 0 0}
+html.ui2 .u2r-kartu-kepala h3,html.ui2 .u2r-kartu-kepala small,html.ui2 .u2r-jml{white-space:nowrap}
+html.ui2 .u2r-kartu-ringkas .u2r-kartu-kepala{flex-wrap:wrap;row-gap:2px}
+html.ui2 .u2r-kartu-kepala .u2r-kanan{display:flex;align-items:center;gap:10px}
+html.ui2 .u2-ikon.u2r-balik{transform:scaleX(-1)}
+html.ui2 .u2r-kembali{margin:0 0 12px;display:inline-flex;align-items:center;gap:6px}
+html.ui2 .u2r-tinjau .u2r-aksi{display:flex;gap:8px;flex-wrap:wrap}
 html.ui2 .u2r-tx{flex:1;min-width:0}
 html.ui2 .u2r-tx b{font:800 1.05rem/1.25 var(--u2-hf)}
 html.ui2 .u2r-tx small{display:block;color:var(--u2-on-2);font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
@@ -203,6 +220,7 @@ html.ui2 .u2r-tugas .u2r-maju{flex:1 1 180px;min-width:160px}
 html.ui2 .u2r-tugas .u2-bilah{margin:4px 0 4px}
 html.ui2 .u2r-tugas .u2r-aksi{display:flex;gap:8px;flex-wrap:wrap}
 html.ui2 .u2r-tugas li.sdh{opacity:.62}
+html.ui2 .u2r-tugas .u2-ikon.u2r-chev{margin-left:auto}
 
 /* ---------- 7. modal ---------- */
 html.ui2 .modal{background:var(--u2-scrim);padding:24px 12px;z-index:40}
