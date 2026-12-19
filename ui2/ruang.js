@@ -331,9 +331,41 @@
   }
   function bukaJawaban(t, idM, kembali) {
     var m = petaM()[idM] || { nama: idM }, lat = /^lat:/i.test(t.kode);
-    if (lat) { if (typeof W.panelMurid !== 'function') return; W.panelMurid(idM); }
-    else { if (typeof W.detailJawaban !== 'function') return; W.detailJawaban(idM, String(t.kode).toUpperCase(), m.nama); }
+    if (lat) return latTugas(t, idM, kembali);
+    if (typeof W.detailJawaban !== 'function') return; W.detailJawaban(idM, String(t.kode).toUpperCase(), m.nama);
     if (kembali) tombolKembali(t.id);
+  }
+  /* Tugas Latihan: langsung sesi Latihan murid pada topik itu sejak tugas diberikan (bukan profil panjang, catatan Rahma 19 Des) */
+  function latTugas(t, idM, kembali) {
+    var m = petaM()[idM] || { nama: idM }, q = String(t.kode).split(':'), rak = q[1], target = Number(q[2]) || 10;
+    var w = new Date(t.waktu).getTime() || 0, nmRak = typeof W.namaRak === 'function' ? W.namaRak(rak) : rak;
+    W.modal('<div class="u2r-lattg"><h2>' + esc(m.nama) + ' · Latihan ' + esc(nmRak) + '</h2><p class="small muted" id="u2rLtRingkas">Memuat sesi Latihan…</p><div id="u2rLtIsi" class="load">Memuat…</div>' +
+      '<div class="u2r-aksi mt"><button class="btn" type="button" id="u2rLtProfil">' + ikon('orang') + '<span>Profil lengkap murid</span></button></div></div>');
+    if (kembali) tombolKembali(t.id);
+    $('#u2rLtProfil').onclick = function () { if (typeof W.panelMurid === 'function') W.panelMurid(idM); };
+    function tampil(L) {
+      var isi = $('#u2rLtIsi'), rk = $('#u2rLtRingkas'); if (!isi) return;
+      var beda = {}, benar = 0, n = 0;
+      var S = (L || []).filter(function (s) { return (s.mulaiMs || new Date(s.mulai).getTime()) >= w - 6e4 && (s.soal || []).some(function (x) { return x.rak === rak; }); });
+      S.forEach(function (s) { s.soal.forEach(function (x) { if (x.rak !== rak || (new Date(x.waktu).getTime() || 0) < w) return; if (!beda[x.id]) { beda[x.id] = 1; n++; if (x.hasil === 'Benar sendiri') benar++; } }); });
+      rk.textContent = Math.min(n, target) + ' dari ' + target + ' soal ' + nmRak + ' dikerjakan sejak tugas diberikan (' + kapan(t.waktu) + ')' + (n ? ' · ' + Math.round(benar / n * 100) + '% benar sendiri' : '');
+      isi.className = '';
+      isi.innerHTML = S.length ? '<ul class="u2r-baris" id="u2rLtSesi">' + S.map(function (s) {
+        var k = s.soal.filter(function (x) { return x.rak === rak; }), b = k.filter(function (x) { return x.hasil === 'Benar sendiri'; }).length;
+        return '<li data-sl="' + esc(idM) + '|' + esc(s.mulai) + '|' + esc(m.nama) + '" role="button" tabindex="0">' + av(petaM()[idM], m.nama) +
+          '<div class="u2r-tx"><b>Sesi ' + kapan(s.mulai) + '</b><small>' + k.length + ' soal ' + esc(nmRak) + (s.n > k.length ? ' (dari ' + s.n + ' soal sesi)' : '') + ' · ' + (W.menitAktif ? W.menitAktif(s) : Math.max(1, Math.round((s.detik || 0) / 60))) + ' menit</small></div>' +
+          '<div class="u2r-ang"><b>' + (k.length ? Math.round(b / k.length * 100) : 0) + '%</b><small>benar sendiri</small></div>' + ikon('kanan', 'u2r-chev') + '</li>';
+      }).join('') + '</ul>' : '<div class="empty small">Belum ada soal ' + esc(nmRak) + ' yang dikerjakan sejak tugas ini diberikan.</div>';
+      var ul = $('#u2rLtSesi'); if (ul) ul.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-sl]')) return;
+        setTimeout(function () {   // bukaSesiLat (penangan lama [data-sl]) mengganti isi jendela; pasang tombol kembali ke daftar sesi ini
+          var mi = $('#mIsi'); if (!mi || $('.u2r-kembali', mi)) return;
+          var bk = d.createElement('button'); bk.type = 'button'; bk.className = 'btn u2r-kembali'; bk.innerHTML = ikon('kanan', 'u2r-balik') + '<span>Kembali</span>';
+          bk.onclick = function () { latTugas(t, idM, kembali); }; mi.insertBefore(bk, mi.firstChild);
+        }, 0);
+      });
+    }
+    if (typeof W.run === 'function') W.run('latihan', [idM], function (L) { tampil(L); });
   }
   function tinjauTugas(id) {
     var x = D(); if (!x) return;
@@ -364,6 +396,37 @@
     if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches || !e.target.matches('.u2r-baris > li[role="button"]')) return;
     e.preventDefault(); e.target.click();
   });
+
+  /* ---------- 6c. panel murid: homework dulu, Rapor per tema ringkas (catatan Rahma 19 Des) ----------
+     Rapor per tema bisa puluhan baris; tampilkan 5 tema terlemah dulu (sudah diurutkan dari akurasi terendah),
+     sisanya lewat tombol. Kartu "Set yang dikerjakan" (homework) dipindah ke atas kartu Latihan. */
+  var RAPOR_N = 5;
+  function ringkasRapor() {
+    var pl = $('#pLat'); if (!pl) return;
+    var h = $$('h3', pl).filter(function (x) { return /Rapor per tema/.test(x.textContent); })[0];
+    var tb = h && $$('table', pl).filter(function (x) { return h.compareDocumentPosition(x) & 4; })[0];
+    if (!tb || tb.dataset.u2r) return;
+    tb.dataset.u2r = '1';
+    var tr = $$('tr', tb).filter(function (r) { return !$('th', r); }); if (tr.length <= RAPOR_N) return;
+    var buka = false, b = d.createElement('button'); b.type = 'button'; b.className = 'u2r-tautan u2r-rapor-s';
+    function atur() { tr.forEach(function (r, i) { r.hidden = !buka && i >= RAPOR_N; }); b.textContent = buka ? 'Ringkas (5 tema terlemah)' : 'Tampilkan semua tema (' + tr.length + ')'; }
+    b.onclick = function () { buka = !buka; atur(); }; atur();
+    tb.parentNode.insertBefore(b, tb.nextSibling);
+    var p = h.nextElementSibling; if (p && p.tagName === 'P') p.textContent = '5 tema terlemah dulu. Merah = perlu diasah, hijau = sudah kuat. Tema dengan minimal 3 soal diberi warna.';
+  }
+  if (typeof W.kartuLat === 'function') { var kartuLatA = W.kartuLat; W.kartuLat = function () { var r = kartuLatA.apply(this, arguments); setTimeout(ringkasRapor, 0); return r; }; }
+  if (typeof W.panelMurid === 'function') {
+    var panelA = W.panelMurid;
+    W.panelMurid = function () {
+      var r = panelA.apply(this, arguments);
+      var set = $('#pSet'), lat = $('#pLat'), cs = set && set.closest('.card'), cl = lat && lat.closest('.card');
+      if (cs && cl && cs.parentNode === cl.parentNode && cs.nextElementSibling !== cl) {
+        cl.parentNode.insertBefore(cs, cl);
+        var h = $('h3', cs); if (h) h.textContent = 'Homework yang dikerjakan';
+      }
+      return r;
+    };
+  }
 
   /* ---------- 7. dialog Beri tugas ---------- */
   var RAKJ = null;
