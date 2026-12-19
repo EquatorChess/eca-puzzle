@@ -770,12 +770,22 @@ const eOf=r=>Math.max(IDX.ember[0],Math.min(IDX.ember[1],Math.floor(r/100)));
 const targetR=ch=>M.rating+(ch?200:-100);
 /* soal Lichess termudah ~400-500: untuk menilai rak mana yang tampil, target dijaga minimal 550 (murid Starter rating 400 tetap melihat rak) */
 const LANTAI=550;
+/* 19 Des 2026: keragaman tema. Rak campur dibangun dengan kuota kelompok tema, tetapi pemilihan di HP hanya menimbang rating, jadi di pita rendah-menengah mate in 1 menumpuk (sampai 40-55% soal) dan tema lain jarang tampil. Sekarang tiap soal dimasukkan ke satu dari ~34 kelompok tema (urutan prioritas = bangun_rak.py GRUP_CAMPUR); kelompok yang baru saja muncul dikenai penalti, dan mate in 1 dibatasi (hampir tidak muncul sesudah rating ~900). */
+const KEL_TEMA=[['polamat',['anastasiaMate','arabianMate','backRankMate','balestraMate','blindSwineMate','bodenMate','cornerMate','doubleBishopMate','dovetailMate','epauletteMate','hookMate','killBoxMate','lolliMate','mateIn1x','morphysMate','operaMate','pillsburysMate','smotheredMate','swallowstailMate','triangleMate','vukovicMate']],['m1',['mateIn1']],['m2',['mateIn2']],['m3',['mateIn3']],['m45',['mateIn4','mateIn5']],['mat',['mate']],['zugzwang',['zugzwang']],['intermezzo',['intermezzo']],['diamdiam',['quietMove']],['interference',['interference']],['clearance',['clearance']],['attraction',['attraction']],['deflection',['deflection']],['trapped',['trappedPiece']],['skewer',['skewer']],['xray',['xRayAttack']],['doublecheck',['doubleCheck']],['discovered',['discoveredAttack','discoveredCheck']],['capdef',['capturingDefender']],['hanging',['hangingPiece']],['exposedking',['exposedKing']],['f2f7',['attackingF2F7']],['serangan',['kingsideAttack','queensideAttack']],['sacrifice',['sacrifice']],['pin',['pin']],['fork',['fork']],['promosi',['promotion']],['pionmaju',['advancedPawn']],['pionakhir',['pawnEndgame']],['bentengakhir',['rookEndgame']],['minorakhir',['bishopEndgame','knightEndgame']],['menteriakhir',['queenEndgame','queenRookEndgame']],['akhir',['endgame']],['bertahan',['defensiveMove']]];
+function kelTema(p){const t=[].concat((p&&p.tema)||[]);for(const k of KEL_TEMA)if(k[1].some(x=>t.indexOf(x)>=0))return k[0];return 'lain'}
+/* penalti (dalam poin rating) untuk soal p: 70 per kemunculan kelompoknya di `riwayat` (soal terakhir), dan mate in 1 +30 (target < 700), +110 (< 900) atau +500 (>= 900) */
+function dendaTema(p,riwayat,t){const k=kelTema(p);let d=0;for(const x of riwayat)if(x===k)d+=70;if(k==='m1')d+=t<700?30:t<900?110:500;return d}
+/* pilih n soal dari cand (daftar kandidat): berulang pilih acak dari kandidat berdenda terkecil (+ acak 80 poin) */
+function pilihBeragam(cand,n,riwayat,t){const out=[],r=riwayat.slice(-6),c=cand.slice();
+ while(out.length<n&&c.length){let bi=0,bs=1e9;for(let i=0;i<c.length;i++){const v=dendaTema(c[i],r,t)+Math.random()*80+Math.abs(c[i].rating-t)*.3;if(v<bs){bs=v;bi=i}}
+  const p=c.splice(bi,1)[0];out.push(p);r.push(kelTema(p));if(r.length>6)r.shift()}
+ return out}
 function tersedia(rak,t){const j=rak.jumlah||{},e=eOf(Math.max(LANTAI,t));let n=0;for(let i=e-2;i<=e+2;i++)n+=j[i]||0;return n}
 const LIHAT='eca.lat.lihat';
 function tandai(id){let a=LS.get(LIHAT,[]);a.push(id);if(a.length>4000)a=a.slice(-4000);LS.set(LIHAT,a)}
 /* ambil n soal sekitar target t (dipanggil berulang selama murid berlatih): ember dilebarkan sampai cukup, dahulukan yang belum pernah;
    soal di `kec` (sedang berjalan, sudah dipakai atau antre di putaran ini) tidak diambil lagi. Urutan hasil acak; yang dimainkan berikutnya dipilih saat dibutuhkan (pilihBerikut). */
-async function ambilSoal(rak,t,n,kec){const g0=muatGagal,j=rak.jumlah||{},e0=eOf(t),seen=new Set(LS.get(LIHAT,[])),L={};let lo=e0-1,hi=e0+1,pool=[];
+async function ambilSoal(rak,t,n,kec,riw){const g0=muatGagal,j=rak.jumlah||{},e0=eOf(t),seen=new Set(LS.get(LIHAT,[])),L={};let lo=e0-1,hi=e0+1,pool=[];
  const baruN=()=>pool.filter(p=>!kec.has(p.id)&&!seen.has(p.id)&&Math.abs(p.rating-t)<=150).length,CUKUP=n*4;
  for(let w=0;w<8;w++){
   for(;;){const es=[];for(let e=lo;e<=hi;e++)if(j[e]&&(L[e]||0)<bagian(rak,e))es.push(e);
@@ -785,7 +795,7 @@ async function ambilSoal(rak,t,n,kec){const g0=muatGagal,j=rak.jumlah||{},e0=eOf
  pool=pool.filter(p=>!kec.has(p.id));
  let baru=pool.filter(p=>!seen.has(p.id));if(baru.length<n)baru=pool;
  baru.sort((a,b)=>Math.abs(a.rating-t)-Math.abs(b.rating-t));
- let cand=baru.filter(p=>Math.abs(p.rating-t)<=150);if(cand.length<n*2)cand=baru.slice(0,n*3);const out=[];while(out.length<n&&cand.length)out.push(cand.splice(Math.floor(Math.random()*cand.length),1)[0]);
+ let cand=baru.filter(p=>Math.abs(p.rating-t)<=150);if(cand.length<n*2)cand=baru.slice(0,n*3);const out=rak.id==='campur'?pilihBeragam(cand,n,riw||[],t):[];if(rak.id!=='campur')while(out.length<n&&cand.length)out.push(cand.splice(Math.floor(Math.random()*cand.length),1)[0]);
  if(!out.length&&muatGagal>g0)throw new Error('muat');/* gagal memuat (sinyal), bukan soal habis */
  return out}
 /* ulangi soal gagal: muncul lagi setelah 1, 3, 7 hari; benar 3 kali = lulus */
@@ -893,11 +903,13 @@ function pawnsUI(up){const P=$('pawns');P.innerHTML='';const now=!!cur&&!cur.don
 function ratingUI(delta){const e=$('vR'),d=$('vD');if(!e)return;e.textContent=M.rating;if(delta===undefined)return;
  if(typeof delta==='number'&&delta!==0){d.textContent=(delta>0?'▲ +':'▼ −')+Math.abs(delta);d.className='dl '+(delta>0?'up':'dn');const c=$('rtc');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}else{d.textContent='';d.className='dl'}}
 /* soal berikutnya: dari `depan`, lalu dari `antri` (yang paling dekat target rating SAAT INI + sedikit acak; rak ulangan: urut), dan isi ulang di latar bila tinggal sedikit */
-function ambilBerikut(){let p=null;if(depan.length)p=depan.shift();else if(antri.length){if(rakNow.id==='ulang')p=antri.shift();else{const t=targetR(tantangan);let bi=0,bs=1e9;antri.forEach((x,i)=>{const v=Math.abs(x.rating-t)+Math.random()*80;if(v<bs){bs=v;bi=i}});p=antri.splice(bi,1)[0]}}
+/* kelompok tema 6 soal terakhir yang sudah dimainkan (+ soal yang sedang berjalan) */
+const riwTema=()=>sesi.slice(-5).map(x=>kelTema(x.p)).concat(cur&&cur.p?[kelTema(cur.p)]:[]);
+function ambilBerikut(){let p=null;if(depan.length)p=depan.shift();else if(antri.length){if(rakNow.id==='ulang')p=antri.shift();else{const t=targetR(tantangan);let bi=0,bs=1e9;antri.forEach((x,i)=>{const v=Math.abs(x.rating-t)+Math.random()*80+(rakNow.id==='campur'?dendaTema(x,riwTema(),t):0);if(v<bs){bs=v;bi=i}});p=antri.splice(bi,1)[0]}}
  if(p){pakai.add(p.id);if(antri.length<ISI_ULANG)isiAntri()}return p}
 function isiAntri(){if(isiJanji)return isiJanji;if(!rakNow||rakNow.id==='ulang')return Promise.resolve();const rr=run,kec=new Set(pakai);antri.concat(depan).forEach(x=>kec.add(x.id));if(cur)kec.add(cur.p.id);
  const fin=()=>{if(rr===run)isiJanji=null};
- isiJanji=ambilSoal(rakNow,targetR(tantangan),BATCH,kec).then(baru=>{isiGalat=false;if(rr===run)antri=antri.concat(baru.filter(x=>!pakai.has(x.id)))},()=>{isiGalat=true}).then(fin,fin);return isiJanji}
+ isiJanji=ambilSoal(rakNow,targetR(tantangan),BATCH,kec,riwTema().concat(antri.slice(-3).map(kelTema))).then(baru=>{isiGalat=false;if(rr===run)antri=antri.concat(baru.filter(x=>!pakai.has(x.id)))},()=>{isiGalat=true}).then(fin,fin);return isiJanji}
 function pillUI(pop){$('vS').textContent=streak;$('vP').textContent=fmt(skor);$('pill').classList.toggle('hot',streak>=3);$('bw').classList.toggle('hot',streak>=3);
  if(pop){const c=$(pop);c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
 
