@@ -1018,7 +1018,7 @@ async function salah(me){me.salah++;if(streak){streak=0;pillUI()}SX.play('salah'
 function hasil(me){return me.lihat||me.salah?0:me.hint?.5:1}
 async function selesaiSoal(me,info){me.done=true;const r=hasil(me);if(TG){TG.ids.add(me.p.id);TG.res[me.p.id]=Math.max(TG.res[me.p.id]||0,r);LS.set(TG.key,TG.res)}sesi.push({p:me.p,r,l:!!me.lihat,d:Math.min(180,Math.round((Date.now()-me.t0)/1000))});skor+=r;const ulangan=new Set(LS.get(LIHAT,[])).has(me.p.id),r0=M.rating;tandai(me.p.id);catatHari(r);
  /* rating lokal langsung berubah hanya untuk percobaan pertama (sama dengan aturan server); soal yang pernah dikerjakan di HP ini tidak mengubah rating */
- let dR=null;if(rakNow.id==='ulang')ulangSelesai(me.p.id,r>0);else{if(r===0)catatGagal(me.p,rakNow.id);if(!ulangan){elo(me.p.rating,r);dR=M.rating-r0}}catatRapor(me.p,r);antreSoal(me,rakNow.id);
+ let dR=null;if(rakNow.id==='ulang')ulangSelesai(me.p.id,r>0);else{if(r===0)catatGagal(me.p,rakNow.id);if(!ulangan&&rakNow.id==='campur'){/* 20 Des 2026 (Rahma): hanya Latihan campur yang mengubah rating; rak tema tidak (server menerapkan aturan yang sama) */elo(me.p.rating,r);dR=M.rating-r0}}catatRapor(me.p,r);antreSoal(me,rakNow.id);
  if(r>0){streak++;best=Math.max(best,streak)}
  if(info&&info.mate)floatTxt(me.last.t,tx('mat'),'#2c7a3c');
  if(!me.lihat){setTimeout(()=>{if(r>0&&streak>1)SX.play('beruntun',streak-1);else SX.play('benar')},info&&(info.cap||info.chk)?170:120);
