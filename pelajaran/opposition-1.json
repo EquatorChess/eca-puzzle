@@ -1,0 +1,600 @@
+{
+ "id": "opposition-1",
+ "kode": "B3-03",
+ "level": "Beginner",
+ "judul": {
+  "id": "Opposition I: Raja Berhadapan",
+  "en": "Opposition I: Kings Face to Face"
+ },
+ "ringkas": {
+  "id": "Dua Raja berhadapan. Siapa yang mengalah?",
+  "en": "Two Kings face off. Who gives way?"
+ },
+ "sumber": "Kurikulum v2, B3-03",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "apa-itu-opposition",
+   "ikon": "k",
+   "judul": {
+    "id": "Apa itu opposition?",
+    "en": "What is opposition?"
+   },
+   "ringkas": {
+    "id": "Dua Raja, satu petak di antaranya.",
+    "en": "Two Kings, one square between them."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/8/4k3/8/4K3/8/8/8 w - - 0 1",
+     "sorot": [
+      "e5"
+     ],
+     "teks": {
+      "id": "Dua Raja berhadapan. Ada satu petak di antaranya.",
+      "en": "Two Kings face each other. One square lies between."
+     }
+    },
+    {
+     "t": "jelas",
+     "kudi": "mikir",
+     "teks": {
+      "id": "Raja tidak boleh berdekatan. Satu harus mengalah.",
+      "en": "Kings may not touch. One must give way."
+     }
+    },
+    {
+     "t": "jelas",
+     "kudi": "senang",
+     "teks": {
+      "id": "Yang baru saja jalan memegang **opposition**.",
+      "en": "The one who just moved has the **opposition**."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "8/8/2k5/8/4K3/8/8/8 w - - 0 1",
+     "sorot": [
+      "d5"
+     ],
+     "teks": {
+      "id": "Bisa juga miring.",
+      "en": "It can be diagonal too."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "8/8/8/8/2k1K3/8/8/8 w - - 0 1",
+     "sorot": [
+      "d4"
+     ],
+     "teks": {
+      "id": "Bisa juga menyamping.",
+      "en": "Or sideways."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/3k4/8/8/3K4/8/8 w - - 0 1",
+     "jawab": "Kd4",
+     "teks": {
+      "id": "Ambil **opposition**! Hadapi Raja Hitam lurus.",
+      "en": "Take the **opposition**! Face the black King straight on."
+     },
+     "benar": {
+      "id": "Tepat! Sekarang Hitam harus mengalah.",
+      "en": "Exactly! Now Black must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Sisakan satu petak di antara dua Raja.",
+      "en": "Leave one square between the Kings."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/4k3/8/8/4K3 w - - 0 1",
+     "jawab": "Ke2",
+     "teks": {
+      "id": "Ambil **opposition**!",
+      "en": "Take the **opposition**!"
+     },
+     "benar": {
+      "id": "Tepat! Kedua Raja berhadapan.",
+      "en": "Exactly! The Kings face each other."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Sisakan satu petak di antara dua Raja.",
+      "en": "Leave one square between the Kings."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Yang harus jalan",
+       "en": "The one who must move"
+      },
+      {
+       "id": "Selalu Putih",
+       "en": "Always White"
+      },
+      {
+       "id": "Yang baru saja jalan",
+       "en": "The one who just moved",
+       "ya": 1
+      }
+     ],
+     "teks": {
+      "id": "Siapa yang memegang opposition?",
+      "en": "Who has the opposition?"
+     },
+     "benar": {
+      "id": "Betul! Lawannya harus mengalah.",
+      "en": "Right! The other must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Siapa yang terpaksa minggir?",
+      "en": "Who has to step aside?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pakai-opposition",
+   "ikon": "p",
+   "judul": {
+    "id": "Menang dengan opposition",
+    "en": "Win with opposition"
+   },
+   "ringkas": {
+    "id": "Raja lawan mengalah, kita masuk.",
+    "en": "Their King gives way, we walk in."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "4k3/8/8/1p5p/1P5P/8/8/4K3 w - - 0 1",
+     "kudi": "mikir",
+     "teks": {
+      "id": "Pion semua terkunci. Hanya Raja yang bisa jalan.",
+      "en": "All pawns are stuck. Only the Kings can move."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ke2",
+      "Ke7",
+      "Ke3",
+      "Ke6"
+     ],
+     "teks": {
+      "id": "Rajaku maju lurus. Hitam ikut maju.",
+      "en": "My King marches straight. Black comes too."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ke4"
+     ],
+     "sorot": [
+      "e5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "**Opposition**! Hitam harus minggir.",
+      "en": "**Opposition**! Black must step aside."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Kf6",
+      "Kf4",
+      "Kg6"
+     ],
+     "teks": {
+      "id": "Ia ke samping, aku ikut menghadang.",
+      "en": "He goes sideways, I keep facing him."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ke5"
+     ],
+     "panah": [
+      "e5b5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Sekarang aku masuk dan mengincar pionnya.",
+      "en": "Now I walk in and hunt his pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2k5/p1p5/P7/1P1K4/8/8/8 w - - 1 54",
+     "jawab": "Kc5",
+     "teks": {
+      "id": "Bawa Rajamu masuk!",
+      "en": "Walk your King in!"
+     },
+     "benar": {
+      "id": "Tepat! Rajamu masuk ke daerah lawan.",
+      "en": "Exactly! Your King walks in."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang bisa kamu incar?",
+      "en": "Which pawn can you hunt?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/3k4/1p1p4/1P6/2PK4/8/8/8 w - - 1 57",
+     "jawab": "Kd5",
+     "teks": {
+      "id": "Bawa Rajamu masuk!",
+      "en": "Walk your King in!"
+     },
+     "benar": {
+      "id": "Tepat! Raja Hitam harus mengalah.",
+      "en": "Exactly! The black King must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hadapi Raja Hitam dari dekat.",
+      "en": "Face the black King up close."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "8/5K1p/7P/6k1/8/8/8/8 w - - 8 59",
+     "jawab": "Kg7",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Tepat! Rajamu merebut tempat.",
+      "en": "Exactly! Your King wins space."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Di mana Raja lawan akan terhalang?",
+      "en": "Where will you block their King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/6k1/4K2p/8/6P1/8/8 b - - 2 51",
+     "jawab": "Kg5",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Bagus! Raja lawan harus mengalah.",
+      "en": "Great! Their King must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Rajamu mau mengincar pion yang mana?",
+      "en": "Which pawn does your King want?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7K/5k2/7p/7P/8/8/8/8 b - - 0 58",
+     "jawab": "Kf6",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Tepat! Rajamu merebut tempat.",
+      "en": "Exactly! Your King wins space."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat: hadapi Raja lawan.",
+      "en": "Remember: face their King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/6kp/4KP2/8/8 b - - 0 74",
+     "jawab": "Kg3",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Bagus! Raja lawan harus mengalah.",
+      "en": "Great! Their King must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Di mana Raja lawan akan terhalang?",
+      "en": "Where will you block their King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3k4/8/4P3/p2K4/p7/P7/8/8 w - - 9 60",
+     "jawab": "Kd6",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Tepat! Rajamu merebut tempat.",
+      "en": "Exactly! Your King wins space."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Rajamu mau mengincar pion yang mana?",
+      "en": "Which pawn does your King want?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/4k3/4p1p1/6P1/4K3/6P1/8/8 w - - 1 69",
+     "jawab": "Ke5",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Bagus! Raja lawan harus mengalah.",
+      "en": "Great! Their King must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat: hadapi Raja lawan.",
+      "en": "Remember: face their King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/5p2/5k2/5P1p/4K2P/8/8 w - - 0 52",
+     "jawab": "Kf3",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Tepat! Rajamu merebut tempat.",
+      "en": "Exactly! Your King wins space."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Di mana Raja lawan akan terhalang?",
+      "en": "Where will you block their King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2K5/p7/P7/1k6/8/8/8 w - - 1 45",
+     "jawab": "Kb6",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Bagus! Raja lawan harus mengalah.",
+      "en": "Great! Their King must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Rajamu mau mengincar pion yang mana?",
+      "en": "Which pawn does your King want?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/6PK/7p/6kP/8 b - - 1 52",
+     "jawab": "Kxh2",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat: hadapi Raja lawan.",
+      "en": "Remember: face their King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/3k1p2/6p1/4P1P1/4K3/8/8 b - - 4 40",
+     "jawab": "Ke5",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Bagus! Raja lawan harus mengalah.",
+      "en": "Great! Their King must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Di mana Raja lawan akan terhalang?",
+      "en": "Where will you block their King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/7P/6p1/8/7K/5k2 b - - 0 71",
+     "jawab": "Kf2",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Tepat! Rajamu merebut tempat.",
+      "en": "Exactly! Your King wins space."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Rajamu mau mengincar pion yang mana?",
+      "en": "Which pawn does your King want?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/5k2/4p1p1/4K1P1/7P/8/8 b - - 2 55",
+     "jawab": "Ke6",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Bagus! Raja lawan harus mengalah.",
+      "en": "Great! Their King must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat: hadapi Raja lawan.",
+      "en": "Remember: face their King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5k2/5p2/7p/4KP1P/8/8/8/8 w - - 1 68",
+     "jawab": "Kf6",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Tepat! Rajamu merebut tempat.",
+      "en": "Exactly! Your King wins space."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Di mana Raja lawan akan terhalang?",
+      "en": "Where will you block their King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2K5/8/p2k4/P7/8/8/8 b - - 7 51",
+     "jawab": "Kc5",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Bagus! Raja lawan harus mengalah.",
+      "en": "Great! Their King must give way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Rajamu mau mengincar pion yang mana?",
+      "en": "Which pawn does your King want?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/5K2/8/4k2p/7P/8/8 b - - 3 57",
+     "jawab": "Kf4",
+     "teks": {
+      "id": "Cari langkah Raja terbaik!",
+      "en": "Find the best King move!"
+     },
+     "benar": {
+      "id": "Tepat! Rajamu merebut tempat.",
+      "en": "Exactly! Your King wins space."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat: hadapi Raja lawan.",
+      "en": "Remember: face their King."
+     }
+    }
+   ]
+  }
+ ]
+}

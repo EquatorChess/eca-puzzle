@@ -1,0 +1,985 @@
+{
+ "id": "decoy",
+ "kode": "BT-07",
+ "level": "Beginner",
+ "judul": {
+  "id": "Decoy dan Trapped Piece",
+  "en": "Decoy and Trapped Piece"
+ },
+ "ringkas": {
+  "id": "Pancing Raja, atau jebak buah lawan.",
+  "en": "Lure the King, or trap a piece."
+ },
+ "sumber": "Kurikulum v2, BT-07",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "pancing-raja",
+   "ikon": "q",
+   "judul": {
+    "id": "Pancing Raja",
+    "en": "Lure the King"
+   },
+   "ringkas": {
+    "id": "Korbankan buah supaya Raja maju.",
+    "en": "Give up a piece to pull the King."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "1Q6/5p1k/6pb/4P3/5P2/7R/P2r2PK/3q4 w - - 5 43",
+     "sorot": [
+      "h6"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Aku mau Raja Hitam berdiri di petak ini.",
+      "en": "I want the black King on this square."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rxh6+",
+      "Kxh6"
+     ],
+     "teks": {
+      "id": "Kukorbankan Benteng. Raja terpaksa memakannya.",
+      "en": "I give up my Rook. The King must take it."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qh8#"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "**Checkmate**! Raja masuk perangkap.",
+      "en": "**Checkmate**! The King walked into the trap."
+     }
+    },
+    {
+     "t": "jelas",
+     "teks": {
+      "id": "Memancing buah lawan disebut **decoy**.",
+      "en": "Luring an enemy piece is called a **decoy**."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "5B2/5Qpk/7p/5p2/4p3/P7/3p1PPP/3q1BK1 b - - 1 37",
+     "main": [
+      "Qxf1+",
+      "Kxf1"
+     ],
+     "sorot": [
+      "f1"
+     ],
+     "teks": {
+      "id": "Aku Hitam. Queen-ku memancing Raja ke sini.",
+      "en": "I am Black. My Queen lures the King here."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "d1=Q#"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pionku menjadi Queen. **Checkmate**!",
+      "en": "My pawn becomes a Queen. **Checkmate**!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/2q2pP1/pp2n2p/2r2Q2/P3p3/6RP/1P4PK/8 w - - 2 39",
+     "jawab": "Qh7+",
+     "balas": "Kxh7",
+     "teks": {
+      "id": "Pancing Raja, lalu pionmu menang!",
+      "en": "Lure the King, then let your pawn win!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen-mu bisa berkorban di dekat Raja.",
+      "en": "Your Queen can be given up near the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "g8=Q#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3Q4/p4qrk/8/8/8/3PR3/PPP2PpP/6K1 b - - 2 27",
+     "jawab": "Qxf2+",
+     "balas": "Kxf2",
+     "teks": {
+      "id": "Kamu Hitam. Pancing Raja dengan Queen!",
+      "en": "You are Black. Lure the King with your Queen!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pionmu ingin menjadi Queen dengan check.",
+      "en": "Your pawn wants to promote with check."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "g1=Q+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pionmu ingin menjadi Queen dengan check.",
+      "en": "Your pawn wants to promote with check."
+     }
+    }
+   ]
+  },
+  {
+   "id": "jebak-buah",
+   "ikon": "n",
+   "judul": {
+    "id": "Jebak buah lawan",
+    "en": "Trap a piece"
+   },
+   "ringkas": {
+    "id": "Diserang dan tidak bisa lari.",
+    "en": "Attacked with nowhere to run."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r1bqk2r/pp1nbpp1/2p1pn1p/3p4/3P1BP1/2N1P1Q1/PPP2P1P/R3KBNR w KQkq - 2 8",
+     "sorot": [
+      "d8"
+     ],
+     "panah": [
+      "d8a5"
+     ],
+     "teks": {
+      "id": "Queen Hitam hanya punya satu jalan keluar.",
+      "en": "The black Queen has only one way out."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bc7"
+     ],
+     "panah": [
+      "g3c7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Gajahku menutup jalan itu. Queen terjebak!",
+      "en": "My Bishop shuts that way. The Queen is trapped!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qxc7",
+      "Qxc7"
+     ],
+     "teks": {
+      "id": "Ia hanya bisa memakan Gajah. Lalu Queen kumakan.",
+      "en": "She can only take my Bishop. Then I take her."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "Q3kb1r/p3nppp/1qrpp3/8/3NP1b1/2N5/PP3PPP/R1B1K2R b KQk - 1 12",
+     "sorot": [
+      "a8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Aku Hitam. Queen Putih ada di pojok.",
+      "en": "I am Black. The white Queen is in the corner."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rc8",
+      "Qxc8+",
+      "Nxc8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Bentengku menyerang. Ia tidak bisa lari!",
+      "en": "My Rook attacks. She cannot run!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2kr4/ppp4p/2n1p1p1/4P3/3p2Pq/P3B2r/1PPQ1PR1/2K1R3 w - - 0 27",
+     "jawab": "Bg5",
+     "balas": "Qxg5",
+     "teks": {
+      "id": "Jebak Queen Hitam!",
+      "en": "Trap the black Queen!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang Queen dengan Gajahmu.",
+      "en": "Attack the Queen with your Bishop."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxg5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang Queen dengan Gajahmu.",
+      "en": "Attack the Queen with your Bishop."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r4rk1/1p3pb1/pR2p1p1/2P1Pn1p/3Pq3/3R2P1/P3B2P/3Q2K1 w - - 0 29",
+     "jawab": "Bf3",
+     "balas": "Qxd3",
+     "teks": {
+      "id": "Jebak Queen Hitam!",
+      "en": "Trap the black Queen!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang Queen dengan Gajahmu.",
+      "en": "Attack the Queen with your Bishop."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxd3",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang Queen dengan Gajahmu.",
+      "en": "Attack the Queen with your Bishop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "7b/8/4k1P1/p2p3N/P1p2K2/8/2P5/8 w - - 1 46",
+     "jawab": "g7",
+     "balas": "Bxg7",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxg7+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/5p2/2p1p3/3p3R/1r2kr1R/1P6/P7/2K5 w - - 2 35",
+     "jawab": "Rxf4+",
+     "balas": "Kxf4",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh4+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q2nr/p3kppp/B1pNb3/b3P3/8/5Q2/PP1B1PPP/R3K2R b KQ - 5 15",
+     "jawab": "Bxd2+",
+     "balas": "Kxd2",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qa5+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "4N3/5p1p/1p2p1pk/p2p4/P7/qP3PnP/6P1/2Q1R1K1 b - - 6 34",
+     "jawab": "Qxc1",
+     "balas": "Rxc1",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Ne2+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1b1k1nr/1p3ppp/p2qp3/3p2B1/7P/2Q2P2/PPP3P1/R3K2R w KQkq - 1 17",
+     "jawab": "Qxg7",
+     "balas": "Qf8",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3k1nr/pp3ppp/2p5/8/N2pP3/5Bbb/PPPPK1Pq/R1BQ1R2 w kq - 0 14",
+     "jawab": "Rh1",
+     "balas": "Bxg2",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxh2",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1r3q2/1bpkb2r/2n2pRN/p1n1pP2/2PpP3/P2P2QP/3B2P1/R2B2K1 w - - 1 33",
+     "jawab": "Rg8",
+     "balas": "Rxh6",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxf8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r5k1/pppb1pb1/3p2p1/3P1q1p/4n3/1P3B1P/PBPQ1PP1/4R1K1 w - - 0 19",
+     "jawab": "Bxe4",
+     "balas": "Bxb2",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxf5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3k2r/1b1pbpp1/p1n1pq1p/8/Pp1PP3/3B1N2/1P1Q1PPP/RN2K2R w KQkq - 4 13",
+     "jawab": "e5",
+     "balas": "Qxf3",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "gxf3",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qkbnr/pp1b2p1/2n1p2p/2p1Pp2/2Qp1B2/2PP1N2/PP2BPPP/RN3RK1 b kq - 3 10",
+     "jawab": "Na5",
+     "balas": "cxd4",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxc4",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p1r1krRp/1p1q1p1Q/1P1P1p2/P1p2P2/2b1P2R/6PP/6K1 w - - 0 37",
+     "jawab": "Rxf7+",
+     "balas": "Kxf7",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh7+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5qrR/1k3b1Q/1p2p1p1/p2pPpP1/2p2P2/1PP1P3/P4K2/3B4 b - - 0 43",
+     "jawab": "Rxh8",
+     "balas": "Qxh8",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7r/6N1/4kpRP/3pp1n1/6P1/4P3/8/6K1 b - - 2 43",
+     "jawab": "Kf7",
+     "balas": "Rxg5",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "fxg5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah kamu memancing Raja maju?",
+      "en": "Can you pull the King forward?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6rk/r4p1p/4pP1Q/p1np4/2p3R1/P7/2q3PP/5R1K w - - 2 27",
+     "jawab": "Rxg8+",
+     "balas": "Kxg8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qg7#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p3r3/Pk4p1/1p2p2p/1p6/5B1P/4KPP1/R7 b - - 1 40",
+     "jawab": "e4",
+     "balas": "Bxh5",
+     "teks": {
+      "id": "Pancing atau jebak buah lawan!",
+      "en": "Lure or trap an enemy piece!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang rela kamu korbankan?",
+      "en": "Which piece can you give up?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "gxh5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang sulit lari?",
+      "en": "Which enemy piece cannot run easily?"
+     }
+    }
+   ]
+  }
+ ]
+}

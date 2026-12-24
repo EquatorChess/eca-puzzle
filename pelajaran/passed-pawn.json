@@ -1,0 +1,1512 @@
+{
+ "id": "passed-pawn",
+ "kode": "B1-04",
+ "level": "Beginner",
+ "judul": {
+  "id": "Passed Pawn dan Balapan Promotion",
+  "en": "Passed Pawns and Promotion Races"
+ },
+ "ringkas": {
+  "id": "Pion bebas yang siap berlari.",
+  "en": "A free pawn, ready to run."
+ },
+ "sumber": "Kurikulum v2, B1-04",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "pion-bebas",
+   "ikon": "p",
+   "judul": {
+    "id": "Pion bebas",
+    "en": "The free pawn"
+   },
+   "ringkas": {
+    "id": "Tidak ada pion lawan yang menghalangi.",
+    "en": "No enemy pawn can stop it."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "6k1/pp3p2/8/3P4/8/8/PP4P1/6K1 w - - 0 1",
+     "sorot": [
+      "d5"
+     ],
+     "panah": [
+      "d5d8"
+     ],
+     "teks": {
+      "id": "Pion ini bebas. Tidak ada pion Hitam di depannya.",
+      "en": "This pawn is free. No black pawn stands in its way."
+     }
+    },
+    {
+     "t": "jelas",
+     "kudi": "senang",
+     "teks": {
+      "id": "Namanya **passed pawn**.",
+      "en": "It is called a **passed pawn**."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "8/ppp4k/8/PPP5/8/8/8/7K w - - 0 1",
+     "kudi": "mikir",
+     "teks": {
+      "id": "Tiga lawan tiga. Aku bisa membuat pion bebas!",
+      "en": "Three against three. I can make a free pawn!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "b6",
+      "axb6",
+      "c6",
+      "bxc6"
+     ],
+     "teks": {
+      "id": "Pion tengah maju dulu. Lalu pion sebelahnya.",
+      "en": "The middle pawn goes first. Then its neighbour."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "a6"
+     ],
+     "panah": [
+      "a6a8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion ini sekarang bebas berlari!",
+      "en": "Now this pawn is free to run!"
+     }
+    },
+    {
+     "t": "ketuk",
+     "fen": "6k1/p4pp1/8/2P5/8/8/P4PP1/6K1 w - - 0 1",
+     "petak": [
+      "c5"
+     ],
+     "teks": {
+      "id": "Ketuk **passed pawn** Putih.",
+      "en": "Tap White's **passed pawn**."
+     },
+     "benar": {
+      "id": "Betul! Jalannya bersih.",
+      "en": "Right! Its path is clear."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat juga file di kiri dan kanannya.",
+      "en": "Check the files on both sides too."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/k4ppp/8/5PPP/8/8/8/K7 w - - 0 1",
+     "jawab": "g6",
+     "teks": {
+      "id": "Buat pion bebas! Pion mana yang maju dulu?",
+      "en": "Make a free pawn! Which pawn goes first?"
+     },
+     "benar": {
+      "id": "Tepat! Pion tengah membuka jalan.",
+      "en": "Exactly! The middle pawn opens the way."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat contoh Kudi: yang di tengah.",
+      "en": "Remember Kudi's example: the middle one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lomba-lari",
+   "ikon": "q",
+   "judul": {
+    "id": "Lomba lari",
+    "en": "The race"
+   },
+   "ringkas": {
+    "id": "Hitung dulu siapa yang sampai lebih cepat.",
+    "en": "Count who gets there first."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/6k1/1p6/P7/7p/1K6/8/8 w - - 0 4",
+     "panah": [
+      "a5a8",
+      "h4h1"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Dua pion berlari. Raja lawan terlalu jauh.",
+      "en": "Two pawns run. The enemy King is too far."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "a6",
+      "h3",
+      "a7",
+      "h2"
+     ],
+     "teks": {
+      "id": "Aku tidak makan pion. Aku lari lurus!",
+      "en": "I do not take the pawn. I run straight!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "a8=Q"
+     ],
+     "panah": [
+      "a8h1"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Aku jadi Queen dulu, dan menjaga pojok itu.",
+      "en": "I queen first, and I guard that corner."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "h1=Q",
+      "Qxh1"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion Hitam jadi Queen, langsung kumakan!",
+      "en": "Black makes a Queen, and I take it at once!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/4k1KP/5p2/8/8/8 w - - 0 70",
+     "jawab": "h6",
+     "balas": "f3",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h7",
+     "balas": "f2",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h8=Q+",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p7/8/2pk2K1/5P2/8/P7/8 b - - 0 50",
+     "jawab": "c4",
+     "balas": "f5",
+     "teks": {
+      "id": "Kamu Hitam. Lomba lari!",
+      "en": "You are Black. Race!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "c3",
+     "balas": "f6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "c2",
+     "balas": "f7",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "c1=Q+",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "8/6p1/1P6/7P/2K1kp2/8/8/8 b - - 0 48",
+     "jawab": "f3",
+     "balas": "Kc5",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "f2",
+     "balas": "b7",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "f1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/1K6/2p5/p7/1P6/5k2/8/8 w - - 0 51",
+     "jawab": "bxa5",
+     "balas": "c5",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a6",
+     "balas": "c4",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a7",
+     "balas": "Ke2",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a8=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/6p1/2k1K1P1/1p3P2/8/8/8 b - - 1 58",
+     "jawab": "b3",
+     "balas": "f5",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "b2",
+     "balas": "fxg6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "b1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/2Kpk3/1P6/8/8/8 w - - 1 49",
+     "jawab": "b5",
+     "balas": "d4",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "b6",
+     "balas": "d3",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "b7",
+     "balas": "d2",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "b8=Q+",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/2p3K1/3k2P1/5P2/8/8 b - - 2 79",
+     "jawab": "c4",
+     "balas": "Kf6",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "c3",
+     "balas": "g5",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "c2",
+     "balas": "g6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "c1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/p7/1p1K3k/P7/2P5/2P5/8 b - - 0 40",
+     "jawab": "bxa4",
+     "balas": "c4",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a3",
+     "balas": "c5",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a2",
+     "balas": "c6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/7p/4KP2/6k1/8/8 b - - 2 84",
+     "jawab": "h4",
+     "balas": "Ke5",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h3",
+     "balas": "f5",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h2",
+     "balas": "f6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p7/6K1/8/1k6/8/7P/8 b - - 1 44",
+     "jawab": "a5",
+     "balas": "Kf7",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a4",
+     "balas": "h4",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a3",
+     "balas": "h5",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a2",
+     "balas": "h6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/p2p1pK1/P3k2P/2P5/8/8 w - - 3 43",
+     "jawab": "h5",
+     "balas": "f4",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h6",
+     "balas": "f3",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h7",
+     "balas": "f2",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h8=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p7/1p2K3/3P4/2Pk4/1P5p/P7/8 b - - 1 55",
+     "jawab": "h2",
+     "balas": "d6",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/6p1/p7/4PK2/1Pk5/8/8 w - - 1 55",
+     "jawab": "e5",
+     "balas": "Kxb3",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "e6",
+     "balas": "a4",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "e7",
+     "balas": "a3",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "e8=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/7p/8/1p3P2/p7/P7/2k4P/6K1 w - - 0 44",
+     "jawab": "f6",
+     "balas": "b4",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "f7",
+     "balas": "b3",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "f8=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/5K2/4P3/5p2/4k3/8/8 b - - 1 72",
+     "jawab": "f3",
+     "balas": "Kg7",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "f2",
+     "balas": "e6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "f1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/pk2K3/3P4/8/8/8 b - - 2 49",
+     "jawab": "a4",
+     "balas": "d5",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a3",
+     "balas": "d6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a2",
+     "balas": "Ke6",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a1=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/5p1K/8/6kP/8/8/8/8 w - - 1 66",
+     "jawab": "h6",
+     "balas": "f5",
+     "teks": {
+      "id": "Lomba lari! Jadikan pionmu Queen.",
+      "en": "A race! Make your pawn a Queen."
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Kg7",
+     "balas": "f4",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang jalannya bersih?",
+      "en": "Which pawn has a clear path?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h7",
+     "balas": "f3",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung langkahmu sampai ke ujung.",
+      "en": "Count your steps to the end."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h8=Q",
+     "teks": {
+      "id": "Teruskan larinya!",
+      "en": "Keep running!"
+     },
+     "benar": {
+      "id": "Hore! Pionmu menjadi Queen!",
+      "en": "Hooray! Your pawn is a Queen!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan berhenti di tengah jalan.",
+      "en": "Do not stop halfway."
+     }
+    }
+   ]
+  }
+ ]
+}
