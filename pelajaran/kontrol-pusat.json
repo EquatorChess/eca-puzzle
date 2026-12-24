@@ -725,6 +725,12 @@
      "t": "jalan",
      "fen": "r2q1b1r/ppp1kBpp/2np4/4N3/4P3/2NP4/PPP2P2/R1BbK2R w KQ - 1 11",
      "jawab": "Nd5#",
+     "juga": {
+      "Bg5#": {
+       "id": "**Checkmate**! Hebat!",
+       "en": "**Checkmate**! Great!"
+      }
+     },
      "teks": {
       "id": "Temukan **checkmate**!",
       "en": "Find **checkmate**!"
@@ -740,12 +746,6 @@
      "petunjuk": {
       "id": "Check mana yang tidak bisa dijawab?",
       "en": "Which check has no answer?"
-     },
-     "juga": {
-      "Bg5#": {
-       "id": "**Checkmate**! Hebat!",
-       "en": "**Checkmate**! Great!"
-      }
      }
     },
     {
