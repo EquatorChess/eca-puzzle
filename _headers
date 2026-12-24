@@ -22,7 +22,7 @@
 
 # Header keamanan untuk semua halaman (23 Des 2026, audit keamanan).
 # Sengaja TANPA Content-Security-Policy penuh: halaman memakai skrip inline; CSP ketat akan merusak situs.
-# frame-ancestors 'self' mencegah halaman dibenamkan situs lain (clickjacking); tidak ada halaman kita yang memakai iframe.
+# frame-ancestors 'self' mencegah halaman dibenamkan situs lain (clickjacking); situs kita sendiri tidak dibenamkan. Video YouTube di pelajaran tidak terpengaruh.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
