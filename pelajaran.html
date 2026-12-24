@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=a1dcb2c2"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=65a57fc9"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -47,7 +47,7 @@
    <div class="pl-gel" id="gel"><div class="pl-kepala"><svg class="pl-ik" id="ikn" viewBox="0 0 24 24" aria-hidden="true"></svg><b id="lbl"></b><span id="sisi"></span><button class="pl-hint" id="bHint" type="button"></button></div><p id="kata" aria-live="polite"></p></div>
    <div class="boardwrap" id="bw"><svg class="pl-bingkai" id="bingkai" viewBox="0 0 400 400" aria-hidden="true"></svg><svg id="bd" viewBox="0 0 800 800" role="img"></svg></div>
    <div class="pl-opsi" id="opsi"></div>
-   <div class="pl-nav"><button class="u2-tombol u2-tombol--krem" id="bMundur" type="button"></button><button class="u2-tombol u2-tombol--krem" id="bUlang" type="button"></button><button class="u2-tombol u2-tombol--emas" id="bLanjut" type="button"></button></div>
+   <div class="pl-nav"><p class="pl-ajak" id="ajak"></p><button class="u2-tombol u2-tombol--krem" id="bMundur" type="button"></button><button class="u2-tombol u2-tombol--krem" id="bUlang" type="button"></button><button class="u2-tombol u2-tombol--emas" id="bLanjut" type="button"></button></div>
   </div>
  </section>
  <section id="selesai" class="pl-selesai" hidden>
@@ -1818,6 +1818,9 @@ const TX = {
     hint2: 'Petunjuk lagi',
     hint3: 'Lihat jawaban',
     lihat: 'Lihat lagi',
+    ajakW: 'Gerakkan buah Putih di papan',
+    ajakB: 'Gerakkan buah Hitam di papan',
+    ajakKetuk: 'Ketuk petak di papan',
     nLat: 'Latihan',
     nTug: 'Tugas',
     nBel: 'Belajar',
@@ -1926,6 +1929,9 @@ const TX = {
     hint2: 'Another hint',
     hint3: 'Show answer',
     lihat: 'Replay',
+    ajakW: 'Move a White piece on the board',
+    ajakB: 'Move a Black piece on the board',
+    ajakKetuk: 'Tap a square on the board',
     nLat: 'Practice',
     nTug: 'Homework',
     nBel: 'Learn',
@@ -2252,6 +2258,8 @@ const IKON = {
   lanjut: '<path d="M5 12h13M12 5.5l6.5 6.5-6.5 6.5"/>',
   bawah: '<path d="M12 4v15M6 13l6 6 6-6"/>',
   mundur: '<path d="M19 12H6M12 5.5L5.5 12l6.5 6.5"/>',
+  tangan:
+    '<path d="M8 13V5.5a1.700 1.700 0 0 1 3.400 0V11l5.800 1.300a2.400 2.400 0 0 1 1.900 2.700l-.7 4A2.500 2.500 0 0 1 16 21h-4.300a3 3 0 0 1-2.300-1.100L5 14.600a1.600 1.600 0 0 1 2.300-2.200z"/>',
   sasaran: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>',
   pedang: '<path d="M14 4h6v6L9.500 20.500 7 18l-3 3M6 13l5 5M20 4L9 15"/>',
   baju: '<path d="M8 4L3 7l2 5 2-1v9h10v-9l2 1 2-5-5-3a4 4 0 0 1-8 0z"/>',
@@ -2493,7 +2501,14 @@ function tombol() {
   const s = L[i].s,
     tugas = s.t !== 'jelas',
     ok = !tugas || sudah(i) || (!aktif && bantu < 0);
-  $('bMundur').hidden = i === 0;
+  /* Selama soal belum dijawab, bagian bawah berisi ajakan mengerjakan, bukan tombol Kembali: murid cenderung membaca yang paling bawah dulu
+     (Rahma, 24 Des 2026). Di pelajaran, Kembali muncul lagi setelah murid salah atau meminta petunjuk, supaya bisa melihat contohnya. */
+  const mengerjakan = tugas && !ok,
+    butuhContoh = P.jenis !== 'soal' && maju(P).catat[i] === 0;
+  $('bMundur').hidden = i === 0 || (mengerjakan && !butuhContoh);
+  $('ajak').hidden = !mengerjakan || s.t === 'pilih'; /* soal pilihan: jawabannya sendiri sudah ada di bawah papan */
+  $('ajak').innerHTML =
+    `<svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">${IKON.tangan}</svg><span>${tx(s.t === 'ketuk' ? 'ajakKetuk' : L[i].a.turn === 'w' ? 'ajakW' : 'ajakB')}</span>`;
   isiTombol('bMundur', 'mundur', tx('back'));
   /* petunjuk ada di baris atas, jauh dari tempat Lanjut, supaya tidak tertekan karena kebiasaan (Rahma, 24 Des 2026) */
   const maks = tugas ? bantuMaks(s) : 3,
@@ -2753,7 +2768,7 @@ $('bMundur').onclick = () => {
 addEventListener('keydown', e => {
   if ($('main').hidden || e.target.closest('button,a')) return;
   if (e.key === 'ArrowRight' && !$('bLanjut').hidden && !$('bLanjut').disabled) $('bLanjut').click();
-  if (e.key === 'ArrowLeft') $('bMundur').click();
+  if (e.key === 'ArrowLeft' && !$('bMundur').hidden) $('bMundur').click();
 });
 
 /* ===== nilai ===== */
