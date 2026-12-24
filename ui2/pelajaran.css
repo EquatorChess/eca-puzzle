@@ -1,0 +1,108 @@
+/* ============================================================
+   UI v2 — PELAJARAN INTERAKTIF (pelajaran.html). Warna hanya dari token.css.
+   HP: gelembung Kudi, papan, pilihan jawaban, tombol di bawah. Desktop: papan kiri, panel Kudi kanan.
+   ============================================================ */
+html.ui2{--sq-l:var(--u2-sq-l);--sq-d:var(--u2-sq-d);color-scheme:only light;font-size:17px}
+html.ui2 *{box-sizing:border-box}
+html.ui2 [hidden]{display:none!important}
+html.ui2 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--u2-field);color:var(--u2-on);font:1rem/1.4 var(--u2-bf);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+html.ui2 h1,html.ui2 h2{font:800 var(--u2-fs-judul)/1.15 var(--u2-hf);margin:0}
+html.ui2 button{font-family:inherit}
+html.ui2 .fg{display:inline-block;width:1.05em;height:1.2em;vertical-align:-.25em}html.ui2 .fg svg{width:100%;height:100%}
+html.ui2 #cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* header */
+html.ui2 .pl-hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;min-height:var(--u2-h-header);padding:6px max(10px,calc((100% - var(--u2-maks))/2));padding-top:max(6px,env(safe-area-inset-top));background:var(--u2-bar)}
+html.ui2 .pl-jd{flex:1;min-width:0;font:800 1.1rem/1.2 var(--u2-hf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ui2 .pl-back,html.ui2 .pl-ib{flex:none;width:44px;height:44px;border:0;border-radius:var(--u2-r-pil);background:var(--u2-card-2);color:var(--u2-on);display:grid;place-items:center;font:800 .85rem var(--u2-hf);cursor:pointer}
+html.ui2 .pl-hd svg,html.ui2 .pl-mundur svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html.ui2 .pl-ib[aria-pressed=true] .off,html.ui2 .pl-ib[aria-pressed=false] .on{display:none}
+html.ui2 .pl-muat{padding:60px 20px;text-align:center}
+html.ui2 .pl-kudi svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* daftar pelajaran */
+html.ui2 .pl-jalur{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+html.ui2 .pl-hero{display:grid;grid-template-columns:92px 1fr;gap:12px 14px;align-items:center}
+html.ui2 .pl-hero p{margin:4px 0 10px;color:var(--u2-on-2)}html.ui2 .pl-hero h1{margin-top:8px}
+html.ui2 .pl-hero small{display:block;margin-top:6px;color:var(--u2-on-2)}
+html.ui2 .pl-hero .u2-tombol{grid-column:1/-1}
+html.ui2 .pl-daftar{list-style:none;margin:26px 0 0;padding:0}
+html.ui2 .pl-daftar li{position:relative;padding-bottom:18px}
+html.ui2 .pl-daftar li:not(:last-child)::before{content:"";position:absolute;left:41px;top:70px;bottom:-10px;width:8px;border-radius:4px;background:var(--u2-card-2)}
+html.ui2 .pl-baris{position:relative;width:100%;display:flex;align-items:center;gap:14px;padding:6px 12px 6px 6px;min-height:86px;border:0;border-radius:var(--u2-r-kartu);background:transparent;color:inherit;text-align:left;cursor:pointer}
+html.ui2 .pl-baris:hover{background:rgba(255,255,255,.05)}
+html.ui2 .pl-ubin{flex:none;width:78px;height:74px;border-radius:20px;display:grid;place-items:center;background:var(--u2-card-2);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
+html.ui2 .pl-ubin svg{width:46px;height:54px}
+html.ui2 .kini .pl-ubin{background:var(--u2-gold);box-shadow:0 var(--u2-bibir) 0 var(--u2-gold-e)}
+html.ui2 .beres .pl-ubin{background:var(--u2-win);box-shadow:0 var(--u2-bibir) 0 var(--u2-win-ink)}
+html.ui2 .kunci .pl-ubin svg,html.ui2 .segera .pl-ubin svg{opacity:.45}html.ui2 .pl-baris.segera{cursor:default}html.ui2 .segera .pl-bt-t{opacity:.7}
+html.ui2 .pl-bt-t{flex:1;min-width:0}html.ui2 .pl-bt-t b{display:block;font:800 var(--u2-fs-kartu)/1.2 var(--u2-hf)}html.ui2 .pl-bt-t small{display:block;font-size:.92rem;line-height:1.3;color:var(--u2-on-2);margin-top:3px}
+html.ui2 .pl-st{flex:none}html.ui2 .pl-st>svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;color:var(--u2-on-2)}
+html.ui2 .kini .pl-st>svg{color:var(--u2-gold)}
+html.ui2 .pl-bt{display:flex;justify-content:center;gap:6px}html.ui2 .pl-bt svg{width:52px;height:52px;fill:var(--u2-card-2);stroke:var(--u2-lip);stroke-width:1;stroke-linejoin:round}html.ui2 .pl-bt svg.ya{fill:var(--u2-gold);stroke:var(--u2-gold-e)}
+html.ui2 .pl-bt.kecil{gap:1px}html.ui2 .pl-bt.kecil svg{width:20px;height:20px}
+
+/* ikon di dalam tombol */
+html.ui2 .pl-ik{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* pemutar */
+html.ui2 .pl-main{max-width:640px;margin:0 auto;padding:10px 10px 0;display:flex;flex-direction:column;gap:10px;min-height:calc(100vh - var(--u2-h-header));min-height:calc(100dvh - var(--u2-h-header))}
+html.ui2 .pl-atas{display:flex;align-items:center;gap:12px;min-height:44px}
+html.ui2 .pl-hint{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 13px 0 10px;border:1.5px solid var(--u2-on-2);border-radius:var(--u2-r-pil);background:transparent;color:var(--u2-on);font:800 .88rem/1 var(--u2-hf);cursor:pointer}html.ui2 .pl-hint .pl-ik{width:18px;height:18px}html.ui2 .pl-hint:disabled{opacity:.5;cursor:default}html.ui2 .pl-hint.sembunyi{display:none}
+html.ui2 .pl-maju{flex:1;min-width:0;display:flex;gap:4px}html.ui2 .pl-maju i{flex:1;height:8px;border-radius:4px;background:var(--u2-card-2)}html.ui2 .pl-maju .tugas{height:12px;margin-top:-2px}html.ui2 .pl-maju .ya{background:var(--u2-gold)}html.ui2 .pl-maju .kini{background:var(--u2-cream)}
+html.ui2 .pl-kata{display:flex;align-items:flex-end;gap:12px;min-height:140px}
+html.ui2 .pl-kata .pl-kudi{flex:none;width:70px}
+html.ui2 .pl-gel{position:relative;flex:1;min-width:0;background:var(--u2-cream);color:var(--u2-ink);border-radius:18px;padding:10px 14px 13px;box-shadow:inset 0 -4px 0 var(--u2-cream-e)}
+html.ui2 .pl-gel::before{content:"";position:absolute;left:-7px;bottom:26px;width:16px;height:16px;background:inherit;transform:rotate(45deg)}
+html.ui2 .pl-gel>b{position:relative;display:block;font:800 .95rem/1.2 var(--u2-hf);color:var(--u2-ink-2);margin-bottom:3px}
+html.ui2 .pl-gel p{position:relative;margin:0;font-size:1.18rem;line-height:1.35}
+html.ui2 .pl-gel.contoh>b,html.ui2 .pl-gel.tugas>b{display:table;padding:3px 10px;border-radius:var(--u2-r-pil);background:var(--u2-cream-e);color:var(--u2-ink);margin-bottom:6px}html.ui2 .pl-gel.tugas>b{background:var(--u2-gold)}
+html.ui2 .pl-gel.ya{box-shadow:inset 0 -4px 0 var(--u2-cream-e),0 0 0 4px var(--u2-win)}html.ui2 .pl-gel.no{box-shadow:inset 0 -4px 0 var(--u2-cream-e),0 0 0 4px var(--u2-loss)}
+html.ui2 .pl-gel.ya>b,html.ui2 .pl-gel.no>b{display:table;margin-bottom:6px;padding:3px 10px;border-radius:var(--u2-r-pil);background:var(--u2-win);color:var(--u2-win-ink)}html.ui2 .pl-gel.no>b{background:var(--u2-loss);color:var(--u2-ink)}
+html.ui2 .hop{animation:pl-hop .6s ease}html.ui2 .goyang{animation:pl-goyang .4s ease}
+@keyframes pl-hop{30%{transform:translateY(-16px) rotate(-4deg)}60%{transform:none}80%{transform:translateY(-6px)}}
+@keyframes pl-goyang{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+
+html.ui2 .boardwrap{position:relative;width:100%;max-width:max(260px,calc(100vh - 362px));max-width:max(240px,calc(100dvh - 362px));margin:0 auto;aspect-ratio:1;background:var(--u2-bar);padding:6px;border-radius:16px;box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+html.ui2 svg#bd{display:block;width:100%;height:100%;border-radius:10px;forced-color-adjust:none}
+html.ui2 .boardwrap.shake{animation:pl-goyang-papan .38s}
+@keyframes pl-goyang-papan{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+html.ui2 .pc{transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .22s;cursor:grab}html.ui2 .pc.drag{transition:none;cursor:grabbing}
+html.ui2 .demo .pc{transition:transform .7s cubic-bezier(.45,.05,.35,1),opacity .22s}
+html.ui2 .pl-tangan{pointer-events:none;transition:transform .7s cubic-bezier(.45,.05,.35,1)}html.ui2 .pl-tangan path{fill:var(--u2-cream);stroke:var(--u2-ink);stroke-width:6;stroke-linejoin:round;transform:scale(.5);transition:transform .15s}html.ui2 .pl-tangan.tekan path{transform:scale(.43)}
+html.ui2 .pl-sorot{fill:var(--u2-gold);fill-opacity:.38;stroke:var(--u2-gold);stroke-width:8}html.ui2 .pl-sorot.ya{fill:var(--u2-win);stroke:var(--u2-win)}
+html.ui2 .pl-panah{fill:var(--u2-gold);fill-opacity:.92;stroke:var(--u2-ink);stroke-width:4;stroke-linejoin:round}
+html.ui2 .pl-titik{fill:var(--u2-marun);opacity:.5}html.ui2 .pl-titik.makan{fill:none;stroke:var(--u2-marun);stroke-width:7}
+html.ui2 .pl-tanda circle{stroke:var(--u2-cream);stroke-width:5}html.ui2 .pl-tanda path{fill:none;stroke:var(--u2-cream);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+html.ui2 .pl-tanda.ya circle{fill:var(--u2-win)}html.ui2 .pl-tanda.no circle{fill:var(--u2-loss)}
+
+html.ui2 .pl-opsi{display:grid;gap:10px;margin-top:6px}html.ui2 .pl-opsi:empty{display:none}
+html.ui2 .pl-pil{display:flex;align-items:center;gap:11px;min-height:50px;border:0;border-radius:var(--u2-r-tombol);padding:8px 16px 11px;background:var(--u2-cream);color:var(--u2-ink);box-shadow:inset 0 -5px 0 var(--u2-cream-e);font:700 1rem/1.25 var(--u2-bf);text-align:left;cursor:pointer}
+html.ui2 .pl-pil:disabled{opacity:.55;cursor:default}html.ui2 .pl-pil.ya{opacity:1;box-shadow:inset 0 0 0 4px var(--u2-win)}html.ui2 .pl-pil.no{box-shadow:inset 0 0 0 4px var(--u2-loss)}
+html.ui2 .pl-nav{display:flex;gap:10px;position:sticky;bottom:0;margin:auto -10px 0;padding:12px 10px calc(12px + env(safe-area-inset-bottom));background:var(--u2-field);z-index:5}
+html.ui2 .pl-nav .u2-tombol{flex:1;padding-left:8px;padding-right:8px}html.ui2 .pl-nav .pl-mundur{flex:none;width:58px;padding:0}
+
+/* menu bawah HP, hanya di daftar pelajaran (sama dengan menu beranda) */
+html.ui2 .pl-tab{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:4px;background:var(--u2-bar);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+html.ui2 .pl-tab a{flex:1;min-height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 .74rem/1 var(--u2-bf);color:rgba(255,248,236,.78);text-decoration:none}
+html.ui2 .pl-tab a[aria-current]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+html.ui2 .pl-tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:899px){html.ui2 .pl-jalur{padding-bottom:110px}}@media(min-width:900px){html.ui2 .pl-tab{display:none}}
+
+/* selesai + modal */
+html.ui2 .pl-selesai{max-width:460px;margin:0 auto;padding:24px 14px 40px;text-align:center}
+html.ui2 .pl-selesai .pl-kudi{width:120px;margin:6px auto 12px;animation:pl-hop .8s ease 2}
+html.ui2 .pl-selesai p{margin:6px 0 14px;color:var(--u2-on-2)}html.ui2 .pl-selesai .u2-tombol{margin-top:10px}
+html.ui2 .u2-modal p{margin:8px 0 16px}html.ui2 .u2-modal .u2-tombol{margin-top:10px}
+
+/* HP, soal pilihan: papan mengecil supaya semua jawaban terlihat tanpa menggulir */
+@media(max-width:899px){html.ui2 [data-t=pilih] .pl-kata{min-height:112px}html.ui2 [data-t=pilih] .boardwrap{max-width:max(120px,calc(100vh - 536px));max-width:max(120px,calc(100dvh - 536px))}}
+@media(max-width:899px) and (max-height:700px){html.ui2 [data-t=pilih] .pl-opsi{gap:6px;margin-top:2px}html.ui2 [data-t=pilih] .pl-pil{min-height:44px}html.ui2 [data-t=pilih] .pl-kata{min-height:96px}html.ui2 .pl-atas{min-height:40px}html.ui2 .pl-main{gap:7px;padding-top:4px}}
+@media(min-width:900px){
+ html.ui2 .pl-main{max-width:var(--u2-maks);padding:20px 10px;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto auto 1fr;gap:16px 28px;align-items:start}
+ html.ui2 .pl-papan{grid-column:1;grid-row:1/5}
+ html.ui2 .boardwrap{max-width:max(360px,calc(100vh - 116px));padding:8px}
+ html.ui2 .pl-kata{min-height:210px}html.ui2 .pl-kata .pl-kudi{width:96px}html.ui2 .pl-gel{font-size:1.08rem;padding:14px 18px 18px}
+ html.ui2 .pl-atas,html.ui2 .pl-kata,html.ui2 .pl-opsi,html.ui2 .pl-nav{grid-column:2}
+ html.ui2 .pl-nav{position:static;margin:0;padding:0}
+}

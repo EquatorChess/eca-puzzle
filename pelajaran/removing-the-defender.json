@@ -1,0 +1,990 @@
+{
+ "id": "removing-the-defender",
+ "kode": "BT-06",
+ "level": "Beginner",
+ "judul": {
+  "id": "Removing the Defender dan Deflection",
+  "en": "Removing the Defender and Deflection"
+ },
+ "ringkas": {
+  "id": "Singkirkan penjaganya, ambil buahnya.",
+  "en": "Remove the guard, take the piece."
+ },
+ "sumber": "Kurikulum v2, BT-06",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "singkirkan-penjaga",
+   "ikon": "b",
+   "judul": {
+    "id": "Singkirkan penjaga",
+    "en": "Remove the guard"
+   },
+   "ringkas": {
+    "id": "Makan penjaganya lebih dulu.",
+    "en": "Capture the guard first."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "6k1/3q1rbp/p3npp1/8/2P5/B2Q2P1/PP3P1P/4R1K1 w - - 5 31",
+     "sorot": [
+      "e6"
+     ],
+     "panah": [
+      "e1e6"
+     ],
+     "teks": {
+      "id": "Bentengku mengincar Kuda Hitam ini.",
+      "en": "My Rook aims at this black Knight."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "d7"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Penjaganya hanya Queen Hitam.",
+      "en": "Its only guard is the black Queen."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qxd7",
+      "Rxd7"
+     ],
+     "teks": {
+      "id": "Aku tukar Queen. Penjaganya hilang!",
+      "en": "I trade Queens. The guard is gone!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rxe6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Sekarang Kuda itu gratis.",
+      "en": "Now the Knight is free to take."
+     }
+    },
+    {
+     "t": "ketuk",
+     "fen": "6k1/5ppp/5n2/3b2B1/8/8/5PPP/3R2K1 w - - 0 1",
+     "petak": [
+      "f6"
+     ],
+     "teks": {
+      "id": "Bentengmu mengincar Gajah. Ketuk penjaga Gajah itu.",
+      "en": "Your Rook aims at the Bishop. Tap the Bishop's guard."
+     },
+     "benar": {
+      "id": "Betul! Kuda itu penjaganya.",
+      "en": "Right! The Knight is the guard."
+     },
+     "salahUmum": {
+      "id": "Itu tidak menjaga Gajah.",
+      "en": "That does not guard the Bishop."
+     },
+     "petunjuk": {
+      "id": "Buah Hitam mana yang bisa melompat ke sana?",
+      "en": "Which black piece can jump there?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxf6",
+     "balas": "gxf6",
+     "teks": {
+      "id": "Singkirkan penjaga itu!",
+      "en": "Remove that guard!"
+     },
+     "benar": {
+      "id": "Tepat! Gajah Hitam kehilangan penjaga.",
+      "en": "Exactly! The black Bishop has lost its guard."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buahmu mana yang bisa memakan Kuda?",
+      "en": "Which of your pieces can take the Knight?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxd5",
+     "teks": {
+      "id": "Penjaganya hilang. Ambil!",
+      "en": "The guard is gone. Take it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu menang satu buah.",
+      "en": "Great! You won a piece."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Sasaranmu dari tadi apa?",
+      "en": "What was your target?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rn3rk1/pp3pp1/2p4p/3p1bq1/3P4/2PBP1QP/P4PP1/R3K1NR w KQ - 1 15",
+     "jawab": "Qxg5",
+     "balas": "hxg5",
+     "teks": {
+      "id": "Singkirkan penjaga, lalu ambil Gajahnya!",
+      "en": "Remove the guard, then win the Bishop!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Queen.",
+      "en": "Exactly! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Siapa yang menjaga Gajah Hitam?",
+      "en": "Who guards the black Bishop?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxf5",
+     "teks": {
+      "id": "Penjaganya hilang. Ambil!",
+      "en": "The guard is gone. Take it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "usir-penjaga",
+   "ikon": "k",
+   "judul": {
+    "id": "Paksa penjaga pergi",
+    "en": "Force the guard away"
+   },
+   "ringkas": {
+    "id": "Ini disebut deflection.",
+    "en": "This is called deflection."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "6k1/p1N3pp/5pb1/2P5/2P5/7P/PB3PP1/3rNK2 b - - 2 29",
+     "panah": [
+      "f1e1"
+     ],
+     "sorot": [
+      "e1"
+     ],
+     "teks": {
+      "id": "Aku Hitam. Raja Putih menjaga Kudanya.",
+      "en": "I am Black. The white King guards his Knight."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bd3+",
+      "Kg1"
+     ],
+     "teks": {
+      "id": "Aku check. Raja terpaksa pergi!",
+      "en": "I give check. The King has to leave!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rxe1+"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Kuda tanpa penjaga. Kumakan!",
+      "en": "The Knight has no guard. I take it!"
+     }
+    },
+    {
+     "t": "jelas",
+     "kudi": "mikir",
+     "teks": {
+      "id": "Memaksa penjaga pergi disebut **deflection**.",
+      "en": "Forcing the guard away is called **deflection**."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "3R4/p1p1pkbp/1p4p1/4P3/5r2/1P6/PBP3P1/2K5 w - - 1 24",
+     "main": [
+      "e6+",
+      "Kxe6"
+     ],
+     "teks": {
+      "id": "Raja Hitam menjaga Gajahnya. Pionku memaksa ia pergi.",
+      "en": "The black King guards a Bishop. My pawn lures him away."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bxg7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Jalan terbuka. Gajah itu milikku!",
+      "en": "The way is open. That Bishop is mine!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/5b1p/1p2k3/5p2/1P2NK1P/P7/8 w - - 0 54",
+     "jawab": "Ng4+",
+     "balas": "Kd4",
+     "teks": {
+      "id": "Usir Raja, lalu ambil Gajahnya!",
+      "en": "Chase the King away, then win the Bishop!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Beri check supaya Raja pergi.",
+      "en": "Give check to make the King leave."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxf6",
+     "teks": {
+      "id": "Penjaganya hilang. Ambil!",
+      "en": "The guard is gone. Take it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/1p6/p1p2p2/4k3/1P1rP1PR/4K3/1P6/8 w - - 1 46",
+     "jawab": "Rh5+",
+     "balas": "Ke6",
+     "teks": {
+      "id": "Usir Raja, lalu ambil Bentengnya!",
+      "en": "Chase the King away, then win the Rook!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Beri check dari samping.",
+      "en": "Give check from the side."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Kxd4",
+     "teks": {
+      "id": "Penjaganya hilang. Ambil!",
+      "en": "The guard is gone. Take it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "4rk2/2p2p1p/3p2pP/1p1K4/2rBRP2/8/5P2/8 w - - 6 46",
+     "jawab": "Bg7+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxe8#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/5p1p/p1b1p1p1/1p6/8/1B1PnqP1/PP2Q1N1/6K1 w - - 0 35",
+     "jawab": "Qxf3",
+     "balas": "Bxf3",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah penjaga itu dimakan atau di-check?",
+      "en": "Can you take that guard or give check?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxe3",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2kr3r/ppp2p1p/4p3/2N5/3n4/1B6/PPP2PRP/2KR4 b - - 1 21",
+     "jawab": "Ne2+",
+     "balas": "Kb1",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxd1#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1r3k1/1p3pp1/1qn1p2p/p1Np4/3P4/3B1Q1P/PP3PP1/1R3RK1 b - - 0 17",
+     "jawab": "Nxd4",
+     "balas": "Qe3",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Siapa yang menjaga buah sasaranmu?",
+      "en": "Who guards your target?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1n3rk1/pQ3pp1/2p4p/3p4/qP2n3/P1R1P2P/1K2BPP1/7R b - - 4 25",
+     "jawab": "Nxc3",
+     "balas": "Kxc3",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah penjaga itu dimakan atau di-check?",
+      "en": "Can you take that guard or give check?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxa3+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/pp2p2p/4Pbp1/7n/2N1R2q/5Q2/P5PP/7K b - - 12 33",
+     "jawab": "Ng3+",
+     "balas": "Qxg3",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bayangkan papan tanpa penjaga itu.",
+      "en": "Imagine the board without that guard."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxe4",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r2k1/1p2qppp/pnn1p3/2RpP3/3P4/PP3N2/4QPPP/1N4K1 b - - 0 23",
+     "jawab": "Nxd4",
+     "balas": "Nxd4",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Siapa yang menjaga buah sasaranmu?",
+      "en": "Who guards your target?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/5k2/2R3pp/4P3/6PK/5r1P/8/8 b - - 4 54",
+     "jawab": "g5+",
+     "balas": "Kh5",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxh3#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1r5k/6pp/4q3/1N2Qp2/2pPbP2/4P1PP/5K2/R7 b - - 1 36",
+     "jawab": "Qxe5",
+     "balas": "fxe5",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bayangkan papan tanpa penjaga itu.",
+      "en": "Imagine the board without that guard."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxb5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "R3brk1/5pp1/4p2p/4N3/3PP3/2n5/1RB2PPP/2q2QK1 b - - 2 25",
+     "jawab": "Ne2+",
+     "balas": "Kh1",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxf1#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qk2r/1b1nbppp/pp2p3/2pnP3/4B3/1PN2N2/P1PB1PPP/R2Q1RK1 b kq - 5 12",
+     "jawab": "Nxc3",
+     "balas": "Bxc3",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah penjaga itu dimakan atau di-check?",
+      "en": "Can you take that guard or give check?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxe4",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3rrnk1/pp3pp1/2p2pq1/8/2PP4/1P1Q2NP/P4PP1/1R1R2K1 b - - 4 22",
+     "jawab": "Re1+",
+     "balas": "Rxe1",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bayangkan papan tanpa penjaga itu.",
+      "en": "Imagine the board without that guard."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxd3",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5r1k/p3Q1pp/8/8/5q2/8/1P4PP/3R1NK1 b - - 3 33",
+     "jawab": "Qf2+",
+     "balas": "Kh1",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Siapa yang menjaga buah sasaranmu?",
+      "en": "Who guards your target?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxf1+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "br1q3k/p4r1p/1p4pb/4p3/2P1N3/3Q2PB/PP3P1P/3R1RK1 b - - 2 24",
+     "jawab": "Qxd3",
+     "balas": "Rxd3",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bisakah penjaga itu dimakan atau di-check?",
+      "en": "Can you take that guard or give check?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxe4",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r2k1/5p2/p2q2pb/7p/1P6/P2Q3P/5PP1/4R1K1 w - - 0 41",
+     "jawab": "Re8+",
+     "balas": "Rxe8",
+     "teks": {
+      "id": "Singkirkan atau usir penjaganya!",
+      "en": "Remove the guard or chase it away!"
+     },
+     "benar": {
+      "id": "Tepat! Penjaganya kehilangan tugas.",
+      "en": "Exactly! The guard lost its job."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bayangkan papan tanpa penjaga itu.",
+      "en": "Imagine the board without that guard."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxd6",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Go on!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  }
+ ]
+}

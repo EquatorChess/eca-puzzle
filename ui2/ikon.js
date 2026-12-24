@@ -19,6 +19,14 @@ var IKON={
 "0 0 24 24",
 "<path d=\"M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7M3 20h18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
 ],
+"belajar": [
+"0 0 24 24",
+"<path d=\"M2.5 9L12 4.5 21.5 9 12 13.5zM6.5 11.2V16c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.8M21.5 9v6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+],
+"menu": [
+"0 0 24 24",
+"<path d=\"M4 6.5h16M4 12h16M4 17.5h16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>"
+],
 "liga": [
 "0 0 24 24",
 "<path d=\"M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"

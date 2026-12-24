@@ -1,0 +1,865 @@
+{
+ "id": "notasi",
+ "kode": "BN-01",
+ "level": "Beginner",
+ "judul": {
+  "id": "Notasi catur",
+  "en": "Chess notation"
+ },
+ "ringkas": {
+  "id": "Belajar membaca dan menulis langkah catur.",
+  "en": "Learn to read and write chess moves."
+ },
+ "sumber": "Kurikulum v2, BN-01",
+ "versi": 1,
+ "petakBoleh": true,
+ "pelajaran": [
+  {
+   "id": "nama-petak",
+   "ikon": "p",
+   "judul": {
+    "id": "Nama petak",
+    "en": "Square names"
+   },
+   "ringkas": {
+    "id": "Setiap petak punya nama.",
+    "en": "Every square has a name."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "awal",
+     "kudi": "senang",
+     "teks": {
+      "id": "Halo! Setiap petak punya nama, seperti alamat rumah.",
+      "en": "Hi! Every square has a name, like a home address."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8"
+     ],
+     "teks": {
+      "id": "Ini file **e**. File berjajar dari bawah ke atas.",
+      "en": "This is the **e**-file. Files go up and down."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "a4",
+      "b4",
+      "c4",
+      "d4",
+      "e4",
+      "f4",
+      "g4",
+      "h4"
+     ],
+     "teks": {
+      "id": "Ini rank **4**. Rank berjajar ke samping.",
+      "en": "This is rank **4**. Ranks go sideways."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "e4"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "File e bertemu rank 4. Namanya **e4**!",
+      "en": "The e-file meets rank 4. Its name is **e4**!"
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "e4"
+     ],
+     "teks": {
+      "id": "Tulis huruf dulu, baru angka.",
+      "en": "Write the letter first, then the number."
+     }
+    },
+    {
+     "t": "ketuk",
+     "fen": "awal",
+     "petak": [
+      "d5"
+     ],
+     "teks": {
+      "id": "Ketuk petak **d5**.",
+      "en": "Tap the square **d5**."
+     },
+     "benar": {
+      "id": "Betul! File d, rank 5.",
+      "en": "Right! The d-file, rank 5."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari huruf d di bawah papan dulu.",
+      "en": "First find the letter d below the board."
+     }
+    },
+    {
+     "t": "ketuk",
+     "fen": "awal",
+     "petak": [
+      "a1"
+     ],
+     "teks": {
+      "id": "Ketuk petak **a1**.",
+      "en": "Tap the square **a1**."
+     },
+     "benar": {
+      "id": "Betul! Itu pojok kiri bawah.",
+      "en": "Right! That is the bottom-left corner."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Huruf a ada di paling kiri.",
+      "en": "The letter a is on the far left."
+     }
+    },
+    {
+     "t": "ketuk",
+     "fen": "awal",
+     "petak": [
+      "h8"
+     ],
+     "teks": {
+      "id": "Ketuk petak **h8**.",
+      "en": "Tap the square **h8**."
+     },
+     "benar": {
+      "id": "Betul! Itu pojok kanan atas.",
+      "en": "Right! That is the top-right corner."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Huruf h ada di paling kanan.",
+      "en": "The letter h is on the far right."
+     }
+    },
+    {
+     "t": "pilih",
+     "fen": "awal",
+     "opsi": [
+      {
+       "id": "d1",
+       "en": "d1"
+      },
+      {
+       "id": "e8",
+       "en": "e8"
+      },
+      {
+       "id": "e1",
+       "en": "e1",
+       "ya": 1
+      }
+     ],
+     "teks": {
+      "id": "Di petak mana Raja Putih sekarang?",
+      "en": "Which square is the white King on?"
+     },
+     "benar": {
+      "id": "Betul! Raja Putih mulai di e1.",
+      "en": "Right! The white King starts on e1."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari Raja Putih, lalu lihat huruf di bawahnya.",
+      "en": "Find the white King, then look at the letter below."
+     }
+    }
+   ]
+  },
+  {
+   "id": "huruf-buah",
+   "ikon": "n",
+   "judul": {
+    "id": "Huruf setiap buah",
+    "en": "A letter for each piece"
+   },
+   "ringkas": {
+    "id": "K, Q, R, B, N. Pion tanpa huruf.",
+    "en": "K, Q, R, B, N. Pawns have no letter."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "awal",
+     "main": [
+      "e4"
+     ],
+     "teks": {
+      "id": "Pion maju ke e4. Kita tulis: **e4**.",
+      "en": "The pawn goes to e4. We write: **e4**."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "e5"
+     ],
+     "teks": {
+      "id": "Pion tidak punya huruf. Hitam juga main **e5**.",
+      "en": "Pawns have no letter. Black plays **e5** too."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nf3"
+     ],
+     "teks": {
+      "id": "Kuda memakai huruf N. Kita tulis: **Nf3**.",
+      "en": "The Knight uses the letter N. We write: **Nf3**."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nc6"
+     ],
+     "teks": {
+      "id": "Hitam membalas dengan **Nc6**.",
+      "en": "Black answers with **Nc6**."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bc4"
+     ],
+     "teks": {
+      "id": "Gajah memakai huruf B. Kita tulis: **Bc4**.",
+      "en": "The Bishop uses the letter B. We write: **Bc4**."
+     }
+    },
+    {
+     "t": "jelas",
+     "kudi": "senang",
+     "teks": {
+      "id": "Yang lain: K Raja, Q Queen, R Benteng.",
+      "en": "The others: K King, Q Queen, R Rook."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "N",
+       "en": "N",
+       "ya": 1
+      },
+      {
+       "id": "K",
+       "en": "K"
+      },
+      {
+       "id": "B",
+       "en": "B"
+      }
+     ],
+     "teks": {
+      "id": "Huruf apa untuk Kuda?",
+      "en": "Which letter is for the Knight?"
+     },
+     "benar": {
+      "id": "Betul! K sudah dipakai Raja.",
+      "en": "Right! K is already used by the King."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Huruf K sudah dipakai Raja.",
+      "en": "The letter K belongs to the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "awal",
+     "jawab": "d4",
+     "teks": {
+      "id": "Mainkan: **d4**",
+      "en": "Play: **d4**"
+     },
+     "benar": {
+      "id": "Betul! Itu **d4**.",
+      "en": "Right! That is **d4**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Tidak ada huruf besar. Itu berarti pion.",
+      "en": "No capital letter. That means a pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+     "jawab": "Nf6",
+     "teks": {
+      "id": "Mainkan: **Nf6**",
+      "en": "Play: **Nf6**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Nf6**.",
+      "en": "Right! That is **Nf6**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "N artinya Kuda.",
+      "en": "N means Knight."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+     "jawab": "Bf4",
+     "teks": {
+      "id": "Mainkan: **Bf4**",
+      "en": "Play: **Bf4**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Bf4**.",
+      "en": "Right! That is **Bf4**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "B artinya Gajah.",
+      "en": "B means Bishop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tanda-khusus",
+   "ikon": "q",
+   "judul": {
+    "id": "Tanda khusus",
+    "en": "Special signs"
+   },
+   "ringkas": {
+    "id": "Arti x, +, # dan O-O.",
+    "en": "The meaning of x, +, # and O-O."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "main": [
+      "exd5"
+     ],
+     "teks": {
+      "id": "Tanda **x** artinya makan. Pion e makan di d5: **exd5**.",
+      "en": "The sign **x** means capture. The e-pawn takes: **exd5**."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qxd5"
+     ],
+     "teks": {
+      "id": "Queen makan balik: **Qxd5**.",
+      "en": "The Queen takes back: **Qxd5**."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+     "main": [
+      "Bb5+"
+     ],
+     "sorot": [
+      "e8"
+     ],
+     "teks": {
+      "id": "Tanda **+** artinya check. Ini **Bb5+**.",
+      "en": "The sign **+** means check. This is **Bb5+**."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+     "main": [
+      "O-O"
+     ],
+     "teks": {
+      "id": "**O-O** artinya castling pendek.",
+      "en": "**O-O** means short castling."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+     "main": [
+      "Qxf7#"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Tanda **#** artinya checkmate. Ini **Qxf7#**.",
+      "en": "The sign **#** means checkmate. This is **Qxf7#**."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Check",
+       "en": "Check",
+       "ya": 1
+      },
+      {
+       "id": "Makan",
+       "en": "Capture"
+      },
+      {
+       "id": "Castling",
+       "en": "Castling"
+      }
+     ],
+     "teks": {
+      "id": "Apa arti tanda **+**?",
+      "en": "What does the sign **+** mean?"
+     },
+     "benar": {
+      "id": "Betul! Raja sedang diserang.",
+      "en": "Right! The King is under attack."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat contoh Gajah tadi.",
+      "en": "Remember the Bishop example."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+     "jawab": "dxe5",
+     "teks": {
+      "id": "Mainkan: **dxe5**",
+      "en": "Play: **dxe5**"
+     },
+     "benar": {
+      "id": "Betul! Itu **dxe5**.",
+      "en": "Right! That is **dxe5**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Tidak ada huruf besar. Itu berarti pion.",
+      "en": "No capital letter. That means a pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppp1ppp/4p3/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+     "jawab": "Bb4+",
+     "teks": {
+      "id": "Mainkan: **Bb4+**",
+      "en": "Play: **Bb4+**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Bb4+**.",
+      "en": "Right! That is **Bb4+**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "B artinya Gajah.",
+      "en": "B means Bishop."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+     "jawab": "O-O",
+     "teks": {
+      "id": "Mainkan: **O-O**",
+      "en": "Play: **O-O**"
+     },
+     "benar": {
+      "id": "Betul! Rajamu aman.",
+      "en": "Right! Your King is safe."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "O-O artinya castling.",
+      "en": "O-O means castling."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "jawab": "e4",
+     "teks": {
+      "id": "Mainkan: **e4**",
+      "en": "Play: **e4**"
+     },
+     "benar": {
+      "id": "Betul! Itu **e4**.",
+      "en": "Right! That is **e4**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Tidak ada huruf besar. Itu berarti pion.",
+      "en": "No capital letter. That means a pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "jawab": "Nf3",
+     "teks": {
+      "id": "Mainkan: **Nf3**",
+      "en": "Play: **Nf3**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Nf3**.",
+      "en": "Right! That is **Nf3**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "N artinya Kuda.",
+      "en": "N means Knight."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "jawab": "Nc6",
+     "teks": {
+      "id": "Mainkan: **Nc6**",
+      "en": "Play: **Nc6**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Nc6**.",
+      "en": "Right! That is **Nc6**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "N artinya Kuda.",
+      "en": "N means Knight."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+     "jawab": "Bc4",
+     "teks": {
+      "id": "Mainkan: **Bc4**",
+      "en": "Play: **Bc4**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Bc4**.",
+      "en": "Right! That is **Bc4**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "B artinya Gajah.",
+      "en": "B means Bishop."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "jawab": "exd5",
+     "teks": {
+      "id": "Mainkan: **exd5**",
+      "en": "Play: **exd5**"
+     },
+     "benar": {
+      "id": "Betul! Itu **exd5**.",
+      "en": "Right! That is **exd5**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Tidak ada huruf besar. Itu berarti pion.",
+      "en": "No capital letter. That means a pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+     "jawab": "Qxd5",
+     "teks": {
+      "id": "Mainkan: **Qxd5**",
+      "en": "Play: **Qxd5**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Qxd5**.",
+      "en": "Right! That is **Qxd5**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Q artinya Queen.",
+      "en": "Q means Queen."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+     "jawab": "Bb5+",
+     "teks": {
+      "id": "Mainkan: **Bb5+**",
+      "en": "Play: **Bb5+**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Bb5+**.",
+      "en": "Right! That is **Bb5+**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "B artinya Gajah.",
+      "en": "B means Bishop."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+     "jawab": "dxc4",
+     "teks": {
+      "id": "Mainkan: **dxc4**",
+      "en": "Play: **dxc4**"
+     },
+     "benar": {
+      "id": "Betul! Itu **dxc4**.",
+      "en": "Right! That is **dxc4**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Tidak ada huruf besar. Itu berarti pion.",
+      "en": "No capital letter. That means a pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+     "jawab": "Ng5",
+     "teks": {
+      "id": "Mainkan: **Ng5**",
+      "en": "Play: **Ng5**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Ng5**.",
+      "en": "Right! That is **Ng5**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "N artinya Kuda.",
+      "en": "N means Knight."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+     "jawab": "Nxf7",
+     "teks": {
+      "id": "Mainkan: **Nxf7**",
+      "en": "Play: **Nxf7**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Nxf7**.",
+      "en": "Right! That is **Nxf7**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "N artinya Kuda.",
+      "en": "N means Knight."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "jawab": "d4",
+     "teks": {
+      "id": "Mainkan: **d4**",
+      "en": "Play: **d4**"
+     },
+     "benar": {
+      "id": "Betul! Itu **d4**.",
+      "en": "Right! That is **d4**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Tidak ada huruf besar. Itu berarti pion.",
+      "en": "No capital letter. That means a pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+     "jawab": "Nf6",
+     "teks": {
+      "id": "Mainkan: **Nf6**",
+      "en": "Play: **Nf6**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Nf6**.",
+      "en": "Right! That is **Nf6**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "N artinya Kuda.",
+      "en": "N means Knight."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "jawab": "Qh5",
+     "teks": {
+      "id": "Mainkan: **Qh5**",
+      "en": "Play: **Qh5**"
+     },
+     "benar": {
+      "id": "Betul! Itu **Qh5**.",
+      "en": "Right! That is **Qh5**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Q artinya Queen.",
+      "en": "Q means Queen."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+     "jawab": "g6",
+     "teks": {
+      "id": "Mainkan: **g6**",
+      "en": "Play: **g6**"
+     },
+     "benar": {
+      "id": "Betul! Itu **g6**.",
+      "en": "Right! That is **g6**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Tidak ada huruf besar. Itu berarti pion.",
+      "en": "No capital letter. That means a pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+     "jawab": "cxd4",
+     "teks": {
+      "id": "Mainkan: **cxd4**",
+      "en": "Play: **cxd4**"
+     },
+     "benar": {
+      "id": "Betul! Itu **cxd4**.",
+      "en": "Right! That is **cxd4**."
+     },
+     "salahUmum": {
+      "id": "Bukan itu. Baca hurufnya sekali lagi.",
+      "en": "Not that one. Read the letters again."
+     },
+     "petunjuk": {
+      "id": "Tidak ada huruf besar. Itu berarti pion.",
+      "en": "No capital letter. That means a pawn."
+     }
+    }
+   ]
+  }
+ ]
+}

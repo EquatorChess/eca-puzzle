@@ -52,6 +52,28 @@ html.ui2 .dtabs .tbtn[aria-current=page]{background:var(--u2-gold);color:var(--u
 html.ui2 nav.tabbar{background:var(--u2-bar);border-top:0;box-shadow:none;gap:4px;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
 html.ui2 nav.tabbar .tbtn{color:rgba(255,248,236,.78);border-radius:14px;min-height:56px;font:700 .74rem var(--u2-bf);background:none;box-shadow:none;position:relative}
 html.ui2 nav.tabbar .tbtn[aria-current=page]{background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
+/* Belajar di tengah; Liga lewat menu samping (garis tiga) */
+html.ui2 .tbtn[data-go=liga]{display:none}
+html.ui2 .tbtn.u2-belajar{text-decoration:none;position:relative}
+html.ui2 .u2-tanda{position:absolute;top:2px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:var(--u2-loss);color:#fff;border:2px solid var(--u2-bar);font:800 .7rem/1 var(--u2-hf);pointer-events:none;animation:u2-tanda .5s ease-out 1s 2}
+html.ui2 .u2-tanda[hidden]{display:none}html.ui2 .dtabs .u2-tanda{top:-7px;left:auto;right:-6px}
+@keyframes u2-tanda{50%{transform:scale(1.35)}}@media(prefers-reduced-motion:reduce){html.ui2 .u2-tanda{animation:none}}
+html.ui2 .tbtn .u2-ikon{width:24px;height:24px}
+html.ui2 #u2Menu{display:none;position:relative;flex:none;width:44px;height:44px;margin:0 2px 0 -8px;border:0;border-radius:12px;background:none;color:var(--u2-on);place-items:center;cursor:pointer}
+html.ui2.s-murid #u2Menu,html.ui2.s-tamu #u2Menu{display:grid}
+html.ui2 #u2Menu+.brand{margin-right:auto}@media(min-width:900px){html.ui2 #u2Menu+.brand{margin-right:0}html.ui2 #u2Menu~.dtabs{margin:0 auto}}
+html.ui2 #u2Menu .u2-ikon{width:26px;height:26px}html.ui2 #u2Menu i{position:absolute;top:7px;right:5px;width:12px;height:12px;border-radius:50%;background:var(--u2-loss);border:2px solid var(--u2-bar)}
+html.ui2 #u2Menu i[hidden],html.ui2 #u2Laci[hidden],html.ui2 #u2Laci em[hidden]{display:none}
+html.ui2 #u2Laci{position:fixed;inset:0;z-index:70;background:var(--u2-scrim)}
+html.ui2 #u2Laci nav{display:flex;flex-direction:column;gap:4px;width:min(290px,82vw);height:100%;overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 12px 20px;background:var(--u2-bar);animation:u2-laci .2s ease-out}
+@keyframes u2-laci{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){html.ui2 #u2Laci nav{animation:none}}
+html.ui2 .u2-laci-hd{display:flex;align-items:center;justify-content:space-between;padding:0 0 6px 12px;color:var(--u2-on);font:800 1.25rem var(--u2-hf)}
+html.ui2 #u2LaciX{width:44px;height:44px;border:0;border-radius:12px;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+html.ui2 .u2-mi{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 14px;border:0;border-radius:14px;background:none;color:var(--u2-on);font:800 1.05rem var(--u2-hf);text-align:left;text-decoration:none;cursor:pointer}
+html.ui2 .u2-mi:hover{background:rgba(255,255,255,.08)}html.ui2 .u2-mi .u2-ikon{width:24px;height:24px}
+html.ui2 .u2-mi[aria-current=page]{background:var(--u2-gold);color:var(--u2-ink)}
+html.ui2 .u2-mi em{margin-left:auto;padding:4px 9px;border-radius:var(--u2-r-pil);background:var(--u2-loss);color:var(--u2-ink);font:800 .72rem/1 var(--u2-hf)}
 html.ui2 .tdot{background:var(--u2-loss);border-color:var(--u2-bar)!important}
 html.ui2 .tbaru,html.ui2 .tbaruL{background:var(--u2-loss);color:#fff;border-color:var(--u2-bar)!important}
 html.ui2 .u2-gembok{display:none}

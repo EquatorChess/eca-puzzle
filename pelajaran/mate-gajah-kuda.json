@@ -1,0 +1,958 @@
+{
+ "id": "mate-gajah-kuda",
+ "kode": "B5-03",
+ "level": "Beginner",
+ "judul": {
+  "id": "Mate dengan Gajah dan Kuda",
+  "en": "Mate with Bishop and Knight"
+ },
+ "ringkas": {
+  "id": "Checkmate dengan Gajah dan Kuda.",
+  "en": "Checkmate with Bishop and Knight."
+ },
+ "sumber": "Kurikulum v2, B5-03",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "pojok-benar",
+   "ikon": "b",
+   "judul": {
+    "id": "Pojok yang benar",
+    "en": "The right corner"
+   },
+   "ringkas": {
+    "id": "Warna pojok sama dengan warna Gajah.",
+    "en": "The corner matches your Bishop's colour."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/8/8/4k3/8/8/3N4/2B1K3 w - - 0 1",
+     "sorot": [
+      "c1"
+     ],
+     "teks": {
+      "id": "Gajahku berjalan di petak gelap.",
+      "en": "My Bishop walks on dark squares."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "a1",
+      "h8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Jadi Raja harus digiring ke pojok gelap.",
+      "en": "So the King must be driven to a dark corner."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "8/8/8/8/8/2B5/2K5/k1N5 b - - 0 1",
+     "panah": [
+      "c1a2"
+     ],
+     "sorot": [
+      "a1"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Raja sudah di pojok gelap. Kuda menutup jalannya.",
+      "en": "The King is in a dark corner. The Knight shuts the door."
+     }
+    },
+    {
+     "t": "jelas",
+     "panah": [
+      "c3a1"
+     ],
+     "teks": {
+      "id": "Raja menjaga, Gajah memberi check. **Checkmate**!",
+      "en": "The King guards, the Bishop checks. **Checkmate**!"
+     }
+    },
+    {
+     "t": "ketuk",
+     "fen": "8/8/8/4k3/8/3B4/3N4/4K3 w - - 0 1",
+     "petak": [
+      "a8",
+      "h1"
+     ],
+     "teks": {
+      "id": "Gajahmu di petak terang. Ketuk dua pojok yang benar.",
+      "en": "Your Bishop is on light squares. Tap the two right corners."
+     },
+     "benar": {
+      "id": "Betul! Dua pojok itu terang.",
+      "en": "Right! Those two corners are light."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari pojok yang warnanya sama dengan Gajahmu.",
+      "en": "Find the corners with your Bishop's colour."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/7B/8/2K5/k1N5/8/8 w - - 0 1",
+     "jawab": "Bc1#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Gajahmu harus check dari garis miring.",
+      "en": "Your Bishop must check on a diagonal."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/1N6/8/3B4/k1K5 w - - 0 1",
+     "jawab": "Bc3#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kudamu sudah menutup jalan. Pakai Gajah!",
+      "en": "Your Knight shuts the door. Use the Bishop!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "giring-raja",
+   "ikon": "k",
+   "judul": {
+    "id": "Giring Raja ke pojok",
+    "en": "Drive the King to the corner"
+   },
+   "ringkas": {
+    "id": "Raja, Gajah, dan Kuda bekerja sama.",
+    "en": "King, Bishop and Knight work together."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/8/1B6/8/k1K5/3N4/8/8 w - - 42 22",
+     "main": [
+      "Nb2+",
+      "Ka3"
+     ],
+     "teks": {
+      "id": "Kudaku memberi check. Raja mundur ke pinggir.",
+      "en": "My Knight gives check. The King steps back."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Kc3",
+      "Ka2",
+      "Kc2",
+      "Ka3"
+     ],
+     "teks": {
+      "id": "Rajaku mendekat pelan-pelan.",
+      "en": "My King comes closer, step by step."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bc5+",
+      "Ka2",
+      "Nd3",
+      "Ka1"
+     ],
+     "teks": {
+      "id": "Gajah check. Raja makin dekat ke pojok.",
+      "en": "The Bishop checks. The King nears the corner."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bb4",
+      "Ka2",
+      "Nc1+",
+      "Ka1"
+     ],
+     "teks": {
+      "id": "Gajah menunggu. Lalu Kuda memberi check.",
+      "en": "The Bishop waits. Then the Knight checks."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bc3#"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Gajah menyelesaikan. **Checkmate**!",
+      "en": "The Bishop finishes. **Checkmate**!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/8/6K1/2B2N2/8/8/8/8 w - - 0 1",
+     "jawab": "Nh6+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "**Checkmate** dalam 2 langkah. Mulai dengan Kuda!",
+      "en": "**Checkmate** in 2. Start with the Knight!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kuda check dulu, Gajah menyelesaikan.",
+      "en": "Knight checks first, Bishop finishes."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bd4#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/3N4/8/BK6/8/1k6 w - - 0 1",
+     "jawab": "Nc3+",
+     "balas": "Ka1",
+     "teks": {
+      "id": "**Checkmate** dalam 2 langkah. Mulai dengan Kuda!",
+      "en": "**Checkmate** in 2. Start with the Knight!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kuda check dulu, Gajah menyelesaikan.",
+      "en": "Knight checks first, Bishop finishes."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bb2#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "5N1k/5K2/8/8/8/8/8/2B5 w - - 0 1",
+     "jawab": "Bb2#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/3N4/8/1K6/8/k1B5 w - - 0 1",
+     "jawab": "Bb2+",
+     "balas": "Kb1",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nc3#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/8/3N4/2K5/k1B5 w - - 0 1",
+     "jawab": "Bb2+",
+     "balas": "Ka2",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nc1#",
+     "juga": {
+      "Nb4#": {
+       "id": "**Checkmate**! Hebat!",
+       "en": "**Checkmate**! Great!"
+      }
+     },
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5BN1/5K1k/8/8/8/8/8/8 w - - 0 1",
+     "jawab": "Nf6+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bg7#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/N7/8/8/8/2KB4/k7 w - - 0 1",
+     "jawab": "Bc1",
+     "balas": "Ka2",
+     "teks": {
+      "id": "**Checkmate** dalam 3 langkah!",
+      "en": "**Checkmate** in 3 moves!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan biarkan Raja keluar dari pojok.",
+      "en": "Keep the King in the corner."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nb4+",
+     "balas": "Ka1",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak mana yang masih bisa dipakai Raja?",
+      "en": "Which squares can the King still use?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bb2#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Hebat sekali!",
+      "en": "**Checkmate**! Well done!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan biarkan Raja keluar dari pojok.",
+      "en": "Keep the King in the corner."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5Bk1/8/6K1/7N/8/8/8/8 w - - 0 1",
+     "jawab": "Bh6",
+     "balas": "Kh8",
+     "teks": {
+      "id": "**Checkmate** dalam 3 langkah!",
+      "en": "**Checkmate** in 3 moves!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak mana yang masih bisa dipakai Raja?",
+      "en": "Which squares can the King still use?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bg7+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan biarkan Raja keluar dari pojok.",
+      "en": "Keep the King in the corner."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nf6#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja lawan terjebak.",
+      "en": "**Checkmate**! The enemy King is trapped."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak mana yang masih bisa dipakai Raja?",
+      "en": "Which squares can the King still use?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/7B/8/8/K7/3N4/k7 w - - 0 1",
+     "jawab": "Bg7#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/B7/6KN/8/8/8/8/8 w - - 0 1",
+     "jawab": "Bd4#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Hebat sekali!",
+      "en": "**Checkmate**! Well done!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/2N5/1K6/8/k1B5 w - - 0 1",
+     "jawab": "Bb2+",
+     "balas": "Kb1",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Na3#",
+     "juga": {
+      "Nd2#": {
+       "id": "**Checkmate**! Hebat!",
+       "en": "**Checkmate**! Great!"
+      }
+     },
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/8/BK6/N7/k7 w - - 0 1",
+     "jawab": "Bb2+",
+     "balas": "Kb1",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nc3#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/8/6K1/5N2/1B6/8/8/8 w - - 0 1",
+     "jawab": "Nh6+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bc3#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/2B5/8/8/4N3/k1K5 w - - 0 1",
+     "jawab": "Kc2",
+     "balas": "Ka2",
+     "teks": {
+      "id": "**Checkmate** dalam 3 langkah!",
+      "en": "**Checkmate** in 3 moves!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak mana yang masih bisa dipakai Raja?",
+      "en": "Which squares can the King still use?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nc1+",
+     "balas": "Ka1",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan biarkan Raja keluar dari pojok.",
+      "en": "Keep the King in the corner."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bd4#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja lawan terjebak.",
+      "en": "**Checkmate**! The enemy King is trapped."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak mana yang masih bisa dipakai Raja?",
+      "en": "Which squares can the King still use?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/8/6KB/8/7N/8/8/8 w - - 0 1",
+     "jawab": "Nf5",
+     "balas": "Kg8",
+     "teks": {
+      "id": "**Checkmate** dalam 3 langkah!",
+      "en": "**Checkmate** in 3 moves!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan biarkan Raja keluar dari pojok.",
+      "en": "Keep the King in the corner."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Ne7+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak mana yang masih bisa dipakai Raja?",
+      "en": "Which squares can the King still use?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bg7#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan biarkan Raja keluar dari pojok.",
+      "en": "Keep the King in the corner."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5K1k/3N4/8/8/8/8/8/2B5 w - - 0 1",
+     "jawab": "Kf7",
+     "balas": "Kh7",
+     "teks": {
+      "id": "**Checkmate** dalam 3 langkah!",
+      "en": "**Checkmate** in 3 moves!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak mana yang masih bisa dipakai Raja?",
+      "en": "Which squares can the King still use?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nf8+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan biarkan Raja keluar dari pojok.",
+      "en": "Keep the King in the corner."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bb2#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Hebat sekali!",
+      "en": "**Checkmate**! Well done!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak mana yang masih bisa dipakai Raja?",
+      "en": "Which squares can the King still use?"
+     }
+    }
+   ]
+  }
+ ]
+}
