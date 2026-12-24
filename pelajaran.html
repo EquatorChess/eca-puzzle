@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=fcd9ffd3">')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=a609561a">')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -246,13 +246,13 @@ const FEN0='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const TX={
 id:{muat:'Memuat pelajaran…',gagal:'Pelajaran tidak bisa dimuat. Cek koneksi internetmu, lalu muat ulang halaman.',back:'Kembali',snd:'Suara',papan:'Papan catur',
  mulai:'Mulai belajar',lanjutkan:'Lanjutkan',ulang:'Ulangi dari awal',beres:'{a} dari {b} pelajaran selesai',baru:'Mulai',kunci:'Terkunci',selesaiL:'Selesai',
- lanjut:'Lanjut',akhir:'Selesai',hint:'Petunjuk',hint2:'Tunjukkan',gilW:'Giliranmu · Putih jalan',gilB:'Giliranmu · Hitam jalan',ketuk:'Ketuk papan',pilih:'Pilih jawaban',benar:'Benar!',salah:'Coba lagi',petunjuk:'Petunjuk',
+ lanjut:'Lanjut',akhir:'Selesai',hint:'Petunjuk',hint2:'Petunjuk lagi',hint3:'Lihat jawaban',lihat:'Lihat lagi',contoh:'Contoh Kudi',prak:'Praktik {a}/{b} · ',gilW:'Putih jalan',gilB:'Hitam jalan',ketuk:'Ketuk papan',pilih:'Pilih jawaban',buahIni:'Coba gerakkan yang ini.',iniSatu:'Ini salah satunya.',sisaDua:'Bukan yang redup. Tinggal dua!',iniDia:'Ini jawabannya. Sekarang kamu coba!',benar:'Benar!',salah:'Coba lagi',petunjuk:'Petunjuk',
  tidakSah:'Buah itu tidak bisa ke sana. Coba petak lain, ya.',lagiSatu:'Betul! Masih ada lagi.',
  sJ:'Pelajaran selesai!',sN:'{a} dari {b} latihan benar tanpa salah dan tanpa petunjuk.',sNext:'Pelajaran berikutnya',sLagi:'Ulangi pelajaran ini',sDaftar:'Kembali ke daftar',bt:'{n} dari 3 bintang',
  mJ:'Loncat ke pelajaran ini?',mX:'Pelajaran sebelumnya belum selesai. Lebih mudah kalau kamu belajar berurutan.',mTidak:'Belajar berurutan',mYa:'Tetap loncat'},
 en:{muat:'Loading the lesson…',gagal:'The lesson could not be loaded. Check your internet connection and reload the page.',back:'Back',snd:'Sound',papan:'Chess board',
  mulai:'Start learning',lanjutkan:'Continue',ulang:'Start again',beres:'{a} of {b} lessons done',baru:'Start',kunci:'Locked',selesaiL:'Done',
- lanjut:'Next',akhir:'Finish',hint:'Hint',hint2:'Show me',gilW:'Your turn · White to move',gilB:'Your turn · Black to move',ketuk:'Tap the board',pilih:'Choose an answer',benar:'Correct!',salah:'Try again',petunjuk:'Hint',
+ lanjut:'Next',akhir:'Finish',hint:'Hint',hint2:'Another hint',hint3:'Show answer',lihat:'Watch again',contoh:"Kudi's example",prak:'Practice {a}/{b} · ',gilW:'White to move',gilB:'Black to move',ketuk:'Tap the board',pilih:'Choose an answer',buahIni:'Try moving this one.',iniSatu:'This is one of them.',sisaDua:'Not the faded one. Two left!',iniDia:'This is the answer. Now you try!',benar:'Correct!',salah:'Try again',petunjuk:'Hint',
  tidakSah:'That piece cannot go there. Try another square.',lagiSatu:'Right! There is one more.',
  sJ:'Lesson complete!',sN:'{a} of {b} exercises right with no mistakes and no hints.',sNext:'Next lesson',sLagi:'Repeat this lesson',sDaftar:'Back to the list',bt:'{n} of 3 stars',
  mJ:'Skip to this lesson?',mX:'You have not finished the lesson before it. It is easier to learn in order.',mTidak:'Learn in order',mYa:'Skip anyway'}};
@@ -264,10 +264,10 @@ const klip=new Audio();
 function kudiBicara(k){klip.pause();if(!AU.on)return;klip.src='suara/kudi_'+k+'_'+LANG+'.mp3';klip.play().catch(()=>{})}
 const sfx=i=>AU.play(i.mate?'mate':i.castle?'castle':i.promo?'promo':i.chk?'check':i.cap?'cap':'move');
 
-/* ===== kemajuan (per murid, di HP): {<kursus>:{<pelajaran>:{i,catat,b}}}; b = bintang terbaik (ada = sudah selesai) ===== */
+/* ===== kemajuan (per murid, di HP): {<kursus>:{<pelajaran>:{i,catat,b}}}; b = bintang terbaik (ada = sudah selesai); v = versi isi, kemajuan dimulai lagi bila isi berubah versi ===== */
 const PROF=LS.get('eca.profil',null),KEY='eca.pelajaran.'+(PROF&&PROF.id||'tamu');
 let K=null,SIMPAN=LS.get(KEY,{});
-const maju=p=>{const k=SIMPAN[K.id]=SIMPAN[K.id]||{};return k[p.id]=k[p.id]||{i:0,catat:{}}};
+const maju=p=>{const k=SIMPAN[K.id];return k[p.id]=k[p.id]||{i:0,catat:{}}};
 const tulis=()=>LS.set(KEY,SIMPAN);
 const beres=p=>maju(p).b>0;
 
@@ -283,6 +283,7 @@ function siapkan(p){let pos=null,last=null,balik=false;
 /* ===== keadaan ===== */
 let P=null,L=[],i=0;                 /* pelajaran, langkah siap, nomor langkah */
 let papan=null;                      /* posisi yang sedang tampil */
+let demo=false;                      /* true selama Kudi menggerakkan bidak; tombol Lanjut menunggu */
 let aktif=false,sel=-1,bantu=0,dapat=[],SEQ=0;   /* SEQ naik tiap pindah langkah: animasi langkah lama berhenti sendiri */
 const layar=id=>{for(const x of['muat','jalur','main','selesai'])$(x).hidden=x!==id;scrollTo(0,0)};
 const isiKudi=(e,k)=>{e.innerHTML='<svg viewBox="-12 -12 224 264" aria-hidden="true">'+KUDI[k]+'</svg>'};
@@ -290,12 +291,16 @@ const kaya=(s,sisi)=>figHTML(s,sisi).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 
 /* ===== daftar pelajaran ===== */
 const PIKTO={cek:'<svg viewBox="0 0 24 24"><path d="M5 12.5l5 5 9-10"/></svg>',gembok:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',main:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'};
+const IKON={bulat:'<circle cx="12" cy="12" r="8"/>',silang:'<path d="M6 6l12 12M18 6L6 18"/>',lanjut:'<path d="M5 12h13M12 5.5l6.5 6.5-6.5 6.5"/>',cek:'<path d="M5 12.5l5 5 9-10"/>',main:'<path d="M8 5v14l11-7z" fill="currentColor"/>',lampu:'<path d="M9 18h6M10 21.2h4M8.8 15.2a6.3 6.3 0 1 1 6.4 0c-.5.4-.7 1-.7 1.6h-5c0-.6-.2-1.2-.7-1.6z"/>',
+ mata:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',ulang:'<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/>',daftar:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',loncat:'<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/>'};
+/* semua tombol: ikon + tulisan (permintaan Rahma 24 Des 2026) */
+const isiTombol=(id,ikon,t)=>{const e=$(id);e.innerHTML='<svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">'+IKON[ikon]+'</svg><span></span>';e.lastChild.textContent=t};
 const bintang=n=>[1,2,3].map(x=>'<svg viewBox="0 0 24 24" class="'+(x<=n?'ya':'')+'"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 10l6.6-.9z"/></svg>').join('');
 const berikut=()=>K.pelajaran.findIndex(p=>!beres(p));
 function jalur(){SEQ++;P=null;klip.pause();layar('jalur');const n=K.pelajaran.length,b=K.pelajaran.filter(beres).length,k=berikut();
  $('hdT').textContent=T(K.judul);$('kLv').textContent=K.level;$('kJ').textContent=T(K.judul);$('kR').textContent=T(K.ringkas);
  $('kB').style.width=b/n*100+'%';$('kN').textContent=tx('beres',{a:b,b:n});
- $('kGo').textContent=tx(k<0?'ulang':b||maju(K.pelajaran[k]).i?'lanjutkan':'mulai');$('kGo').onclick=()=>buka(k<0?0:k);
+ isiTombol('kGo',k<0?'ulang':'main',tx(k<0?'ulang':b||maju(K.pelajaran[k]).i?'lanjutkan':'mulai'));$('kGo').onclick=()=>buka(k<0?0:k);
  const D=$('daftar');D.innerHTML='';
  K.pelajaran.forEach((p,x)=>{const st=beres(p)?'beres':x===k?'kini':'kunci',li=document.createElement('li'),e=document.createElement('button');
   e.type='button';e.className='pl-baris '+st;
@@ -304,7 +309,7 @@ function jalur(){SEQ++;P=null;klip.pause();layar('jalur');const n=K.pelajaran.le
   const s=e.querySelector('.pl-st');s.innerHTML=st==='beres'?'<span class="pl-bt kecil">'+bintang(maju(p).b)+'</span>':PIKTO[st==='kini'?'main':'gembok'];
   s.setAttribute('role','img');s.setAttribute('aria-label',st==='beres'?tx('bt',{n:maju(p).b}):tx(st==='kini'?'baru':'kunci'));
   e.onclick=()=>{if(st==='kunci')loncat(x);else buka(x)};li.appendChild(e);D.appendChild(li)})}
-function loncat(x){const m=$('mLoncat');for(const k of['mJ','mX','mTidak','mYa'])$(k).textContent=tx(k);m.hidden=false;$('mTidak').focus();
+function loncat(x){const m=$('mLoncat');$('mJ').textContent=tx('mJ');$('mX').textContent=tx('mX');isiTombol('mTidak','main',tx('mTidak'));isiTombol('mYa','loncat',tx('mYa'));m.hidden=false;$('mTidak').focus();
  const tutup=()=>{m.hidden=true};$('mTidak').onclick=()=>{tutup();buka(berikut())};$('mYa').onclick=()=>{tutup();buka(x)};m.onclick=e=>{if(e.target===m)tutup()}}
 addEventListener('keydown',e=>{if(e.key==='Escape')$('mLoncat').hidden=true});
 
@@ -316,9 +321,17 @@ const sudah=x=>{const c=maju(P).catat[x];return c===1||c===2};
 function noda(){const c=maju(P).catat;if(c[i]===undefined){c[i]=0;tulis()}}
 function lulus(){const c=maju(P).catat;if(!sudah(i))c[i]=c[i]===0?2:1;tulis()}
 
-function pasang(pos,last,balik){if(!papan||flip!==balik||!view){flip=balik;buildBoard();loadPos(pos)}else if(toFen(papan)!==toFen(pos))loadPos(pos);
+function pasang(pos,last,balik){bersihTangan();if(!papan||flip!==balik||!view){flip=balik;buildBoard();loadPos(pos)}else if(toFen(papan)!==toFen(pos))loadPos(pos);
  papan=pos;clearOv();view.arr.innerHTML='';showLast(last);updateCheck(pos)}
 function mainkan(m){const info=moveInfo(papan,m);movePiece(m,papan);papan=applyM(papan,m);view.arr.innerHTML='';view.dots.innerHTML='';showLast(m);updateCheck(papan);sfx(info);return info}
+/* Kudi memperagakan: tangan datang ke bidak, menekan, lalu menggesernya ke tujuan. false = murid sudah pindah langkah */
+function bersihTangan(){document.querySelectorAll('.pl-tangan').forEach(e=>e.remove());svg.classList.remove('demo')}
+async function peragakan(m,seq){const di=(q,jauh)=>{const[x,y]=ctr(q);return'translate('+(x+jauh)+'px,'+(y+jauh)+'px)'};
+ const h=mk('g',{class:'pl-tangan'},svg);h.style.transform=di(m.f,90);h.innerHTML='<path d="M0 0C-9 0-15 6-15 15V62L-25 53C-33 46-45 47-49 55C-51 60-49 64-46 68L-19 104C-11 115 0 121 14 121H28C49 121 62 107 62 87V55C62 46 56 41 49 41C46 41 44 42 42 43C40 37 35 33 29 33C25 33 22 34 20 36C18 32 16 31 15 31V15C15 6 9 0 0 0Z"/>';
+ await wait(60);if(seq!==SEQ)return false;h.style.transform=di(m.f,14);await wait(620);if(seq!==SEQ)return false;
+ h.classList.add('tekan');hlSq(m.f,'#FFC800',.5);await wait(260);if(seq!==SEQ)return false;
+ svg.classList.add('demo');mainkan(m);h.style.transform=di(m.t,14);await wait(760);if(seq!==SEQ)return false;
+ bersihTangan();return true}
 function sorot(s,k){const[x,y]=xy(s);mk('rect',{x:x+4,y:y+4,width:92,height:92,rx:10,class:'pl-sorot '+(k||'')},view.wd)}
 function panah(u){const[ax,ay]=ctr(sqi(u.slice(0,2))),[bx,by]=ctr(sqi(u.slice(2))),d=Math.hypot(bx-ax,by-ay),r=Math.atan2(by-ay,bx-ax)*180/Math.PI;
  mk('path',{class:'pl-panah',d:'M30-9H'+(d-44)+'V-27L'+(d-6)+' 0L'+(d-44)+' 27V9H30Z',transform:'translate('+ax+' '+ay+') rotate('+r+')'},view.arr)}
@@ -329,19 +342,20 @@ function kata(s,gaya,lbl,kudi){$('gel').className='pl-gel '+(gaya||'');$('lbl').
 
 function tombol(){const s=L[i].s,tugas=s.t!=='jelas',ok=!tugas||sudah(i)||!aktif&&bantu<0;
  $('bMundur').disabled=i===0;$('bMundur').setAttribute('aria-label',tx('back'));
- $('bHint').hidden=!tugas||!aktif;$('bHint').textContent=tx(bantu===0?'hint':'hint2');$('bHint').disabled=bantu>1;
- $('bLanjut').hidden=!ok;$('bLanjut').textContent=tx(i===L.length-1?'akhir':'lanjut')}
-function kemajuan(){const M=$('maju');M.innerHTML=L.map((l,x)=>'<i class="'+(x<i?'ya':x===i?'kini':'')+'"></i>').join('');M.setAttribute('aria-valuemax',L.length);M.setAttribute('aria-valuenow',i+1)}
+ const maks=tugas?bantuMaks(s):0,x=!tugas?'lihat':bantu===0?'hint':bantu<maks-1?'hint2':'hint3';
+ $('bHint').hidden=tugas?!aktif:!s.main;isiTombol('bHint',x==='lihat'?'ulang':x==='hint3'?'mata':'lampu',tx(x));$('bHint').disabled=tugas?bantu>=maks:demo;$('bLanjut').disabled=!tugas&&demo;
+ $('bLanjut').hidden=!ok;isiTombol('bLanjut',i===L.length-1?'cek':'lanjut',tx(i===L.length-1?'akhir':'lanjut'))}
+function kemajuan(){const M=$('maju');M.innerHTML=L.map((l,x)=>'<i class="'+(x<i?'ya':x===i?'kini':'')+(l.s.t==='jelas'?'':' tugas')+'"></i>').join('');M.setAttribute('aria-valuemax',L.length);M.setAttribute('aria-valuenow',i+1)}
 
-async function ke(x){const seq=++SEQ;i=x;const l=L[i],s=l.s;aktif=false;sel=-1;bantu=0;dapat=[];klip.pause();
+async function ke(x){const seq=++SEQ;i=x;const l=L[i],s=l.s;aktif=demo=false;sel=-1;bantu=0;dapat=[];klip.pause();
  const m=maju(P);if(!beres(P))m.i=i;tulis();
  pasang(l.a,l.la,l.balik);$('opsi').innerHTML='';$('main').dataset.t=s.t;kemajuan();soal();
- if(s.t==='jelas'){tombol();for(const x of s.main||[]){await wait(650);if(seq!==SEQ)return;mainkan(cariSan(papan,x))}
-  if(s.main){await wait(350);if(seq!==SEQ)return}
-  hiasan(s);return}
+ if(s.t==='jelas'){demo=!!s.main;tombol();for(const x of s.main||[]){await wait(500);if(seq!==SEQ)return;if(!await peragakan(cariSan(papan,x),seq))return}
+  hiasan(s);demo=false;tombol();return}
  aktif=true;if(s.t==='pilih')opsi(s);tombol()}
 function hiasan(s){(s.sorot||[]).forEach(q=>sorot(sqi(q)));(s.panah||[]).forEach(panah)}
-function soal(){const s=L[i].s;kata(T(s.teks),s.t==='jelas'?'':'tugas',s.t==='jelas'?'':tx(s.t==='jalan'?(L[i].a.turn==='w'?'gilW':'gilB'):s.t),s.kudi||(s.t==='jelas'?'senang':'mikir'))}
+function judulTugas(){const t=L.filter(l=>l.s.t!=='jelas'),s=L[i].s;return tx('prak',{a:t.indexOf(L[i])+1,b:t.length})+tx(s.t==='jalan'?(L[i].a.turn==='w'?'gilW':'gilB'):s.t)}
+function soal(){const s=L[i].s;kata(T(s.teks),s.t==='jelas'?'contoh':'tugas',s.t==='jelas'?tx('contoh'):judulTugas(),s.kudi||(s.t==='jelas'?'senang':'mikir'))}
 
 /* benar: tandai, puji, lalu lawan membalas (bila ada) */
 async function benar(teks,q,mate){aktif=false;bantu=-1;lulus();if(q>=0){tanda(q,true);ripple(q,'#3DBB6E')}
@@ -349,7 +363,7 @@ async function benar(teks,q,mate){aktif=false;bantu=-1;lulus();if(q>=0){tanda(q,
 function salah(teks){noda();kata(teks,'no',tx('salah'),'nyasar');AU.play('no');kudiBicara('coba_lagi');boardFx('shake')}
 
 async function langkahMurid(f,t){const seq=SEQ,l=L[i],s=l.s,C=legal(papan).filter(m=>m.f===f&&m.t===(rokadeKe(f,t)>=0?rokadeKe(f,t):t));sel=-1;
- if(!C.length){pasang(l.a,l.la,l.balik);kata(tx('tidakSah'),'tugas',$('lbl').textContent,'mikir');AU.play('no');return}   /* salah sentuh: tidak dihitung salah */
+ if(!C.length){pasang(l.a,l.la,l.balik);kata(tx('tidakSah'),'tugas',judulTugas(),'mikir');AU.play('no');return}   /* salah sentuh: tidak dihitung salah */
  const m=C.find(x=>sanOf(papan,x)===s.jawab)||C[0],san=sanOf(papan,m);aktif=false;view.wd.innerHTML='';const info=mainkan(m);
  if(san===s.jawab){benar(T(s.benar),m.t,info.mate);if(s.balas){await wait(800);if(seq!==SEQ)return;mainkan(cariSan(papan,s.balas))}return}
  if(s.juga&&s.juga[san]){benar(T(s.juga[san]),m.t,info.mate);return}      /* jawaban lain yang juga bagus; langkah berikutnya kembali ke garis utama */
@@ -357,28 +371,31 @@ async function langkahMurid(f,t){const seq=SEQ,l=L[i],s=l.s,C=legal(papan).filte
  pasang(l.a,l.la,l.balik);aktif=true;tombol()}
 function ketuk(q){const s=L[i].s,n=sqn(q);if(dapat.includes(n))return;
  if(!s.petak.includes(n)){salah(T(s.salahUmum));return}
- dapat.push(n);sorot(q,'ya');if(dapat.length===s.petak.length)benar(T(s.benar),q);else{AU.play('ok');kata(tx('lagiSatu'),'tugas',tx('ketuk'))}}
-function opsi(s){const O=$('opsi');O.innerHTML='';s.opsi.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='pl-pil';b.textContent=T(o);
- b.onclick=()=>{if(!aktif)return;if(o.ya){b.classList.add('ya');for(const x of O.children)x.disabled=true;benar(T(s.benar),-1)}else{b.classList.add('no');b.disabled=true;salah(T(s.salahUmum))}};O.appendChild(b)})}
+ dapat.push(n);sorot(q,'ya');if(dapat.length===s.petak.length)benar(T(s.benar),q);else{AU.play('ok');kata(tx('lagiSatu'),'tugas',judulTugas())}}
+function opsi(s){const O=$('opsi');O.innerHTML='';s.opsi.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='pl-pil';const ik=k=>{b.innerHTML='<svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">'+IKON[k]+'</svg><span></span>';b.lastChild.textContent=T(o)};ik('bulat');
+ b.onclick=()=>{if(!aktif)return;if(o.ya){b.classList.add('ya');ik('cek');for(const x of O.children)x.disabled=true;benar(T(s.benar),-1)}else{b.classList.add('no');ik('silang');b.disabled=true;salah(T(s.salahUmum))}};O.appendChild(b)})}
 
-/* petunjuk 1 = kata Kudi + sorot buah yang berjalan; petunjuk 2 = tunjukkan jawabannya di papan (sorotan, tanpa panah) */
-$('bHint').onclick=()=>{if(!aktif)return;const l=L[i],s=l.s;noda();bantu++;AU.play('hint');
+/* Praktik mulai TANPA petunjuk. Petunjuk hanya bila diketuk, dan bertahap:
+   1 = pertanyaan pemancing (kata saja), 2 = sebagian (buah yang berjalan / satu petak / satu pilihan gugur), terakhir = jawabannya. Sorotan saja, tanpa panah */
+const bantuMaks=s=>s.t==='ketuk'&&s.petak.length<2?2:3;
+$('bHint').onclick=()=>{if(L[i].s.t==='jelas'){ke(i);return}if(!aktif)return;const l=L[i],s=l.s;noda();bantu++;AU.play('hint');
  if(sel>=0){sel=-1;view.dots.innerHTML='';showLast(l.la)}
- kata(T(s.petunjuk),'tugas',tx('petunjuk'),'mikir');
- if(s.t==='jalan'){const m=cariSan(papan,s.jawab);view.wd.innerHTML='';sorot(m.f);if(bantu>1)sorot(m.t)}
- else if(bantu>1){if(s.t==='ketuk')s.petak.filter(n=>!dapat.includes(n)).forEach(n=>sorot(sqi(n)));else[...$('opsi').children].forEach((b,x)=>{if(!s.opsi[x].ya)b.disabled=true})}
+ const akhir=bantu===bantuMaks(s);kata(bantu===1?T(s.petunjuk):tx(akhir?'iniDia':{jalan:'buahIni',ketuk:'iniSatu',pilih:'sisaDua'}[s.t]),'tugas',tx('petunjuk'),'mikir');
+ if(bantu>1){if(s.t==='jalan'){const m=cariSan(papan,s.jawab);view.wd.innerHTML='';sorot(m.f);if(akhir)sorot(m.t)}
+  else if(s.t==='ketuk')s.petak.filter(n=>!dapat.includes(n)).slice(0,akhir?9:1).forEach(n=>sorot(sqi(n)));
+  else{const b=[...$('opsi').children],x=b.filter((e,n)=>!s.opsi[n].ya);(akhir?x:x.some(e=>e.disabled)?[]:x.slice(0,1)).forEach(e=>{e.disabled=true})}}
  tombol()};
 $('bLanjut').onclick=()=>{if(i<L.length-1)ke(i+1);else selesai()};
 $('bMundur').onclick=()=>{if(i>0)ke(i-1)};
-addEventListener('keydown',e=>{if($('main').hidden||e.target.closest('button,a'))return;if(e.key==='ArrowRight'&&!$('bLanjut').hidden)$('bLanjut').click();if(e.key==='ArrowLeft')$('bMundur').click()});
+addEventListener('keydown',e=>{if($('main').hidden||e.target.closest('button,a'))return;if(e.key==='ArrowRight'&&!$('bLanjut').hidden&&!$('bLanjut').disabled)$('bLanjut').click();if(e.key==='ArrowLeft')$('bMundur').click()});
 
 /* ===== layar selesai ===== */
 function hitung(){const t=L.map((l,x)=>x).filter(x=>L[x].s.t!=='jelas'),a=t.filter(x=>maju(P).catat[x]===1).length;return{a,b:t.length,n:a===t.length?3:a>=t.length*.6?2:1}}
 function selesai(){SEQ++;const h=hitung(),m=maju(P);m.b=Math.max(m.b||0,h.n);tulis();$('selesai').dataset.h=JSON.stringify(h);layar('selesai');gambarSelesai();kudiBicara('selesai');AU.play('finish');confetti(130,1.2)}
 function gambarSelesai(){const h=JSON.parse($('selesai').dataset.h),x=K.pelajaran.indexOf(P);
  $('sJ').textContent=tx('sJ');$('sP').textContent=T(P.judul);$('sB').innerHTML=bintang(h.n);$('sB').setAttribute('role','img');$('sB').setAttribute('aria-label',tx('bt',h));$('sN').textContent=tx('sN',h);
- $('sNext').hidden=x===K.pelajaran.length-1;$('sNext').textContent=tx('sNext');$('sNext').onclick=()=>buka(x+1);
- $('sLagi').textContent=tx('sLagi');$('sLagi').onclick=()=>buka(x);$('sDaftar').textContent=tx('sDaftar');$('sDaftar').onclick=jalur}
+ $('sNext').hidden=x===K.pelajaran.length-1;isiTombol('sNext','lanjut',tx('sNext'));$('sNext').onclick=()=>buka(x+1);
+ isiTombol('sLagi','ulang',tx('sLagi'));$('sLagi').onclick=()=>buka(x);isiTombol('sDaftar','daftar',tx('sDaftar'));$('sDaftar').onclick=jalur}
 
 /* ===== sentuhan papan: ketuk atau seret ===== */
 const own=s=>{const x=papan.b[s];return x&&isW(x)===(papan.turn==='w')};
@@ -406,7 +423,7 @@ $('bLang').onclick=()=>{LANG=LANG==='id'?'en':'id';try{localStorage.setItem('eca
 
 /* ===== mulai: pelajaran.html?k=<kursus> ===== */
 (async()=>{kepala();document.querySelectorAll('[data-kudi]').forEach(e=>isiKudi(e,e.dataset.kudi));$('muat').textContent=tx('muat');
- try{const k=(new URLSearchParams(location.search).get('k')||'strategi-opening').replace(/[^a-z0-9-]/g,'');const r=await fetch('pelajaran/'+k+'.json');if(!r.ok)throw 0;const d=await r.json();d.pelajaran.forEach(siapkan);K=d;jalur()}
+ try{const k=(new URLSearchParams(location.search).get('k')||'strategi-opening').replace(/[^a-z0-9-]/g,'');const r=await fetch('pelajaran/'+k+'.json');if(!r.ok)throw 0;const d=await r.json();d.pelajaran.forEach(siapkan);K=d;if((SIMPAN[K.id]||{}).v!==K.versi)SIMPAN[K.id]={v:K.versi};jalur()}
  catch(e){$('muat').textContent=tx('gagal')}})();
 
 </script>
