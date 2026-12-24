@@ -18,6 +18,7 @@ html.ui2 .pl-jd{flex:1;min-width:0;font:800 1.1rem/1.2 var(--u2-hf);white-space:
 html.ui2 .pl-back,html.ui2 .pl-ib{flex:none;width:44px;height:44px;border:0;border-radius:var(--u2-r-pil);background:var(--u2-card-2);color:var(--u2-on);display:grid;place-items:center;font:800 .85rem var(--u2-hf);cursor:pointer}
 html.ui2 .pl-hd svg,html.ui2 .pl-mundur svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 html.ui2 .pl-ib[aria-pressed=true] .off,html.ui2 .pl-ib[aria-pressed=false] .on{display:none}
+html.ui2 .pl-hvideo{flex:none;display:flex;align-items:center;gap:6px;height:42px;padding:0 13px 0 10px;border:0;border-radius:21px;background:#D42C24;color:#fff;font:800 15px/1 var(--u2-hf);cursor:pointer}html.ui2 .pl-hvideo[hidden]{display:none}html.ui2 .pl-hvideo svg{width:18px;height:18px}
 html.ui2 .pl-muat{padding:60px 20px;text-align:center}
 html.ui2 .pl-kudi svg{display:block;width:100%;height:auto;overflow:visible}
 
@@ -253,6 +254,26 @@ html.ui2 .pt-barang button{position:relative;display:grid;place-items:center;asp
 html.ui2 .pt-barang .pakai{background:#FFE58A;box-shadow:0 4px 0 var(--u2-gold-e),inset 0 0 0 3px var(--u2-gold)}
 html.ui2 .pt-barang .kosong{background:#E6D8C3;box-shadow:none}html.ui2 .pt-barang .kosong svg{width:26px;height:26px;fill:none;stroke:#7A6353;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 html.ui2 .pt-barang em{position:absolute;right:-5px;top:-8px;padding:4px 6px;border-radius:7px;background:#D42C24;color:#fff;font:800 12px/1 var(--u2-hf)}
+/* video materi (video.js): tanda di petak pertama, baris di lembarnya, lalu layar penuh */
+html.ui2 .pl-segitiga{fill:currentColor;stroke:none}
+html.ui2 .pt-tanda{position:absolute;z-index:5;width:var(--q);height:0;pointer-events:none}html.ui2 .pt-tanda.kini{z-index:9}
+html.ui2 .pt-video{position:absolute;left:50%;top:-14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:28px;padding:0 9px 0 7px;border:3px solid #5A0F1A;border-radius:9px;background:#D42C24;color:#fff;font:800 13.5px/1 var(--u2-hf)}html.ui2 .pt-video svg{width:12px;height:12px}
+html.ui2 .pt-tanda.kini .pt-video{top:-34px}html.ui2 .pt-tanda.kunci .pt-video{background:#6B4A40;color:#E6D8C3;border-color:#2F211B}
+html.ui2 .pt-lembar .pl-tonton{display:flex;align-items:center;gap:13px;width:100%;margin:10px 0 18px;padding:8px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--u2-cream-e);font:inherit;text-align:left}
+html.ui2 .pl-tonton b{display:block;font-size:19px}html.ui2 .pl-tonton small{font-size:15px;line-height:1.25;color:#6B5143}
+html.ui2 .pl-cuplik{position:relative;flex:none;width:122px}html.ui2 .pl-cuplik canvas,html.ui2 .pl-putar canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;background:#4A342B}html.ui2 .pl-cuplik canvas{border-radius:9px}
+html.ui2 .pl-cuplik i,html.ui2 .pl-putar i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#D42C24;color:#fff}html.ui2 .pl-cuplik i svg{width:20px;height:20px;margin-left:3px}
+html.ui2 .pl-cuplik em{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2A8A4A}html.ui2 .pl-cuplik em svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+html.ui2 .pl-video{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:max(68px,env(safe-area-inset-top)) 16px 16px;background:#241813;color:var(--u2-on);overscroll-behavior:contain}
+html.ui2 .pl-video[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}html.ui2 .pl-video>div{width:min(100%,900px)}
+html.ui2 .pl-video h2{margin:0;font:800 26px/1.1 var(--u2-hf)}html.ui2 .pl-video p{margin:5px 0 0;font-size:17px;color:var(--u2-on-2)}
+html.ui2 .pl-video .pl-ib{position:absolute;left:12px;top:max(12px,env(safe-area-inset-top))}html.ui2 .pl-video .pl-ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+html.ui2 .pl-video .pl-layar{width:min(100% + 32px,900px,calc((100dvh - 250px)*16/9));min-width:min(100%,300px);margin:0 -16px;aspect-ratio:16/9;background:#000}html.ui2 .pl-layar iframe{display:block;width:100%;height:100%;border:0}
+html.ui2 .pl-putar{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}html.ui2 .pl-putar i{width:78px;height:78px;border-radius:22px}html.ui2 .pl-putar i svg{width:40px;height:40px;margin-left:6px}
+html.ui2 .pl-video .u2-tombol{width:100%;gap:8px;text-decoration:none}html.ui2 #vAksi{max-width:480px}
+/* HP direbahkan: judul sebaris dengan tombol tutup, sisanya untuk video */
+@media(max-height:480px) and (orientation:landscape){html.ui2 .pl-video{padding:16px 16px 8px}html.ui2 .pl-video[open]{gap:12px}html.ui2 .pl-video>div:first-of-type{width:100%;padding:0 0 4px 58px}html.ui2 .pl-video p{display:none}html.ui2 .pl-video .pl-layar{width:min(100%,calc((100dvh - 132px)*16/9))}}
+html.ui2 .pl-video :focus-visible{outline:4px solid #fff;outline-offset:2px}
 /* level tanpa isi, tombol ke Kudi */
 html.ui2 .pt-tunggu{max-width:430px;margin:0 auto;padding:60px 28px 50px;text-align:center}
 html.ui2 .pt-isi:has(.pt-tunggu){background:none}
