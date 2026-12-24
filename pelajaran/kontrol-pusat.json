@@ -1,0 +1,775 @@
+{
+ "id": "kontrol-pusat",
+ "kode": "B2-02",
+ "level": "Beginner",
+ "judul": {
+  "id": "Kontrol Pusat",
+  "en": "Control of the Centre"
+ },
+ "ringkas": {
+  "id": "Kuasai empat petak di tengah papan.",
+  "en": "Control the four squares in the middle."
+ },
+ "sumber": "Kurikulum v2, B2-02",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "empat-petak",
+   "ikon": "p",
+   "judul": {
+    "id": "Empat petak penting",
+    "en": "Four important squares"
+   },
+   "ringkas": {
+    "id": "Kenali pusat papan.",
+    "en": "Get to know the centre."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "awal",
+     "sorot": [
+      "d4",
+      "e4",
+      "d5",
+      "e5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Empat petak ini disebut **pusat**.",
+      "en": "These four squares are called the **centre**."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "d4",
+      "e4",
+      "d5",
+      "e5"
+     ],
+     "teks": {
+      "id": "Dari tengah, buahmu bisa pergi ke mana saja.",
+      "en": "From the middle, your pieces can go anywhere."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "4k3/8/8/8/4N3/8/8/4K3 w - - 0 1",
+     "sorot": [
+      "d6",
+      "f6",
+      "c5",
+      "g5",
+      "c3",
+      "g3",
+      "d2",
+      "f2"
+     ],
+     "teks": {
+      "id": "Lihat Kuda di tengah. Ia bisa ke delapan petak!",
+      "en": "Look at a Knight in the middle. It reaches eight squares!"
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "4k3/8/8/8/8/8/8/N3K3 w - - 0 1",
+     "sorot": [
+      "b3",
+      "c2"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Kuda di pojok hanya bisa ke dua petak.",
+      "en": "A Knight in the corner reaches only two."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "awal",
+     "main": [
+      "e4"
+     ],
+     "teks": {
+      "id": "Aku kuasai pusat dengan pion ini.",
+      "en": "I take the centre with this pawn."
+     }
+    },
+    {
+     "t": "ketuk",
+     "fen": "awal",
+     "petak": [
+      "d4",
+      "e4",
+      "d5",
+      "e5"
+     ],
+     "teks": {
+      "id": "Ketuk empat petak pusat.",
+      "en": "Tap the four centre squares."
+     },
+     "benar": {
+      "id": "Hebat! Itu pusat papan.",
+      "en": "Great! That is the centre."
+     },
+     "salahUmum": {
+      "id": "Itu bukan petak pusat.",
+      "en": "That is not a centre square."
+     },
+     "petunjuk": {
+      "id": "Pusat ada tepat di tengah papan.",
+      "en": "The centre is right in the middle."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "awal",
+     "jawab": "e4",
+     "juga": {
+      "d4": {
+       "id": "Bagus! Pionmu ada di pusat.",
+       "en": "Great! Your pawn is in the centre."
+      }
+     },
+     "teks": {
+      "id": "Giliranmu! Majukan pion ke pusat.",
+      "en": "Your turn! Move a pawn to the centre."
+     },
+     "benar": {
+      "id": "Bagus! Pionmu ada di pusat.",
+      "en": "Great! Your pawn is in the centre."
+     },
+     "salahUmum": {
+      "id": "Itu belum sampai ke pusat.",
+      "en": "That does not reach the centre."
+     },
+     "petunjuk": {
+      "id": "Pion mana yang berdiri di depan Raja atau Queen?",
+      "en": "Which pawns stand in front of the King or Queen?"
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Raja paling aman di sana",
+       "en": "The King is safest there"
+      },
+      {
+       "id": "Supaya cepat makan pion",
+       "en": "To capture pawns quickly"
+      },
+      {
+       "id": "Buah bisa bergerak ke mana saja",
+       "en": "Pieces can go anywhere from there",
+       "ya": 1
+      }
+     ],
+     "teks": {
+      "id": "Kenapa pusat itu penting?",
+      "en": "Why is the centre important?"
+     },
+     "benar": {
+      "id": "Betul! Dari tengah semua jadi dekat.",
+      "en": "Right! Everything is close from the middle."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat Kuda di tengah dan di pojok.",
+      "en": "Remember the Knight in the middle and in the corner."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rebut-pusat",
+   "ikon": "q",
+   "judul": {
+    "id": "Rebut pusat",
+    "en": "Take the centre"
+   },
+   "ringkas": {
+    "id": "Lawan ragu? Majukan pionmu.",
+    "en": "Is your opponent slow? Push your pawn."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "main": [
+      "Nf3",
+      "d6"
+     ],
+     "teks": {
+      "id": "Kudaku menyerang pion. Hitam menjaganya dengan pion.",
+      "en": "My Knight attacks a pawn. Black guards it with a pawn."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "d4"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Hitam ragu. Aku langsung maju di pusat!",
+      "en": "Black is slow. I push in the centre at once!"
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "d4",
+      "e4"
+     ],
+     "teks": {
+      "id": "Dua pionku sekarang berdiri di pusat.",
+      "en": "Two of my pawns stand in the centre now."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nd7"
+     ],
+     "sorot": [
+      "c8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Buah Hitam jadi sempit. Gajahnya terkunci.",
+      "en": "Black is cramped. The Bishop is locked in."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+     "jawab": "d4",
+     "teks": {
+      "id": "Hitam baru memajukan pion pelan. Rebut pusat!",
+      "en": "Black made a slow pawn move. Take the centre!"
+     },
+     "benar": {
+      "id": "Hebat! Dua pionmu di pusat.",
+      "en": "Great! Two pawns in the centre."
+     },
+     "salahUmum": {
+      "id": "Itu belum merebut pusat.",
+      "en": "That does not take the centre."
+     },
+     "petunjuk": {
+      "id": "Pion mana lagi yang bisa ke pusat?",
+      "en": "Which other pawn can go to the centre?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/1ppppppp/8/p7/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+     "jawab": "e4",
+     "teks": {
+      "id": "Hitam memajukan pion pinggir. Isi pusat dengan dua pion!",
+      "en": "Black pushed an edge pawn. Put two pawns in the centre!"
+     },
+     "benar": {
+      "id": "Hebat! Pusat jadi milikmu.",
+      "en": "Great! The centre is yours."
+     },
+     "salahUmum": {
+      "id": "Itu belum merebut pusat.",
+      "en": "That does not take the centre."
+     },
+     "petunjuk": {
+      "id": "Masih ada pion yang bisa berdiri di pusat.",
+      "en": "One more pawn can stand in the centre."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+     "jawab": "d5",
+     "teks": {
+      "id": "Kamu Hitam. Lawan pion di pusat itu!",
+      "en": "You are Black. Challenge that centre pawn!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu ikut berebut pusat.",
+      "en": "Exactly! You fight for the centre too."
+     },
+     "salahUmum": {
+      "id": "Cari langkah pion yang menyerang pusat.",
+      "en": "Find a pawn move that attacks the centre."
+     },
+     "petunjuk": {
+      "id": "Pion di depan Queen siap maju.",
+      "en": "The pawn in front of the Queen is ready."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gajah-terburu",
+   "ikon": "b",
+   "judul": {
+    "id": "Gajah yang terburu-buru",
+    "en": "The Bishop in a hurry"
+   },
+   "ringkas": {
+    "id": "Hukum lawan yang salah urutan.",
+    "en": "Punish the wrong move order."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+     "main": [
+      "Bg4"
+     ],
+     "sorot": [
+      "g4"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Hitam mengeluarkan Gajah sebelum Kuda. Itu salah!",
+      "en": "Black brings out a Bishop before a Knight. A mistake!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "dxe5"
+     ],
+     "teks": {
+      "id": "Aku makan pion di pusat dulu.",
+      "en": "First I take the centre pawn."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bxf3",
+      "Qxf3",
+      "dxe5"
+     ],
+     "teks": {
+      "id": "Gajah makan Kudaku, Queen-ku makan balik.",
+      "en": "The Bishop takes my Knight, my Queen takes back."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "f3"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Queen-ku sudah keluar. Hitam belum punya apa-apa.",
+      "en": "My Queen is out. Black has nothing out."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bc4",
+     "balas": "Qf6",
+     "juga": {
+      "Qb3": {
+       "id": "Bagus juga! Tapi lihat ide Kudi berikut ini.",
+       "en": "Good too! Now see what Kudi had in mind."
+      }
+     },
+     "teks": {
+      "id": "Keluarkan Gajah sambil mengancam checkmate!",
+      "en": "Bring out a Bishop and threaten checkmate!"
+     },
+     "benar": {
+      "id": "Hebat! Queen dan Gajahmu bekerja sama.",
+      "en": "Great! Your Queen and Bishop work together."
+     },
+     "salahUmum": {
+      "id": "Itu belum mengancam checkmate.",
+      "en": "That does not threaten checkmate."
+     },
+     "petunjuk": {
+      "id": "Pion dekat Raja Hitam hanya dijaga Raja.",
+      "en": "The pawn near the black King has only one guard."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qb3",
+     "teks": {
+      "id": "Hitam menjaga pionnya. Serang dua pion sekaligus!",
+      "en": "Black guards the pawn. Attack two pawns at once!"
+     },
+     "benar": {
+      "id": "Hebat! Hitam tidak bisa menjaga semuanya.",
+      "en": "Great! Black cannot guard everything."
+     },
+     "salahUmum": {
+      "id": "Itu belum menyerang dua pion.",
+      "en": "That does not attack two pawns."
+     },
+     "petunjuk": {
+      "id": "Queenmu bisa bekerja sama dengan Gajah lagi.",
+      "en": "Your Queen can work with the Bishop again."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
+     "jawab": "dxe5",
+     "teks": {
+      "id": "Hitam mengulang kesalahan itu. Apa langkahmu?",
+      "en": "Black makes the same mistake. What do you play?"
+     },
+     "benar": {
+      "id": "Tepat! Kamu menguasai pusat.",
+      "en": "Exactly! You control the centre."
+     },
+     "salahUmum": {
+      "id": "Ada pion di pusat yang bisa kamu makan.",
+      "en": "There is a centre pawn you can take."
+     },
+     "petunjuk": {
+      "id": "Lihat pion Hitam di pusat.",
+      "en": "Look at the black pawn in the centre."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "r3kb1r/ppp1pppp/1n6/4n3/2P3b1/5N2/PP2B1PP/R1BNK2R w KQkq - 0 11",
+     "jawab": "Nxe5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Kuda.",
+      "en": "Exactly! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang bisa dimakan?",
+      "en": "Which enemy piece can you take?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q1b1r/pppk1Bpp/1nn1p3/4N3/6b1/8/PPPP1PPP/RNBQR1K1 b - - 1 9",
+     "jawab": "Nxe5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Kuda.",
+      "en": "Exactly! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat buah lawan di tengah papan.",
+      "en": "Look at the enemy pieces in the middle."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rn1q1rk1/ppp1bppp/5p2/3b4/3P4/2N5/PPP1QPPP/2KR1BNR w - - 4 9",
+     "jawab": "Nxd5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Gajah.",
+      "en": "Exactly! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buah lawan yang kurang dijaga.",
+      "en": "Find an enemy piece with too few guards."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bq1b1r/ppppk2p/5n2/4n1Q1/2B2p1P/8/PPPP2P1/RNB1K2R w KQ - 0 10",
+     "jawab": "Qxe5#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqnbkr/pppp2pp/8/n3P1N1/4P3/8/PPP2PPP/RNBQK2R w KQ - 3 8",
+     "jawab": "Qd5#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Hebat sekali!",
+      "en": "**Checkmate**! Well done!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1b3nr/pp1pk1pp/nq3p2/5pB1/4P3/2N5/PPP1KbPP/R2Q1B1R w - - 0 11",
+     "jawab": "Nd5+",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buah lawan yang kurang dijaga.",
+      "en": "Find an enemy piece with too few guards."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3kb1r/pppqpppp/5n2/4n3/3p2b1/3P1NP1/PPP2PBP/RNBQ1RK1 w kq - 0 8",
+     "jawab": "Nxe5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Kuda.",
+      "en": "Exactly! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang bisa dimakan?",
+      "en": "Which enemy piece can you take?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1b1k2r/ppq2ppp/4pn2/3pb3/2PQ4/1P2P3/PB2BPPP/RN3RK1 w kq - 1 11",
+     "jawab": "Qxe5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Gajah.",
+      "en": "Exactly! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat buah lawan di tengah papan.",
+      "en": "Look at the enemy pieces in the middle."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bq1bkr/pppp2pp/6n1/3nP3/3P4/5Q2/PPP2PPP/RNB1K2R w KQ - 3 9",
+     "jawab": "Qxd5#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja lawan terjebak.",
+      "en": "**Checkmate**! The enemy King is trapped."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qkbnr/1b3ppp/p1p5/2p1N3/4P3/2N5/PPPP2PP/R1BQ1RK1 b kq - 0 9",
+     "jawab": "Qd4+",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang bisa dimakan?",
+      "en": "Which enemy piece can you take?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqk1nr/pppn1pbp/3p2p1/4p3/2PPP3/2NBB3/PP3PPP/R2QK1NR b KQkq - 1 6",
+     "jawab": "exd4",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat buah lawan di tengah papan.",
+      "en": "Look at the enemy pieces in the middle."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rn1q3r/bpp2kpp/5n2/p3p3/6b1/3P1N2/PPP2PPP/RNBQ1RK1 w - - 0 10",
+     "jawab": "Nxe5+",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buah lawan yang kurang dijaga.",
+      "en": "Find an enemy piece with too few guards."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rn1q1bnr/1pp1pQp1/p2k3p/5b2/5P2/2N5/PPPP2PP/R1B1K2R w KQ - 1 11",
+     "jawab": "Qd5#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q1b1r/ppp1kBpp/2np4/4N3/4P3/2NP4/PPP2P2/R1BbK2R w KQ - 1 11",
+     "jawab": "Nd5#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Hebat sekali!",
+      "en": "**Checkmate**! Well done!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     },
+     "juga": {
+      "Bg5#": {
+       "id": "**Checkmate**! Hebat!",
+       "en": "**Checkmate**! Great!"
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qkb1r/ppp1pppp/2np1n2/8/4P3/3P1Q1P/PPP1BPP1/RNB1K2R b KQkq - 2 6",
+     "jawab": "Nd4",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buah lawan yang kurang dijaga.",
+      "en": "Find an enemy piece with too few guards."
+     }
+    }
+   ]
+  }
+ ]
+}
