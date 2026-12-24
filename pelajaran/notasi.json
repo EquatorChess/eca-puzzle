@@ -11,7 +11,7 @@
   "en": "Learn to read and write chess moves."
  },
  "sumber": "Kurikulum v2, BN-01",
- "versi": 1,
+ "versi": 2,
  "petakBoleh": true,
  "pelajaran": [
   {
@@ -37,6 +37,22 @@
     },
     {
      "t": "jelas",
+     "nyala": "abcdefgh",
+     "teks": {
+      "id": "Lihat huruf yang menyala di bawah papan: **a** sampai **h**.",
+      "en": "See the glowing letters below the board: **a** to **h**."
+     }
+    },
+    {
+     "t": "jelas",
+     "nyala": "12345678",
+     "teks": {
+      "id": "Sekarang lihat angka di kiri papan: **1** sampai **8**.",
+      "en": "Now see the numbers on the left: **1** to **8**."
+     }
+    },
+    {
+     "t": "jelas",
      "sorot": [
       "e1",
       "e2",
@@ -47,9 +63,10 @@
       "e7",
       "e8"
      ],
+     "nyala": "e",
      "teks": {
-      "id": "Ini file **e**. File berjajar dari bawah ke atas.",
-      "en": "This is the **e**-file. Files go up and down."
+      "id": "Semua petak di atas huruf **e** disebut file **e**.",
+      "en": "All the squares above the letter **e** are the **e**-file."
      }
     },
     {
@@ -64,9 +81,10 @@
       "g4",
       "h4"
      ],
+     "nyala": "4",
      "teks": {
-      "id": "Ini rank **4**. Rank berjajar ke samping.",
-      "en": "This is rank **4**. Ranks go sideways."
+      "id": "Semua petak di samping angka **4** disebut rank **4**.",
+      "en": "All the squares beside the number **4** are rank **4**."
      }
     },
     {
@@ -76,18 +94,28 @@
      ],
      "kudi": "senang",
      "teks": {
-      "id": "File e bertemu rank 4. Namanya **e4**!",
-      "en": "The e-file meets rank 4. Its name is **e4**!"
+      "id": "File **e** bertemu rank **4**. Nama petak ini **e4**!",
+      "en": "The **e**-file meets rank **4**. This square is **e4**!"
      }
     },
     {
      "t": "jelas",
      "sorot": [
-      "e4"
+      "c6"
      ],
      "teks": {
-      "id": "Tulis huruf dulu, baru angka.",
-      "en": "Write the letter first, then the number."
+      "id": "Satu lagi: huruf **c**, angka **6**. Namanya **c6**.",
+      "en": "One more: letter **c**, number **6**. Its name is **c6**."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "c6"
+     ],
+     "teks": {
+      "id": "Selalu tulis huruf dulu, baru angka: **c6**, bukan 6c.",
+      "en": "Always write the letter first: **c6**, not 6c."
      }
     },
     {
@@ -97,8 +125,8 @@
       "d5"
      ],
      "teks": {
-      "id": "Ketuk petak **d5**.",
-      "en": "Tap the square **d5**."
+      "id": "Ketuk petak **d5**. Cari huruf d, lalu naik ke angka 5.",
+      "en": "Tap **d5**. Find the letter d, then go up to 5."
      },
      "benar": {
       "id": "Betul! File d, rank 5.",
@@ -109,8 +137,8 @@
       "en": "Not that one. Try again!"
      },
      "petunjuk": {
-      "id": "Cari huruf d di bawah papan dulu.",
-      "en": "First find the letter d below the board."
+      "id": "Lihat huruf dan angka yang menyala. Di mana bertemunya?",
+      "en": "See the glowing letter and number. Where do they meet?"
      }
     },
     {
@@ -132,8 +160,8 @@
       "en": "Not that one. Try again!"
      },
      "petunjuk": {
-      "id": "Huruf a ada di paling kiri.",
-      "en": "The letter a is on the far left."
+      "id": "Huruf a ada di paling kiri. Angka 1 ada di paling bawah.",
+      "en": "The letter a is on the far left. The number 1 is at the bottom."
      }
     },
     {
@@ -155,8 +183,8 @@
       "en": "Not that one. Try again!"
      },
      "petunjuk": {
-      "id": "Huruf h ada di paling kanan.",
-      "en": "The letter h is on the far right."
+      "id": "Huruf h ada di paling kanan. Angka 8 ada di paling atas.",
+      "en": "The letter h is on the far right. The number 8 is at the top."
      }
     },
     {
@@ -190,8 +218,8 @@
       "en": "Not that one. Try again!"
      },
      "petunjuk": {
-      "id": "Cari Raja Putih, lalu lihat huruf di bawahnya.",
-      "en": "Find the white King, then look at the letter below."
+      "id": "Cari Raja Putih. Lihat huruf di bawah dan angka di kirinya.",
+      "en": "Find the white King. See the letter below, the number at left."
      }
     }
    ]
@@ -210,61 +238,60 @@
    "langkah": [
     {
      "t": "jelas",
+     "kartu": "buah",
      "fen": "awal",
-     "main": [
-      "e4"
-     ],
-     "teks": {
-      "id": "Pion maju ke e4. Kita tulis: **e4**.",
-      "en": "The pawn goes to e4. We write: **e4**."
-     }
-    },
-    {
-     "t": "jelas",
-     "main": [
-      "e5"
-     ],
-     "teks": {
-      "id": "Pion tidak punya huruf. Hitam juga main **e5**.",
-      "en": "Pawns have no letter. Black plays **e5** too."
-     }
-    },
-    {
-     "t": "jelas",
-     "main": [
-      "Nf3"
-     ],
-     "teks": {
-      "id": "Kuda memakai huruf N. Kita tulis: **Nf3**.",
-      "en": "The Knight uses the letter N. We write: **Nf3**."
-     }
-    },
-    {
-     "t": "jelas",
-     "main": [
-      "Nc6"
-     ],
-     "teks": {
-      "id": "Hitam membalas dengan **Nc6**.",
-      "en": "Black answers with **Nc6**."
-     }
-    },
-    {
-     "t": "jelas",
-     "main": [
-      "Bc4"
-     ],
-     "teks": {
-      "id": "Gajah memakai huruf B. Kita tulis: **Bc4**.",
-      "en": "The Bishop uses the letter B. We write: **Bc4**."
-     }
-    },
-    {
-     "t": "jelas",
      "kudi": "senang",
      "teks": {
-      "id": "Yang lain: K Raja, Q Queen, R Benteng.",
-      "en": "The others: K King, Q Queen, R Rook."
+      "id": "Setiap buah punya huruf dari nama Inggrisnya.",
+      "en": "Every piece has a letter from its name."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "K",
+     "teks": {
+      "id": "Raja memakai huruf **K**, dari kata King.",
+      "en": "The King uses the letter **K**."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "Q",
+     "teks": {
+      "id": "Queen memakai huruf **Q**.",
+      "en": "The Queen uses the letter **Q**."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "R",
+     "teks": {
+      "id": "Benteng memakai huruf **R**, dari kata Rook.",
+      "en": "The Rook uses the letter **R**."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "B",
+     "teks": {
+      "id": "Gajah memakai huruf **B**, dari kata Bishop.",
+      "en": "The Bishop uses the letter **B**."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "N",
+     "teks": {
+      "id": "Huruf K sudah dipakai King. Jadi Knight memakai huruf **N**.",
+      "en": "The King already has K. So the Knight uses the letter **N**."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "P",
+     "teks": {
+      "id": "Pion tidak memakai huruf. Cukup tulis nama petaknya.",
+      "en": "Pawns use no letter. Just write the square."
      }
     },
     {
@@ -289,16 +316,88 @@
       "en": "Which letter is for the Knight?"
      },
      "benar": {
-      "id": "Betul! K sudah dipakai Raja.",
-      "en": "Right! K is already used by the King."
+      "id": "Betul! N dari kata Knight.",
+      "en": "Right! N from the word Knight."
      },
      "salahUmum": {
       "id": "Belum itu. Coba lagi!",
       "en": "Not that one. Try again!"
      },
      "petunjuk": {
-      "id": "Huruf K sudah dipakai Raja.",
+      "id": "Huruf K sudah dipakai King.",
       "en": "The letter K belongs to the King."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Benteng",
+       "en": "Rook",
+       "ya": 1
+      },
+      {
+       "id": "Raja",
+       "en": "King"
+      },
+      {
+       "id": "Gajah",
+       "en": "Bishop"
+      }
+     ],
+     "teks": {
+      "id": "Huruf **R** untuk buah apa?",
+      "en": "Which piece is the letter **R**?"
+     },
+     "benar": {
+      "id": "Betul! R dari kata Rook.",
+      "en": "Right! R is for Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "R dari kata Rook. Raja memakai K, dari kata King.",
+      "en": "Say the names aloud. Which one starts with R?"
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "main": [
+      "Nf3"
+     ],
+     "teks": {
+      "id": "Sekarang kita tulis langkah. Kudaku pergi ke petak f3.",
+      "en": "Now we write a move. My Knight goes to f3."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "Nf3",
+     "teks": {
+      "id": "Huruf buah dulu, lalu petak tujuannya: **Nf3**.",
+      "en": "First the piece letter, then the square: **Nf3**."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "awal",
+     "main": [
+      "e4"
+     ],
+     "teks": {
+      "id": "Pion pergi ke petak e4. Cukup tulis **e4**.",
+      "en": "The pawn goes to e4. Just write **e4**."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "e4",
+     "teks": {
+      "id": "Tidak ada huruf besar? Berarti itu langkah pion.",
+      "en": "No capital letter? Then it is a pawn move."
      }
     },
     {
@@ -306,20 +405,20 @@
      "fen": "awal",
      "jawab": "d4",
      "teks": {
-      "id": "Mainkan: **d4**",
-      "en": "Play: **d4**"
+      "id": "Mainkan **d4**. Tanpa huruf besar berarti pion.",
+      "en": "Play **d4**. No capital letter means a pawn."
      },
      "benar": {
-      "id": "Betul! Itu **d4**.",
-      "en": "Right! That is **d4**."
+      "id": "Betul! **d4**: pion ke petak d4.",
+      "en": "Betul! **d4**: pawn to d4."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Tidak ada huruf besar. Itu berarti pion.",
-      "en": "No capital letter. That means a pawn."
+      "id": "Tanpa huruf = pion. Tujuannya petak d4.",
+      "en": "No letter = pawn. It goes to d4."
      }
     },
     {
@@ -327,20 +426,20 @@
      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
      "jawab": "Nf6",
      "teks": {
-      "id": "Mainkan: **Nf6**",
-      "en": "Play: **Nf6**"
+      "id": "Mainkan **Nf6**. N berarti Kuda, lalu cari petak f6.",
+      "en": "Play **Nf6**. N means Knight. Then find the square f6."
      },
      "benar": {
-      "id": "Betul! Itu **Nf6**.",
-      "en": "Right! That is **Nf6**."
+      "id": "Betul! **Nf6**: Kuda ke petak f6.",
+      "en": "Betul! **Nf6**: Knight to f6."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "N artinya Kuda.",
-      "en": "N means Knight."
+      "id": "N = Kuda (Knight). Tujuannya petak f6.",
+      "en": "N = Knight. It goes to f6."
      }
     },
     {
@@ -352,16 +451,16 @@
       "en": "Play: **Bf4**"
      },
      "benar": {
-      "id": "Betul! Itu **Bf4**.",
-      "en": "Right! That is **Bf4**."
+      "id": "Betul! **Bf4**: Gajah ke petak f4.",
+      "en": "Betul! **Bf4**: Bishop to f4."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "B artinya Gajah.",
-      "en": "B means Bishop."
+      "id": "B = Gajah (Bishop). Tujuannya petak f4.",
+      "en": "B = Bishop. It goes to f4."
      }
     }
    ]
@@ -380,7 +479,15 @@
    "langkah": [
     {
      "t": "jelas",
+     "kartu": "tanda",
      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+     "teks": {
+      "id": "Ada tanda khusus di notasi. Ayo kita lihat satu per satu.",
+      "en": "Notation has special signs. Let us see them one by one."
+     }
+    },
+    {
+     "t": "jelas",
      "main": [
       "exd5"
      ],
@@ -395,8 +502,8 @@
       "Qxd5"
      ],
      "teks": {
-      "id": "Queen makan balik: **Qxd5**.",
-      "en": "The Queen takes back: **Qxd5**."
+      "id": "Queen makan balik di d5: **Qxd5**.",
+      "en": "The Queen takes back on d5: **Qxd5**."
      }
     },
     {
@@ -415,17 +522,6 @@
     },
     {
      "t": "jelas",
-     "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
-     "main": [
-      "O-O"
-     ],
-     "teks": {
-      "id": "**O-O** artinya castling pendek.",
-      "en": "**O-O** means short castling."
-     }
-    },
-    {
-     "t": "jelas",
      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
      "main": [
       "Qxf7#"
@@ -434,6 +530,25 @@
      "teks": {
       "id": "Tanda **#** artinya checkmate. Ini **Qxf7#**.",
       "en": "The sign **#** means checkmate. This is **Qxf7#**."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+     "main": [
+      "O-O"
+     ],
+     "teks": {
+      "id": "**O-O** artinya castling pendek, ke arah Benteng yang dekat.",
+      "en": "**O-O** means short castling, toward the nearer Rook."
+     }
+    },
+    {
+     "t": "jelas",
+     "kartu": "tanda",
+     "teks": {
+      "id": "Lihat sekali lagi, lalu kita coba.",
+      "en": "Look once more, then we try."
      }
     },
     {
@@ -475,20 +590,20 @@
      "fen": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
      "jawab": "dxe5",
      "teks": {
-      "id": "Mainkan: **dxe5**",
-      "en": "Play: **dxe5**"
+      "id": "Mainkan **dxe5**. Pion di file d makan di e5.",
+      "en": "Play **dxe5**. The d-file pawn takes on e5."
      },
      "benar": {
-      "id": "Betul! Itu **dxe5**.",
-      "en": "Right! That is **dxe5**."
+      "id": "Betul! **dxe5**: pion ke petak e5.",
+      "en": "Betul! **dxe5**: pawn to e5."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Tidak ada huruf besar. Itu berarti pion.",
-      "en": "No capital letter. That means a pawn."
+      "id": "Tanpa huruf = pion, x = makan. Tujuannya petak e5.",
+      "en": "No letter = pawn, x = captures. It goes to e5."
      }
     },
     {
@@ -496,20 +611,20 @@
      "fen": "rnbqkbnr/pppp1ppp/4p3/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
      "jawab": "Bb4+",
      "teks": {
-      "id": "Mainkan: **Bb4+**",
-      "en": "Play: **Bb4+**"
+      "id": "Mainkan **Bb4+**. Gajah ke b4, sambil check.",
+      "en": "Play **Bb4+**. Bishop to b4 with check."
      },
      "benar": {
-      "id": "Betul! Itu **Bb4+**.",
-      "en": "Right! That is **Bb4+**."
+      "id": "Betul! **Bb4+**: Gajah ke petak b4.",
+      "en": "Betul! **Bb4+**: Bishop to b4."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "B artinya Gajah.",
-      "en": "B means Bishop."
+      "id": "B = Gajah (Bishop). Tujuannya petak b4.",
+      "en": "B = Bishop. It goes to b4."
      }
     },
     {
@@ -517,20 +632,20 @@
      "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
      "jawab": "O-O",
      "teks": {
-      "id": "Mainkan: **O-O**",
-      "en": "Play: **O-O**"
+      "id": "Mainkan **O-O**. Geser Raja dua petak ke arah Benteng.",
+      "en": "Play **O-O**. Move the King two squares toward the Rook."
      },
      "benar": {
       "id": "Betul! Rajamu aman.",
       "en": "Right! Your King is safe."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "O-O artinya castling.",
-      "en": "O-O means castling."
+      "id": "O-O = castling. Rajanya di e1, tujuannya petak g1.",
+      "en": "O-O = castling. The King goes from e1 to g1."
      }
     }
    ]
@@ -553,16 +668,16 @@
       "en": "Play: **e4**"
      },
      "benar": {
-      "id": "Betul! Itu **e4**.",
-      "en": "Right! That is **e4**."
+      "id": "Betul! **e4**: pion ke petak e4.",
+      "en": "Betul! **e4**: pawn to e4."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Tidak ada huruf besar. Itu berarti pion.",
-      "en": "No capital letter. That means a pawn."
+      "id": "Tanpa huruf = pion. Tujuannya petak e4.",
+      "en": "No letter = pawn. It goes to e4."
      }
     },
     {
@@ -574,16 +689,16 @@
       "en": "Play: **Nf3**"
      },
      "benar": {
-      "id": "Betul! Itu **Nf3**.",
-      "en": "Right! That is **Nf3**."
+      "id": "Betul! **Nf3**: Kuda ke petak f3.",
+      "en": "Betul! **Nf3**: Knight to f3."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "N artinya Kuda.",
-      "en": "N means Knight."
+      "id": "N = Kuda (Knight). Tujuannya petak f3.",
+      "en": "N = Knight. It goes to f3."
      }
     },
     {
@@ -595,16 +710,16 @@
       "en": "Play: **Nc6**"
      },
      "benar": {
-      "id": "Betul! Itu **Nc6**.",
-      "en": "Right! That is **Nc6**."
+      "id": "Betul! **Nc6**: Kuda ke petak c6.",
+      "en": "Betul! **Nc6**: Knight to c6."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "N artinya Kuda.",
-      "en": "N means Knight."
+      "id": "N = Kuda (Knight). Tujuannya petak c6.",
+      "en": "N = Knight. It goes to c6."
      }
     },
     {
@@ -616,16 +731,16 @@
       "en": "Play: **Bc4**"
      },
      "benar": {
-      "id": "Betul! Itu **Bc4**.",
-      "en": "Right! That is **Bc4**."
+      "id": "Betul! **Bc4**: Gajah ke petak c4.",
+      "en": "Betul! **Bc4**: Bishop to c4."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "B artinya Gajah.",
-      "en": "B means Bishop."
+      "id": "B = Gajah (Bishop). Tujuannya petak c4.",
+      "en": "B = Bishop. It goes to c4."
      }
     },
     {
@@ -637,16 +752,16 @@
       "en": "Play: **exd5**"
      },
      "benar": {
-      "id": "Betul! Itu **exd5**.",
-      "en": "Right! That is **exd5**."
+      "id": "Betul! **exd5**: pion ke petak d5.",
+      "en": "Betul! **exd5**: pawn to d5."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Tidak ada huruf besar. Itu berarti pion.",
-      "en": "No capital letter. That means a pawn."
+      "id": "Tanpa huruf = pion, x = makan. Tujuannya petak d5.",
+      "en": "No letter = pawn, x = captures. It goes to d5."
      }
     },
     {
@@ -658,16 +773,16 @@
       "en": "Play: **Qxd5**"
      },
      "benar": {
-      "id": "Betul! Itu **Qxd5**.",
-      "en": "Right! That is **Qxd5**."
+      "id": "Betul! **Qxd5**: Queen ke petak d5.",
+      "en": "Betul! **Qxd5**: Queen to d5."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Q artinya Queen.",
-      "en": "Q means Queen."
+      "id": "Q = Queen, x = makan. Tujuannya petak d5.",
+      "en": "Q = Queen, x = captures. It goes to d5."
      }
     },
     {
@@ -679,16 +794,16 @@
       "en": "Play: **Bb5+**"
      },
      "benar": {
-      "id": "Betul! Itu **Bb5+**.",
-      "en": "Right! That is **Bb5+**."
+      "id": "Betul! **Bb5+**: Gajah ke petak b5.",
+      "en": "Betul! **Bb5+**: Bishop to b5."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "B artinya Gajah.",
-      "en": "B means Bishop."
+      "id": "B = Gajah (Bishop). Tujuannya petak b5.",
+      "en": "B = Bishop. It goes to b5."
      }
     },
     {
@@ -700,16 +815,16 @@
       "en": "Play: **dxc4**"
      },
      "benar": {
-      "id": "Betul! Itu **dxc4**.",
-      "en": "Right! That is **dxc4**."
+      "id": "Betul! **dxc4**: pion ke petak c4.",
+      "en": "Betul! **dxc4**: pawn to c4."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Tidak ada huruf besar. Itu berarti pion.",
-      "en": "No capital letter. That means a pawn."
+      "id": "Tanpa huruf = pion, x = makan. Tujuannya petak c4.",
+      "en": "No letter = pawn, x = captures. It goes to c4."
      }
     },
     {
@@ -721,16 +836,16 @@
       "en": "Play: **Ng5**"
      },
      "benar": {
-      "id": "Betul! Itu **Ng5**.",
-      "en": "Right! That is **Ng5**."
+      "id": "Betul! **Ng5**: Kuda ke petak g5.",
+      "en": "Betul! **Ng5**: Knight to g5."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "N artinya Kuda.",
-      "en": "N means Knight."
+      "id": "N = Kuda (Knight). Tujuannya petak g5.",
+      "en": "N = Knight. It goes to g5."
      }
     },
     {
@@ -742,16 +857,16 @@
       "en": "Play: **Nxf7**"
      },
      "benar": {
-      "id": "Betul! Itu **Nxf7**.",
-      "en": "Right! That is **Nxf7**."
+      "id": "Betul! **Nxf7**: Kuda ke petak f7.",
+      "en": "Betul! **Nxf7**: Knight to f7."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "N artinya Kuda.",
-      "en": "N means Knight."
+      "id": "N = Kuda (Knight), x = makan. Tujuannya petak f7.",
+      "en": "N = Knight, x = captures. It goes to f7."
      }
     },
     {
@@ -763,16 +878,16 @@
       "en": "Play: **d4**"
      },
      "benar": {
-      "id": "Betul! Itu **d4**.",
-      "en": "Right! That is **d4**."
+      "id": "Betul! **d4**: pion ke petak d4.",
+      "en": "Betul! **d4**: pawn to d4."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Tidak ada huruf besar. Itu berarti pion.",
-      "en": "No capital letter. That means a pawn."
+      "id": "Tanpa huruf = pion. Tujuannya petak d4.",
+      "en": "No letter = pawn. It goes to d4."
      }
     },
     {
@@ -784,16 +899,16 @@
       "en": "Play: **Nf6**"
      },
      "benar": {
-      "id": "Betul! Itu **Nf6**.",
-      "en": "Right! That is **Nf6**."
+      "id": "Betul! **Nf6**: Kuda ke petak f6.",
+      "en": "Betul! **Nf6**: Knight to f6."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "N artinya Kuda.",
-      "en": "N means Knight."
+      "id": "N = Kuda (Knight). Tujuannya petak f6.",
+      "en": "N = Knight. It goes to f6."
      }
     },
     {
@@ -805,16 +920,16 @@
       "en": "Play: **Qh5**"
      },
      "benar": {
-      "id": "Betul! Itu **Qh5**.",
-      "en": "Right! That is **Qh5**."
+      "id": "Betul! **Qh5**: Queen ke petak h5.",
+      "en": "Betul! **Qh5**: Queen to h5."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Q artinya Queen.",
-      "en": "Q means Queen."
+      "id": "Q = Queen. Tujuannya petak h5.",
+      "en": "Q = Queen. It goes to h5."
      }
     },
     {
@@ -826,16 +941,16 @@
       "en": "Play: **g6**"
      },
      "benar": {
-      "id": "Betul! Itu **g6**.",
-      "en": "Right! That is **g6**."
+      "id": "Betul! **g6**: pion ke petak g6.",
+      "en": "Betul! **g6**: pawn to g6."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Tidak ada huruf besar. Itu berarti pion.",
-      "en": "No capital letter. That means a pawn."
+      "id": "Tanpa huruf = pion. Tujuannya petak g6.",
+      "en": "No letter = pawn. It goes to g6."
      }
     },
     {
@@ -847,16 +962,16 @@
       "en": "Play: **cxd4**"
      },
      "benar": {
-      "id": "Betul! Itu **cxd4**.",
-      "en": "Right! That is **cxd4**."
+      "id": "Betul! **cxd4**: pion ke petak d4.",
+      "en": "Betul! **cxd4**: pawn to d4."
      },
      "salahUmum": {
-      "id": "Bukan itu. Baca hurufnya sekali lagi.",
-      "en": "Not that one. Read the letters again."
+      "id": "Bukan itu. Baca huruf dan angkanya sekali lagi.",
+      "en": "Not that one. Read the letter and number again."
      },
      "petunjuk": {
-      "id": "Tidak ada huruf besar. Itu berarti pion.",
-      "en": "No capital letter. That means a pawn."
+      "id": "Tanpa huruf = pion, x = makan. Tujuannya petak d4.",
+      "en": "No letter = pawn, x = captures. It goes to d4."
      }
     }
    ]

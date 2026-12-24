@@ -91,12 +91,23 @@ html.ui2 .pl-gel p{display:flow-root;align-content:center;min-height:60px;margin
 html.ui2 .pl-gel p b{padding:0 2px;background:linear-gradient(transparent 58%,#FFD84A 58% 94%,transparent 94%)}
 
 /* papan: bingkai di luar, petak persegi penuh di dalam */
-html.ui2 .boardwrap{position:relative;flex:none;width:var(--pb);height:var(--pb);margin:7px 0 6px;padding:var(--bingkai);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+html.ui2 .boardwrap{position:relative;flex:none;width:var(--pb);height:var(--pb);--tepi:calc((var(--pb) - 2*var(--bingkai))*50/850);margin:7px 0 6px;padding:var(--bingkai) var(--bingkai) calc(var(--bingkai) + var(--tepi)) calc(var(--bingkai) + var(--tepi));touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 html.ui2 .pl-bingkai{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 0 rgba(0,0,0,.28))}
-html.ui2 svg#bd{position:relative;display:block;width:100%;height:100%;forced-color-adjust:none}
+html.ui2 svg#bd{position:relative;overflow:visible;display:block;width:100%;height:100%;forced-color-adjust:none}
 html.ui2 .boardwrap.shake{animation:pl-goyang-papan .38s}
 @keyframes pl-goyang-papan{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-html.ui2 .pl-nama{font:800 25px var(--u2-hf);fill:color-mix(in srgb,var(--sq-d) 62%,var(--sekitar));pointer-events:none}html.ui2 .pl-nama.gelap{fill:color-mix(in srgb,var(--sekitar) 78%,var(--sq-d))}
+/* jalur huruf dan angka (papan.js TEPI = 50 dari 800); .nyala = huruf dan angka petak yang sedang ditunjuk */
+html.ui2 .pl-tepi{fill:color-mix(in srgb,var(--sekitar) 72%,#000)}
+html.ui2 .pl-nama{pointer-events:none}html.ui2 .pl-nama rect{fill:none}html.ui2 .pl-nama text{font:800 36px var(--u2-hf);fill:#fff;text-anchor:middle}
+html.ui2 .pl-nama.nyala rect{fill:#FFC800}html.ui2 .pl-nama.nyala text{fill:#2A1708}html.ui2 .pl-nama.nyala :is(rect,text){animation:pl-nyala .7s ease-in-out 3 alternate}
+@keyframes pl-nyala{to{transform:scale(1.22)}}
+/* kartu besar materi Notasi (kartu.js); ukuran di dalamnya em, mengikuti lebar papan */
+html.ui2 .pl-kartu{position:absolute;inset:var(--bingkai);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;padding:.6em;background:#FFFDF6;color:var(--u2-ink);font:800 calc(var(--pb)*.052)/1.15 var(--u2-hf);text-align:center}html.ui2 .pl-kartu[hidden]{display:none}
+html.ui2 .pl-kartu mark{padding:0 .1em;border-radius:.18em;background:#FFC800;color:inherit}html.ui2 .pl-kartu ul{margin:0;padding:0;list-style:none}html.ui2 .pl-kartu p{margin:0;font-size:1.75em}
+html.ui2 .pl-buah{display:flex;align-items:center;justify-content:center;gap:.8em}html.ui2 .pl-buah svg{width:7em;height:8.4em}html.ui2 .pl-buah b{font-size:8em;line-height:1;color:#7E1F2C}html.ui2 .pl-buah b.kosong{max-width:4em;font-size:2em;line-height:1.1}
+html.ui2 .pl-tabel{display:grid;gap:.22em;width:100%}html.ui2 .pl-tabel li{display:grid;grid-template-columns:2.4em 2.6em 1fr;align-items:center;gap:.5em;padding:.12em .7em;border-radius:.6em;background:#F6EAD3;text-align:left}html.ui2 .pl-tabel svg{width:1.9em;height:2.2em}html.ui2 .pl-tabel b{font-size:1.75em;line-height:1;color:#7E1F2C;text-align:center}html.ui2 .pl-tabel span{font-size:1.12em}
+html.ui2 .pl-tabel.tanda li{grid-template-columns:5.4em 1fr;padding:.37em .7em}
+html.ui2 .pl-san{font-size:4em;line-height:1}html.ui2 .pl-pecah{display:flex;gap:.8em}html.ui2 .pl-pecah li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;width:7.6em;padding:.7em .3em;border-radius:.8em;background:#F6EAD3}html.ui2 .pl-pecah li.petak{background:#DDEBFB}html.ui2 .pl-pecah b{font-size:3em;line-height:1;color:#7E1F2C}html.ui2 .pl-pecah .petak b{color:#1F5A94}html.ui2 .pl-pecah svg{width:3em;height:3.5em}
 html.ui2 .pl-bayang{fill:rgba(45,35,70,.3)}
 html.ui2 .pc{transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .22s;cursor:grab}html.ui2 .pc.drag{transition:none;cursor:grabbing}
 html.ui2 .demo .pc{transition:transform .7s cubic-bezier(.45,.05,.35,1),opacity .22s}
@@ -134,7 +145,6 @@ html.ui2 .pl-ajak .pl-ik{flex:none;width:26px;height:26px;color:var(--u2-gold);a
  html.ui2 .pl-kerja{width:max(calc(var(--pb) + 40px),480px);justify-content:center;gap:12px;padding:14px 0}
  html.ui2.di-main .pl-hd{padding:12px;right:max(calc(min(100vh - 270px,100vw - 420px,760px) + 40px),480px)}html.ui2.di-main .pl-jd{font-size:1rem}
  html.ui2 .pl-gel p{min-height:66px;padding:8px 16px 10px;font-size:1.25rem}html.ui2 .pl-kepala{min-height:42px}
- html.ui2 .pl-nama{font-size:20px}
 }
 
 /* menu bawah HP, hanya di daftar pelajaran (sama dengan menu beranda) */
