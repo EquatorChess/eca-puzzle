@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=5729d727"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=3e1482e8"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -2099,6 +2099,8 @@ const Peta = (() => {
   /* ----- spanduk materi: menempel di atas dan berganti saat peta digulir ----- */
   function gambarSpanduk(u) {
     diSpanduk = u;
+    /* judul di peta disembunyikan selama judul yang sama tertulis di spanduk */
+    for (const s of $('ptIsi').querySelectorAll('.pt-unit')) s.classList.toggle('di-spanduk', +s.dataset.u === u);
     const m = data.materi[u],
       w = warna(u);
     $('ptSpanduk').innerHTML =

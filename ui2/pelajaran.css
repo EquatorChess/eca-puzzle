@@ -143,7 +143,8 @@ html.ui2 .pt-spanduk .pl-ik{width:27px;height:27px}
 /* satu materi */
 html.ui2 .pt-isi{position:relative;isolation:isolate;overflow-x:clip;padding:104px 0 150px}
 html.ui2 .pt-unit{position:relative;width:min(100%,460px);margin:0 auto;padding:6px 0 26px}
-html.ui2 .pt-pisah{display:flex;align-items:center;gap:12px;padding:16px 18px 24px}
+html.ui2 .pt-pisah{display:flex;align-items:center;gap:12px;padding:16px 18px 24px;transition:opacity .2s}
+html.ui2 .di-spanduk .pt-pisah{opacity:0}
 html.ui2 .pt-pisah::before,html.ui2 .pt-pisah::after{content:"";flex:1;height:3px;border-radius:9px;background:rgba(255,248,236,.24)}
 html.ui2 .pt-pisah b{max-width:235px;font-size:18px;text-align:center}
 /* tanah selebar layar; ::before = tepi atas bergelombang */
