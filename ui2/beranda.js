@@ -5,6 +5,7 @@
      1. header  : logo negatif resmi, chip bahasa ID/EN, chip profil (avatar + nama), gembok tab tamu
      2. kartu Lawan Bot gaya chess.com: avatar, nama, rating, Ganti bot, tombol main, 4 riwayat + analisis
      3. rak Tema Puzzle: bidak satu warna + nama Indonesia, laci lama tetap dipakai
+     1b. menu : Belajar di tengah tab, Liga pindah ke menu samping (garis tiga)
      4. modal masuk: maskot Benteng tampil sebagai "Beni"
    Sisanya murni CSS (beranda.css). Semua teks baru dua bahasa lewat t(id, en).
    ============================================================ */
@@ -74,12 +75,49 @@
      langsung index.html#tab=peringkat masih menyorot Latihan (bug lama, diperbaiki di v2 saja). */
   function sorotTab() {
     var v = root.getAttribute('data-v') || 'latihan';
-    $$('.tbtn[data-go]').forEach(function (b) {
+    $$('.tbtn[data-go],.u2-mi[data-go]').forEach(function (b) {
       if (b.getAttribute('data-go') === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
   }
   sorotTab();
   if (window.MutationObserver) new MutationObserver(sorotTab).observe(root, { attributes: true, attributeFilter: ['data-v'] });
+
+  /* ---------- 1b. menu (Rahma, 24 Des 2026): Latihan, Tugas, BELAJAR, Peringkat, Saya.
+     Liga pindah ke menu samping. Tombol Liga lama tetap ada (disembunyikan CSS): kode lama menandai .tbaruL di sana. */
+  $$('.tbtn[data-go=peringkat]').forEach(function (b) {
+    if ($('.u2-belajar', b.parentNode)) return;
+    var a = d.createElement('a');
+    a.className = 'tbtn u2-belajar'; a.href = 'pelajaran.html';
+    a.innerHTML = ikon('belajar') + '<span>' + t('Belajar', 'Learn') + '</span>';
+    b.parentNode.insertBefore(a, b);
+  });
+  var brand = $('.top .brand');
+  if (brand && !$('#u2Menu')) {
+    var bm = d.createElement('button');
+    bm.type = 'button'; bm.id = 'u2Menu'; bm.innerHTML = ikon('menu') + '<i hidden></i>';
+    bm.setAttribute('aria-label', t('Buka menu', 'Open menu')); bm.setAttribute('aria-expanded', 'false'); bm.setAttribute('aria-controls', 'u2Laci');
+    brand.parentNode.insertBefore(bm, brand);
+    var lc = d.createElement('div');
+    lc.id = 'u2Laci'; lc.hidden = true;
+    var isi = [['latihan', t('Latihan', 'Practice')], ['tugas', t('Tugas', 'Homework')], ['belajar', t('Belajar', 'Learn'), 'pelajaran.html'], ['main', t('Lawan Bot', 'Play a Bot'), 'lawan-bot.html'],
+      ['peringkat', t('Peringkat', 'Ranking')], ['liga', t('Liga', 'League')], ['saya', t('Saya', 'Me')]];
+    lc.innerHTML = '<nav aria-label="' + t('Menu samping', 'Side menu') + '"><div class="u2-laci-hd"><b>Menu</b><button type="button" id="u2LaciX" aria-label="' + t('Tutup menu', 'Close menu') + '">' + ikon('tutup') + '</button></div>' +
+      isi.map(function (x) {
+        return x[2] ? '<a class="u2-mi" href="' + x[2] + '">' + ikon(x[0]) + '<span>' + x[1] + '</span></a>'
+          : '<button type="button" class="u2-mi" data-go="' + x[0] + '">' + ikon(x[0]) + '<span>' + x[1] + '</span>' + (x[0] === 'liga' ? '<em hidden>' + t('BARU', 'NEW') + '</em>' : '') + '</button>';
+      }).join('') + '</nav>';
+    d.body.appendChild(lc);
+    var laci = function (buka) {
+      lc.hidden = !buka; bm.setAttribute('aria-expanded', String(buka));
+      if (buka) $('#u2LaciX').focus(); else bm.focus({ preventScroll: true });
+    };
+    bm.onclick = function () { laci(true); };
+    lc.addEventListener('click', function (e) { if (e.target === lc || e.target.closest('#u2LaciX,.u2-mi')) laci(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lc.hidden) laci(false); });
+    var lb = $('.tabbar .tbaruL');   /* tanda "BARU" Liga ikut pindah */
+    amati(lb, function () { $('em', lc).hidden = $('i', bm).hidden = lb.hidden; }, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  sorotTab();
 
   /* ---------- 2. kartu Lawan Bot ---------- */
   var BULAN = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

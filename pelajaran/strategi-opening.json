@@ -5,7 +5,7 @@
  "judul": {"id": "Strategi Opening", "en": "Opening Strategy"},
  "ringkas": {"id": "Cara memulai partai dengan cepat, aman, dan sambil menyerang.", "en": "How to start a game fast, safely, and with threats."},
  "sumber": "Kurikulum v2, B2-01 (Capablanca, Chess Fundamentals, 1921; puzzle Lichess CC0)",
- "versi": 2,
+ "versi": 3,
  "pelajaran": [
   {
    "id": "langkah-pertama",
@@ -190,9 +190,7 @@
     {"t": "jelas", "main": ["d6", "Bg5"], "teks": {"id": "Lawan jalan. Lalu Gajahku keluar dan menyerang.", "en": "Black moves. Then my Bishop comes out and attacks."}},
     {"t": "jelas", "panah": ["g5d8"], "sorot": ["f6"], "kudi": "mikir", "teks": {"id": "Kalau Kuda ini pergi, Queen di belakangnya dimakan!", "en": "If this Knight leaves, the Queen behind it is lost!"}},
     {"t": "jelas", "sorot": ["f6", "d8"], "teks": {"id": "Itu namanya **pin**.", "en": "That is called a **pin**."}},
-    {"t": "jelas", "main": ["Bxc3", "bxc3"], "teks": {"id": "Lawan memakan Kudaku. Pionku memakan balik.", "en": "Black takes my Knight. My pawn takes back."}},
-    {"t": "jelas", "sorot": ["c2", "c3"], "teks": {"id": "Dua pion di satu garis disebut **doubled pawn**.", "en": "Two pawns on one line are called a **doubled pawn**."}},
-    {"t": "jelas", "sorot": ["c2", "c3"], "kudi": "mikir", "teks": {"id": "**Doubled pawn** agak lemah. Mereka tidak bisa saling menjaga.", "en": "A **doubled pawn** is a bit weak. They cannot guard each other."}},
+    {"t": "jelas", "sorot": ["c3", "f3", "b5", "g5"], "kudi": "senang", "teks": {"id": "Semua Kuda dan Gajahku sudah keluar. **Development** selesai!", "en": "All my Knights and Bishops are out. **Development** is done!"}},
     {"t": "jalan",
      "fen": "r1bq1rk1/pppp1ppp/2n2n2/1B2p3/1b2P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 0 6",
      "jawab": "d6",
@@ -225,20 +223,13 @@
      "benar": {"id": "Hebat! Kuda itu tidak berani pergi.", "en": "Great! That Knight does not dare to leave."},
      "salahUmum": {"id": "Itu belum **pin**. Kuda lawan masih bebas pergi.", "en": "No **pin** yet. The black Knight is still free to go."},
      "petunjuk": {"id": "Cari buah lawan yang berdiri di depan Queen.", "en": "Find a piece that stands in front of the Queen."}},
-    {"t": "ketuk",
-     "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
-     "petak": ["c7", "c6"],
-     "teks": {"id": "Ketuk dua pion yang menjadi **doubled pawn**.", "en": "Tap the two pawns that are a **doubled pawn**."},
-     "benar": {"id": "Betul! Dua pion di satu garis.", "en": "Right! Two pawns on one line."},
-     "salahUmum": {"id": "Bukan itu. Coba cari lagi.", "en": "Not that one. Look again."},
-     "petunjuk": {"id": "Mereka satu warna dan berdiri depan belakang.", "en": "They are the same colour, one in front of the other."}},
     {"t": "pilih",
      "teks": {"id": "Apa itu **pin**?", "en": "What is a **pin**?"},
      "benar": {"id": "Betul! Kalau ia pergi, buah di belakangnya dimakan.", "en": "Right! If it leaves, the piece behind it is lost."},
      "salahUmum": {"id": "Belum tepat. Coba pilih lagi.", "en": "Not quite. Try another answer."},
      "petunjuk": {"id": "Ingat Kuda di depan Queen tadi.", "en": "Remember the Knight in front of the Queen."},
      "opsi": [
-      {"id": "Dua pion di satu garis", "en": "Two pawns on one line"},
+      {"id": "Pion yang maju dua petak", "en": "A pawn that moves two squares"},
       {"id": "Raja bersembunyi di pojok", "en": "A King hiding in the corner"},
       {"id": "Buah yang tidak berani pergi", "en": "A piece that does not dare to leave", "ya": 1}]}
    ]
