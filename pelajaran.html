@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=65a57fc9"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=2ad1cf99"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -45,7 +45,7 @@
   <div class="pl-kerja">
    <div class="pl-maju" id="maju" role="progressbar" aria-valuemin="0"></div>
    <div class="pl-gel" id="gel"><div class="pl-kepala"><svg class="pl-ik" id="ikn" viewBox="0 0 24 24" aria-hidden="true"></svg><b id="lbl"></b><span id="sisi"></span><button class="pl-hint" id="bHint" type="button"></button></div><p id="kata" aria-live="polite"></p></div>
-   <div class="boardwrap" id="bw"><svg class="pl-bingkai" id="bingkai" viewBox="0 0 400 400" aria-hidden="true"></svg><svg id="bd" viewBox="0 0 800 800" role="img"></svg></div>
+   <div class="boardwrap pl-papan" id="bw"><svg class="pl-bingkai" id="bingkai" viewBox="0 0 400 400" aria-hidden="true"></svg><svg id="bd" viewBox="0 0 800 800" role="img"></svg><div class="pl-kartu" id="kartu" hidden></div></div>
    <div class="pl-opsi" id="opsi"></div>
    <div class="pl-nav"><p class="pl-ajak" id="ajak"></p><button class="u2-tombol u2-tombol--krem" id="bMundur" type="button"></button><button class="u2-tombol u2-tombol--krem" id="bUlang" type="button"></button><button class="u2-tombol u2-tombol--emas" id="bLanjut" type="button"></button></div>
   </div>
@@ -1356,20 +1356,23 @@ const Tas = (() => {
 
 /* ===== Tampilan papan pelajaran =====
    Mesin papan ada di v3/core.js. Berkas ini menulis ulang dua fungsinya (deklarasi terakhir yang berlaku) dan menambah hiasannya:
-   buildBoard  petak polos penuh, nama petak kecil di tepi         addPiece  buah besar berwajah dengan bayangan (simbol berawalan F)
+   buildBoard  petak polos penuh; huruf dan angka di jalur gelap DI LUAR petak supaya tidak tertutup buah
+   addPiece    buah besar berwajah dengan bayangan (simbol berawalan F)
+   nyalakan    huruf dan angka yang menyala, mengikuti petak yang sedang ditunjuk
    Gaya mengikuti video reels ECA (Rahma, 24 Des 2026): isi petak tanpa tekstur, semua tema hanya di bingkai luar (bingkai.js).
    Warna dari tema.js lewat variabel CSS: --sq-l/--sq-d petak, --sekitar, --garis, --langkah langkah terakhir, --serang garis serangan. */
+const TEPI = 50; /* lebar jalur huruf dan angka, satuan svg (petak = 100). Sama dengan --tepi di pelajaran.css */
 function buildBoard() {
   svg.innerHTML = '';
+  mk('rect', { x: -TEPI, y: 0, width: 800 + TEPI, height: 800 + TEPI, class: 'pl-tepi' }, svg);
   for (let s = 0; s < 64; s++) {
     const [x, y] = xy(s),
       gelap = ((s >> 3) + (s & 7)) % 2;
     mk('rect', { x, y, width: 100, height: 100, fill: gelap ? 'var(--sq-d)' : 'var(--sq-l)' }, svg);
   }
   for (let i = 0; i < 8; i++) {
-    mk('text', { x: 7, y: i * 100 + 27, class: 'pl-nama' + (i % 2 ? ' gelap' : '') }, svg).textContent = flip ? i + 1 : 8 - i;
-    mk('text', { x: i * 100 + 93, y: 793, 'text-anchor': 'end', class: 'pl-nama' + (i % 2 ? '' : ' gelap') }, svg).textContent =
-      F[flip ? 7 - i : i];
+    namaTepi(flip ? i + 1 : 8 - i, -TEPI / 2, i * 100 + 50);
+    namaTepi(F[flip ? 7 - i : i], i * 100 + 50, 800 + TEPI / 2);
   }
   const lapis = x => mk('g', x || {}, svg),
     diam = { style: 'pointer-events:none' };
@@ -1386,6 +1389,15 @@ function buildBoard() {
     pieces: [],
     nid: 0,
   };
+}
+function namaTepi(nama, x, y) {
+  const g = mk('g', { class: 'pl-nama', 'data-nama': nama, transform: `translate(${x} ${y})` }, svg);
+  mk('rect', { x: -22, y: -22, width: 44, height: 44, rx: 11 }, g);
+  mk('text', { y: 12.5 }, g).textContent = nama;
+}
+/* nama: huruf dan angka yang menyala, mis. 'e4', 'e', '4', 'abcdefgh'. Yang lain padam. */
+function nyalakan(nama) {
+  svg.querySelectorAll('.pl-nama').forEach(g => g.classList.toggle('nyala', nama.includes(g.dataset.nama)));
 }
 const simbolBuah = x => '#F' + (isW(x) ? 'w' : 'b') + x.toLowerCase();
 function addPiece(x, s) {
@@ -1429,6 +1441,72 @@ function panah(u) {
     t.style.animation = `pl-jalan ${lama}s linear ${(-lama * k) / 3}s infinite`;
   }
 }
+
+/* ===== Kartu besar di materi Notasi =====
+   Menutupi papan selama satu langkah contoh, supaya anak memperhatikan satu hal saja (Rahma, 24 Des 2026).
+   Dipakai lewat kolom `kartu` pada langkah jenis "jelas":
+     "buah"             daftar huruf semua buah
+     "K" "Q" "R" "B" "N" "P"   satu buah: gambar, huruf besar, dan asal hurufnya (P = pion, tanpa huruf)
+     "tanda"            daftar tanda x, +, #, O-O, O-O-O, =Q
+     langkah, mis. "Nf3"  langkah dipecah per bagian: N = Kuda, f3 = petak tujuan
+   Kartu.buka(jenis) dan Kartu.tutup() dipanggil pelajaran.js. alat/periksa.py memeriksa nilai kolomnya. */
+const Kartu = (() => {
+  /* huruf: urutan huruf notasi di dalam nama Inggrisnya (Knight -> huruf kedua, n) */
+  const BUAH = {
+    K: { en: 'King', id: 'Raja', huruf: 0 },
+    Q: { en: 'Queen', id: 'Queen', huruf: 0 },
+    R: { en: 'Rook', id: 'Benteng', huruf: 0 },
+    B: { en: 'Bishop', id: 'Gajah', huruf: 0 },
+    N: { en: 'Knight', id: 'Kuda', huruf: 1 },
+    P: { en: 'Pawn', id: 'Pion', huruf: -1 },
+  };
+  const TANDA = [
+    ['x', { id: 'makan', en: 'capture' }],
+    ['+', { id: 'check', en: 'check' }],
+    ['#', { id: 'checkmate', en: 'checkmate' }],
+    ['O-O', { id: 'castling pendek', en: 'short castling' }],
+    ['O-O-O', { id: 'castling panjang', en: 'long castling' }],
+    ['=Q', { id: 'pion jadi Queen', en: 'pawn becomes a Queen' }],
+  ];
+  const TANPA_HURUF = { id: 'tanpa huruf', en: 'no letter' },
+    KE_PETAK = { id: 'petak tujuan', en: 'the square it goes to' };
+
+  const gambar = h => `<svg viewBox="0 0 200 236" aria-hidden="true"><use href="#Fw${h.toLowerCase()}"/></svg>`;
+  /* "Knight = Kuda" dengan huruf notasinya ditandai; dalam bahasa Inggris cukup "Knight" */
+  function nama(h) {
+    const { en, id, huruf } = BUAH[h];
+    const inggris = huruf < 0 ? en : `${en.slice(0, huruf)}<mark>${en[huruf]}</mark>${en.slice(huruf + 1)}`;
+    return LANG === 'id' && id !== en ? `${inggris} = ${id}` : inggris;
+  }
+  const semuaBuah = () =>
+    `<ul class="pl-tabel">${Object.keys(BUAH)
+      .map(h => `<li>${gambar(h)}<b>${h === 'P' ? '–' : h}</b><span>${nama(h)}</span></li>`)
+      .join('')}</ul>`;
+  const semuaTanda = () =>
+    `<ul class="pl-tabel tanda">${TANDA.map(([t, arti]) => `<li><b>${t}</b><span>${T(arti)}</span></li>`).join('')}</ul>`;
+  const satuBuah = h =>
+    `<div class="pl-buah">${gambar(h)}${h === 'P' ? `<b class="kosong">${T(TANPA_HURUF)}</b>` : `<b>${h}</b>`}</div><p>${nama(h)}</p>`;
+  function langkah(san) {
+    const petak = san.slice(-2),
+      h = san.length > 2 ? san[0] : 'P';
+    const bagian = [
+      h === 'P' ? '' : `<li><b>${h}</b>${gambar(h)}<span>${LANG === 'id' ? BUAH[h].id : BUAH[h].en}</span></li>`,
+      `<li class="petak"><b>${petak}</b><span>${T(KE_PETAK)}</span></li>`,
+    ];
+    return `<strong class="pl-san">${san}</strong><ul class="pl-pecah">${bagian.join('')}</ul>`;
+  }
+  function buka(jenis) {
+    const isi =
+      jenis === 'buah' ? semuaBuah() : jenis === 'tanda' ? semuaTanda() : BUAH[jenis] ? satuBuah(jenis) : langkah(jenis);
+    $('kartu').innerHTML = isi;
+    $('kartu').hidden = false;
+    anim($('kartu'), [{ transform: 'scale(.92)' }, { transform: 'scale(1.02)' }, { transform: 'none' }], { duration: 280 });
+  }
+  const tutup = () => {
+    $('kartu').hidden = true;
+  };
+  return { buka, tutup };
+})();
 
 /* ===== Adegan piksel di atas papan =====
    Kudi di kiri. Di kanan: tokoh pengajar (pelajaran) atau boss (Latihan). Latar = tempat materi itu (tema.js).
@@ -1842,6 +1920,8 @@ const TX = {
     iniSatu: 'Ini salah satunya.',
     sisaDua: 'Bukan yang redup. Tinggal dua!',
     iniDia: 'Ini jawabannya. Sekarang kamu coba!',
+    ingat: 'Ingat ini',
+    ituPetak: 'Itu petak **{a}**. Cari **{b}**, ya.',
     benar: 'Benar!',
     salah: 'Belum tepat, coba lagi',
     petunjuk: 'Petunjuk',
@@ -1953,6 +2033,8 @@ const TX = {
     iniSatu: 'This is one of them.',
     sisaDua: 'Not the faded one. Two left!',
     iniDia: 'This is the answer. Now you try!',
+    ingat: 'Remember this',
+    ituPetak: 'That is **{a}**. Look for **{b}**.',
     benar: 'Correct!',
     salah: 'Not quite, try again',
     petunjuk: 'Hint',
@@ -2431,6 +2513,7 @@ function mainkan(m) {
 function langkahTerakhir(m) {
   view.hl.innerHTML = '';
   view.bd.innerHTML = '';
+  nyalakan(m ? sqn(m.t) : '');
   if (!m) return;
   hlSq(m.f, 'var(--langkah)', 0.45);
   hlSq(m.t, 'var(--langkah)', 0.8);
@@ -2553,6 +2636,8 @@ async function ke(x) {
   pasang(l.a, l.la, l.balik);
   $('opsi').innerHTML = '';
   $('main').dataset.t = s.t;
+  if (s.kartu) Kartu.buka(s.kartu);
+  else Kartu.tutup();
   kemajuan();
   soal();
   if (s.t === 'jelas') {
@@ -2575,13 +2660,14 @@ async function ke(x) {
 function hiasan(s) {
   (s.sorot || []).forEach(q => sorot(sqi(q)));
   (s.panah || []).forEach(panah);
+  if (s.nyala || s.sorot) nyalakan(s.nyala || s.sorot.join(''));
 }
 /* judul kartu tugas; giliran siapa yang jalan ditulis kata() di sebelahnya */
 const judulTugas = () => (P.jenis === 'soal' ? tx('soal', { a: nomorKini() + 1, b: nomorSoal(P) }) : tx('prak'));
 function soal() {
   const s = L[i].s,
     contoh = s.t === 'jelas';
-  kata(T(s.teks), contoh ? 'contoh' : 'tugas', contoh ? tx('contoh') : judulTugas());
+  kata(T(s.teks), contoh ? 'contoh' : 'tugas', contoh ? tx(s.kartu ? 'ingat' : 'contoh') : judulTugas());
   if (contoh) Adegan.jelaskan();
 }
 
@@ -2666,8 +2752,9 @@ function ketuk(q) {
   const s = L[i].s,
     n = sqn(q);
   if (dapat.includes(n)) return;
+  nyalakan(n);
   if (!s.petak.includes(n)) {
-    salah(T(s.salahUmum));
+    salah(K.petakBoleh ? tx('ituPetak', { a: n, b: s.petak[0] }) : T(s.salahUmum));
     return;
   }
   dapat.push(n);
@@ -2737,6 +2824,8 @@ $('bHint').onclick = () => {
     'petunjuk',
     tx(gratis || P.jenis !== 'soal' ? 'petunjuk' : 'ekstra'),
   );
+  if (K.petakBoleh && s.t !== 'pilih')
+    nyalakan(s.petak ? s.petak[0] : sqn(cariSan(papan, s.jawab).t)); /* materi notasi: tunjukkan huruf dan angkanya */
   if (bantu > 1) {
     if (s.t === 'jalan') {
       const m = cariSan(papan, s.jawab);
@@ -2884,6 +2973,7 @@ function pilihBuah(s) {
   view.dots.innerHTML = '';
   langkahTerakhir(L[i].la);
   if (s < 0) return;
+  nyalakan(sqn(s));
   hlSq(s, 'var(--langkah)', 0.8);
   for (const m of legal(papan).filter(m => m.f === s)) {
     const [cx, cy] = ctr(m.t);
