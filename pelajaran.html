@@ -1358,7 +1358,7 @@ const Tas = (() => {
    Mesin papan ada di v3/core.js. Berkas ini menulis ulang dua fungsinya (deklarasi terakhir yang berlaku) dan menambah hiasannya:
    buildBoard  petak polos penuh; huruf dan angka di jalur gelap DI LUAR petak supaya tidak tertutup buah
    addPiece    buah besar berwajah dengan bayangan (simbol berawalan F)
-   nyalakan    huruf dan angka yang menyala, mengikuti petak yang sedang ditunjuk
+   nyalakan    huruf dan angka yang menyala, mengikuti petak yang sedang ditunjuk (hanya materi Notasi)
    Gaya mengikuti video reels ECA (Rahma, 24 Des 2026): isi petak tanpa tekstur, semua tema hanya di bingkai luar (bingkai.js).
    Warna dari tema.js lewat variabel CSS: --sq-l/--sq-d petak, --sekitar, --garis, --langkah langkah terakhir, --serang garis serangan. */
 const TEPI = 50; /* lebar jalur huruf dan angka, satuan svg (petak = 100). Sama dengan --tepi di pelajaran.css */
@@ -1397,6 +1397,7 @@ function namaTepi(nama, x, y) {
 }
 /* nama: huruf dan angka yang menyala, mis. 'e4', 'e', '4', 'abcdefgh'. Yang lain padam. */
 function nyalakan(nama) {
+  if (!K.petakBoleh) return; /* hanya materi Notasi (Rahma, 24 Des 2026) */
   svg.querySelectorAll('.pl-nama').forEach(g => g.classList.toggle('nyala', nama.includes(g.dataset.nama)));
 }
 const simbolBuah = x => '#F' + (isW(x) ? 'w' : 'b') + x.toLowerCase();
@@ -2824,8 +2825,7 @@ $('bHint').onclick = () => {
     'petunjuk',
     tx(gratis || P.jenis !== 'soal' ? 'petunjuk' : 'ekstra'),
   );
-  if (K.petakBoleh && s.t !== 'pilih')
-    nyalakan(s.petak ? s.petak[0] : sqn(cariSan(papan, s.jawab).t)); /* materi notasi: tunjukkan huruf dan angkanya */
+  if (s.t !== 'pilih') nyalakan(s.petak ? s.petak[0] : sqn(cariSan(papan, s.jawab).t));
   if (bantu > 1) {
     if (s.t === 'jalan') {
       const m = cariSan(papan, s.jawab);
