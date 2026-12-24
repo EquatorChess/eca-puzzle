@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=54a6c0e5">')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=54a6c0e5"><script src="'+b+'ui2/klik.js?v=faf5f9b8" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -239,7 +239,7 @@ addEventListener('pointerdown',e=>{lookX=e.clientX;lookY=e.clientY;lookSoon()},{
 /* ===== Pelajaran interaktif Kudi =====
    Kudi menjelaskan di papan, lalu murid langsung mempraktikkannya. Isi pelajaran = data (pelajaran/<kursus>.json);
    pemutar ini tidak tahu apa pun tentang materinya. Format data: pelajaran/README.md.
-   Tidak ada permintaan ke server: kemajuan disimpan di HP (tahap pilot). Bergantung pada v3/core.js dan v3/helpers.js. */
+   Pelajaran yang selesai disimpan di HP lalu dikirim ke server (aksi `belajar`); langkah di tengah pelajaran hanya di HP. Bergantung pada v3/core.js dan v3/helpers.js. */
 var LANG='id';try{const l=localStorage.getItem('eca_lang');if(l==='en'||l==='id')LANG=l}catch(e){}
 var FX_ON=true;try{FX_ON=localStorage.getItem('eca_fx')!=='0'}catch(e){}
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -265,12 +265,31 @@ const klip=new Audio();
 function kudiBicara(k){klip.pause();if(!AU.on)return;klip.src='suara/kudi_'+k+'_'+LANG+'.mp3';klip.play().catch(()=>{})}
 const sfx=i=>AU.play(i.mate?'mate':i.castle?'castle':i.promo?'promo':i.chk?'check':i.cap?'cap':'move');
 
-/* ===== kemajuan (per murid, di HP): {<kursus>:{<pelajaran>:{i,catat,b}}}; b = bintang terbaik (ada = sudah selesai); v = versi isi, kemajuan dimulai lagi bila isi berubah versi ===== */
+/* ===== kemajuan (per murid, di HP): {<kursus>:{<pelajaran>:{i,catat,b}}}; b = bintang terbaik (ada = sudah selesai); v = versi isi. Bila isi berubah versi, bintang tetap dan hanya langkah di tengah pelajaran yang dimulai lagi ===== */
 const PROF=LS.get('eca.profil',null),KEY='eca.pelajaran.'+(PROF&&PROF.id||'tamu');
 let K=null,U=null,SIMPAN=LS.get(KEY,{});
 const maju=p=>{const k=SIMPAN[K.id];return k[p.id]=k[p.id]||{i:0,catat:{}}};
 const tulis=()=>LS.set(KEY,SIMPAN);
 const beres=p=>maju(p).b>0;
+const segarkan=(id,v)=>{const l=SIMPAN[id]||{},n={v};if(l.v===v)return;for(const p in l)if(l[p]&&l[p].b)n[p]={i:0,catat:{},b:l[p].b};SIMPAN[id]=n};
+
+/* ===== server: kirim bintang yang belum terkirim, lalu gabungkan dengan milik HP lain (yang terbaik menang). Gagal = dicoba lagi saat pelajaran berikutnya atau saat halaman dibuka ===== */
+const API_URL="https://eca-api.equatorchess.workers.dev/",KIRIM='eca.belajar.kirim.'+(PROF&&PROF.id),HARI='eca.belajar.hari.'+(PROF&&PROF.id);
+const tanggal=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+/* beranda membaca ini untuk angka pengingat di ikon Belajar */
+function catatHari(t){if(!PROF)return;const h=LS.get(HARI,{});if(t)h.h=tanggal(t);h.tamat=!!U&&!materiKini();LS.set(HARI,h)}
+let kirimSibuk=false;
+async function sinkron(){const tk=LS.get('eca.token',null);if(kirimSibuk||!U||!PROF||!tk||String(tk).split('.')[0]!==String(PROF.id)||!/^https:/.test(API_URL))return;
+ const sudah=LS.get(KIRIM,{}),items=[];
+ for(const m of siapM())for(const p of m.pel){const b=((SIMPAN[m.id]||{})[p]||{}).b||0;if(b>(sudah[m.id+'/'+p]||0))items.push({m:m.id,p,b})}
+ items.splice(100);kirimSibuk=true;
+ try{const j=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({aksi:'belajar',token:tk,items}),keepalive:true})).json();if(!j.ok)return;
+  let baru=false;for(const x of j.kemajuan){const m=siapM().find(m=>m.id===x.m);sudah[x.m+'/'+x.p]=x.b;if(!m||!m.pel.includes(x.p))continue;
+   const k=SIMPAN[m.id]=SIMPAN[m.id]||{v:m.versi},o=k[x.p]=k[x.p]||{i:0,catat:{}};if(x.b>(o.b||0)){o.b=x.b;baru=true}}
+  LS.set(KIRIM,sudah);if(baru)tulis();
+  catatHari(!items.length&&j.terakhir&&tanggal(j.terakhir)===tanggal(Date.now())?j.terakhir:0);   /* sudah belajar hari ini di HP lain */
+  if(baru&&!$('jalur').hidden)K?jalur():daftarMateri()}
+ catch(e){}finally{kirimSibuk=false}}
 
 /* ===== menyiapkan pelajaran: papan awal (a) dan akhir (z) tiap langkah dihitung di muka, jadi mundur/maju selalu tepat ===== */
 const cariSan=(pos,s)=>legal(pos).find(m=>sanOf(pos,m)===s);
@@ -293,7 +312,7 @@ const kaya=(s,sisi)=>(K&&K.petakBoleh?s:figHTML(s,sisi))   /* materi notasi haru
 
 /* ===== daftar materi (urutan Meeting Number di Notion). U = pelajaran/daftar.json; materi tanpa pel[] belum tersedia ===== */
 const alamat=k=>'pelajaran.html'+(k?'?k='+k+(PERIKSA?'&semua=1':''):PERIKSA?'?semua=1':'');
-const selesaiM=m=>{const k=SIMPAN[m.id];return k&&k.v===m.versi?m.pel.filter(x=>(k[x]||{}).b>0).length:0};
+const selesaiM=m=>{const k=SIMPAN[m.id];return k?m.pel.filter(x=>(k[x]||{}).b>0).length:0};
 const beresM=m=>selesaiM(m)===m.pel.length;
 const siapM=()=>U.materi.filter(m=>m.pel),materiKini=()=>siapM().find(m=>!beresM(m));
 const terbukaM=m=>bebas()||beresM(m)||m===materiKini();
@@ -427,7 +446,7 @@ function hitung(){const C=maju(P).catat;
  if(P.jenis==='soal'){const S=[];L.forEach((l,x)=>{if(l.s.fen)S.push(true);if(C[x]!==1)S[S.length-1]=false});   /* benar = tanpa langkah salah; petunjuk di luar jatah juga menggugurkan */
   const a=S.filter(Boolean).length,b=S.length,c=batas(b);return{a,b,c,n:a<c?0:a===b?3:a>=b*.8?2:1}}
  const t=L.map((l,x)=>x).filter(x=>L[x].s.t!=='jelas'),a=t.filter(x=>maju(P).catat[x]===1).length;return{a,b:t.length,n:a===t.length?3:a>=t.length*.6?2:1}}
-function selesai(){SEQ++;const h=hitung(),m=maju(P);m.b=Math.max(m.b||0,h.n);if(!h.n){m.i=0;m.catat={};m.h=0}tulis();$('selesai').dataset.h=JSON.stringify(h);layar('selesai');gambarSelesai();if(h.n){kudiBicara('selesai');AU.play('finish');confetti(130,1.2)}else kudiBicara('coba_lagi')}
+function selesai(){SEQ++;const h=hitung(),m=maju(P);m.b=Math.max(m.b||0,h.n);if(!h.n){m.i=0;m.catat={};m.h=0}tulis();catatHari(Date.now());sinkron();$('selesai').dataset.h=JSON.stringify(h);layar('selesai');gambarSelesai();if(h.n){kudiBicara('selesai');AU.play('finish');confetti(130,1.2)}else kudiBicara('coba_lagi')}
 function gambarSelesai(){const h=JSON.parse($('selesai').dataset.h),x=K.pelajaran.indexOf(P);
  const q=P.jenis==='soal';$('sJ').textContent=tx(!h.n?'gJ':q?'uJ':'sJ');$('sP').textContent=T(P.judul);$('sB').innerHTML=bintang(h.n);$('sB').setAttribute('role','img');$('sB').setAttribute('aria-label',tx('bt',h));$('sN').textContent=tx(!h.n?'gN':q?'uN':'sN',h);
  const akhir=x===K.pelajaran.length-1,S=siapM(),lanjutM=akhir&&S[S.findIndex(m=>m.id===K.id)+1];
@@ -460,9 +479,9 @@ $('bLang').onclick=()=>{LANG=LANG==='id'?'en':'id';try{localStorage.setItem('eca
 
 /* ===== mulai: pelajaran.html = daftar materi, pelajaran.html?k=<materi> = isi materi ===== */
 (async()=>{kepala();document.querySelectorAll('[data-kudi]').forEach(e=>isiKudi(e,e.dataset.kudi));$('muat').textContent=tx('muat');
- try{const ambil=async f=>{const r=await fetch('pelajaran/'+f+'.json');if(!r.ok)throw 0;return r.json()};U=await ambil('daftar');
+ try{const ambil=async f=>{const r=await fetch('pelajaran/'+f+'.json');if(!r.ok)throw 0;return r.json()};U=await ambil('daftar');catatHari(0);sinkron();
   const k=new URLSearchParams(location.search).get('k'),m=siapM().find(m=>m.id===k);if(!m||!terbukaM(m)){daftarMateri();return}
-  const d=await ambil(m.id);d.pelajaran.forEach(siapkan);K=d;if((SIMPAN[K.id]||{}).v!==K.versi)SIMPAN[K.id]={v:K.versi};jalur()}
+  const d=await ambil(m.id);d.pelajaran.forEach(siapkan);K=d;segarkan(K.id,K.versi);jalur()}
  catch(e){$('muat').textContent=tx('gagal')}})();
 
 </script>

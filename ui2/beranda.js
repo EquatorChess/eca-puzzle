@@ -88,7 +88,7 @@
     if ($('.u2-belajar', b.parentNode)) return;
     var a = d.createElement('a');
     a.className = 'tbtn u2-belajar'; a.href = 'pelajaran.html';
-    a.innerHTML = ikon('belajar') + '<span>' + t('Belajar', 'Learn') + '</span>';
+    a.innerHTML = ikon('belajar') + '<span>' + t('Belajar', 'Learn') + '</span><i class="u2-tanda" hidden>1</i>';
     b.parentNode.insertBefore(a, b);
   });
   var brand = $('.top .brand');
@@ -118,6 +118,22 @@
     amati(lb, function () { $('em', lc).hidden = $('i', bm).hidden = lb.hidden; }, { attributes: true, attributeFilter: ['hidden'] });
   }
   sorotTab();
+
+  /* ---------- 1c. pengingat harian (Rahma, 24 Des 2026): angka merah di ikon Belajar setiap hari sampai murid menyelesaikan
+     satu pelajaran atau satu Latihan hari itu. Hilang selamanya setelah semua materi tamat. Kunci eca.belajar.hari.<id> ditulis pelajaran.html. */
+  function tandaBelajar() {
+    var p = ls('eca.profil', null), h = p && ls('eca.belajar.hari.' + p.id, null) || {}, n = new Date();
+    var hari = n.getFullYear() + '-' + (n.getMonth() + 1) + '-' + n.getDate();
+    var perlu = !!p && !/\bs-pelatih\b/.test(root.className) && !h.tamat && h.h !== hari;
+    $$('.u2-belajar').forEach(function (a) {
+      $('.u2-tanda', a).hidden = !perlu;
+      if (perlu) a.setAttribute('aria-label', t('Belajar. Kamu belum belajar hari ini', 'Learn. You have not studied today')); else a.removeAttribute('aria-label');
+    });
+  }
+  tandaBelajar();
+  window.addEventListener('pageshow', tandaBelajar);
+  d.addEventListener('visibilitychange', function () { if (!d.hidden) tandaBelajar(); });
+  if (window.MutationObserver) new MutationObserver(tandaBelajar).observe(root, { attributes: true, attributeFilter: ['class'] });   /* masuk / keluar */
 
   /* ---------- 2. kartu Lawan Bot ---------- */
   var BULAN = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
