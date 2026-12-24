@@ -1,0 +1,905 @@
+{
+ "id": "pin",
+ "kode": "BT-03",
+ "level": "Beginner",
+ "judul": {
+  "id": "Pin",
+  "en": "Pin"
+ },
+ "ringkas": {
+  "id": "Buah lawan terjepit di depan Rajanya.",
+  "en": "A piece stuck in front of its King."
+ },
+ "sumber": "Kurikulum v2, BT-03",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "apa-itu-pin",
+   "ikon": "b",
+   "judul": {
+    "id": "Apa itu pin?",
+    "en": "What is a pin?"
+   },
+   "ringkas": {
+    "id": "Buah itu tidak boleh pergi.",
+    "en": "That piece may not leave."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r1b1kb1r/pp3ppp/2q2n2/4p3/P7/2P5/1P3PPP/RNBQKB1R w KQkq - 1 9",
+     "sorot": [
+      "c6",
+      "e8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Queen dan Raja Hitam berdiri di satu garis miring.",
+      "en": "The black Queen and King share a diagonal."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bb5"
+     ],
+     "panah": [
+      "b5e8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Gajahku masuk ke garis itu. Ini **pin**!",
+      "en": "My Bishop enters that line. This is a **pin**!"
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "c6"
+     ],
+     "teks": {
+      "id": "Queen tidak boleh pergi. Rajanya nanti kena check.",
+      "en": "The Queen may not leave, or the King is in check."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bd7",
+      "Bxc6"
+     ],
+     "teks": {
+      "id": "Hitam menutup jalan. Aku tetap makan Queen!",
+      "en": "Black blocks. I take the Queen anyway!"
+     }
+    },
+    {
+     "t": "ketuk",
+     "fen": "4k3/pp2n1pp/2p5/3b4/8/2P5/PP3PPP/4R1K1 w - - 0 1",
+     "petak": [
+      "e7"
+     ],
+     "teks": {
+      "id": "Ketuk buah Hitam yang kena **pin**.",
+      "en": "Tap the black piece that is **pinned**."
+     },
+     "benar": {
+      "id": "Betul! Ia terjepit di depan Raja.",
+      "en": "Right! It is stuck in front of the King."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat garis dari Bentengmu ke Raja Hitam.",
+      "en": "Look along the line from your Rook to the black King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "4k3/pp3ppp/2p5/4q3/8/2P5/PP3PPP/3R1K2 w - - 0 1",
+     "jawab": "Re1",
+     "teks": {
+      "id": "Buat **pin**! Queen Hitam ada di depan Rajanya.",
+      "en": "Make a **pin**! The black Queen is in front of her King."
+     },
+     "benar": {
+      "id": "**Pin**! Queen tidak bisa lari.",
+      "en": "**Pin**! The Queen cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang berjalan lurus di file?",
+      "en": "Which piece moves straight along a file?"
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Tidak boleh",
+       "en": "No",
+       "ya": 1
+      },
+      {
+       "id": "Boleh, asal cepat",
+       "en": "Yes, if it is quick"
+      },
+      {
+       "id": "Boleh, kalau ia Queen",
+       "en": "Yes, if it is a Queen"
+      }
+     ],
+     "teks": {
+      "id": "Buah yang kena pin ke Raja boleh pergi?",
+      "en": "May a piece pinned to its King leave the line?"
+     },
+     "benar": {
+      "id": "Betul! Rajanya akan kena check.",
+      "en": "Right! Its King would be in check."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Apa yang terjadi pada Raja di belakangnya?",
+      "en": "What happens to the King behind it?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "penjaga-palsu",
+   "ikon": "p",
+   "judul": {
+    "id": "Penjaga palsu",
+    "en": "The fake guard"
+   },
+   "ringkas": {
+    "id": "Buah yang kena pin tidak bisa menjaga.",
+    "en": "A pinned piece cannot guard."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r4bkr/p2q2p1/1pn1b2p/2p1p3/P3N3/1P4Q1/R1PP1PPP/2B1R1K1 w - - 4 17",
+     "sorot": [
+      "g7"
+     ],
+     "panah": [
+      "g3g8"
+     ],
+     "teks": {
+      "id": "Pion ini kena pin oleh Queen-ku.",
+      "en": "My Queen pins this pawn."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nf6+"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Jadi Kudaku boleh masuk. Pion tidak bisa memakannya!",
+      "en": "So my Knight may jump in. The pawn cannot take it!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Kf7",
+      "Nxd7"
+     ],
+     "teks": {
+      "id": "Raja pergi. Queen Hitam kumakan.",
+      "en": "The King moves. I take the black Queen."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "1r5k/p5rp/4R3/3p4/2pB4/7P/P1q2PP1/4R1K1 w - - 0 29",
+     "panah": [
+      "d4h8"
+     ],
+     "sorot": [
+      "g7"
+     ],
+     "teks": {
+      "id": "Contoh kedua. Gajahku mem-pin Benteng Hitam.",
+      "en": "Second example. My Bishop pins the black Rook."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Re8+",
+      "Rxe8"
+     ],
+     "teks": {
+      "id": "Benteng itu tidak bisa menutup check.",
+      "en": "That Rook cannot block my check."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rxe8#"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "**Checkmate**!",
+      "en": "**Checkmate**!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1r4Q1/1p1kb3/pn1qr3/3P4/1P5p/P5P1/5P1P/2RR2K1 w - - 2 32",
+     "jawab": "dxe6#",
+     "teks": {
+      "id": "Queen Hitam kena pin. Temukan **checkmate**!",
+      "en": "The black Queen is pinned. Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pionmu bisa makan sambil check.",
+      "en": "Your pawn can take with check."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r2r1/3PRp1k/p5R1/1p2Q3/2p4p/7q/PP3P2/6K1 w - - 3 31",
+     "jawab": "Qh5#",
+     "teks": {
+      "id": "Pion Hitam kena pin. Temukan **checkmate**!",
+      "en": "A black pawn is pinned. Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bentengmu membuat satu pion tidak bisa makan.",
+      "en": "Your Rook stops one pawn from capturing."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3k3/pp5p/1qb1pp1r/3p1n2/1P3P2/2P1bN2/P1N3PP/R1BQR2K b q - 6 17",
+     "jawab": "Ng3#",
+     "teks": {
+      "id": "Pion Putih kena pin. Temukan **checkmate**!",
+      "en": "A white pawn is pinned. Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kudamu bisa masuk dekat Raja.",
+      "en": "Your Knight can jump in near the King."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "1k6/pp2R3/8/3N2n1/7p/1PP4P/P4rPK/8 b - - 1 36",
+     "jawab": "Nf3+",
+     "balas": "Kh1",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rf1#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1b3k1/2p2rpp/2p5/4q3/p1B5/P1N5/1PP3PP/2KR3R w - - 0 19",
+     "jawab": "Rd8+",
+     "balas": "Qe8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxe8#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q1rk1/pp3pbp/3p2p1/2p5/2P1PN2/3P4/PP3QB1/R4RK1 b - - 0 18",
+     "jawab": "Bd4",
+     "balas": "Qxd4",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Tepat! Buah yang kena pin tidak berdaya.",
+      "en": "Exactly! The pinned piece is helpless."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Penjaga mana yang sebenarnya tidak bisa jalan?",
+      "en": "Which guard cannot really move?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "cxd4",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "q5k1/6b1/1P5p/5Q2/3P1p2/7P/R1p2PP1/K6R b - - 0 40",
+     "jawab": "Bxd4#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3k2r/ppq1bpp1/2p1p2p/4P3/5Q2/2N5/PPP3PP/2KRB2R b kq - 0 16",
+     "jawab": "Bg5",
+     "balas": "Qxg5",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Tepat! Buah yang kena pin tidak berdaya.",
+      "en": "Exactly! The pinned piece is helpless."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis lurus menuju Raja lawan.",
+      "en": "Find a straight line to the enemy King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "hxg5",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bk1b1r/pp1pnQ2/4p3/4qnN1/8/2N5/PP3PPP/3R1RK1 w - - 0 16",
+     "jawab": "Nxe6+",
+     "balas": "Qxe6",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Bagus! Kamu memakai pin dengan pintar.",
+      "en": "Great! You used the pin well."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Penjaga mana yang sebenarnya tidak bisa jalan?",
+      "en": "Which guard cannot really move?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxe6",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2r3k1/5pb1/p2p4/3b1P2/1p4Q1/1N6/PqP1R1PP/3K4 w - - 0 28",
+     "jawab": "f6",
+     "balas": "Qxf6",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Tepat! Buah yang kena pin tidak berdaya.",
+      "en": "Exactly! The pinned piece is helpless."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang terjepit di depan Rajanya?",
+      "en": "Which enemy piece is stuck in front of its King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc8+",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r4/p3k3/3qb2p/2p3p1/8/1P2N3/P1P1QPPP/6K1 w - - 0 28",
+     "jawab": "Nf5+",
+     "balas": "Kf6",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Bagus! Kamu memakai pin dengan pintar.",
+      "en": "Great! You used the pin well."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis lurus menuju Raja lawan.",
+      "en": "Find a straight line to the enemy King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxd6",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2k2r1N/ppp3pp/8/2qPp3/3nn3/N3Q3/PPPPB1PP/R1B3KR b - - 0 15",
+     "jawab": "Nxe2#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja lawan terjebak.",
+      "en": "**Checkmate**! The enemy King is trapped."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r1rk1/5ppp/Bb1p1n2/1P2n1q1/8/P1N1P3/1BPQ1PPP/1R3RK1 b - - 0 19",
+     "jawab": "Nf3+",
+     "balas": "Kh1",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Bagus! Kamu memakai pin dengan pintar.",
+      "en": "Great! You used the pin well."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang terjepit di depan Rajanya?",
+      "en": "Which enemy piece is stuck in front of its King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxd2",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/pp3k2/2p1bb1q/2p1P3/7p/1P3Q1P/P6B/6RK b - - 0 36",
+     "jawab": "Bd5",
+     "balas": "Qxd5+",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Tepat! Buah yang kena pin tidak berdaya.",
+      "en": "Exactly! The pinned piece is helpless."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis lurus menuju Raja lawan.",
+      "en": "Find a straight line to the enemy King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "cxd5",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "b1r3k1/3N1pp1/3q3p/1B1p4/1P2r1Q1/P7/5PPP/R5K1 w - - 1 30",
+     "jawab": "Nf6+",
+     "balas": "Qxf6",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Bagus! Kamu memakai pin dengan pintar.",
+      "en": "Great! You used the pin well."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Penjaga mana yang sebenarnya tidak bisa jalan?",
+      "en": "Which guard cannot really move?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc8+",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5r1k/2R3b1/bp4pp/3BNn2/P7/7P/4p1PK/4B3 w - - 14 52",
+     "jawab": "Nxg6+",
+     "balas": "Kh7",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Tepat! Buah yang kena pin tidak berdaya.",
+      "en": "Exactly! The pinned piece is helpless."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan mana yang terjepit di depan Rajanya?",
+      "en": "Which enemy piece is stuck in front of its King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxf8+",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q1rk1/5pbp/ppnp4/5P2/P3P3/6Q1/1PP3PP/R4RK1 w - - 0 21",
+     "jawab": "f6",
+     "balas": "Qxf6",
+     "teks": {
+      "id": "Manfaatkan **pin** itu!",
+      "en": "Use the **pin**!"
+     },
+     "benar": {
+      "id": "Bagus! Kamu memakai pin dengan pintar.",
+      "en": "Great! You used the pin well."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis lurus menuju Raja lawan.",
+      "en": "Find a straight line to the enemy King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxf6",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1b4k/1p5n/p3p2Q/2b1q3/P7/2N5/1P2N1PP/3R3K w - - 2 26",
+     "jawab": "Rd8+",
+     "balas": "Bf8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxf8#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    }
+   ]
+  }
+ ]
+}

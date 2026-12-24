@@ -373,7 +373,8 @@ function tombol(){const s=L[i].s,tugas=s.t!=='jelas',ok=!tugas||sudah(i)||!aktif
  $('bHint').classList.toggle('sembunyi',!tugas||!aktif);isiTombol('bHint',x==='hint3'?'mata':'lampu',jatah()?tx('hSisa',{n:jatah()}):tx(x));$('bHint').disabled=!tugas||!aktif||bantu>=maks;
  $('bUlang').hidden=tugas||!s.main;isiTombol('bUlang','ulang',tx('lihat'));$('bUlang').disabled=$('bLanjut').disabled=!tugas&&demo;
  $('bLanjut').hidden=!ok;isiTombol('bLanjut',i===L.length-1?'cek':'lanjut',tx(i===L.length-1?'akhir':'lanjut'))}
-function kemajuan(){const M=$('maju');M.innerHTML=L.map((l,x)=>'<i class="'+(x<i?'ya':x===i?'kini':'')+(l.s.t==='jelas'?'':' tugas')+'"></i>').join('');M.setAttribute('aria-valuemax',L.length);M.setAttribute('aria-valuenow',i+1)}
+function kemajuan(){const M=$('maju'),so=P.jenis==='soal',n=so&&L.slice(0,i+1).filter(l=>l.s.fen).length-1;
+ M.innerHTML=so?L.filter(l=>l.s.fen).map((l,x)=>'<i class="tugas '+(x<n?'ya':x===n?'kini':'')+'"></i>').join(''):L.map((l,x)=>'<i class="'+(x<i?'ya':x===i?'kini':'')+(l.s.t==='jelas'?'':' tugas')+'"></i>').join('');M.setAttribute('aria-valuemax',L.length);M.setAttribute('aria-valuenow',i+1)}
 
 async function ke(x){const seq=++SEQ;i=x;const l=L[i],s=l.s;aktif=demo=false;sel=-1;bantu=0;dapat=[];klip.pause();
  const m=maju(P);if(!beres(P))m.i=i;tulis();

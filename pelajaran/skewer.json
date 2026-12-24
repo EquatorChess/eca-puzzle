@@ -1,0 +1,929 @@
+{
+ "id": "skewer",
+ "kode": "BT-04",
+ "level": "Beginner",
+ "judul": {
+  "id": "Skewer",
+  "en": "Skewer"
+ },
+ "ringkas": {
+  "id": "Buah besar di depan, hadiahnya di belakang.",
+  "en": "The big piece in front, the prize behind."
+ },
+ "sumber": "Kurikulum v2, BT-04",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "apa-itu-skewer",
+   "ikon": "r",
+   "judul": {
+    "id": "Apa itu skewer?",
+    "en": "What is a skewer?"
+   },
+   "ringkas": {
+    "id": "Seperti tusuk sate!",
+    "en": "Like food on a stick!"
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "2r2k2/7R/1p3p1p/p6K/8/P7/1P4P1/8 w - - 4 38",
+     "sorot": [
+      "f8",
+      "c8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Raja dan Benteng Hitam berdiri di satu garis.",
+      "en": "The black King and Rook stand on one line."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rh8+"
+     ],
+     "panah": [
+      "h8c8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Aku check dari samping. Ini **skewer**!",
+      "en": "I check from the side. This is a **skewer**!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ke7",
+      "Rxc8"
+     ],
+     "teks": {
+      "id": "Raja minggir. Benteng di belakangnya kumakan.",
+      "en": "The King steps aside. I take the Rook behind."
+     }
+    },
+    {
+     "t": "jelas",
+     "kudi": "mikir",
+     "teks": {
+      "id": "Pin: buah kecil di depan. Skewer: buah besar di depan.",
+      "en": "Pin: small piece in front. Skewer: big piece in front."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2k4r/R7/1p1p4/1P1P4/3KP2p/8/8/8 w - - 1 56",
+     "jawab": "Ra8+",
+     "balas": "Kc7",
+     "teks": {
+      "id": "Raja dan Benteng Hitam segaris. Buat **skewer**!",
+      "en": "The black King and Rook line up. Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check dari ujung papan.",
+      "en": "Give check from the edge of the board."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxh8",
+     "teks": {
+      "id": "Raja minggir. Ambil buah di belakangnya!",
+      "en": "The King moved. Take the piece behind it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/5p2/7R/p1r2k2/8/P7/5P2/6K1 w - - 0 39",
+     "jawab": "Rh5+",
+     "balas": "Ke6",
+     "teks": {
+      "id": "Cari garis Raja Hitam. Buat **skewer**!",
+      "en": "Find the black King's line. Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja dan Benteng Hitam ada di rank yang sama.",
+      "en": "The black King and Rook share a rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxc5",
+     "teks": {
+      "id": "Raja minggir. Ambil buah di belakangnya!",
+      "en": "The King moved. Take the piece behind it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Buah yang lebih kecil",
+       "en": "The smaller piece"
+      },
+      {
+       "id": "Buah yang lebih besar",
+       "en": "The bigger piece",
+       "ya": 1
+      },
+      {
+       "id": "Pion",
+       "en": "A pawn"
+      }
+     ],
+     "teks": {
+      "id": "Pada skewer, siapa yang berdiri di depan?",
+      "en": "In a skewer, who stands in front?"
+     },
+     "benar": {
+      "id": "Betul! Ia minggir, yang di belakang jatuh.",
+      "en": "Right! It moves, and the one behind falls."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat contoh Raja dan Benteng.",
+      "en": "Remember the King and the Rook."
+     }
+    }
+   ]
+  },
+  {
+   "id": "skewer-queen",
+   "ikon": "q",
+   "judul": {
+    "id": "Menangkap Queen",
+    "en": "Catch the Queen"
+   },
+   "ringkas": {
+    "id": "Skewer bisa memenangkan Queen.",
+    "en": "A skewer can win the Queen."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/8/6rk/1Q3K2/8/8/8/8 b - - 9 70",
+     "sorot": [
+      "f5",
+      "b5"
+     ],
+     "teks": {
+      "id": "Aku Hitam. Raja dan Queen Putih segaris.",
+      "en": "I am Black. The white King and Queen line up."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rg5+"
+     ],
+     "panah": [
+      "g5b5",
+      "h6g5"
+     ],
+     "teks": {
+      "id": "Bentengku check. Rajaku menjaganya.",
+      "en": "My Rook gives check. My King guards it."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ke4",
+      "Rxb5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Raja minggir. Queen kumakan!",
+      "en": "The King moves. I take the Queen!"
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "1R6/8/8/8/7k/5K2/8/6r1 w - - 4 53",
+     "sorot": [
+      "h4",
+      "g1"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Kadang garisnya harus disiapkan dulu.",
+      "en": "Sometimes you must prepare the line first."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rh8+",
+      "Kg5"
+     ],
+     "sorot": [
+      "g5",
+      "g1"
+     ],
+     "teks": {
+      "id": "Check pertama mendorong Raja ke sini.",
+      "en": "The first check pushes the King here."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rg8+",
+      "Kf5",
+      "Rxg1"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Sekarang segaris. **Skewer**!",
+      "en": "Now they line up. A **skewer**!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1k6/4bp2/B1Q2pb1/8/1P6/P1K2P2/7r/8 b - - 8 40",
+     "jawab": "Rc2+",
+     "balas": "Kd4",
+     "teks": {
+      "id": "Kamu Hitam. Menangkan Queen Putih!",
+      "en": "You are Black. Win the white Queen!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja dan Queen Putih ada di satu file.",
+      "en": "The white King and Queen share a file."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxc6",
+     "teks": {
+      "id": "Raja minggir. Ambil buah di belakangnya!",
+      "en": "The King moved. Take the piece behind it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "4r1k1/8/6p1/3P1p2/1Q1K4/pP6/6PP/8 b - - 0 40",
+     "jawab": "Re4+",
+     "balas": "Kc3",
+     "teks": {
+      "id": "Kamu Hitam. Menangkan Queen Putih!",
+      "en": "You are Black. Win the white Queen!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bentengmu bisa check dari depan.",
+      "en": "Your Rook can check from the front."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxb4",
+     "teks": {
+      "id": "Raja minggir. Ambil buah di belakangnya!",
+      "en": "The King moved. Take the piece behind it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "8/6Kp/6p1/R5P1/4k2r/8/8/8 w - - 3 61",
+     "jawab": "Ra4+",
+     "balas": "Kf5",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang segaris dengan Raja lawan?",
+      "en": "Which piece lines up with the enemy King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxh4",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/6bp/2p5/7p/2K3k1/R7/5P2/8 w - - 0 40",
+     "jawab": "Rg3+",
+     "balas": "Kf5",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "Bagus! Raja harus pergi.",
+      "en": "Great! The King must go."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari jauh.",
+      "en": "Look for a check from far away."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxg7",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/1R4p1/7p/3P4/pK6/P3r2P/8/8 b - - 2 46",
+     "jawab": "Rb3+",
+     "balas": "Kc5",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ke mana Raja pergi, dan apa yang ia tinggalkan?",
+      "en": "Where will the King go, and what will it leave?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxb7",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r2k1/pRp2ppp/8/4pN2/P3P1P1/7r/Q7/4K3 b - - 0 29",
+     "jawab": "Rh1+",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "Bagus! Raja harus pergi.",
+      "en": "Great! The King must go."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang segaris dengan Raja lawan?",
+      "en": "Which piece lines up with the enemy King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/7p/4R3/6p1/r2k4/4pK1P/8/8 w - - 0 53",
+     "jawab": "Re4+",
+     "balas": "Kd3",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari jauh.",
+      "en": "Look for a check from far away."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxa4",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1r6/b2k3p/p7/3P4/p4P2/5K1P/PP4R1/8 w - - 4 41",
+     "jawab": "Rg7+",
+     "balas": "Kd6",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "Bagus! Raja harus pergi.",
+      "en": "Great! The King must go."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ke mana Raja pergi, dan apa yang ia tinggalkan?",
+      "en": "Where will the King go, and what will it leave?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxa7",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2r2k2/7R/5pp1/5P2/1p1pP1PP/1P1K4/2p5/8 w - - 0 44",
+     "jawab": "Rh8+",
+     "balas": "Ke7",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang segaris dengan Raja lawan?",
+      "en": "Which piece lines up with the enemy King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxc8",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6r1/3k1p2/R1p1p2p/2P1P3/1PP2b2/5P2/5P1P/7K w - - 1 31",
+     "jawab": "Ra7+",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "Bagus! Raja harus pergi.",
+      "en": "Great! The King must go."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari jauh.",
+      "en": "Look for a check from far away."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2p1k3/p1p1P1rp/1p3K2/6PP/2P5/PP6/4R3 b - - 2 29",
+     "jawab": "Rf6+",
+     "balas": "Ke5",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ke mana Raja pergi, dan apa yang ia tinggalkan?",
+      "en": "Where will the King go, and what will it leave?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxe6+",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3B4/6p1/1Pk5/8/7p/3K1P1P/6P1/1r6 b - - 7 45",
+     "jawab": "Rd1+",
+     "balas": "Ke3",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "Bagus! Raja harus pergi.",
+      "en": "Great! The King must go."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang segaris dengan Raja lawan?",
+      "en": "Which piece lines up with the enemy King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxd8",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2r5/1R3pkp/6p1/1p6/1P3P2/Pb6/6BP/6K1 b - - 2 29",
+     "jawab": "Rc1+",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari jauh.",
+      "en": "Look for a check from far away."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1r2k3/2rq1p2/1p2p3/p2pPn1p/P1pP1PQ1/2P2K2/1P6/R2BB3 w - - 0 55",
+     "jawab": "Qg8+",
+     "balas": "Ke7",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "Bagus! Raja harus pergi.",
+      "en": "Great! The King must go."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ke mana Raja pergi, dan apa yang ia tinggalkan?",
+      "en": "Where will the King go, and what will it leave?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxb8",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/r4p1p/pk2p1p1/1b1pP3/5P2/P1R1K3/1P4PP/3B4 b - - 4 31",
+     "jawab": "d4+",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang segaris dengan Raja lawan?",
+      "en": "Which piece lines up with the enemy King?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2kr4/3bQ3/p1p5/qp2R3/8/1K6/5PP1/3R4 b - - 0 38",
+     "jawab": "Qa4+",
+     "balas": "Kb2",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "Bagus! Raja harus pergi.",
+      "en": "Great! The King must go."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari jauh.",
+      "en": "Look for a check from far away."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxd1",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2R4p/1p1k4/4p1p1/1P4B1/3bp2P/P4r2/4K3 w - - 12 39",
+     "jawab": "Rd7+",
+     "balas": "Kc6",
+     "teks": {
+      "id": "Buat **skewer**!",
+      "en": "Make a **skewer**!"
+     },
+     "benar": {
+      "id": "**Skewer**! Raja harus minggir.",
+      "en": "**Skewer**! The King must step aside."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ke mana Raja pergi, dan apa yang ia tinggalkan?",
+      "en": "Where will the King go, and what will it leave?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxd3",
+     "teks": {
+      "id": "Bagus! Teruskan.",
+      "en": "Good! Go on."
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  }
+ ]
+}
