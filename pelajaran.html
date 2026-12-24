@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=54a6c0e5"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=634d923f"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=5729d727"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -25,6 +25,12 @@
 </header>
 <main>
  <section id="muat" class="pl-muat" role="status"></section>
+ <section id="peta" class="pt" hidden>
+  <div class="pt-atas"><div class="pt-level" id="ptLevel" role="group"></div><div class="pt-spanduk" id="ptSpanduk"></div></div>
+  <div class="pt-isi" id="ptIsi"></div>
+  <aside class="pt-sisi" id="ptSisi"></aside>
+  <button class="pt-balik" id="ptBalik" type="button" hidden><svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button>
+ </section>
  <section id="jalur" class="pl-jalur" hidden>
   <div class="u2-kartu pl-hero"><div class="pl-kudi" data-kudi="senang"></div><div class="pl-hero-t"><span class="u2-pil" id="kLv"></span><h1 id="kJ"></h1><p id="kR"></p><div class="u2-bilah"><i id="kB"></i></div><small id="kN"></small></div>
    <button class="u2-tombol u2-tombol--emas" id="kGo" type="button"></button></div>
@@ -47,7 +53,7 @@
 <canvas id="cv"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="wp" viewBox="-10 -10 220 260"><defs><clipPath id="cwp"><path d="M81.0 120 H119.0 A125 125 0 0 0 142.0 200 H58.0 A125 125 0 0 0 81.0 120 Z"/></clipPath></defs><path d="M100 96 m-34 0 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><path d="M81.0 120 H119.0 A125 125 0 0 0 142.0 200 H58.0 A125 125 0 0 0 81.0 120 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><path d="M100 96 m-34 0 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0 Z" fill="#F1ECE5"/><path d="M81.0 120 H119.0 A125 125 0 0 0 142.0 200 H58.0 A125 125 0 0 0 81.0 120 Z" fill="#F1ECE5"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5"/><rect x="0" y="146.5" width="200" height="7" fill="#3F322F" clip-path="url(#cwp)"/></symbol><symbol id="wn" viewBox="-10 -10 220 260"><defs><clipPath id="cwn"><path d="M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z" transform="translate(5.4 6) scale(0.86)"/></clipPath></defs><g transform="translate(5.4 6) scale(0.86)"><path d="M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z" fill="#3F322F" stroke="#3F322F" stroke-width="16.28" stroke-linejoin="round"/></g><path d="M57 176 H143 V204 H57 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><path d="M57 176 H143 V204 H57 Z" fill="#F1ECE5"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5"/><g transform="translate(5.4 6) scale(0.86)"><path d="M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z" fill="#F1ECE5"/></g><rect x="0" y="146.5" width="200" height="7" fill="#3F322F" clip-path="url(#cwn)"/><g transform="translate(5.4 6) scale(0.86)"><circle cx="100" cy="92" r="9.375" fill="#3F322F"/><circle cx="38" cy="120" r="4.6875" fill="#3F322F"/></g></symbol><symbol id="wb" viewBox="-10 -10 220 260"><defs><path id="biwo" d="M184.1 235.7C182.9 233.7 171.7 227.7 165.7 225.8C157.9 223.3 157.4 223.2 136.1 221.9C119.3 220.9 113.8 219.6 104.4 214.5C100.2 212.2 101.1 212.1 95.2 215.1C85.8 219.9 80.6 221.0 64.4 221.9C38.7 223.3 33.2 224.7 20.3 233.2C15.9 236.0 16.5 236.3 6.7 226.4C1.9 221.6 1.9 221.6 4.3 219.7C10.5 214.4 18.9 210.0 27.5 207.2C33.2 205.5 34.1 205.4 55.0 204.9C79.6 204.3 82.9 203.5 91.3 195.9C94.9 192.8 94.6 192.3 88.8 191.5C79.9 190.2 71.1 187.5 63.4 183.7C57.0 180.5 57.3 181.0 58.7 174.9C61.3 164.0 62.0 161.3 62.9 157.7C64.4 151.9 64.6 152.4 59.9 148.8C46.3 138.4 41.3 122.2 46.9 106.2C51.0 94.6 56.2 89.1 79.2 72.3C98.3 58.3 100.6 56.3 97.9 55.5C84.3 51.4 86.4 31.7 100.5 31.7C113.7 31.7 116.6 51.1 104.0 55.1C101.6 55.9 101.3 56.1 101.8 56.8C103.2 58.5 110.3 64.0 121.5 72.2C145.2 89.6 150.6 95.3 154.2 107.2C159.5 124.3 153.8 140.0 138.6 150.6C136.6 152.0 136.6 152.1 138.1 158.4C138.9 161.4 139.9 165.6 140.4 167.7C140.9 169.7 141.6 173.0 142.1 175.0C143.3 180.0 143.3 180.4 141.7 181.5C137.2 184.3 129.1 187.6 122.9 189.2C117.9 190.5 116.3 190.9 111.2 191.6C109.9 191.9 108.4 192.1 108.0 192.2C105.0 192.8 111.7 198.7 118.8 201.9C124.5 204.4 124.5 204.4 143.3 204.7C171.2 205.2 177.9 206.8 192.0 216.3C199.7 221.4 199.8 220.7 191.3 229.2C184.2 236.3 184.4 236.2 184.1 235.7Z"/><path id="biwh" d="M68.9 181.5C79.1 175.2 91.6 172.0 103.6 172.6C107.9 172.8 109.2 173.0 115.3 174.5C119.7 175.5 126.7 178.4 130.7 180.8C135.2 183.5 134.6 183.5 136.8 180.8C139.4 177.5 139.1 177.2 129.9 172.4C108.7 161.6 84.2 163.0 64.5 176.1C61.7 177.9 61.8 177.7 63.8 180.4C66.2 183.6 65.8 183.5 68.9 181.5ZM104.2 121.2C104.3 120.8 104.4 118.2 104.5 115.4C104.5 109.3 103.8 110.0 110.3 109.8C115.6 109.6 115.6 109.6 115.7 106.5C115.9 102.5 116.1 102.6 109.8 102.5C104.6 102.4 104.6 102.4 104.5 96.9C104.3 90.2 104.5 90.5 100.7 90.5C96.9 90.5 97.1 90.2 96.9 96.9C96.7 102.4 96.7 102.4 91.2 102.5C84.8 102.6 84.9 102.6 84.9 106.0C84.9 110.1 84.5 109.8 90.4 109.8C97.4 109.8 96.9 109.4 96.9 115.6C96.9 122.3 96.6 121.8 100.7 121.8C103.8 121.8 104.1 121.8 104.2 121.2ZM129.7 151.8C131.6 148.7 131.5 148.5 126.6 146.5C109.3 139.2 91.3 139.2 74.2 146.4C69.8 148.3 69.3 149.1 71.1 151.8C73.0 154.8 72.2 154.8 81.3 151.6C95.2 146.7 109.7 147.2 124.4 153.3C127.8 154.7 128.0 154.6 129.7 151.8Z"/></defs><use href="#biwo" fill="#3F322F" stroke="#3F322F" stroke-width="10" stroke-linejoin="round"/><use href="#biwo" fill="#F1ECE5"/><use href="#biwh" fill="#3F322F"/></symbol><symbol id="wr" viewBox="-10 -10 220 260"><defs><clipPath id="cwr"><path d="M62.0 86 H138.0 A125 125 0 0 0 150.0 200 H50.0 A125 125 0 0 0 62.0 86 Z"/></clipPath></defs><path d="M54 40 H74 V58 H90 V40 H110 V58 H126 V40 H146 V88 H54 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><path d="M62.0 86 H138.0 A125 125 0 0 0 150.0 200 H50.0 A125 125 0 0 0 62.0 86 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><path d="M54 40 H74 V58 H90 V40 H110 V58 H126 V40 H146 V88 H54 Z" fill="#F1ECE5"/><path d="M62.0 86 H138.0 A125 125 0 0 0 150.0 200 H50.0 A125 125 0 0 0 62.0 86 Z" fill="#F1ECE5"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5"/><rect x="0" y="146.5" width="200" height="7" fill="#3F322F" clip-path="url(#cwr)"/></symbol><symbol id="wq" viewBox="-10 -10 220 260"><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M36 38 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F" stroke="#3F322F" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M68 26 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F" stroke="#3F322F" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M100 20 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F" stroke="#3F322F" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M132 26 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F" stroke="#3F322F" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M164 38 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F" stroke="#3F322F" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M60 110 L36 46 L72 78 L68 34 L90 76 L100 28 L110 76 L132 34 L128 78 L164 46 L140 110 Z" fill="#3F322F" stroke="#3F322F" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M64 104 H136 L138 124 H62 Z" fill="#3F322F" stroke="#3F322F" stroke-width="10.769" stroke-linejoin="round"/></g><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M36 38 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M68 26 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M100 20 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M132 26 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M164 38 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M60 110 L36 46 L72 78 L68 34 L90 76 L100 28 L110 76 L132 34 L128 78 L164 46 L140 110 Z" fill="#F1ECE5"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M64 104 H136 L138 124 H62 Z" fill="#F1ECE5"/></g><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5"/></symbol><symbol id="wk" viewBox="-10 -10 220 260"><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M93 -6 H107 V8 H121 V22 H107 V50 H93 V22 H79 V8 H93 Z" fill="#3F322F" stroke="#3F322F" stroke-width="11.200" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M50 112 L40 52 L72 80 L100 46 L128 80 L160 52 L150 112 Z" fill="#3F322F" stroke="#3F322F" stroke-width="11.200" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M52 106 H148 V126 H52 Z" fill="#3F322F" stroke="#3F322F" stroke-width="11.200" stroke-linejoin="round"/></g><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F" stroke="#3F322F" stroke-width="14" stroke-linejoin="round"/><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M93 -6 H107 V8 H121 V22 H107 V50 H93 V22 H79 V8 H93 Z" fill="#F1ECE5"/></g><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M50 112 L40 52 L72 80 L100 46 L128 80 L160 52 L150 112 Z" fill="#F1ECE5"/></g><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M52 106 H148 V126 H52 Z" fill="#F1ECE5"/></g><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5"/></symbol><symbol id="bp" viewBox="-10 -10 220 260"><defs><clipPath id="cbp"><path d="M81.0 120 H119.0 A125 125 0 0 0 142.0 200 H58.0 A125 125 0 0 0 81.0 120 Z"/></clipPath></defs><path d="M100 96 m-34 0 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><path d="M81.0 120 H119.0 A125 125 0 0 0 142.0 200 H58.0 A125 125 0 0 0 81.0 120 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><path d="M100 96 m-34 0 a34 34 0 1 0 68 0 a34 34 0 1 0 -68 0 Z" fill="#3F322F"/><path d="M81.0 120 H119.0 A125 125 0 0 0 142.0 200 H58.0 A125 125 0 0 0 81.0 120 Z" fill="#3F322F"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F"/><rect x="0" y="146.5" width="200" height="7" fill="#F1ECE5" clip-path="url(#cbp)"/></symbol><symbol id="bn" viewBox="-10 -10 220 260"><defs><clipPath id="cbn"><path d="M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z" transform="translate(5.4 6) scale(0.86)"/></clipPath></defs><g transform="translate(5.4 6) scale(0.86)"><path d="M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="16.28" stroke-linejoin="round"/></g><path d="M57 176 H143 V204 H57 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><path d="M57 176 H143 V204 H57 Z" fill="#3F322F"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F"/><g transform="translate(5.4 6) scale(0.86)"><path d="M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z" fill="#3F322F"/></g><rect x="0" y="146.5" width="200" height="7" fill="#F1ECE5" clip-path="url(#cbn)"/><g transform="translate(5.4 6) scale(0.86)"><circle cx="100" cy="92" r="9.375" fill="#F1ECE5"/><circle cx="38" cy="120" r="4.6875" fill="#F1ECE5"/></g></symbol><symbol id="bb" viewBox="-10 -10 220 260"><defs><path id="bibo" d="M184.1 235.7C182.9 233.7 171.7 227.7 165.7 225.8C157.9 223.3 157.4 223.2 136.1 221.9C119.3 220.9 113.8 219.6 104.4 214.5C100.2 212.2 101.1 212.1 95.2 215.1C85.8 219.9 80.6 221.0 64.4 221.9C38.7 223.3 33.2 224.7 20.3 233.2C15.9 236.0 16.5 236.3 6.7 226.4C1.9 221.6 1.9 221.6 4.3 219.7C10.5 214.4 18.9 210.0 27.5 207.2C33.2 205.5 34.1 205.4 55.0 204.9C79.6 204.3 82.9 203.5 91.3 195.9C94.9 192.8 94.6 192.3 88.8 191.5C79.9 190.2 71.1 187.5 63.4 183.7C57.0 180.5 57.3 181.0 58.7 174.9C61.3 164.0 62.0 161.3 62.9 157.7C64.4 151.9 64.6 152.4 59.9 148.8C46.3 138.4 41.3 122.2 46.9 106.2C51.0 94.6 56.2 89.1 79.2 72.3C98.3 58.3 100.6 56.3 97.9 55.5C84.3 51.4 86.4 31.7 100.5 31.7C113.7 31.7 116.6 51.1 104.0 55.1C101.6 55.9 101.3 56.1 101.8 56.8C103.2 58.5 110.3 64.0 121.5 72.2C145.2 89.6 150.6 95.3 154.2 107.2C159.5 124.3 153.8 140.0 138.6 150.6C136.6 152.0 136.6 152.1 138.1 158.4C138.9 161.4 139.9 165.6 140.4 167.7C140.9 169.7 141.6 173.0 142.1 175.0C143.3 180.0 143.3 180.4 141.7 181.5C137.2 184.3 129.1 187.6 122.9 189.2C117.9 190.5 116.3 190.9 111.2 191.6C109.9 191.9 108.4 192.1 108.0 192.2C105.0 192.8 111.7 198.7 118.8 201.9C124.5 204.4 124.5 204.4 143.3 204.7C171.2 205.2 177.9 206.8 192.0 216.3C199.7 221.4 199.8 220.7 191.3 229.2C184.2 236.3 184.4 236.2 184.1 235.7Z"/><path id="bibh" d="M68.9 181.5C79.1 175.2 91.6 172.0 103.6 172.6C107.9 172.8 109.2 173.0 115.3 174.5C119.7 175.5 126.7 178.4 130.7 180.8C135.2 183.5 134.6 183.5 136.8 180.8C139.4 177.5 139.1 177.2 129.9 172.4C108.7 161.6 84.2 163.0 64.5 176.1C61.7 177.9 61.8 177.7 63.8 180.4C66.2 183.6 65.8 183.5 68.9 181.5ZM104.2 121.2C104.3 120.8 104.4 118.2 104.5 115.4C104.5 109.3 103.8 110.0 110.3 109.8C115.6 109.6 115.6 109.6 115.7 106.5C115.9 102.5 116.1 102.6 109.8 102.5C104.6 102.4 104.6 102.4 104.5 96.9C104.3 90.2 104.5 90.5 100.7 90.5C96.9 90.5 97.1 90.2 96.9 96.9C96.7 102.4 96.7 102.4 91.2 102.5C84.8 102.6 84.9 102.6 84.9 106.0C84.9 110.1 84.5 109.8 90.4 109.8C97.4 109.8 96.9 109.4 96.9 115.6C96.9 122.3 96.6 121.8 100.7 121.8C103.8 121.8 104.1 121.8 104.2 121.2ZM129.7 151.8C131.6 148.7 131.5 148.5 126.6 146.5C109.3 139.2 91.3 139.2 74.2 146.4C69.8 148.3 69.3 149.1 71.1 151.8C73.0 154.8 72.2 154.8 81.3 151.6C95.2 146.7 109.7 147.2 124.4 153.3C127.8 154.7 128.0 154.6 129.7 151.8Z"/></defs><use href="#bibo" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="10" stroke-linejoin="round"/><use href="#bibo" fill="#3F322F"/><use href="#bibh" fill="#F1ECE5"/></symbol><symbol id="br" viewBox="-10 -10 220 260"><defs><clipPath id="cbr"><path d="M62.0 86 H138.0 A125 125 0 0 0 150.0 200 H50.0 A125 125 0 0 0 62.0 86 Z"/></clipPath></defs><path d="M54 40 H74 V58 H90 V40 H110 V58 H126 V40 H146 V88 H54 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><path d="M62.0 86 H138.0 A125 125 0 0 0 150.0 200 H50.0 A125 125 0 0 0 62.0 86 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><path d="M54 40 H74 V58 H90 V40 H110 V58 H126 V40 H146 V88 H54 Z" fill="#3F322F"/><path d="M62.0 86 H138.0 A125 125 0 0 0 150.0 200 H50.0 A125 125 0 0 0 62.0 86 Z" fill="#3F322F"/><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F"/><rect x="0" y="146.5" width="200" height="7" fill="#F1ECE5" clip-path="url(#cbr)"/></symbol><symbol id="bq" viewBox="-10 -10 220 260"><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M36 38 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M68 26 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M100 20 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M132 26 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M164 38 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M60 110 L36 46 L72 78 L68 34 L90 76 L100 28 L110 76 L132 34 L128 78 L164 46 L140 110 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="10.769" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M64 104 H136 L138 124 H62 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="10.769" stroke-linejoin="round"/></g><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M36 38 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M68 26 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M100 20 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M132 26 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M164 38 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#3F322F"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M60 110 L36 46 L72 78 L68 34 L90 76 L100 28 L110 76 L132 34 L128 78 L164 46 L140 110 Z" fill="#3F322F"/></g><g transform="translate(100 198) scale(1.3) translate(-100 -124)"><path d="M64 104 H136 L138 124 H62 Z" fill="#3F322F"/></g><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F"/></symbol><symbol id="bk" viewBox="-10 -10 220 260"><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M93 -6 H107 V8 H121 V22 H107 V50 H93 V22 H79 V8 H93 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="11.200" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M50 112 L40 52 L72 80 L100 46 L128 80 L160 52 L150 112 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="11.200" stroke-linejoin="round"/></g><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M52 106 H148 V126 H52 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="11.200" stroke-linejoin="round"/></g><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#F1ECE5" stroke="#F1ECE5" stroke-width="14" stroke-linejoin="round"/><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M93 -6 H107 V8 H121 V22 H107 V50 H93 V22 H79 V8 H93 Z" fill="#3F322F"/></g><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M50 112 L40 52 L72 80 L100 46 L128 80 L160 52 L150 112 Z" fill="#3F322F"/></g><g transform="translate(100 198) scale(1.25) translate(-100 -126)"><path d="M52 106 H148 V126 H52 Z" fill="#3F322F"/></g><path d="M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z" fill="#3F322F"/></symbol></defs></svg>
 <script>
-const KUDI={"senang": "<g transform=\"rotate(0 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"16.28\" stroke-linejoin=\"round\"/></g></g><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#F1ECE5\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#F1ECE5\"/><g transform=\"rotate(0 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#F1ECE5\"/></g></g><g transform=\"rotate(0 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><circle class=\"eye\" cx=\"100\" cy=\"92\" r=\"10.78\" fill=\"#5A0F1A\"/><circle cx=\"38\" cy=\"120\" r=\"4.69\" fill=\"#5A0F1A\"/><path d=\"M34 136 q9 7 20 2\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></g></g><path d=\"M132 172 L162 192 L150 200 L126 180 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M56 160 Q100 172 144 160 L146 176 Q100 188 54 176 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/>", "mikir": "<g transform=\"rotate(-9 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"16.28\" stroke-linejoin=\"round\"/></g></g><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#F1ECE5\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#F1ECE5\"/><g transform=\"rotate(-9 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#F1ECE5\"/></g></g><g transform=\"rotate(-9 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><circle class=\"eye\" cx=\"105\" cy=\"86\" r=\"10.78\" fill=\"#5A0F1A\"/><circle cx=\"38\" cy=\"120\" r=\"4.69\" fill=\"#5A0F1A\"/><path d=\"M38 139 h15\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></g></g><path d=\"M132 172 L162 192 L150 200 L126 180 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M56 160 Q100 172 144 160 L146 176 Q100 188 54 176 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/>", "nyasar": "<g transform=\"rotate(10 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"16.28\" stroke-linejoin=\"round\"/></g></g><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#F1ECE5\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#F1ECE5\"/><g transform=\"rotate(10 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#F1ECE5\"/></g></g><g transform=\"rotate(10 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><circle class=\"eye\" cx=\"95\" cy=\"98\" r=\"10.78\" fill=\"#5A0F1A\"/><circle cx=\"38\" cy=\"120\" r=\"4.69\" fill=\"#5A0F1A\"/><path d=\"M36 142 q9 -6 19 -1\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></g></g><path d=\"M132 172 L162 192 L150 200 L126 180 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M56 160 Q100 172 144 160 L146 176 Q100 188 54 176 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"};
+const KUDI={"senang": "<g transform=\"rotate(0 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"16.28\" stroke-linejoin=\"round\"/></g></g><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#F1ECE5\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#F1ECE5\"/><g transform=\"rotate(0 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#F1ECE5\"/></g></g><g transform=\"rotate(0 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><circle class=\"eye\" cx=\"100\" cy=\"92\" r=\"10.78\" fill=\"#5A0F1A\"/><circle cx=\"38\" cy=\"120\" r=\"4.69\" fill=\"#5A0F1A\"/><path d=\"M34 136 q9 7 20 2\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></g></g><path d=\"M132 172 L162 192 L150 200 L126 180 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M56 160 Q100 172 144 160 L146 176 Q100 188 54 176 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/>", "mikir": "<g transform=\"rotate(-9 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"16.28\" stroke-linejoin=\"round\"/></g></g><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#F1ECE5\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#F1ECE5\"/><g transform=\"rotate(-9 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#F1ECE5\"/></g></g><g transform=\"rotate(-9 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><circle class=\"eye\" cx=\"105\" cy=\"86\" r=\"10.78\" fill=\"#5A0F1A\"/><circle cx=\"38\" cy=\"120\" r=\"4.69\" fill=\"#5A0F1A\"/><path d=\"M38 139 h15\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></g></g><path d=\"M132 172 L162 192 L150 200 L126 180 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M56 160 Q100 172 144 160 L146 176 Q100 188 54 176 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/>", "nyasar": "<g transform=\"rotate(10 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"16.28\" stroke-linejoin=\"round\"/></g></g><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M58 170 H142 A110 110 0 0 0 156 204 H44 A110 110 0 0 0 58 170 Z\" fill=\"#F1ECE5\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#F1ECE5\"/><g transform=\"rotate(10 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><path d=\"M60 200 A68.75 68.75 0 0 1 80 150 A87.5 87.5 0 0 1 32 142 A31.25 31.25 0 0 1 40 98 A175.0 175.0 0 0 0 95 48 L106 24 A6.25 6.25 0 0 1 118 24 L126 48 A75.0 75.0 0 0 1 153.43 70.08 A12.500 12.500 0 0 1 163.88 88.59 A12.500 12.500 0 0 1 168.71 109.28 A12.500 12.500 0 0 1 167.55 130.50 A12.500 12.500 0 0 1 162.81 151.26 A12.500 12.500 0 0 1 160.30 172.24 A225.0 225.0 0 0 0 160 200 Z\" fill=\"#F1ECE5\"/></g></g><g transform=\"rotate(10 100 186)\"><g transform=\"translate(5.4 6) scale(0.86)\"><circle class=\"eye\" cx=\"95\" cy=\"98\" r=\"10.78\" fill=\"#5A0F1A\"/><circle cx=\"38\" cy=\"120\" r=\"4.69\" fill=\"#5A0F1A\"/><path d=\"M36 142 q9 -6 19 -1\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></g></g><path d=\"M132 172 L162 192 L150 200 L126 180 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M56 160 Q100 172 144 160 L146 176 Q100 188 54 176 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"}, MASKOT={"pino": "<path d=\"M80 124 C81 146 68 160 58 178 C51 190 50 198 50 204 H150 C150 198 149 190 142 178 C132 160 119 146 120 124 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M80 124 C81 146 68 160 58 178 C51 190 50 198 50 204 H150 C150 198 149 190 142 178 C132 160 119 146 120 124 Z\" fill=\"#F1ECE5\"/><path d=\"M34 212 A12 12 0 0 1 46 200 H154 A12 12 0 0 1 166 212 V224 A12 12 0 0 1 154 236 H46 A12 12 0 0 1 34 224 Z\" fill=\"#F1ECE5\"/><path d=\"M120 151 C132 160 144 166 160 168 L155 177 L165 182 C146 186 128 178 114 160 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M124 144 C138 146 152 142 166 134 L166 145 L176 149 C158 160 140 162 120 156 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M58 126 Q100 144 142 126 Q147 138 144 150 Q100 168 56 150 Q53 138 58 126 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M66 141 Q100 155 120 147\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".45\"/><path d=\"M110 141 Q122 134 130 142 Q133 154 122 160 Q110 158 108 150 Q107 145 110 141 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><g transform=\"rotate(0 100 140)\"><path d=\"M48 84 a52 52 0 1 0 104 0 a52 52 0 1 0 -104 0 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\"/><path d=\"M48 84 a52 52 0 1 0 104 0 a52 52 0 1 0 -104 0 Z\" fill=\"#F1ECE5\"/><ellipse cx=\"79\" cy=\"88\" rx=\"7.5\" ry=\"9.5\" fill=\"#5A0F1A\"/><circle cx=\"76.8\" cy=\"84.4\" r=\"2.6\" fill=\"#F1ECE5\"/><ellipse cx=\"121\" cy=\"88\" rx=\"7.5\" ry=\"9.5\" fill=\"#5A0F1A\"/><circle cx=\"118.8\" cy=\"84.4\" r=\"2.6\" fill=\"#F1ECE5\"/><ellipse cx=\"67\" cy=\"103\" rx=\"8.5\" ry=\"5\" fill=\"#AA3F3F\" opacity=\".55\"/><ellipse cx=\"133\" cy=\"103\" rx=\"8.5\" ry=\"5\" fill=\"#AA3F3F\" opacity=\".55\"/><path d=\"M91 102 Q100 112 109 102\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></g>", "benteng": "<path d=\"M34 208 Q34 202 40 202 H160 Q166 202 166 208 V230 Q166 236 160 236 H40 Q34 236 34 230 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M44 184 H156 Q160 184 160 188 V204 H40 V188 Q40 184 44 184 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M62 164 H138 L154 186 H46 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M62 80 H138 V166 H62 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M46 54 H154 L138 82 H62 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M40 26 Q40 20 46 20 H62 Q68 20 68 26 V36 H86 V26 Q86 20 92 20 H108 Q114 20 114 26 V36 H132 V26 Q132 20 138 20 H154 Q160 20 160 26 V50 Q160 56 154 56 H46 Q40 56 40 50 Z\" fill=\"#5A0F1A\" stroke=\"#5A0F1A\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M34 208 Q34 202 40 202 H160 Q166 202 166 208 V230 Q166 236 160 236 H40 Q34 236 34 230 Z\" fill=\"#F1ECE5\"/><path d=\"M44 184 H156 Q160 184 160 188 V204 H40 V188 Q40 184 44 184 Z\" fill=\"#F1ECE5\"/><path d=\"M62 164 H138 L154 186 H46 Z\" fill=\"#F1ECE5\"/><path d=\"M62 80 H138 V166 H62 Z\" fill=\"#F1ECE5\"/><path d=\"M46 54 H154 L138 82 H62 Z\" fill=\"#F1ECE5\"/><path d=\"M40 26 Q40 20 46 20 H62 Q68 20 68 26 V36 H86 V26 Q86 20 92 20 H108 Q114 20 114 26 V36 H132 V26 Q132 20 138 20 H154 Q160 20 160 26 V50 Q160 56 154 56 H46 Q40 56 40 50 Z\" fill=\"#F1ECE5\"/><ellipse cx=\"83\" cy=\"104\" rx=\"7\" ry=\"9\" fill=\"#5A0F1A\"/><circle cx=\"80.9\" cy=\"100.6\" r=\"2.4\" fill=\"#F1ECE5\"/><ellipse cx=\"117\" cy=\"104\" rx=\"7\" ry=\"9\" fill=\"#5A0F1A\"/><circle cx=\"114.9\" cy=\"100.6\" r=\"2.4\" fill=\"#F1ECE5\"/><ellipse cx=\"72\" cy=\"118\" rx=\"7.5\" ry=\"4.6\" fill=\"#AA3F3F\" opacity=\".55\"/><ellipse cx=\"128\" cy=\"118\" rx=\"7.5\" ry=\"4.6\" fill=\"#AA3F3F\" opacity=\".55\"/><path d=\"M91 117 Q100 127 109 117\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><g transform=\"translate(-12 40)\"><path d=\"M136 118 C146 124 156 127 168 127 L163 134 L172 139 C154 143 140 137 130 124 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/></g><g transform=\"translate(-12 40)\"><path d=\"M140 108 C154 108 166 102 178 94 L178 105 L188 109 C170 120 154 122 136 118 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/></g><path d=\"M56 138 Q100 150 144 138 Q149 148 146 160 Q100 172 54 160 Q51 148 56 138 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M62 152 Q100 164 116 160\" fill=\"none\" stroke=\"#5A0F1A\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".45\"/><path transform=\"translate(-12 40)\" d=\"M126 106 Q138 100 146 108 Q148 119 138 124 Q126 122 124 114 Q123 109 126 106 Z\" fill=\"#AA3F3F\" stroke=\"#5A0F1A\" stroke-width=\"5\" stroke-linejoin=\"round\"/>"};
 const $=id=>document.getElementById(id);
 const F='abcdefgh';
 const sqn=i=>F[i&7]+(8-(i>>3));
@@ -236,6 +242,394 @@ const lookSoon=()=>{if(!lookRaf)lookRaf=requestAnimationFrame(look)};
 addEventListener('pointermove',e=>{lookX=e.clientX;lookY=e.clientY;lookSoon()},{passive:true});
 addEventListener('pointerdown',e=>{lookX=e.clientX;lookY=e.clientY;lookSoon()},{passive:true});
 
+/* ===== Tokoh peta belajar =====
+   Bidak catur berwajah dengan topi, kacamata, dan benda di tangan. Semuanya SVG yang dirakit dari potongan, tanpa berkas gambar.
+   Kudi, Pino, dan Benteng memakai gambar maskot yang sudah ada (KUDI dari gfx.py, MASKOT dari <situs>/maskot/).
+
+   Pakai: Tokoh.gambar(resep) mengembalikan teks <svg>. Resep:
+     b      bidak: kudi | pino | benteng | gajah | queen | king
+     w      warna syal
+     muka   nama di MUKA, warnanya wm      topi  nama di TOPI, warnanya wt
+     benda  nama di BENDA, warnanya wb     bx, by, br  letak dan putaran benda (boleh kosong)
+     jubah  warna jubah
+   Tokoh.untukMateri(id): satu tokoh per materi, daftarnya PER_MATERI, kuncinya id materi di urutan.json. `tempat` = nama pemandangan di peta.js (ADEGAN),
+     `kata` = ucapannya saat diketuk. Materi yang belum terdaftar memakai BAWAAN.
+   Tokoh.WAJAH: wajah tiap level untuk jalur level. Tokoh.TUKANG: tokoh pada level yang belum ada isinya. */
+const Tokoh = (() => {
+  const TINTA = '#5A0F1A',
+    KREM = '#F1ECE5';
+  /* ----- bidak polos ----- */
+  const BADAN =
+    '<path d="M80 124C81 146 68 160 58 178C51 190 50 198 50 204H150C150 198 149 190 142 178C132 160 119 146 120 124Z"/><path d="M34 212A12 12 0 0 1 46 200H154A12 12 0 0 1 166 212V224A12 12 0 0 1 154 236H46A12 12 0 0 1 34 224Z"/>';
+  const lapis = d =>
+    `<g fill="${TINTA}" stroke="${TINTA}" stroke-width="14" stroke-linejoin="round">${d}</g><g fill="${KREM}">${d}</g>`;
+  const mata = (y, s) =>
+    `<g><ellipse cx="80" cy="${y}" rx="7.500" ry="9.500" fill="${TINTA}"/><circle cx="77.500" cy="${y - 4}" r="2.600" fill="${KREM}"/><ellipse cx="120" cy="${y}" rx="7.500" ry="9.500" fill="${TINTA}"/><circle cx="117.500" cy="${y - 4}" r="2.600" fill="${KREM}"/><ellipse cx="66" cy="${y + 15}" rx="8.500" ry="5" fill="#AA3F3F" opacity=".5"/><ellipse cx="134" cy="${y + 15}" rx="8.500" ry="5" fill="#AA3F3F" opacity=".5"/><path d="M91 ${y + 13}Q100 ${y + 24} 109 ${y + 13}" fill="none" stroke="${TINTA}" stroke-width="5.500" stroke-linecap="round"/>${s || ''}</g>`;
+  const syal = w =>
+    `<g fill="${w}" stroke="${TINTA}" stroke-width="5" stroke-linejoin="round"><path d="M122 152L150 176L138 184L112 164Z"/><path d="M60 134Q100 154 140 134Q146 146 142 156Q100 174 58 156Q54 146 60 134Z"/></g>`;
+  const POLOS = {
+    kudi: () => KUDI.senang,
+    pino: () => MASKOT.pino,
+    benteng: () => MASKOT.benteng,
+    gajah: w =>
+      lapis(
+        BADAN +
+          '<path d="M100 22C126 46 150 66 150 96C150 126 128 142 100 142C72 142 50 126 50 96C50 66 74 46 100 22Z"/><circle cx="100" cy="13" r="10"/>',
+      ) +
+      `<path d="M124 45L106 66" stroke="${TINTA}" stroke-width="7" stroke-linecap="round"/>` +
+      syal(w) +
+      mata(96),
+    queen: w =>
+      lapis(
+        BADAN +
+          '<path d="M54 98a46 46 0 1 0 92 0a46 46 0 1 0-92 0Z"/><path d="M54 76L38 26L69 50L100 14L131 50L162 26L146 76Q100 60 54 76Z"/><circle cx="38" cy="22" r="8"/><circle cx="100" cy="9" r="8"/><circle cx="162" cy="22" r="8"/>',
+      ) +
+      syal(w) +
+      `<g fill="${w}"><circle cx="100" cy="50" r="6"/><circle cx="73" cy="59" r="4.500"/><circle cx="127" cy="59" r="4.500"/></g>` +
+      mata(100, `<path d="M71 93l-8-6M129 93l8-6" stroke="${TINTA}" stroke-width="4" stroke-linecap="round"/>`),
+    king: w =>
+      lapis(
+        BADAN +
+          '<path d="M52 98a48 48 0 1 0 96 0a48 48 0 1 0-96 0Z"/><path d="M54 76L44 36L75 52L100 30L125 52L156 36L146 76Q100 60 54 76Z"/><path d="M95 32V18H84V8H95V-4H105V8H116V18H105V32Z"/>',
+      ) +
+      syal(w) +
+      `<path d="M58 72Q100 57 142 72" fill="none" stroke="${w}" stroke-width="6"/>` +
+      mata(100),
+  };
+  /* letak wajah tiap bidak: [y mata, y puncak kepala] */
+  const POS = { pino: [88, 34], benteng: [104, 34], gajah: [96, 44], queen: [100, 40], king: [100, 40] };
+  const GARIS = `stroke="${TINTA}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+  /* MUKA: titik (0,0) = tengah kedua mata. TOPI: titik (0,0) = puncak kepala. w = warna */
+  const MUKA = {
+    kacamata: w =>
+      `<g fill="#fff" fill-opacity=".12" stroke="${w}" stroke-width="6"><circle cx="-21" cy="0" r="17"/><circle cx="21" cy="0" r="17"/><path d="M-4-2Q0-6 4-2M-38-3L-48-8M38-3L48-8" fill="none"/></g>`,
+    hitam: w =>
+      `<g ${GARIS} fill="#241A2E"><path d="M-42-13H-4Q-3 14-22 15Q-41 14-42-13Z"/><path d="M42-13H4Q3 14 22 15Q41 14 42-13Z"/><path d="M-6-11H6" /></g><path d="M-34-7l9 0M12-7l9 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>`,
+    hati: w =>
+      `<g fill="${w}" ${GARIS}><path d="M-22 17C-48 2-44-17-32-17C-26-17-22-12-22-8C-22-12-18-17-12-17C0-17 4 2-22 17Z"/><path d="M22 17C-4 2 0-17 12-17C18-17 22-12 22-8C22-12 26-17 32-17C44-17 48 2 22 17Z"/></g>`,
+    bajaklaut: w =>
+      `<path d="M-50-24L48 2" stroke="${TINTA}" stroke-width="6"/><path d="M4-16H38Q40 14 21 15Q2 14 4-16Z" fill="${TINTA}"/>`,
+    topeng: w =>
+      `<path d="M-50-16Q0-26 50-16Q50 13 24 13Q8 12 0 8Q-8 12-24 13Q-50 13-50-16Z" fill="${w}" ${GARIS}/><ellipse cx="-22" cy="-3" rx="11" ry="9" fill="#fff"/><ellipse cx="22" cy="-3" rx="11" ry="9" fill="#fff"/><circle cx="-21" cy="-2" r="6" fill="${TINTA}"/><circle cx="21" cy="-2" r="6" fill="${TINTA}"/>`,
+    kumis: w => `<path d="M0 13C-10 5-24 8-36 20C-26 28-8 28 0 20C8 28 26 28 36 20C24 8 10 5 0 13Z" fill="${w}" ${GARIS}/>`,
+  };
+  const TOPI = {
+    cap: w =>
+      `<path d="M-46 8C-46-34 46-34 46 8Z" fill="${w}" ${GARIS}/><path d="M-46 8Q0-8 46 8L78 16Q74 25 44 21Q0 10-46 18Z" fill="${w}" ${GARIS}/><circle cx="0" cy="-26" r="6" fill="#FFC800" ${GARIS}/>`,
+    proyek: w =>
+      `<path d="M-44 6C-44-46 44-46 44 6Z" fill="#FFC800" ${GARIS}/><path d="M-10-32V4H10V-32" fill="#FFE27A" ${GARIS}/><path d="M-60 6H60Q62 18 50 18H-50Q-62 18-60 6Z" fill="#FFC800" ${GARIS}/>`,
+    detektif: w =>
+      `<path d="M-42 4C-44-42 44-42 42 4Z" fill="#B98550" ${GARIS}/><path d="M-42-4Q0-16 42-4L43 6Q0-6-43 6Z" fill="${w}"/><path d="M-42 4Q-70 6-72 20Q-36 14 0 12Q36 14 72 20Q70 6 42 4Q0-8-42 4Z" fill="#9B6C3E" ${GARIS}/><path d="M0-32V-10M-22-26L-14-8M22-26L14-8" stroke="#7C532C" stroke-width="4"/>`,
+    koki: w =>
+      `<path d="M-36 8L-40-20C-66-28-54-62-28-54C-18-76 18-76 28-54C54-62 66-28 40-20L36 8Q0-2-36 8Z" fill="#fff" ${GARIS}/><path d="M-38-8Q0-18 38-8" fill="none" stroke="#D9C7AE" stroke-width="5"/>`,
+    ninja: w =>
+      `<path d="M40 18L76 6L72 22L82 32L44 28Z" fill="${w}" ${GARIS}/><path d="M-50 14Q0-6 50 14L50 32Q0 12-50 32Z" fill="${w}" ${GARIS}/><circle cx="0" cy="13" r="7" fill="#FFC800" ${GARIS}/>`,
+    sulap: w =>
+      `<path d="M-30 4L-34-54H34L30 4Z" fill="#3A2A45" ${GARIS}/><path d="M-31-14Q0-6 31-14L30 2Q0 10-30 2Z" fill="${w}"/><path d="M-54 2Q0 16 54 2Q58 14 46 17Q0 28-46 17Q-58 14-54 2Z" fill="#3A2A45" ${GARIS}/>`,
+    bajaklaut: w =>
+      `<path d="M-66 8C-54-10-46-50 0-50C46-50 54-10 66 8Q0-14-66 8Z" fill="#3A2A45" ${GARIS}/><circle cx="0" cy="-26" r="9" fill="${KREM}"/><path d="M-12-10L12-20M12-10L-12-20" stroke="${KREM}" stroke-width="5" stroke-linecap="round"/>`,
+    jelajah: w =>
+      `<path d="M-38 2C-40-46 40-46 38 2Z" fill="#E3C48D" ${GARIS}/><path d="M-39-8Q0-18 39-8L38 4Q0-6-38 4Z" fill="${w}"/><path d="M-68 10Q0-12 68 10Q66 22 50 20Q0 6-50 20Q-66 22-68 10Z" fill="#E3C48D" ${GARIS}/>`,
+    wisuda: w =>
+      `<path d="M-36 8V-14H36V8Q0-4-36 8Z" fill="#3A2A45" ${GARIS}/><path d="M0-48L68-24L0 0L-68-24Z" fill="#4D3A5C" ${GARIS}/><path d="M0-24L52-18V8" fill="none" stroke="#FFC800" stroke-width="5"/><circle cx="52" cy="13" r="7" fill="#FFC800" ${GARIS}/>`,
+    pesta: w =>
+      `<path d="M-32 6L4-66L34 6Q0 16-32 6Z" fill="${w}" ${GARIS}/><path d="M-22-14L25-14M-10-36L15-36" stroke="#FFC800" stroke-width="7"/><circle cx="4" cy="-68" r="10" fill="#FFC800" ${GARIS}/>`,
+    mahkota: w =>
+      `<path d="M-42 8L-48-38L-22-18L0-48L22-18L48-38L42 8Q0-4-42 8Z" fill="#FFC800" ${GARIS}/><circle cx="0" cy="-13" r="6" fill="${w}"/>`,
+    headphone: w =>
+      `<path d="M-56 58C-66-34 66-34 56 58" fill="none" stroke="${TINTA}" stroke-width="17"/><path d="M-56 58C-66-34 66-34 56 58" fill="none" stroke="${w}" stroke-width="8"/><rect x="-70" y="38" width="22" height="40" rx="10" fill="${w}" ${GARIS}/><rect x="48" y="38" width="22" height="40" rx="10" fill="${w}" ${GARIS}/>`,
+    tidur: w =>
+      `<path d="M-46 12C-46-40 20-52 56-44C70-40 78-18 74 2C66-14 58-20 44-22C48-10 46 2 46 12Q0-2-46 12Z" fill="${w}" ${GARIS}/><circle cx="74" cy="8" r="10" fill="#fff" ${GARIS}/><path d="M-48 12Q0-4 48 12" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`,
+    lari: w =>
+      `<path d="M-50 12Q0-8 50 12V28Q0 8-50 28Z" fill="#fff" ${GARIS}/><path d="M-48 20Q0 0 48 20" fill="none" stroke="${w}" stroke-width="5"/>`,
+  };
+  /* properti di tangan, titik pusat di kiri bawah bidak */
+  const BENDA = {
+    buku: w =>
+      `<path d="M-34-22Q-16-30 0-20Q16-30 34-22V20Q16 12 0 22Q-16 12-34 20Z" fill="#fff" ${GARIS}/><path d="M0-20V22" ${GARIS}/><path d="M-26-10L-9-11M-26 2L-9 1M9-11L26-10M9 1L26 2" stroke="${w}" stroke-width="4" stroke-linecap="round"/>`,
+    garpu: () =>
+      `<path d="M0 54V-2" stroke="${TINTA}" stroke-width="15" stroke-linecap="round"/><path d="M-17-46V-16Q-17 0 0 0Q17 0 17-16V-46M0-46V-2" fill="none" stroke="${TINTA}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 54V-2M-17-46V-16Q-17 0 0 0Q17 0 17-16V-46M0-46V-2" fill="none" stroke="#DDE3EA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+    kaca: () =>
+      `<path d="M12 14L32 42" stroke="${TINTA}" stroke-width="16" stroke-linecap="round"/><path d="M14 17L31 41" stroke="#B98550" stroke-width="8" stroke-linecap="round"/><circle cx="-3" cy="-6" r="24" fill="#CDEBF2" fill-opacity=".85" stroke="${TINTA}" stroke-width="7"/><path d="M-16-10Q-13-20-4-21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+    sate: () =>
+      `<path d="M0 56V-54" stroke="${TINTA}" stroke-width="10" stroke-linecap="round"/><path d="M0 54V-52" stroke="#E3C48D" stroke-width="5" stroke-linecap="round"/><g ${GARIS}><rect x="-15" y="-42" width="30" height="21" rx="9" fill="#E4754B"/><rect x="-15" y="-19" width="30" height="21" rx="9" fill="#86B94A"/><rect x="-15" y="4" width="30" height="21" rx="9" fill="#E4754B"/></g>`,
+    tongkat: () =>
+      `<path d="M-14 40L14-26" stroke="${TINTA}" stroke-width="13" stroke-linecap="round"/><path d="M-14 40L14-26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path transform="translate(-4 -62) scale(1.900)" d="M12 2.600l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.500l-5.900 3.100 1.200-6.500L2.500 10l6.600-.900z" fill="#FFC800" stroke="${TINTA}" stroke-width="2.500" stroke-linejoin="round"/>`,
+    piala: () =>
+      `<g fill="#FFC800" ${GARIS}><path d="M-22-24H-38Q-38 2-16 2M22-24H38Q38 2 16 2" fill="none"/><path d="M-24-32H24V-12Q24 12 0 14Q-24 12-24-12Z"/><path d="M-6 14H6V28H-6Z"/><path d="M-20 28H20V40H-20Z"/></g><path d="M-13-22V-10" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+    bendera: w =>
+      `<path d="M-14 54V-50" stroke="${TINTA}" stroke-width="9" stroke-linecap="round"/><path d="M-12-48Q8-58 38-44V-10Q10-22-12-12Z" fill="${w}" ${GARIS}/>`,
+    balon: w =>
+      `<path d="M0 4Q10 30-2 62" fill="none" stroke="${TINTA}" stroke-width="4"/><path d="M0 4C-30-10-28-54 0-54C28-54 30-10 0 4Z" fill="${w}" ${GARIS}/><path d="M-12-32Q-10-42-2-43" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    peta: w =>
+      `<path d="M-34-22L-12-30L12-22L34-30V20L12 28L-12 20L-34 28Z" fill="#F4E3BE" ${GARIS}/><path d="M-22 10Q-12-12 2 2T22-12" fill="none" stroke="${w}" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round"/>`,
+    perisai: w =>
+      `<path d="M0-36Q18-24 34-26Q36 22 0 40Q-36 22-34-26Q-18-24 0-36Z" fill="${w}" ${GARIS}/><path d="M0-18V20M-17-2H17" stroke="${KREM}" stroke-width="8" stroke-linecap="round"/>`,
+  };
+  const jubah = w =>
+    `<path d="M66 140C40 160 14 196 10 226Q30 218 44 232L100 180L156 232Q170 218 190 226C186 196 160 160 134 140Z" fill="${w}" ${GARIS}/>`;
+  /* ----- merakit satu tokoh ----- */
+  /* Kudi menghadap samping, jadi kacamatanya dari samping (hanya dua jenis ini) */
+  const MUKA_KUDI = {
+    kacamata: w =>
+      `<g fill="#fff" fill-opacity=".12" stroke="${w}" stroke-width="6"><circle cx="91" cy="85" r="19"/><path d="M110 83L138 78M72 82Q64 80 58 84" fill="none" stroke-linecap="round"/></g>`,
+    hitam: () =>
+      `<g ${GARIS}><path d="M110 78L140 74" fill="none"/><path d="M62 70H114Q114 102 90 103Q66 102 62 70Z" fill="#241A2E"/></g><path d="M74 79H88" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>`,
+  };
+  /* king yang memakai topi menutup kepala: mahkotanya dilepas, diganti kepala bulat berkumis */
+  const kingTanpaMahkota = w =>
+    lapis(BADAN + '<path d="M52 92a48 48 0 1 0 96 0a48 48 0 1 0-96 0Z"/>') +
+    syal(w) +
+    mata(98) +
+    `<g transform="translate(100 98) scale(.9)">${MUKA.kumis('#6B4226')}</g>`;
+  function letakTopi(o, polos) {
+    if (o.b === 'kudi')
+      return o.topi === 'headphone' ? 'translate(112 34) rotate(8) scale(.86)' : 'translate(108 46) rotate(10) scale(.88)';
+    if (polos) return 'translate(100 54)';
+    if (o.b === 'queen' || o.b === 'king') return 'translate(100 12)';
+    const turun = { ninja: 14, lari: 14, headphone: 4 }[o.topi] || 6;
+    const y = POS[o.b][1] + turun - (o.b === 'benteng' ? 18 : 0);
+    return `translate(100 ${y})` + (o.b === 'gajah' ? ' scale(.92)' : '');
+  }
+  /* bingkai = viewBox; bawaannya seluruh badan, dipersempit untuk wajah saja */
+  function gambar(o, bingkai = '-14 -34 228 290') {
+    const w = o.w || '#AA3F3F',
+      kudi = o.b === 'kudi',
+      polos = o.b === 'king' && ['jelajah', 'tidur'].includes(o.topi);
+    let s = polos ? kingTanpaMahkota(w) : POLOS[o.b](w);
+    if (['kudi', 'pino', 'benteng'].includes(o.b))
+      s = s.replace(/fill="#AA3F3F" stroke/g, `fill="${w}" stroke`); /* warna syal maskot */
+    if (o.muka)
+      s += kudi
+        ? MUKA_KUDI[o.muka](o.wm || w)
+        : `<g transform="translate(100 ${POS[o.b][0]})${o.b === 'benteng' ? ' scale(.86)' : ''}">${MUKA[o.muka](o.wm || w)}</g>`;
+    if (o.topi) s += `<g transform="${letakTopi(o, polos)}">${TOPI[o.topi](o.wt || w)}</g>`;
+    if (o.jubah) s = jubah(o.jubah) + s;
+    if (o.benda)
+      s += `<g transform="translate(${o.bx || 22} ${o.by || 182}) rotate(${o.br || -8})">${BENDA[o.benda](o.wb || w)}</g>`;
+    return `<svg viewBox="${bingkai}" aria-hidden="true"><ellipse cx="100" cy="240" rx="94" ry="13" fill="#2A1708" opacity=".28"/>${s}</svg>`;
+  }
+  /* ----- siapa tampil di mana ----- */
+  const PER_MATERI = {
+    notasi: {
+      b: 'kudi',
+      muka: 'kacamata',
+      wm: '#2B726C',
+      benda: 'buku',
+      w: '#E4754B',
+      tempat: 'pustaka',
+      kata: { id: 'Ayo baca petak!', en: "Let's read the squares!" },
+    },
+    'strategi-opening': {
+      b: 'pino',
+      topi: 'cap',
+      wt: '#3FB0A4',
+      benda: 'bendera',
+      wb: '#E4754B',
+      tempat: 'stadion',
+      kata: { id: 'Siap, mulai!', en: 'Ready, go!' },
+    },
+    'kontrol-pusat': {
+      b: 'benteng',
+      topi: 'proyek',
+      w: '#DE6186',
+      benda: 'perisai',
+      wb: '#A283D6',
+      tempat: 'kastil',
+      kata: { id: 'Jaga pusatnya!', en: 'Guard the centre!' },
+    },
+    'hanging-piece': {
+      b: 'gajah',
+      topi: 'detektif',
+      w: '#A283D6',
+      benda: 'kaca',
+      tempat: 'kota',
+      kata: { id: 'Hmm, siapa yang tidak dijaga?', en: 'Hmm, who is unguarded?' },
+    },
+    fork: {
+      b: 'kudi',
+      topi: 'koki',
+      w: '#86B94A',
+      benda: 'garpu',
+      tempat: 'dapur',
+      kata: { id: 'Fork! Dapat dua!', en: 'Fork! Two at once!' },
+    },
+    pin: {
+      b: 'gajah',
+      muka: 'hitam',
+      w: '#E4754B',
+      tempat: 'pantai',
+      kata: { id: 'Kamu tidak bisa lari.', en: "You can't run away." },
+    },
+    skewer: {
+      b: 'benteng',
+      topi: 'koki',
+      w: '#3FB0A4',
+      benda: 'sate',
+      tempat: 'warung',
+      kata: { id: 'Skewer, seperti sate!', en: 'Skewer, like satay!' },
+    },
+    'removing-the-defender': {
+      b: 'pino',
+      topi: 'ninja',
+      wt: '#DE6186',
+      w: '#DE6186',
+      tempat: 'bambu',
+      kata: { id: 'Penjaganya hilang!', en: 'The guard is gone!' },
+    },
+    'discovered-check': {
+      b: 'queen',
+      topi: 'sulap',
+      wt: '#A283D6',
+      w: '#A283D6',
+      benda: 'tongkat',
+      tempat: 'panggung',
+      kata: { id: 'Abrakadabra, check!', en: 'Abracadabra, check!' },
+    },
+    'discovered-attack': {
+      b: 'kudi',
+      muka: 'hitam',
+      topi: 'cap',
+      wt: '#86B94A',
+      w: '#86B94A',
+      tempat: 'kota',
+      kata: { id: 'Kejutan!', en: 'Surprise!' },
+    },
+    decoy: {
+      b: 'gajah',
+      topi: 'bajaklaut',
+      muka: 'bajaklaut',
+      w: '#E4754B',
+      benda: 'peta',
+      tempat: 'laut',
+      kata: { id: 'Masuk ke jebakanku!', en: 'Step into my trap!' },
+    },
+    'mate-gajah-kuda': {
+      b: 'kudi',
+      topi: 'headphone',
+      wt: '#3FB0A4',
+      w: '#3FB0A4',
+      tempat: 'musik',
+      kata: { id: 'Gajah dan Kuda, satu tim!', en: 'Bishop and Knight, one team!' },
+    },
+    'opposition-1': {
+      b: 'king',
+      muka: 'kumis',
+      wm: '#6B4226',
+      w: '#DE6186',
+      tempat: 'kastil',
+      kata: { id: 'Kita berhadapan!', en: 'We meet face to face!' },
+    },
+    'opposition-2': {
+      b: 'king',
+      topi: 'jelajah',
+      w: '#A283D6',
+      wt: '#A283D6',
+      benda: 'kaca',
+      tempat: 'gunung',
+      kata: { id: 'Aku melihatmu dari jauh.', en: 'I see you from afar.' },
+    },
+    'pawn-promotion': {
+      b: 'pino',
+      topi: 'mahkota',
+      wt: '#E4754B',
+      w: '#86B94A',
+      jubah: '#86B94A',
+      tempat: 'kastil',
+      kata: { id: 'Aku jadi Queen!', en: 'I became a Queen!' },
+    },
+    'passed-pawn': {
+      b: 'pino',
+      topi: 'lari',
+      wt: '#E4754B',
+      w: '#E4754B',
+      benda: 'bendera',
+      tempat: 'stadion',
+      kata: { id: 'Balapan, yuk!', en: "Let's race!" },
+    },
+    'dua-pion-lawan-satu': {
+      b: 'benteng',
+      topi: 'headphone',
+      wt: '#3FB0A4',
+      w: '#3FB0A4',
+      tempat: 'musik',
+      kata: { id: 'Tenang, jangan buru-buru.', en: "Easy, don't rush." },
+    },
+    'satu-pion-menahan-dua': {
+      b: 'king',
+      topi: 'tidur',
+      wt: '#A283D6',
+      w: '#A283D6',
+      tempat: 'malam',
+      kata: { id: 'Satu pion cukup. Zzz.', en: 'One pawn is enough. Zzz.' },
+    },
+    'tes-pion-opposition': {
+      b: 'queen',
+      topi: 'wisuda',
+      muka: 'kacamata',
+      wm: '#6A4B90',
+      w: '#A283D6',
+      benda: 'buku',
+      tempat: 'pustaka',
+      kata: { id: 'Kamu pasti bisa!', en: 'You can do it!' },
+    },
+    'kombinasi-mate': {
+      b: 'kudi',
+      topi: 'pesta',
+      wt: '#E4754B',
+      w: '#86B94A',
+      benda: 'balon',
+      wb: '#DE6186',
+      by: 120,
+      tempat: 'pesta',
+      kata: { id: 'Checkmate! Hore!', en: 'Checkmate! Hooray!' },
+    },
+    'serangan-langsung': {
+      b: 'benteng',
+      muka: 'topeng',
+      jubah: '#E4754B',
+      w: '#E4754B',
+      tempat: 'kastil',
+      kata: { id: 'Serang!', en: 'Attack!' },
+    },
+    'kekuatan-ancaman': {
+      b: 'queen',
+      muka: 'hati',
+      wm: '#3FB0A4',
+      w: '#3FB0A4',
+      tempat: 'panggung',
+      kata: { id: 'Awas, aku datang.', en: 'Watch out, here I come.' },
+    },
+  };
+  const BAWAAN = {
+    b: 'kudi',
+    muka: 'kacamata',
+    wm: '#2B726C',
+    tempat: 'pustaka',
+    kata: { id: 'Ayo belajar!', en: "Let's learn!" },
+  };
+  const untukMateri = id => PER_MATERI[id] || BAWAAN;
+  /* satu wajah per level, urut Starter sampai Elite: r = resep, bingkai = bagian wajah, latar = warna lingkaran */
+  const WAJAH = [
+    { r: { b: 'pino' }, bingkai: '22 12 156 156', latar: '#E4754B' },
+    { r: { b: 'kudi' }, bingkai: '8 8 160 160', latar: '#3FB0A4' },
+    { r: { b: 'gajah', w: '#A283D6' }, bingkai: '18 0 164 164', latar: '#DE6186' },
+    { r: { b: 'benteng' }, bingkai: '12 4 176 176', latar: '#A283D6' },
+    { r: { b: 'queen', w: '#E4754B' }, bingkai: '8 -6 184 184', latar: '#86B94A' },
+  ];
+  /* level yang belum ada isinya, urut sama dengan WAJAH */
+  const TUKANG = [
+    { b: 'pino', topi: 'cap', wt: '#3FB0A4', w: '#E4754B', benda: 'balon', by: 110 },
+    { b: 'kudi', topi: 'proyek', w: '#3FB0A4', benda: 'buku' },
+    { b: 'gajah', topi: 'proyek', w: '#3FB0A4', benda: 'peta' },
+    { b: 'benteng', topi: 'proyek', w: '#A283D6', benda: 'perisai' },
+    { b: 'queen', topi: 'proyek', w: '#DE6186', benda: 'tongkat' },
+  ];
+  const JUARA = { b: 'king', w: '#E4754B', topi: 'pesta', wt: '#3FB0A4', benda: 'piala', bx: 28, by: 176 };
+  const PIALA = `<svg width="40" height="40" viewBox="-44 -40 88 88" aria-hidden="true">${BENDA.piala()}</svg>`;
+  return { gambar, untukMateri, WAJAH, TUKANG, JUARA, PIALA };
+})();
+
 /* ===== Pelajaran interaktif Kudi =====
    Kudi menjelaskan di papan, lalu murid langsung mempraktikkannya. Isi pelajaran = data (pelajaran/<kursus>.json);
    pemutar ini tidak tahu apa pun tentang materinya. Format data: pelajaran/README.md.
@@ -297,10 +691,7 @@ const TX = {
     hSisa: 'Petunjuk ({n})',
     ekstra: 'Petunjuk tambahan',
     mBeres: '{a} dari {b} materi selesai',
-    segera: 'Segera hadir',
-    rMateri: '{a} dari {b} pelajaran',
     nextM: 'Materi berikutnya',
-    mTidakM: 'Buka materi itu',
     gilW: 'Putih jalan',
     gilB: 'Hitam jalan',
     ketuk: 'Ketuk papan',
@@ -323,12 +714,34 @@ const TX = {
     gLagi: 'Coba lagi',
     sNext: 'Pelajaran berikutnya',
     sLagi: 'Ulangi pelajaran ini',
-    sDaftar: 'Kembali ke daftar',
+    sDaftar: 'Kembali ke peta',
     bt: '{n} dari 3 bintang',
     mJ: 'Masih terkunci',
     mX: 'Selesaikan dulu: {a}.',
     mTidak: 'Buka pelajaran itu',
     mYa: 'Tutup',
+    /* peta (peta.js) */
+    pAyo: 'Ayo mulai!',
+    pKini: 'pelajaranmu sekarang',
+    pSapa: 'Sapa tokoh ini',
+    pMateri: '{l}, materi {a} dari {b}',
+    pDaftar: 'Daftar pelajaran materi ini',
+    pBalik: 'Ke pelajaranku',
+    pLevel: 'Pilih level',
+    pKunci: 'Selesaikan dulu pelajaran sebelumnya, ya.',
+    pPiala: 'Latihan akhir. Kumpulkan pialanya!',
+    pKe: 'Pelajaran {a} dari {b}',
+    pLagi: 'Main lagi',
+    pBangun: '{l} sedang dibangun',
+    pSegera: 'Tunggu sebentar, ya. Petanya segera hadir!',
+    pAkhir: 'Garis akhir {l}!',
+    pAkhir2: 'Selesaikan semua materi untuk sampai ke sini.',
+    pTamat: '{l} tamat!',
+    pTamat2: 'Hebat! Semua materi sudah kamu selesaikan.',
+    pJalan: 'Perjalananmu',
+    pHari: 'Hari ini',
+    pAjak: 'Selesaikan satu pelajaran {a}.',
+    pSudah: 'Hebat! Kamu sudah belajar hari ini.',
   },
   en: {
     muat: 'Loading the lesson…',
@@ -361,10 +774,7 @@ const TX = {
     hSisa: 'Hint ({n})',
     ekstra: 'Extra hint',
     mBeres: '{a} of {b} topics done',
-    segera: 'Coming soon',
-    rMateri: '{a} of {b} lessons',
     nextM: 'Next topic',
-    mTidakM: 'Open that topic',
     gilW: 'White to move',
     gilB: 'Black to move',
     ketuk: 'Tap the board',
@@ -387,12 +797,34 @@ const TX = {
     gLagi: 'Try again',
     sNext: 'Next lesson',
     sLagi: 'Repeat this lesson',
-    sDaftar: 'Back to the list',
+    sDaftar: 'Back to the map',
     bt: '{n} of 3 stars',
     mJ: 'Still locked',
     mX: 'Finish this first: {a}.',
     mTidak: 'Open that lesson',
     mYa: 'Close',
+    /* map (peta.js) */
+    pAyo: 'Start!',
+    pKini: 'your next lesson',
+    pSapa: 'Say hi to this character',
+    pMateri: '{l}, topic {a} of {b}',
+    pDaftar: 'Lessons in this topic',
+    pBalik: 'Go to my lesson',
+    pLevel: 'Choose a level',
+    pKunci: 'Finish the lesson before this one first.',
+    pPiala: 'Final practice. Win the trophy!',
+    pKe: 'Lesson {a} of {b}',
+    pLagi: 'Play again',
+    pBangun: '{l} is being built',
+    pSegera: 'Hang on. The map is coming soon!',
+    pAkhir: '{l} finish line!',
+    pAkhir2: 'Finish every topic to get here.',
+    pTamat: '{l} complete!',
+    pTamat2: 'Great job! You finished every topic.',
+    pJalan: 'Your journey',
+    pHari: 'Today',
+    pAjak: 'Finish one lesson: {a}.',
+    pSudah: 'Great! You already learned today.',
   },
 };
 const tx = (k, o) => TX[LANG][k].replace(/\{(\w)\}/g, (m, x) => o[x]);
@@ -479,7 +911,8 @@ async function sinkron() {
     catatHari(
       !items.length && j.terakhir && tanggal(j.terakhir) === tanggal(Date.now()) ? j.terakhir : 0,
     ); /* sudah belajar hari ini di HP lain */
-    if (baru && !$('jalur').hidden) K ? jalur() : daftarMateri();
+    if (baru && !$('jalur').hidden) jalur();
+    if (baru && !$('peta').hidden) daftarMateri();
   } catch (e) {
   } finally {
     kirimSibuk = false;
@@ -528,8 +961,9 @@ let aktif = false,
   dapat = [],
   SEQ = 0; /* SEQ naik tiap pindah langkah: animasi langkah lama berhenti sendiri */
 const layar = id => {
-  for (const x of ['muat', 'jalur', 'main', 'selesai']) $(x).hidden = x !== id;
-  $('tabNav').hidden = id !== 'jalur';
+  for (const x of ['muat', 'peta', 'jalur', 'main', 'selesai']) $(x).hidden = x !== id;
+  $('tabNav').hidden = id !== 'jalur' && id !== 'peta';
+  document.documentElement.classList.toggle('di-peta', id === 'peta');
   scrollTo(0, 0);
 };
 const isiKudi = (e, k) => {
@@ -539,8 +973,12 @@ const kaya = (s, sisi) =>
   (K && K.petakBoleh ? s : figHTML(s, sisi)) /* materi notasi harus menampilkan huruf N, B, dst., bukan gambar buah */
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
-/* ===== daftar materi (urutan Meeting Number di Notion). U = pelajaran/daftar.json; materi tanpa pel[] belum tersedia ===== */
-const alamat = k => 'pelajaran.html' + (k ? '?k=' + k + (PERIKSA ? '&semua=1' : '') : PERIKSA ? '?semua=1' : '');
+/* ===== daftar materi (urutan Meeting Number di Notion). U = pelajaran/daftar.json; materi tanpa pel[] belum ada isinya dan tidak tampil ===== */
+/* alamat() = peta, alamat(materi) = daftar pelajaran satu materi, alamat(materi, pelajaran) = langsung memainkan */
+const alamat = (k, p) => {
+  const q = [k && 'k=' + k, p && 'p=' + p, PERIKSA && 'semua=1'].filter(Boolean);
+  return 'pelajaran.html' + (q.length ? '?' + q.join('&') : '');
+};
 const selesaiM = m => {
   const k = SIMPAN[m.id];
   return k ? m.pel.filter(x => (k[x] || {}).b > 0).length : 0;
@@ -549,51 +987,51 @@ const beresM = m => selesaiM(m) === m.pel.length;
 const siapM = () => U.materi.filter(m => m.pel),
   materiKini = () => siapM().find(m => !beresM(m));
 const terbukaM = m => bebas() || beresM(m) || m === materiKini();
+/* menyiapkan data untuk Peta.tampil (peta.js): keadaan dan bintang tiap pelajaran */
 function daftarMateri() {
-  layar('jalur');
-  const S = siapM(),
-    b = S.filter(beresM).length,
-    k = materiKini();
+  const y = $('peta').hidden ? 0 : scrollY,
+    kini = materiKini();
+  layar('peta');
   $('hdT').textContent = tx('nBel');
-  $('kLv').textContent = U.level;
-  $('kJ').textContent = T(U.judul);
-  $('kR').textContent = T(U.ringkas);
-  $('kB').style.width = (b / S.length) * 100 + '%';
-  $('kN').textContent = tx('mBeres', { a: b, b: S.length });
-  $('kGo').hidden = !k;
-  if (k) {
-    isiTombol('kGo', 'main', tx(b || selesaiM(k) ? 'lanjutkan' : 'mulai'));
-    $('kGo').onclick = () => {
-      location.href = alamat(k.id);
-    };
-  }
-  const D = $('daftar');
-  D.innerHTML = '';
-  U.materi.forEach(m => {
-    const st = !m.pel ? 'segera' : beresM(m) ? 'beres' : m === k ? 'kini' : terbukaM(m) ? 'buka' : 'kunci';
-    baris(
-      D,
-      st,
-      m.ikon,
-      m.no + '. ' + T(m.judul),
-      tx(m.pel ? 'rMateri' : 'segera', m.pel && { a: selesaiM(m), b: m.pel.length }),
-      0,
-      () => {
-        if (st === 'kunci')
-          terkunci(T(k.judul), 'mTidakM', () => {
-            location.href = alamat(k.id);
-          });
-        else location.href = alamat(m.id);
-      },
-    );
-  });
+  Peta.tampil(
+    {
+      level: U.level,
+      kelas: tingkat(PROF && PROF.kelas),
+      belajarHariIni: LS.get(HARI, {}).h === tanggal(Date.now()),
+      materi: siapM().map(m => {
+        const terbuka = terbukaM(m),
+          bintangP = p => ((SIMPAN[m.id] || {})[p] || {}).b || 0,
+          berikutnya = m.pel.find(p => !bintangP(p));
+        const keadaan = p =>
+          bintangP(p)
+            ? 'beres'
+            : m === kini && p === berikutnya
+              ? 'kini'
+              : bebas() || (terbuka && p === berikutnya)
+                ? 'buka'
+                : 'kunci';
+        return {
+          id: m.id,
+          judul: T(m.judul),
+          terbuka,
+          pelajaran: m.pel.map((p, x) => ({
+            id: p,
+            judul: T(m.kartu[x].judul),
+            ikon: m.kartu[x].ikon,
+            st: keadaan(p),
+            bintang: bintangP(p),
+          })),
+        };
+      }),
+    },
+    y,
+  );
 }
 function baris(D, st, ikon, judul, kecil, b, klik) {
   const li = document.createElement('li'),
     e = document.createElement('button');
   e.type = 'button';
   e.className = 'pl-baris ' + st;
-  e.disabled = st === 'segera';
   e.innerHTML =
     '<span class="pl-ubin"><svg viewBox="-10 -10 220 260" aria-hidden="true"><use href="#w' +
     ikon +
@@ -603,13 +1041,9 @@ function baris(D, st, ikon, judul, kecil, b, klik) {
   const s = e.querySelector('.pl-st');
   s.innerHTML = b
     ? '<span class="pl-bt kecil">' + bintang(b) + '</span>'
-    : st === 'segera'
-      ? ''
-      : PIKTO[{ beres: 'cek', kunci: 'gembok' }[st] || 'main'];
-  if (st !== 'segera') {
-    s.setAttribute('role', 'img');
-    s.setAttribute('aria-label', b ? tx('bt', { n: b }) : tx({ beres: 'selesaiL', kunci: 'kunci' }[st] || 'baru'));
-  }
+    : PIKTO[{ beres: 'cek', kunci: 'gembok' }[st] || 'main'];
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', b ? tx('bt', { n: b }) : tx({ beres: 'selesaiL', kunci: 'kunci' }[st] || 'baru'));
   e.onclick = klik;
   li.appendChild(e);
   D.appendChild(li);
@@ -630,6 +1064,8 @@ const IKON = {
   lampu: '<path d="M9 18h6M10 21.2h4M8.8 15.2a6.3 6.3 0 1 1 6.4 0c-.5.4-.7 1-.7 1.6h-5c0-.6-.2-1.2-.7-1.6z"/>',
   mata: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
   ulang: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/>',
+  peta: '<path d="M9 4.5L3.500 6.500v13L9 17.500l6 2 5.500-2v-13L15 6.500zM9 4.500v13M15 6.500v13"/>',
+  buku: '<path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
   daftar: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
   tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
 };
@@ -681,16 +1117,16 @@ function jalur() {
     const st = beres(p) ? 'beres' : x === k ? 'kini' : bebas() ? 'buka' : 'kunci',
       q = berikut();
     baris(D, st, p.ikon, x + 1 + '. ' + T(p.judul), ringkas(p), st === 'beres' ? maju(p).b : 0, () => {
-      if (st === 'kunci') terkunci(T(K.pelajaran[q].judul), 'mTidak', () => buka(q));
+      if (st === 'kunci') terkunci(T(K.pelajaran[q].judul), () => buka(q));
       else buka(x);
     });
   });
 }
-function terkunci(judul, tombol, ke) {
+function terkunci(judul, ke) {
   const m = $('mLoncat');
   $('mJ').textContent = tx('mJ');
   $('mX').textContent = tx('mX', { a: judul });
-  isiTombol('mTidak', 'main', tx(tombol));
+  isiTombol('mTidak', 'main', tx('mTidak'));
   isiTombol('mYa', 'tutup', tx('mYa'));
   m.hidden = false;
   $('mTidak').focus();
@@ -721,6 +1157,7 @@ function buka(x) {
     m.h = 0;
   }
   layar('main');
+  history.replaceState(null, '', alamat(K.id, P.id)); /* muat ulang halaman = tetap di pelajaran ini */
   $('hdT').textContent = T(P.judul);
   papan = null;
   ke(Math.min(m.i, L.length - 1));
@@ -1167,13 +1604,15 @@ function gambarSelesai() {
   $('sLagi').classList.toggle('u2-tombol--krem', !!h.n);
   isiTombol('sNext', 'lanjut', tx(akhir ? 'nextM' : 'sNext'));
   $('sNext').onclick = () => {
-    if (akhir) location.href = alamat(lanjutM.id);
+    if (akhir) location.href = alamat(lanjutM.id, lanjutM.pel[0]);
     else buka(x + 1);
   };
   isiTombol('sLagi', 'ulang', tx(h.n ? 'sLagi' : 'gLagi'));
   $('sLagi').onclick = () => buka(x);
-  isiTombol('sDaftar', 'daftar', tx('sDaftar'));
-  $('sDaftar').onclick = jalur;
+  isiTombol('sDaftar', 'peta', tx('sDaftar'));
+  $('sDaftar').onclick = () => {
+    location.href = alamat();
+  };
 }
 
 /* ===== sentuhan papan: ketuk atau seret ===== */
@@ -1264,15 +1703,11 @@ svg.addEventListener('pointerup', lepas);
 svg.addEventListener('pointercancel', lepas);
 
 /* ===== header ===== */
+/* dari pelajaran atau daftar pelajaran kembali ke peta; dari peta ke beranda (href bawaan) */
 $('bBack').onclick = e => {
   if (!K) return;
-  if (!$('jalur').hidden) {
-    e.preventDefault();
-    location.href = alamat();
-    return;
-  }
   e.preventDefault();
-  jalur();
+  location.href = alamat();
 };
 $('snd').onclick = () => {
   AU.set(!AU.on);
@@ -1286,6 +1721,8 @@ function kepala() {
   $('snd').setAttribute('aria-label', tx('snd'));
   $('bBack').setAttribute('aria-label', tx('back'));
   svg.setAttribute('aria-label', tx('papan'));
+  $('ptLevel').setAttribute('aria-label', tx('pLevel'));
+  $('ptBalik').setAttribute('aria-label', tx('pBalik'));
   document.querySelectorAll('[data-tx]').forEach(e => {
     e.textContent = tx(e.dataset.tx);
   });
@@ -1306,7 +1743,12 @@ $('bLang').onclick = () => {
   else jalur();
 };
 
-/* ===== mulai: pelajaran.html = daftar materi, pelajaran.html?k=<materi> = isi materi ===== */
+/* kembali lewat tombol Back browser bisa memunculkan halaman lama dari ingatan browser: muat ulang supaya peta sesuai kemajuan terbaru */
+addEventListener('pageshow', e => {
+  if (e.persisted) location.reload();
+});
+
+/* ===== mulai: lihat alamat() untuk bentuk alamatnya. Materi atau pelajaran yang terkunci kembali ke peta ===== */
 (async () => {
   kepala();
   document.querySelectorAll('[data-kudi]').forEach(e => isiKudi(e, e.dataset.kudi));
@@ -1320,8 +1762,8 @@ $('bLang').onclick = () => {
     U = await ambil('daftar');
     catatHari(0);
     sinkron();
-    const k = new URLSearchParams(location.search).get('k'),
-      m = siapM().find(m => m.id === k);
+    const cari = new URLSearchParams(location.search),
+      m = siapM().find(m => m.id === cari.get('k'));
     if (!m || !terbukaM(m)) {
       daftarMateri();
       return;
@@ -1330,10 +1772,477 @@ $('bLang').onclick = () => {
     d.pelajaran.forEach(siapkan);
     K = d;
     segarkan(K.id, K.versi);
-    jalur();
+    const x = K.pelajaran.findIndex(p => p.id === cari.get('p'));
+    if (x >= 0 && (beres(K.pelajaran[x]) || x === berikut() || bebas())) buka(x);
+    else jalur();
   } catch (e) {
     $('muat').textContent = tx('gagal');
   }
+})();
+
+/* ===== Peta belajar =====
+   Peta menurun seperti jalan setapak: satu bagian per materi, satu bulatan per pelajaran, piala = Latihan di akhir materi
+   (permintaan Rahma 24 Des 2026). Berkas ini hanya menggambar dan menangani ketukan; ia tidak membaca kemajuan sendiri.
+   pelajaran.js menyiapkan datanya (daftarMateri) lalu memanggil Peta.tampil(data).
+
+   data = {
+     level: 'Beginner',         level yang ada isinya        kelas: 0..4 atau -1 (tamu), tingkat murid
+     belajarHariIni: boolean    untuk panel samping desktop
+     materi: [{ id, judul, terbuka, pelajaran: [{ id, judul, ikon, st, bintang }] }]
+       st = beres | kini (tepat satu di seluruh peta) | buka | kunci
+   }
+   Susunan berkas: warna, pemandangan, hiasan, satu materi, jalur level, spanduk materi, kartu pelajaran, tampil. */
+const Peta = (() => {
+  /* ----- warna -----
+   Tanah selalu keluarga Kopi Susu: Rahma tidak mau latar hijau atau biru. Yang berwarna cerah hanya bulatan dan spanduk. */
+  const WARNA = [
+    { spanduk: '#AE4A2A', spandukTepi: '#823418', bulat: '#E4754B', bulatTepi: '#A8472A', tanah: '#86563F' },
+    { spanduk: '#2B726C', spandukTepi: '#1C534E', bulat: '#3FB0A4', bulatTepi: '#247269', tanah: '#6A5A52' },
+    { spanduk: '#9C3A58', spandukTepi: '#73263E', bulat: '#DE6186', bulatTepi: '#97375A', tanah: '#7F4F4C' },
+    { spanduk: '#6A4B90', spandukTepi: '#4C3369', bulat: '#A283D6', bulatTepi: '#684A98', tanah: '#6D5662' },
+    { spanduk: '#4F7029', spandukTepi: '#38511A', bulat: '#86B94A', bulatTepi: '#557A2B', tanah: '#7A6240' },
+  ];
+  const warna = u => WARNA[u % WARNA.length];
+  /* campuran dua warna #rrggbb; t = bagian warna kedua (0..1) */
+  const campur = (x, y, t) => {
+    const kanal = (c, i) => parseInt(c.slice(i, i + 2), 16);
+    return (
+      '#' +
+      [1, 3, 5]
+        .map(i =>
+          Math.round(kanal(x, i) * (1 - t) + kanal(y, i) * t)
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('')
+    );
+  };
+
+  /* ----- pemandangan -----
+   Ubin SVG 520 x 230 yang diulang ke samping di dasar tiap materi. a = nada gelap, b = nada terang, c = titik cahaya. */
+  const kali = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const bukit = (b, t) => `<path d="M0 230V${t}Q65 ${t - 34} 130 ${t}T260 ${t}T390 ${t}T520 ${t}V230Z" fill="${b}"/>`;
+  const palem = (x, y, a) =>
+    `<path d="M${x} ${y}Q${x + 8} ${y - 50} ${x - 4} ${y - 96}" stroke="${a}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${x - 4} ${y - 96}q-34-22-52 12q26-12 52-12q-24 6-32 40q26-14 32-40q34-22 52 12q-26-12-52-12q24 6 32 40q-26-14-32-40q-6-26 14-38q4 22-14 38" fill="${a}"/>`;
+  const rumah = (x, w, h, a, c) =>
+    `<path d="M${x} 230V${230 - h}L${x + w / 2} ${196 - h}L${x + w} ${230 - h}V230Z" fill="${a}"/>${kali(Math.floor(h / 46), r => `<rect x="${x + w * 0.2}" y="${244 - h + r * 42}" width="${w * 0.22}" height="20" rx="3" fill="${c}"/><rect x="${x + w * 0.58}" y="${244 - h + r * 42}" width="${w * 0.22}" height="20" rx="3" fill="${c}" opacity="${r % 2 ? 1 : 0.35}"/>`)}`;
+  const menara = (x, w, h, a, b) =>
+    `<path d="M${x} 230V${230 - h}h${w * 0.2}v12h${w * 0.2}v-12h${w * 0.2}v12h${w * 0.2}v-12h${w * 0.2}V230Z" fill="${a}"/><path d="M${x + w * 0.38} ${276 - h}q${w * 0.12}-18 ${w * 0.24} 0v22h-${w * 0.24}Z" fill="${b}"/>`;
+  const umbul = (y, a, b) =>
+    `<path d="M0 ${y}Q130 ${y + 44} 260 ${y}T520 ${y}" fill="none" stroke="${a}" stroke-width="4"/>` +
+    kali(12, i => {
+      const x = 14 + i * 43,
+        t = y + 22 * Math.sin(((x % 260) / 260) * Math.PI) * (x < 260 ? 1 : -1);
+      return `<path d="M${x - 13} ${t}h26l-13 28Z" fill="${i % 2 ? a : b}"/>`;
+    });
+  const ADEGAN = {
+    pustaka: (a, b) =>
+      kali(2, r => {
+        const y = 150 + r * 80;
+        return (
+          `<rect y="${y}" width="520" height="9" fill="${a}"/>` +
+          kali(22, i => {
+            if (i % 7 === 5) return '';
+            const h = 36 + ((i * 17 + r * 11) % 26);
+            return `<rect x="${8 + i * 23.5}" y="${y - h}" width="${15 + ((i * 5) % 6)}" height="${h}" rx="2" fill="${(i + r) % 3 ? a : b}"/>`;
+          })
+        );
+      }),
+    stadion: (a, b) =>
+      umbul(20, a, b) +
+      bukit(b, 190) +
+      kali(5, i => `<rect y="${176 + i * 14}" width="520" height="6" fill="${a}" opacity=".6"/>`) +
+      kali(
+        4,
+        i =>
+          `<path d="M${40 + i * 135} 200V108" stroke="${a}" stroke-width="6"/><path d="M${43 + i * 135} 110q22-12 44 2v32q-22-12-44 0Z" fill="${a}"/>`,
+      ),
+    kastil: (a, b) =>
+      bukit(b, 180) +
+      menara(20, 62, 130, a, b) +
+      menara(82, 96, 84, a, b) +
+      menara(178, 62, 150, a, b) +
+      menara(330, 58, 104, a, b) +
+      menara(388, 80, 70, a, b) +
+      menara(456, 50, 120, a, b),
+    kota: (a, b, c) =>
+      `<circle cx="410" cy="42" r="24" fill="${b}"/>` +
+      rumah(6, 80, 98, b, a) +
+      rumah(212, 86, 112, b, a) +
+      rumah(396, 80, 94, b, a) +
+      rumah(78, 92, 70, a, c) +
+      rumah(290, 84, 82, a, c) +
+      rumah(462, 54, 60, a, c) +
+      `<path d="M192 230V120q0-18 18-18" stroke="${a}" stroke-width="7" fill="none"/><path d="M200 102h22l6 18h-34Z" fill="${a}"/><circle cx="211" cy="126" r="8" fill="${c}"/>`,
+    dapur: (a, b, c) =>
+      `<path d="M0 34H520" stroke="${a}" stroke-width="7"/>` +
+      kali(5, i => {
+        const x = 40 + i * 108;
+        return (
+          `<path d="M${x} 34v30" stroke="${a}" stroke-width="5"/>` +
+          (i % 2
+            ? `<circle cx="${x}" cy="88" r="25" fill="${a}"/><circle cx="${x}" cy="88" r="17" fill="${b}"/>`
+            : `<path d="M${x - 6} 62h12v24h-12ZM${x - 17} 84h34l-4 34h-26Z" fill="${a}"/>`)
+        );
+      }) +
+      `<rect y="188" width="520" height="42" fill="${a}"/><path d="M0 188H520" stroke="${b}" stroke-width="6"/>` +
+      kali(
+        3,
+        i =>
+          `<path d="M${30 + i * 190} 184v-36h78v36Z" fill="${b}"/><path d="M${22 + i * 190} 148h94M${69 + i * 190} 148v-10" stroke="${a}" stroke-width="7" stroke-linecap="round"/><path d="M${54 + i * 190} 128q-8-12 0-22t0-20M${84 + i * 190} 128q-8-12 0-22t0-20" stroke="${b}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+      ),
+    pantai: (a, b, c) =>
+      `<circle cx="260" cy="150" r="52" fill="${b}"/>` +
+      kali(
+        3,
+        r =>
+          `<path d="M0 ${168 + r * 18}${kali(13, () => 'q10-10 20 0t20 0')}V230H0Z" fill="${r % 2 ? a : b}" opacity="${r ? 1 : 0.8}"/>`,
+      ) +
+      palem(62, 222, a) +
+      palem(446, 226, a) +
+      `<path d="M330 226V150" stroke="${a}" stroke-width="6"/><path d="M284 158q46-50 92 0Z" fill="${a}"/>`,
+    warung: (a, b, c) =>
+      `<path d="M0 26Q130 66 260 26T520 26" stroke="${a}" stroke-width="4" fill="none"/>` +
+      kali(
+        6,
+        i =>
+          `<ellipse cx="${44 + i * 87}" cy="${i < 3 ? 58 : 22}" rx="15" ry="19" fill="${b}"/><path d="M${36 + i * 87} ${i < 3 ? 58 : 22}h16" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
+      ) +
+      kali(3, i => {
+        const x = 12 + i * 174;
+        return (
+          `<path d="M${x + 8} 230V132M${x + 140} 230V132" stroke="${a}" stroke-width="8"/><rect x="${x}" y="184" width="148" height="46" fill="${a}"/>` +
+          kali(6, k => `<path d="M${x - 4 + k * 26} 112h26v28q-13 16-26 0Z" fill="${k % 2 ? a : b}"/>`)
+        );
+      }),
+    bambu: (a, b) =>
+      `<path d="M176 230V138h168v92ZM154 142l26-30h160l26 30ZM204 112V74h112v38ZM184 78l26-28h100l26 28ZM254 50h12V22h-12Z" fill="${b}"/>` +
+      kali(9, i => {
+        const x = [14, 46, 84, 128, 150, 384, 418, 456, 496][i],
+          t = (i * 37) % 70;
+        return (
+          `<path d="M${x} 230V${t}" stroke="${a}" stroke-width="12"/>` +
+          kali(5, k => `<path d="M${x - 7} ${t + 30 + k * 40}h14" stroke="${b}" stroke-width="4"/>`) +
+          `<path d="M${x + 5} ${t + 30}q26-22 38-2q-20 10-38 2M${x - 5} ${t + 70}q-26-22-38-2q20 10 38 2" fill="${a}"/>`
+        );
+      }),
+    panggung: (a, b, c) =>
+      `<path d="M0 5H520" stroke="${b}" stroke-width="10"/><path d="M0 10H520V24${kali(8, () => 'q-32 34-65 0')}Z" fill="${a}"/>` +
+      kali(
+        2,
+        i =>
+          `<path transform="${i ? 'translate(520 0) scale(-1 1)' : ''}" d="M0 0H92Q88 104 30 134Q66 176 60 230H0Z" fill="${a}"/><path transform="${i ? 'translate(520 0) scale(-1 1)' : ''}" d="M30 10Q34 90 12 130M62 10Q56 90 22 132M22 142Q42 180 36 226" stroke="${b}" stroke-width="5" fill="none"/>`,
+      ) +
+      `<rect y="206" width="520" height="24" fill="${b}"/>` +
+      kali(
+        7,
+        i =>
+          `<path transform="translate(${140 + ((i * 83) % 250)} ${50 + ((i * 47) % 120)}) scale(${0.8 + (i % 3) * 0.4})" d="M0-12L3-3L12 0L3 3L0 12L-3 3L-12 0L-3-3Z" fill="${c}"/>`,
+      ),
+    laut: (a, b, c) =>
+      palem(470, 206, b) +
+      `<path d="M168 178h172l-24 38H196Z" fill="${a}"/><path d="M206 178V54M282 178V38" stroke="${a}" stroke-width="7"/><path d="M210 66q48 34 0 88ZM286 50q62 44 0 108ZM278 60q-46 40 0 90Z" fill="${b}"/><path d="M286 36h34l-10 9 10 9h-34Z" fill="${a}"/>` +
+      kali(3, r => `<path d="M0 ${196 + r * 13}${kali(13, () => 'q10-12 20 0t20 0')}V230H0Z" fill="${r % 2 ? b : a}"/>`),
+    musik: (a, b, c) =>
+      kali(26, i => {
+        const h = 24 + ((i * i * 13) % 96);
+        return `<rect x="${3 + i * 20}" y="${230 - h}" width="13" height="${h}" rx="5" fill="${b}"/>`;
+      }) +
+      kali(
+        2,
+        i =>
+          `<rect x="${28 + i * 380}" y="104" width="84" height="126" rx="10" fill="${a}"/><circle cx="${70 + i * 380}" cy="136" r="15" fill="${b}"/><circle cx="${70 + i * 380}" cy="188" r="27" fill="${b}"/><circle cx="${70 + i * 380}" cy="188" r="11" fill="${a}"/>`,
+      ) +
+      kali(5, i => {
+        const x = 60 + i * 96,
+          y = [30, 64, 20, 56, 34][i];
+        return `<path d="M${x + 9} ${y + 24}V${y - 12}q14 2 18 14" stroke="${a}" stroke-width="6" fill="none"/><ellipse cx="${x}" cy="${y + 25}" rx="11" ry="8" fill="${a}"/>`;
+      }),
+    gunung: (a, b) =>
+      `<circle cx="140" cy="54" r="26" fill="${b}"/><path d="M-20 230L96 92L172 176L286 58L420 200L470 150L540 230Z" fill="${b}"/><path d="M286 58l-34 36 18 8 16-10 20 14 14-12Z" fill="${a}"/><path d="M96 92l-24 28 14 6 12-8 16 10 6-10Z" fill="${a}"/>` +
+      kali(9, i => {
+        const x = 18 + i * 62,
+          h = 54 + ((i * 23) % 34);
+        return `<path d="M${x} ${226 - h}l26 ${h * 0.55}h-13l18 ${h * 0.45}h-62l18-${h * 0.45}h-13Z" fill="${a}"/>`;
+      }) +
+      `<path d="M0 222H520V230H0Z" fill="${a}"/>`,
+    malam: (a, b, c) =>
+      `<path d="M400 18a38 38 0 1 0 34 58a32 32 0 0 1-34-58" fill="${c}"/>` +
+      kali(
+        9,
+        i =>
+          `<path transform="translate(${26 + ((i * 97) % 350)} ${20 + ((i * 41) % 80)}) scale(${0.6 + (i % 3) * 0.25})" d="M0-12L3-3L12 0L3 3L0 12L-3 3L-12 0L-3-3Z" fill="${c}"/>`,
+      ) +
+      bukit(b, 176) +
+      rumah(56, 72, 48, a, c) +
+      rumah(238, 82, 54, a, c) +
+      rumah(402, 70, 48, a, c) +
+      bukit(a, 220),
+    pesta: (a, b) =>
+      umbul(14, a, b) +
+      umbul(56, b, a) +
+      kali(6, i => {
+        const x = 36 + i * 90,
+          y = 120 + ((i * 31) % 46);
+        return `<path d="M${x} ${y + 30}q12 34 0 ${200 - y}" stroke="${a}" stroke-width="3" fill="none"/><path d="M${x} ${y + 32}c-32-12-30-60 0-60c30 0 32 48 0 60" fill="${i % 2 ? a : b}"/>`;
+      }),
+  };
+  /* isi atribut style untuk satu materi: warna tanah dan gambar pemandangannya */
+  function gayaLatar(u, tempat) {
+    const { tanah } = warna(u);
+    const isi = ADEGAN[tempat](campur(tanah, '#2A1708', 0.2), campur(tanah, '#FFF8EC', 0.09), campur(tanah, '#FFD76A', 0.42));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230">${isi}</svg>`;
+    return `--tanah:${tanah};--adegan:url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}')`;
+  }
+
+  /* ----- hiasan kecil di seberang tokoh ----- */
+  const HIAS = [
+    '<path d="M8 50H52V60H8Z" fill="#E4754B"/><path d="M12 39H56V50H12Z" fill="#3FB0A4"/><path d="M5 28H46V39H5Z" fill="#FFC800"/>',
+    '<path d="M12 6H48V13H12ZM12 53H48V60H12Z" fill="#B98550"/><path d="M16 13H44Q44 26 33 33Q44 40 44 53H16Q16 40 27 33Q16 26 16 13Z" fill="#E6F2F2"/><path d="M20 53Q30 38 40 53Z" fill="#FFC800" stroke="none"/>',
+    '<rect x="7" y="10" width="46" height="46" rx="6" fill="#F1E1C6"/><path d="M8 11H30V33H8ZM30 33H52V55H30Z" fill="#A9805B" stroke="none"/>',
+    '<path d="M19 40H41L37 60H23Z" fill="#E4754B"/><path d="M22 40V16Q22 7 30 7Q38 7 38 16V40Z" fill="#86B94A"/><path d="M22 30H15Q11 30 11 25V20M38 26H45Q49 26 49 21V17" fill="none"/>',
+    '<path d="M9 30Q9 12 30 12Q51 12 51 30V56H9Z" fill="#B9753F"/><path d="M9 32H51" fill="none"/><rect x="24" y="27" width="12" height="14" rx="3" fill="#FFC800"/>',
+    '<circle cx="30" cy="34" r="23" fill="#fff"/><path d="M30 20V34L40 40" fill="none"/><path d="M11 12L4 19M49 12L56 19" fill="none"/>',
+  ];
+  const hias = u =>
+    `<svg viewBox="0 0 60 66" aria-hidden="true"><g stroke="#5A0F1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${HIAS[u % HIAS.length]}</g></svg>`;
+
+  /* ----- satu materi ----- */
+  const TINGGI_BARIS = 102 /* sama dengan .pt-baris di pelajaran.css */,
+    RUANG_AYO = 54; /* jarak tambahan di atas pelajaran sekarang, tempat gelembung "Ayo mulai!" (.pt-baris.kini) */
+  /* geseran bulatan ke-i dari n; arah 1 = melengkung ke kanan (tokoh di kiri), -1 = sebaliknya */
+  const geser = (n, arah, i) => Math.round(arah * (n < 3 ? 56 : 78 * Math.sin((Math.PI * (i + 0.5)) / n) - 6));
+  /* jalan setapak yang menghubungkan semua bulatan */
+  function jejak(n, arah, kini) {
+    let d = '',
+      y = TINGGI_BARIS / 2,
+      x0 = 0,
+      y0 = 0;
+    for (let i = 0; i < n; i++) {
+      y += (i ? TINGGI_BARIS : 0) + (i === kini ? RUANG_AYO : 0);
+      const x = geser(n, arah, i),
+        tengah = (y0 + y) / 2;
+      d += i ? `C${x0} ${tengah} ${x} ${tengah} ${x} ${y}` : `M${x} ${y}`;
+      x0 = x;
+      y0 = y;
+    }
+    return `<svg class="pt-jejak" aria-hidden="true"><path d="${d}"/><path class="titik" d="${d}"/></svg>`;
+  }
+  const LINGKAR = 2 * Math.PI * 47;
+  function bulatan(m, u, i, arah) {
+    const p = m.pelajaran[i],
+      n = m.pelajaran.length,
+      w = warna(u),
+      kunci = p.st === 'kunci';
+    const dasar = kunci ? campur(w.spandukTepi, '#4A382F', 0.58) : w.bulat,
+      tepi = kunci ? '#2F211B' : w.bulatTepi;
+    const cincin = m.pelajaran.filter(x => x.st === 'beres').length / n; /* cincin emas = bagian materi yang sudah selesai */
+    const gambar =
+      i === n - 1
+        ? Tokoh.PIALA
+        : `<svg width="38" height="45" viewBox="-10 -10 220 260" aria-hidden="true"><use href="#w${p.ikon}"/></svg>`;
+    return (
+      `<div class="pt-baris ${p.st}"><div class="pt-bulat ${p.st}" style="--x:${geser(n, arah, i)}px;--n:${dasar};--ne:${tepi}">` +
+      (p.st === 'kini'
+        ? `<svg class="pt-cincin" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="47"/><circle cx="52" cy="52" r="47" stroke-dasharray="${cincin * LINGKAR} 999"${cincin ? '' : ' stroke="none"'}/></svg><span class="pt-ayo">${tx('pAyo')}</span>`
+        : '') +
+      `<button type="button" data-u="${u}" data-i="${i}" aria-label="${p.judul}, ${tx({ beres: 'selesaiL', kini: 'pKini', buka: 'baru', kunci: 'kunci' }[p.st])}">${gambar}</button>` +
+      (p.st === 'beres' ? `<span class="pt-bin">${bintang(p.bintang)}</span>` : '') +
+      '</div></div>'
+    );
+  }
+  function unit(m, u) {
+    const n = m.pelajaran.length,
+      arah = u % 2 ? -1 : 1,
+      w = warna(u),
+      t = Tokoh.untukMateri(m.id);
+    const [sisi, seberang] = arah > 0 ? ['left', 'right'] : ['right', 'left'];
+    return (
+      `<section class="pt-unit" data-u="${u}" aria-label="${m.judul}" style="--u:${w.spanduk};--ue:${w.spandukTepi}">` +
+      `<div class="pt-tanah" style="${gayaLatar(u, t.tempat)}"></div>` +
+      (u ? `<div class="pt-pisah"><b>${m.judul}</b></div>` : '') +
+      `<div class="pt-jalan">${jejak(
+        n,
+        arah,
+        m.pelajaran.findIndex(p => p.st === 'kini'),
+      )}` +
+      m.pelajaran.map((p, i) => bulatan(m, u, i, arah)).join('') +
+      `<button type="button" class="pt-tokoh" data-tokoh="${m.id}" style="${sisi}:14px" aria-label="${tx('pSapa')}">${Tokoh.gambar(t)}</button>` +
+      (n > 2 ? `<span class="pt-hias" style="${seberang}:26px;transform:rotate(${arah * 6}deg)">${hias(u)}</span>` : '') +
+      '</div></section>'
+    );
+  }
+
+  /* ----- keadaan ----- */
+  let data = null,
+    pilihan = '' /* level yang sedang dilihat */,
+    diSpanduk = -1; /* materi yang sedang tertulis di spanduk */
+  const NAMA_LEVEL = ['Starter', 'Beginner', 'Intermediate', 'Advanced', 'Elite'];
+  const adaIsi = () => pilihan === data.level;
+  const bulatKini = () => $('ptIsi').querySelector('.pt-bulat.kini');
+  const layarLebar = () => innerWidth >= 900;
+
+  /* ----- jalur level: lima wajah pada satu garis, emas sampai level murid ----- */
+  function gambarLevel() {
+    const murid = data.kelas < 0 ? NAMA_LEVEL.indexOf(data.level) : data.kelas;
+    $('ptLevel').style.setProperty('--sampai', murid * 20 + '%');
+    $('ptLevel').innerHTML = NAMA_LEVEL.map((nama, i) => {
+      const w = Tokoh.WAJAH[i],
+        lewat = i < murid;
+      return (
+        `<button type="button" class="${lewat ? 'lewat' : i > murid ? 'nanti' : ''}" aria-pressed="${nama === pilihan}" data-level="${nama}">` +
+        `<span class="pt-muka" style="--m:${w.latar}">${Tokoh.gambar(w.r, w.bingkai)}</span>${lewat ? `<em>${PIKTO.cek}</em>` : ''}${nama}</button>`
+      );
+    }).join('');
+  }
+
+  /* ----- spanduk materi: menempel di atas dan berganti saat peta digulir ----- */
+  function gambarSpanduk(u) {
+    diSpanduk = u;
+    const m = data.materi[u],
+      w = warna(u);
+    $('ptSpanduk').innerHTML =
+      `<div style="--u:${w.spanduk};--ue:${w.spandukTepi}"><div><p>${tx('pMateri', { l: data.level, a: u + 1, b: data.materi.length })}</p><h2>${m.judul}</h2></div>` +
+      (m.terbuka
+        ? `<a href="${alamat(m.id)}" aria-label="${tx('pDaftar')}"><svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">${IKON.buku}</svg></a>`
+        : '') +
+      '</div>';
+  }
+  function saatGulir() {
+    if ($('peta').hidden || !adaIsi()) return;
+    const bawah = $('ptSpanduk').getBoundingClientRect().bottom,
+      batas = bawah + (innerHeight - bawah) * 0.2; /* materi berganti begitu masuk seperlima atas layar */
+    let u = 0;
+    for (const s of $('ptIsi').querySelectorAll('.pt-unit')) if (s.getBoundingClientRect().top < batas) u = +s.dataset.u;
+    if (u !== diSpanduk) gambarSpanduk(u);
+    const b = bulatKini(),
+      r = b && b.getBoundingClientRect();
+    $('ptBalik').hidden = !b || (r.top > 120 && r.bottom < innerHeight - 70);
+    if (b) $('ptBalik').classList.toggle('naik', r.top < innerHeight / 2);
+  }
+  function keKini(halus) {
+    const b = bulatKini();
+    scrollTo({
+      top: b ? scrollY + b.getBoundingClientRect().top - innerHeight / 2 : 0,
+      behavior: halus && !reduce ? 'smooth' : 'auto',
+    });
+  }
+
+  /* ----- kartu pelajaran: muncul di bawah bulatan yang diketuk ----- */
+  function tutupKartu() {
+    const k = $('ptIsi').querySelector('.pt-kartu');
+    if (!k) return null;
+    k.parentNode.classList.remove('depan');
+    k.remove();
+    return k.dataset.dari;
+  }
+  function bukaKartu(tombol) {
+    const { u, i } = tombol.dataset,
+      dari = u + '-' + i;
+    if (tutupKartu() === dari) return; /* ketuk lagi = tutup */
+    const m = data.materi[u],
+      p = m.pelajaran[i],
+      n = m.pelajaran.length,
+      kunci = p.st === 'kunci',
+      baris = tombol.closest('.pt-baris');
+    const e = document.createElement('div');
+    e.className = 'pt-kartu' + (kunci ? ' kunci' : '');
+    e.dataset.dari = dari;
+    e.style.setProperty('--x', tombol.parentNode.style.getPropertyValue('--x'));
+    e.innerHTML =
+      `<b>${p.judul}</b><p>${kunci ? tx('pKunci') : +i === n - 1 ? tx('pPiala') : tx('pKe', { a: +i + 1, b: n })}</p>` +
+      (kunci
+        ? `<span class="pt-tombol">${PIKTO.gembok}${tx('kunci')}</span>`
+        : `<a class="pt-tombol" href="${alamat(m.id, p.id)}">${PIKTO.main}${tx(p.st === 'beres' ? 'pLagi' : 'baru')}</a>`);
+    baris.classList.add('depan');
+    baris.appendChild(e);
+    const bawah = e.getBoundingClientRect().bottom,
+      batas = innerHeight - (layarLebar() ? 20 : 90);
+    if (bawah > batas) scrollBy({ top: bawah - batas + 10, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function sapa(tombol) {
+    const lama = $('ptIsi').querySelector('.pt-kata');
+    if (lama) lama.remove();
+    tombol.classList.remove('lompat');
+    void tombol.offsetWidth; /* supaya animasinya mulai lagi */
+    tombol.classList.add('lompat');
+    const k = document.createElement('span');
+    k.className = 'pt-kata';
+    k.setAttribute('role', 'status');
+    k.textContent = T(Tokoh.untukMateri(tombol.dataset.tokoh).kata);
+    tombol.appendChild(k);
+    setTimeout(() => k.remove(), 2600);
+  }
+
+  /* ----- tampil ----- */
+  function gambarIsi() {
+    diSpanduk = -1;
+    if (!adaIsi()) {
+      $('ptSpanduk').innerHTML = '';
+      $('ptBalik').hidden = true;
+      $('ptIsi').innerHTML =
+        `<div class="pt-tunggu">${Tokoh.gambar(Tokoh.TUKANG[NAMA_LEVEL.indexOf(pilihan)])}<h2>${tx('pBangun', { l: pilihan })}</h2><p>${tx('pSegera')}</p></div>`;
+      return;
+    }
+    const tamat = !data.materi.some(m => m.pelajaran.some(p => p.st !== 'beres'));
+    $('ptIsi').innerHTML =
+      data.materi.map(unit).join('') +
+      `<div class="pt-tamat"><div class="pt-tanah"></div>${Tokoh.gambar(Tokoh.JUARA)}<b>${tx(tamat ? 'pTamat' : 'pAkhir', { l: data.level })}</b><p>${tx(tamat ? 'pTamat2' : 'pAkhir2')}</p></div>`;
+  }
+  /* panel kanan, hanya desktop */
+  function gambarSisi() {
+    const beres = data.materi.filter(m => m.pelajaran.every(p => p.st === 'beres')).length,
+      b = data.materi.length;
+    const kini = data.materi.find(m => m.pelajaran.some(p => p.st === 'kini'));
+    $('ptSisi').innerHTML =
+      `<section class="u2-kartu"><b>${tx('pJalan')}</b><div class="u2-bilah"><i style="width:${(beres / b) * 100}%"></i></div><p>${tx('mBeres', { a: beres, b })}</p></section>` +
+      (kini
+        ? `<section class="u2-kartu pt-hari">${Tokoh.gambar(Tokoh.untukMateri(kini.id))}<div><b>${tx('pHari')}</b><p>${data.belajarHariIni ? tx('pSudah') : tx('pAjak', { a: kini.judul })}</p></div></section>`
+        : '');
+  }
+  /* Dipanggil setiap kemajuan atau bahasa berubah. Peta hanya digulir ke pelajaran sekarang bila pelajaran itu berganti;
+   selain itu murid tetap di tempat ia sedang melihat. */
+  let kiniLama = null;
+  function tampil(baru, y) {
+    data = baru;
+    pilihan = pilihan || data.level;
+    gambarLevel();
+    gambarIsi();
+    gambarSisi();
+    const b = adaIsi() && bulatKini(),
+      kini = b ? b.querySelector('button').getAttribute('data-u') + '-' + b.querySelector('button').dataset.i : '';
+    if (kini !== kiniLama) keKini();
+    else scrollTo(0, y);
+    kiniLama = kini;
+    saatGulir();
+  }
+
+  /* ----- ketukan ----- */
+  $('ptLevel').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b || b.dataset.level === pilihan) return;
+    pilihan = b.dataset.level;
+    gambarLevel();
+    gambarIsi();
+    if (adaIsi()) keKini();
+    else scrollTo(0, 0);
+    saatGulir();
+    $('ptLevel').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+  };
+  $('ptIsi').onclick = e => {
+    const pelajaran = e.target.closest('button[data-i]'),
+      t = e.target.closest('.pt-tokoh');
+    if (pelajaran) bukaKartu(pelajaran);
+    else if (!e.target.closest('.pt-kartu')) tutupKartu();
+    if (t) sapa(t);
+  };
+  $('ptBalik').onclick = () => keKini(true);
+  addEventListener('scroll', saatGulir, { passive: true });
+  addEventListener('resize', saatGulir);
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') tutupKartu();
+  });
+  return { tampil };
 })();
 
 </script>
