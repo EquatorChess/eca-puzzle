@@ -1,0 +1,491 @@
+{
+ "id": "exchanging",
+ "kode": "IM-09",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Exchanging",
+  "en": "Exchanging"
+ },
+ "ringkas": {
+  "id": "Tukar buah hanya bila ada gunanya.",
+  "en": "Trade only when it helps you."
+ },
+ "sumber": "Kurikulum v2, IM-09",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "tukar-untuk-membuka",
+   "ikon": "b",
+   "judul": {
+    "id": "Tukar untuk membuka",
+    "en": "Trade to open"
+   },
+   "ringkas": {
+    "id": "Pertukaran bisa membuka jalan.",
+    "en": "A trade can open a road."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "1br3k1/5pp1/2p4p/3p4/4P3/Pr3P1N/1P2R1Pn/2B1R2K w - - 0 1",
+     "panah": [
+      "b8h2"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Aku ingin Kuda di h2. Penjaganya Gajah di b8.",
+      "en": "I want the h2 Knight. The b8 Bishop guards it."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "exd5",
+      "cxd5"
+     ],
+     "panah": [
+      "e2e8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Tukar pion dulu: e-file terbuka untuk Benteng!",
+      "en": "Trade pawns first: the e-file opens for my Rooks!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Re8+",
+      "Rxe8",
+      "Rxe8+",
+      "Kh7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Tukar Benteng yang menjaga rank 8.",
+      "en": "Trade the Rook that guards the 8th rank."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rxb8",
+      "Rxb8",
+      "Kxh2"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Tukar penjaga terakhir. Kudanya milikku!",
+      "en": "Trade the last guard. The Knight is mine!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/1p3ppp/2n5/8/4B3/1b6/7K/4R3 w - - 0 1",
+     "jawab": "Bxc6",
+     "balas": "bxc6",
+     "teks": {
+      "id": "Kosongkan e-file, lalu **checkmate**!",
+      "en": "Clear the e-file, then **checkmate**!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tukar buahmu yang menutup file itu.",
+      "en": "Trade off your piece that blocks the file."
+     },
+     "juga": {
+      "Bd5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Re8#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tukar buahmu yang menutup file itu.",
+      "en": "Trade off your piece that blocks the file."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Saat ada manfaatnya untukku",
+       "en": "When it brings me something",
+       "ya": 1
+      },
+      {
+       "id": "Setiap kali bisa",
+       "en": "Whenever it is possible"
+      },
+      {
+       "id": "Saat aku kalah buah",
+       "en": "When I am a piece down"
+      }
+     ],
+     "teks": {
+      "id": "Kapan pertukaran itu bagus?",
+      "en": "When is a trade good?"
+     },
+     "benar": {
+      "id": "Betul! Tanya dulu: apa untungnya?",
+      "en": "Right! First ask: what do I gain?"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat contoh tadi: setiap tukar punya tujuan.",
+      "en": "In the example every trade had a purpose."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tukar-untuk-waktu",
+   "ikon": "q",
+   "judul": {
+    "id": "Tukar untuk waktu",
+    "en": "Trade to save time"
+   },
+   "ringkas": {
+    "id": "Diserang? Tukar dengan untung.",
+    "en": "Under attack? Trade at a profit."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "7k/p7/1n3b2/p7/8/1R3P2/3N4/1K6 w - - 0 1",
+     "main": [
+      "Ne4",
+      "a4"
+     ],
+     "panah": [
+      "e4f6",
+      "a4b3"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Kudaku menyerang Gajah. Hitam menyerang Bentengku.",
+      "en": "My Knight hits the Bishop. Black hits my Rook."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rxb6",
+      "axb6",
+      "Nxf6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Mundur? Tidak! Benteng makan Kuda dulu.",
+      "en": "Retreat? No! The Rook takes the Knight first."
+     }
+    },
+    {
+     "t": "jelas",
+     "kudi": "senang",
+     "sorot": [
+      "f6"
+     ],
+     "teks": {
+      "id": "Dua buah untuk satu Benteng. Hemat waktu!",
+      "en": "Two pieces for one Rook. Time saved!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1k6/1n6/3q4/4P3/8/p6P/PQ5K/8 w - - 0 2",
+     "jawab": "Qxb7+",
+     "balas": "Kxb7",
+     "teks": {
+      "id": "Queen-mu pasti hilang. Jual semahal mungkin!",
+      "en": "Your Queen is lost. Sell her for the best price!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen bisa makan sambil check.",
+      "en": "The Queen can take with check."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "exd6",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen bisa makan sambil check.",
+      "en": "The Queen can take with check."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q3r/p1p2R2/2pkp2p/7B/2p5/b3B3/P5PP/4R1K1 w - - 0 8",
+     "jawab": "Rd1+",
+     "balas": "Ke5",
+     "teks": {
+      "id": "Kejar Raja Hitam sampai **checkmate**!",
+      "en": "Hunt the black King to **checkmate**!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Semua buahmu ikut menyerang.",
+      "en": "Every piece of yours joins the attack."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bf4+",
+     "balas": "Ke4",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Semua buahmu ikut menyerang.",
+      "en": "Every piece of yours joins the attack."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bf3#",
+     "juga": {
+      "Bg6#": {
+       "id": "**Checkmate**! Hebat!",
+       "en": "**Checkmate**! Great!"
+      }
+     },
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Semua buahmu ikut menyerang.",
+      "en": "Every piece of yours joins the attack."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "1br3k1/5pp1/2p4p/3p4/4P3/Pr3P1N/1P2R1Pn/2B1R2K w - - 0 1",
+     "jawab": "exd5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pertukaran mana yang membuka file?",
+      "en": "Which trade opens a file?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1b2R3/5ppk/7p/3p4/8/Pr3P1N/1P4Pn/2B4K w - - 1 4",
+     "jawab": "Rxb8",
+     "balas": "Rxb8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Singkirkan penjaganya dengan pertukaran.",
+      "en": "Trade off the defender."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Kxh2",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Makan dulu, lalu lihat yang tersisa.",
+      "en": "Take first, then see what is left."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q3r/p1p2R2/2pkp2p/3p3B/2n5/b3B3/P2N2PP/4R1K1 w - - 2 7",
+     "jawab": "Nxc4+",
+     "balas": "dxc4",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Makan dulu, lalu lihat yang tersisa.",
+      "en": "Take first, then see what is left."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rd1+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pertukaran mana yang membuka file?",
+      "en": "Which trade opens a file?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/1k6/3q4/4P3/8/p6P/P6K/8 w - - 0 3",
+     "jawab": "exd6",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Queen.",
+      "en": "Exactly! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pertukaran mana yang membuka file?",
+      "en": "Which trade opens a file?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7r/pp1k4/5p2/2bp1n2/3N2pP/2P5/PP1B1PP1/4RK2 b - - 1 29",
+     "jawab": "Bxd4",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Kuda.",
+      "en": "Exactly! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Singkirkan penjaganya dengan pertukaran.",
+      "en": "Trade off the defender."
+     }
+    }
+   ]
+  }
+ ]
+}

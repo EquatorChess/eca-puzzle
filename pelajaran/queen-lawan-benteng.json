@@ -1,0 +1,1131 @@
+{
+ "id": "queen-lawan-benteng",
+ "kode": "B5-05",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Queen lawan Benteng",
+  "en": "Queen against Rook"
+ },
+ "ringkas": {
+  "id": "Queen menang dengan memisahkan Benteng.",
+  "en": "The Queen wins by splitting King and Rook."
+ },
+ "sumber": "Kurikulum v2, B5-05",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "check-lalu-makan",
+   "ikon": "q",
+   "judul": {
+    "id": "Check, lalu makan",
+    "en": "Check, then take"
+   },
+   "ringkas": {
+    "id": "Cari check yang juga menyerang Benteng.",
+    "en": "Find a check that also hits the Rook."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/k7/2K5/4Q3/8/8/8/1r6 w - - 0 1",
+     "sorot": [
+      "b1",
+      "a7"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Benteng Hitam jauh dari Rajanya. Kesempatan!",
+      "en": "The black Rook is far from its King. A chance!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qd4+",
+      "Ka8",
+      "Qh8+",
+      "Ka7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Aku memberi check dari diagonal, lalu dari sudut.",
+      "en": "I check on the diagonal, then from the corner."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qh7+",
+      "Kb8"
+     ],
+     "panah": [
+      "h7b1"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Sekarang check ini juga menatap Benteng.",
+      "en": "Now this check also eyes the Rook."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qxb1+"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Benteng kumakan, sambil check lagi!",
+      "en": "I take the Rook, with check again!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/1K3k2/8/8/8/8/1Q6/6r1 w - - 0 1",
+     "jawab": "Qf2+",
+     "balas": "Ke6",
+     "teks": {
+      "id": "Buat **fork**: Raja dan Benteng!",
+      "en": "Make a **fork**: King and Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Dari petak mana Queen melihat keduanya?",
+      "en": "From which square does the Queen see both?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxg1",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     },
+     "juga": {
+      "Qb6+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe2+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe3+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/8/4Q3/8/8/1K6/8/5r2 w - - 0 1",
+     "jawab": "Qh3+",
+     "balas": "Kg7",
+     "teks": {
+      "id": "Cari check yang juga menyerang Benteng!",
+      "en": "Find a check that also hits the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Coba diagonal atau baris yang panjang.",
+      "en": "Try a long diagonal or line."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxf1",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pisahkan-benteng",
+   "ikon": "k",
+   "judul": {
+    "id": "Pisahkan Benteng",
+    "en": "Split the Rook away"
+   },
+   "ringkas": {
+    "id": "Buat Hitam terpaksa bergerak.",
+    "en": "Force Black to move."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+     "sorot": [
+      "b7",
+      "b8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Benteng menempel pada Rajanya. Sulit dimakan.",
+      "en": "The Rook sticks to its King. Hard to win."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qe5+",
+      "Ka8",
+      "Qa1+",
+      "Kb8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Queen memutar, supaya giliran Hitam yang jalan.",
+      "en": "The Queen goes around, so that Black must move."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qa5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Posisinya sama, tapi sekarang giliran Hitam!",
+      "en": "Same position, but now it is Black to move!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rb3",
+      "Qe5+",
+      "Ka8",
+      "Qh8+"
+     ],
+     "panah": [
+      "h8a8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Benteng terpaksa pergi dari Raja. Kejar!",
+      "en": "The Rook has to leave the King. Chase it!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ka7",
+      "Qg7+",
+      "Ka8",
+      "Qg8+"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Check terus, sampai Hitam menutup di baris 8.",
+      "en": "Keep checking until Black blocks on rank 8."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rb8"
+     ],
+     "sorot": [
+      "a8"
+     ],
+     "teks": {
+      "id": "Benteng kembali menutup. Tapi terlambat!",
+      "en": "The Rook comes back to block. Too late!"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qa2#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Queen menang.",
+      "en": "**Checkmate**! The Queen wins."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja terjepit di sudut. Serang dari file-nya.",
+      "en": "The King is stuck in the corner. Use its file."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Supaya cepat promotion",
+       "en": "To promote faster"
+      },
+      {
+       "id": "Supaya terlindungi",
+       "en": "To be protected",
+       "ya": 1
+      },
+      {
+       "id": "Supaya bisa castling",
+       "en": "To be able to castle"
+      }
+     ],
+     "teks": {
+      "id": "Kenapa Benteng ingin dekat Rajanya?",
+      "en": "Why does the Rook want to stay near its King?"
+     },
+     "benar": {
+      "id": "Betul! Jadi pisahkan mereka dulu.",
+      "en": "Right! So split them first."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah yang sendirian mudah dimakan.",
+      "en": "A lonely piece is easy to win."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "8/8/5Q2/7K/8/6k1/2r5/8 w - - 0 1",
+     "jawab": "Qg6+",
+     "balas": "Kf2",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check yang juga menatap Benteng.",
+      "en": "Find a check that also eyes the Rook."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc2+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     },
+     "juga": {
+      "Qf5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/4k3/8/8/6K1/8/3r4/5Q2 w - - 0 1",
+     "jawab": "Qe1+",
+     "balas": "Re2",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng terjebak.",
+      "en": "Right! The Rook is caught."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja dan Benteng ada di satu garis?",
+      "en": "Are King and Rook on one line?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxe2+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/7Q/8/8/5r2/8/k7/3K4 w - - 0 1",
+     "jawab": "Qh2+",
+     "balas": "Rf2",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pakai diagonal panjang.",
+      "en": "Use a long diagonal."
+     },
+     "juga": {
+      "Qc2+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qg8+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxf2+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/2Q5/5r2/K7/6k1/8 w - - 0 1",
+     "jawab": "Qg5+",
+     "balas": "Rg4",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng terjebak.",
+      "en": "Right! The Rook is caught."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check yang juga menatap Benteng.",
+      "en": "Find a check that also eyes the Rook."
+     },
+     "juga": {
+      "Kb3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qc6+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qd5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qh5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxg4+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/5K2/8/k7/8/8/3r4/1Q6 w - - 0 1",
+     "jawab": "Qe1",
+     "balas": "Ka4",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja dan Benteng ada di satu garis?",
+      "en": "Are King and Rook on one line?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxd2",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/1K3k2/8/6Q1/8/8/2r5/8 w - - 0 1",
+     "jawab": "Qf5+",
+     "balas": "Ke7",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng terjebak.",
+      "en": "Right! The Rook is caught."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pakai diagonal panjang.",
+      "en": "Use a long diagonal."
+     },
+     "juga": {
+      "Qd5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qf4+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qh5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc2",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     },
+     "juga": {
+      "Qb5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe4+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qg5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qh7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1r6/4Q1K1/8/8/8/8/8/2k5 w - - 0 1",
+     "jawab": "Qc7+",
+     "balas": "Kb1",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check yang juga menatap Benteng.",
+      "en": "Find a check that also eyes the Rook."
+     },
+     "juga": {
+      "Qc5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe1+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxb8+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1k6/4K3/8/2r5/7Q/8/8/8 w - - 0 1",
+     "jawab": "Qb4+",
+     "balas": "Rb5",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng terjebak.",
+      "en": "Right! The Rook is caught."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja dan Benteng ada di satu garis?",
+      "en": "Are King and Rook on one line?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxb5+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/6Q1/8/8/7r/2K5/4k3/8 w - - 0 1",
+     "jawab": "Qe7+",
+     "balas": "Re4",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pakai diagonal panjang.",
+      "en": "Use a long diagonal."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxe4+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/Q7/3r4/8/2K1k3 w - - 0 1",
+     "jawab": "Qe4+",
+     "balas": "Re3",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng terjebak.",
+      "en": "Right! The Rook is caught."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check yang juga menatap Benteng.",
+      "en": "Find a check that also eyes the Rook."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxe3+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "4r3/8/2k5/8/8/1Q4K1/8/8 w - - 0 1",
+     "jawab": "Qa4+",
+     "balas": "Kc5",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja dan Benteng ada di satu garis?",
+      "en": "Are King and Rook on one line?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxe8",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6r1/6k1/8/8/1Q6/8/8/1K6 w - - 0 1",
+     "jawab": "Qg4+",
+     "balas": "Kf6",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng terjebak.",
+      "en": "Right! The Rook is caught."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pakai diagonal panjang.",
+      "en": "Use a long diagonal."
+     },
+     "juga": {
+      "Kc2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qc3+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qc4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qf4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxg8",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/5Q2/8/8/2K5/4r3/1k6/8 w - - 0 1",
+     "jawab": "Qf2+",
+     "balas": "Re2",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check yang juga menatap Benteng.",
+      "en": "Find a check that also eyes the Rook."
+     },
+     "juga": {
+      "Qf6+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxe2+",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/3r4/6k1/8/8/8/Q6K/8 w - - 0 1",
+     "jawab": "Qe6+",
+     "balas": "Kg5",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng terjebak.",
+      "en": "Right! The Rook is caught."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja dan Benteng ada di satu garis?",
+      "en": "Are King and Rook on one line?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxd7",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     },
+     "juga": {
+      "Qe5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/4K3/2k5/8/8/8/1Q6/7r w - - 0 1",
+     "jawab": "Qg2+",
+     "balas": "Kb5",
+     "teks": {
+      "id": "Menangkan Bentengnya!",
+      "en": "Win the Rook!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng tidak terlindungi.",
+      "en": "Good! The Rook is unprotected."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pakai diagonal panjang.",
+      "en": "Use a long diagonal."
+     },
+     "juga": {
+      "Qc2+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qc3+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qf6+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh1",
+     "teks": {
+      "id": "Ambil Bentengnya!",
+      "en": "Take the Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     },
+     "juga": {
+      "Qb2+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qb7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qd5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe2+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qg5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,415 @@
+{
+ "id": "ruy-lopez-lanjutan",
+ "kode": "INT-08",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Rencana Ruy Lopez",
+  "en": "Ruy Lopez Plans"
+ },
+ "ringkas": {
+  "id": "Rencana panjang dari Ruy Lopez.",
+  "en": "The long plan in the Ruy Lopez."
+ },
+ "sumber": "Kurikulum v2, INT-08",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "pion-terbelakang",
+   "ikon": "p",
+   "judul": {
+    "id": "Pion c terbelakang",
+    "en": "The backward c-pawn"
+   },
+   "ringkas": {
+    "id": "Dari opening lahir sasaran.",
+    "en": "The opening gives you a target."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r3r1k1/2pq1p1p/p5p1/1p1pP3/3P4/3Q4/PP3PPP/2R1R1K1 w - - 0 1",
+     "sorot": [
+      "c7"
+     ],
+     "panah": [
+      "c1c7"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Ruy Lopez terbuka. Pion c7 Hitam sering tertinggal.",
+      "en": "The Open Ruy Lopez. Black's c7 pawn often stays behind."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "2r3k1/1q3p1p/p1p1r1p1/1pRpP3/3P4/Q7/PP3PPP/2R3K1 w - - 0 1",
+     "panah": [
+      "c5c6",
+      "c1c5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Kuasai c-file. Semua buah Hitam jadi penjaga.",
+      "en": "Own the c-file. Every black piece becomes a guard."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qc3",
+      "Qd7",
+      "Qa3",
+      "Qb7"
+     ],
+     "panah": [
+      "a3a6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Queen-ku ke c3, Queen Hitam harus ke d7.",
+      "en": "My Queen goes to c3, the black Queen must go to d7."
+     }
+    },
+    {
+     "t": "jelas",
+     "kudi": "senang",
+     "sorot": [
+      "a6",
+      "c6"
+     ],
+     "teks": {
+      "id": "Lihat? Hitam menari mengikuti Putih!",
+      "en": "See? Black dances to White's tune!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2r3k1/1q3p1p/p1p3p1/1p1pP3/3P4/Q7/PP3PPP/2R3K1 w - - 0 1",
+     "jawab": "Rc5",
+     "teks": {
+      "id": "Kuasai c-file lebih dalam dengan Bentengmu!",
+      "en": "Push your Rook deeper on the c-file!"
+     },
+     "benar": {
+      "id": "Bagus! Pion c Hitam tidak bisa maju.",
+      "en": "Good! Black's c-pawn cannot advance."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng berdiri di depan pion c Hitam.",
+      "en": "The Rook stands in front of the black c-pawn."
+     },
+     "juga": {
+      "Qd6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qh3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Tukar semua sekarang",
+       "en": "Trade everything now"
+      },
+      {
+       "id": "Menunggu saja",
+       "en": "Just wait"
+      },
+      {
+       "id": "Serang di sisi lain",
+       "en": "Attack on the other side",
+       "ya": 1
+      }
+     ],
+     "teks": {
+      "id": "Buah lawan terikat. Apa rencanamu?",
+      "en": "Their pieces are tied down. What is your plan?"
+     },
+     "benar": {
+      "id": "Betul! Mereka tidak bisa ikut bertahan.",
+      "en": "Right! They cannot come to help."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah lawan sibuk di sisi Queen.",
+      "en": "Their pieces are busy on the Queen-side."
+     }
+    }
+   ]
+  },
+  {
+   "id": "terobos-sisi-raja",
+   "ikon": "r",
+   "judul": {
+    "id": "Terobos sisi Raja",
+    "en": "Break on the King-side"
+   },
+   "ringkas": {
+    "id": "Pion e5 jadi poros kemenangan.",
+    "en": "The e5 pawn is the pivot."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "2r3k1/1q5p/p1p1r1p1/1pRpPp2/3P1PP1/Q6P/PP6/2R4K w - - 0 1",
+     "main": [
+      "gxf5",
+      "gxf5",
+      "Qf3"
+     ],
+     "panah": [
+      "f3f5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Hitam terikat di c-file. Aku membuka g-file!",
+      "en": "Black is tied to the c-file. I open the g-file!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qd7",
+      "R5c2",
+      "Rg6",
+      "Rg2"
+     ],
+     "panah": [
+      "g2g6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Kedua Bentengku pindah ke g-file.",
+      "en": "Both my Rooks move over to the g-file."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "7k/8/p1p3p1/1p1pPp2/3P1P2/7P/PP5K/8 w - - 0 11",
+     "sorot": [
+      "e5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Semua ditukar. Endgame pion ini menang!",
+      "en": "Everything is traded. This pawn ending is won!"
+     }
+    },
+    {
+     "t": "jelas",
+     "panah": [
+      "e5e8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion e5 selalu mengancam lari. Raja Hitam terikat.",
+      "en": "The e5 pawn always threatens to run. Black is tied."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2r3k1/1q5p/p1p1r3/1p1pPp2/3P1P2/5Q1P/PPR4K/2R5 w - - 0 1",
+     "jawab": "Rg2+",
+     "teks": {
+      "id": "Bawa Benteng ke file yang terbuka!",
+      "en": "Bring your Rook to the open file!"
+     },
+     "benar": {
+      "id": "Tepat! Serangan pindah ke sisi Raja.",
+      "en": "Right! The attack moves to the King-side."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "File mana yang tidak punya pion?",
+      "en": "Which file has no pawns?"
+     },
+     "juga": {
+      "Qh5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qxd5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg1+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "2r3k1/1q5p/p1p1r1p1/1pRpPp2/3P1PP1/Q6P/PP6/2R4K w - - 0 1",
+     "jawab": "gxf5",
+     "teks": {
+      "id": "Buka g-file untuk Bentengmu!",
+      "en": "Open the g-file for your Rooks!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tukar pion di sisi Raja.",
+      "en": "Trade pawns on the King-side."
+     },
+     "juga": {
+      "Kh2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qc3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qf3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qg3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6rk/3q3p/p1p3r1/1p1pPp2/3P1P2/5Q1P/PP4R1/6RK w - - 8 6",
+     "jawab": "Qh5",
+     "teks": {
+      "id": "Paksa semua Benteng ditukar!",
+      "en": "Force all the Rooks off!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen menatap pion h Hitam.",
+      "en": "The Queen eyes Black's h-pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/7p/p1p3q1/1p1pPp1Q/3P1P2/7P/PP5K/8 w - - 3 10",
+     "jawab": "Qxg6",
+     "teks": {
+      "id": "Masuk ke endgame pion yang menang!",
+      "en": "Go into a winning pawn ending!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Queen.",
+      "en": "Exactly! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tukar Queen.",
+      "en": "Trade the Queens."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2r3k1/3q3p/p1p1r3/1pRpPp2/3P1P2/5Q1P/PP6/2R4K w - - 2 3",
+     "jawab": "R5c2",
+     "teks": {
+      "id": "Bawa Benteng menuju g-file!",
+      "en": "Bring a Rook towards the g-file!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Turun ke rank 2 dulu.",
+      "en": "Drop back to the 2nd rank first."
+     },
+     "juga": {
+      "Rg1+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/8/p1p3p1/1p1pPp2/3P1P2/7P/PP5K/8 w - - 0 11",
+     "jawab": "b4",
+     "teks": {
+      "id": "Kunci pion Hitam di sisi Queen!",
+      "en": "Fix Black's Queen-side pawns!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Langkah pion b.",
+      "en": "A b-pawn move."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,508 @@
+{
+ "id": "blockade",
+ "kode": "IM-06",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Passed Pawn dan Blockade",
+  "en": "Passed Pawn and Blockade"
+ },
+ "ringkas": {
+  "id": "Hadang passed pawn sebelum ia lari.",
+  "en": "Block the passed pawn before it runs."
+ },
+ "sumber": "Kurikulum v2, IM-06",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "penghadang",
+   "ikon": "n",
+   "judul": {
+    "id": "Si penghadang",
+    "en": "The blockader"
+   },
+   "ringkas": {
+    "id": "Berdiri tepat di depan passed pawn.",
+    "en": "Stand right in front of the passed pawn."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "3r2k1/1b6/5n2/3p4/8/1N6/5B2/6K1 w - - 0 1",
+     "sorot": [
+      "d5"
+     ],
+     "panah": [
+      "d5d1"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Hitam punya **passed pawn**. Ia ingin maju!",
+      "en": "Black has a **passed pawn**. It wants to run!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nd4"
+     ],
+     "sorot": [
+      "d4"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Kudaku berdiri tepat di depannya. **Blockade**!",
+      "en": "My Knight stands right in front. A **blockade**!"
+     }
+    },
+    {
+     "t": "jelas",
+     "panah": [
+      "d8d5",
+      "b7d5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Buah Hitam di belakang pion ikut terhalang.",
+      "en": "The black pieces behind the pawn are blocked too."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Tetap bisa melompat menyerang",
+       "en": "It can still jump and attack",
+       "ya": 1
+      },
+      {
+       "id": "Kuda tidak bisa dimakan",
+       "en": "Knights cannot be taken"
+      },
+      {
+       "id": "Kuda paling mahal",
+       "en": "Knights are worth the most"
+      }
+     ],
+     "teks": {
+      "id": "Kenapa Kuda penghadang yang baik?",
+      "en": "Why is a Knight a good blockader?"
+     },
+     "benar": {
+      "id": "Betul! Menghadang sambil tetap aktif.",
+      "en": "Right! It blocks and stays active."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kuda tidak perlu garis yang terbuka.",
+      "en": "A Knight needs no open lines."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r2k1/5ppp/8/8/1N1p4/8/5PPP/3R2K1 w - - 0 1",
+     "jawab": "Nd3",
+     "teks": {
+      "id": "Hadang passed pawn Hitam dengan Kudamu!",
+      "en": "Block the black passed pawn with your Knight!"
+     },
+     "benar": {
+      "id": "Tepat! Pion itu berhenti.",
+      "en": "Right! The pawn is stopped."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Berdiri tepat di depan pionnya.",
+      "en": "Stand right in front of the pawn."
+     },
+     "juga": {
+      "Kf1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Nc2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Nc6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pion-ingin-maju",
+   "ikon": "p",
+   "judul": {
+    "id": "Pion ingin maju",
+    "en": "Pawns want to run"
+   },
+   "ringkas": {
+    "id": "Kadang pion dikorbankan demi buah lain.",
+    "en": "Sometimes a pawn dies to free a piece."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "3r1rk1/1p2n1qp/p1p4n/3pPpp1/1QPP4/5BP1/PP2N2P/R4RK1 b - - 0 19",
+     "sorot": [
+      "f5"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Aku Hitam. Pion f-ku menutup petak untuk Kuda.",
+      "en": "I am Black. My f-pawn blocks a square for my Knight."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "f4",
+      "gxf4",
+      "g4",
+      "Bg2"
+     ],
+     "sorot": [
+      "f5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion maju dan dikorbankan. Petak f5 kosong!",
+      "en": "The pawn runs and is given up. The f5 square is free!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nhf5"
+     ],
+     "panah": [
+      "f5e3",
+      "f5d4"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Kuda masuk ke petak yang ditinggalkan pion.",
+      "en": "The Knight jumps into the square the pawn left."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2rrbk2/p3n2p/Npp1p1p1/3Pp3/3P1PP1/1B3K2/PP5P/2RR4 w - - 0 29",
+     "jawab": "d6",
+     "teks": {
+      "id": "Passed pawn-mu ingin maju. Biarkan!",
+      "en": "Your passed pawn wants to run. Let it!"
+     },
+     "benar": {
+      "id": "Bagus! Pion ini mengganggu semua buah Hitam.",
+      "en": "Good! This pawn disturbs every black piece."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Dorong passed pawn di d-file.",
+      "en": "Push the passed pawn on the d-file."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "3r2k1/1b6/5n2/3p4/8/1N6/5B2/6K1 w - - 0 1",
+     "jawab": "Nd4",
+     "teks": {
+      "id": "Hadang passed pawn Hitam!",
+      "en": "Block the black passed pawn!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kuda penghadang terbaik.",
+      "en": "A Knight is the best blockader."
+     },
+     "juga": {
+      "Bd4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Be1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Be3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bh4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Nc1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r1rk1/1p2n1qp/p1p4n/3pPpp1/1QPP4/5BP1/PP2N2P/R4RK1 b - - 0 19",
+     "jawab": "f4",
+     "teks": {
+      "id": "Kamu Hitam. Kosongkan petak untuk Kudamu dengan pion f!",
+      "en": "You are Black. Free a square for your Knight with the f-pawn!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion f maju.",
+      "en": "The f-pawn moves on."
+     },
+     "juga": {
+      "Kh8": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rd7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "dxc4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2rrbk2/p3np1p/Npp1p1p1/3nN3/3P1PP1/1B2PK2/PP5P/2RR4 w - - 0 27",
+     "jawab": "e4",
+     "teks": {
+      "id": "Gerakkan pion pusatmu!",
+      "en": "Set your central pawns in motion!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang pion d Hitam.",
+      "en": "Attack Black's d-pawn."
+     },
+     "juga": {
+      "Bc4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Kf2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6rk/1bpq2rp/p3B3/2p1Pp2/1P1p1p2/Q3B1R1/P1P3PP/3R3K b - - 0 32",
+     "jawab": "Bxg2+",
+     "teks": {
+      "id": "Kamu Hitam. Serang Raja Putih!",
+      "en": "You are Black. Attack the white King!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Gajahmu dan g-file menatap satu pion.",
+      "en": "Your Bishop and the g-file eye one pawn."
+     },
+     "juga": {
+      "Qc6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qxe6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rxg3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/8/6p1/7p/8/8/5PPP/6K1 w - - 0 1",
+     "jawab": "f4",
+     "teks": {
+      "id": "Tiga lawan dua. Majukan calon passed pawn dulu!",
+      "en": "Three against two. Push the future passed pawn first!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion yang tidak punya lawan di file-nya.",
+      "en": "The pawn with no opponent on its file."
+     },
+     "juga": {
+      "Kf1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "f3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqnrk1/p1p1b1pp/2p5/3pPp2/5P2/1PN1B3/P1P1B1PP/R2Q1RK1 b - - 1 12",
+     "jawab": "g6",
+     "teks": {
+      "id": "Kamu Hitam. Siapkan petak penghadang untuk Kuda!",
+      "en": "You are Black. Prepare a blockading square for your Knight!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kosongkan jalan Kuda lewat pion g.",
+      "en": "Clear a path for the Knight with the g-pawn."
+     },
+     "juga": {
+      "Kh8": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1b2rk1/p1pqb1np/2p3p1/Q2pPp2/N4P2/1P2B3/P1P1B1PP/R4RK1 b - - 5 15",
+     "jawab": "Ne6",
+     "teks": {
+      "id": "Kamu Hitam. Hadang pion e dengan Kuda!",
+      "en": "You are Black. Block the e-pawn with your Knight!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Berdiri tepat di depan pion e Putih.",
+      "en": "Stand right in front of White's e-pawn."
+     },
+     "juga": {
+      "Qd8": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rd8": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Re8": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

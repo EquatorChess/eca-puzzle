@@ -1,0 +1,933 @@
+{
+ "id": "memutus-buah",
+ "kode": "B4-04",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Memutus buah dari medan",
+  "en": "Cutting pieces off"
+ },
+ "ringkas": {
+  "id": "Kurung satu buah lawan, main di sisi lain.",
+  "en": "Lock one piece away, play elsewhere."
+ },
+ "sumber": "Kurikulum v2, B4-04",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "gajah-terkurung",
+   "ikon": "b",
+   "judul": {
+    "id": "Gajah terkurung",
+    "en": "The locked-in Bishop"
+   },
+   "ringkas": {
+    "id": "Dinding pion mengurung Gajah.",
+    "en": "A wall of pawns shuts the Bishop in."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r1bq1rk1/ppp2pp1/3b1n1p/2p1p3/4P2B/2NP1N2/PPP2PPP/R2Q1RK1 w - - 0 10",
+     "panah": [
+      "h4d8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Aku Hitam. Kudaku di-pin Gajah di h4.",
+      "en": "I am Black. My Knight is pinned by the h4 Bishop."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nd5",
+      "g5"
+     ],
+     "panah": [
+      "g5h4"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Putih melompat ke d5. Ini jebakan Capablanca!",
+      "en": "White jumps to d5. It is Capablanca's trap!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nxf6+",
+      "Qxf6",
+      "Bg3"
+     ],
+     "teks": {
+      "id": "Kuda ditukar, Gajah lari ke g3.",
+      "en": "Knights are traded, the Bishop runs to g3."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "e5",
+      "g5",
+      "g3"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Lihat: pion e5 dan g5 menutup semua jalan Gajah.",
+      "en": "Look: the e5 and g5 pawns block the Bishop's paths."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Sudah di-pin",
+       "en": "It is pinned"
+      },
+      {
+       "id": "Terkurung pion, tidak ikut main",
+       "en": "It is shut in and cannot play",
+       "ya": 1
+      },
+      {
+       "id": "Warnanya salah",
+       "en": "It has the wrong colour"
+      }
+     ],
+     "teks": {
+      "id": "Gajah itu masih di papan. Kenapa tidak berguna?",
+      "en": "The Bishop is on the board. Why is it useless?"
+     },
+     "benar": {
+      "id": "Betul! Seperti kurang satu buah.",
+      "en": "Right! It is like being a piece down."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Hitung petak yang bisa ia datangi.",
+      "en": "Count the squares it can reach."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnb1k2r/pp1pppbp/6p1/2q5/4B3/1P2P3/PBPQ1PPP/RN2K1NR b KQkq - 0 8",
+     "jawab": "Bxb2",
+     "balas": "c3",
+     "teks": {
+      "id": "Kamu Hitam. Buah Putih mana yang terjebak di sudut?",
+      "en": "You are Black. Which white piece is stuck in a corner?"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Gajah.",
+      "en": "Exactly! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Gajahmu punya diagonal panjang.",
+      "en": "Your Bishop has a long diagonal."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxa1",
+     "teks": {
+      "id": "Buah di sudut tidak bisa lari. Ambil!",
+      "en": "The corner piece cannot run. Take it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "main-di-sisi-lain",
+   "ikon": "r",
+   "judul": {
+    "id": "Main di sisi lain",
+    "en": "Play on the other side"
+   },
+   "ringkas": {
+    "id": "Di sana kita unggul satu buah.",
+    "en": "There we are a piece up."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r4rk1/ppp5/3b1p1p/2p1p1p1/4P3/3P1PBP/PPP2P2/R4RK1 w - - 0 16",
+     "sorot": [
+      "g3"
+     ],
+     "teks": {
+      "id": "Queen sudah ditukar. Gajah g3 tetap terkurung.",
+      "en": "Queens are off. The g3 Bishop is still locked in."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Kg2",
+      "a5",
+      "a4",
+      "Kf7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Hitam bermain di sisi Queen, jauh dari Gajah itu.",
+      "en": "Black plays on the Queen-side, far from that Bishop."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rh1",
+      "Ke6",
+      "h4",
+      "Rfb8"
+     ],
+     "teks": {
+      "id": "Raja Hitam ikut naik, Benteng pindah ke sisi Queen.",
+      "en": "The black King climbs, the Rook heads to the Queen-side."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "hxg5",
+      "hxg5",
+      "b3",
+      "c4"
+     ],
+     "panah": [
+      "b8b3",
+      "c4b3"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion Hitam menyerbu. Gajah hanya bisa menonton!",
+      "en": "Black pawns charge. The Bishop can only watch!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r1r1k/6pp/p3Bb2/1p1P4/2p5/4B3/PP3PPP/RN4K1 b - - 0 24",
+     "jawab": "Bxb2",
+     "balas": "Nd2",
+     "teks": {
+      "id": "Kamu Hitam. Ambil pion sekaligus jebak Benteng!",
+      "en": "You are Black. Take a pawn and trap a Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng di sudut sering terkurung.",
+      "en": "A Rook in the corner is often trapped."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxa1",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/3b4/k6p/p4p2/4pr2/P5r1/1R3P1N/7K w - - 0 40",
+     "jawab": "fxg3",
+     "balas": "Rf3",
+     "teks": {
+      "id": "Ambil Benteng, lalu siapkan Kudamu!",
+      "en": "Take the Rook, then get your Knight ready!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Benteng.",
+      "en": "Exactly! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion pun bisa memakan Benteng.",
+      "en": "Even a pawn can take a Rook."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxf3",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "r2q1b1r/pppk1Bpp/1nn1p3/4N3/6b1/8/PPPP1PPP/RNBQR1K1 b - - 1 9",
+     "jawab": "Nxe5",
+     "balas": "Qxg4",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Kuda.",
+      "en": "Exactly! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang tidak punya jalan lari?",
+      "en": "Which piece has nowhere to run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxg4",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "b7/5k2/PP6/3pppp1/8/2r2P2/6P1/1R4K1 w - - 0 40",
+     "jawab": "b7",
+     "balas": "Bxb7",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang buah besar yang terjepit.",
+      "en": "Attack the big piece that is stuck."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "axb7",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2k1qb1r/Qp3ppp/2r1pn2/2ppNb2/3P1B2/2P1P3/PP1N1PPP/R3K2R b KQ - 0 12",
+     "jawab": "Ra6",
+     "balas": "Qxa6",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis yang ditutup buah lain.",
+      "en": "Look for a line another piece blocks."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "bxa6",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3k2r/pppb1ppp/2nbpq2/8/3P4/3BBN2/PPP2PPP/R2QK2R w KQkq - 6 9",
+     "jawab": "Bg5",
+     "balas": "Qxd4",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang tidak punya jalan lari?",
+      "en": "Which piece has nowhere to run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxd4",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2k3p1/3p1n1p/1B1Pp3/P3Pp2/r4P1R/5P2/1K6 w - - 5 37",
+     "jawab": "Kb2",
+     "balas": "Rxa4",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang buah besar yang terjepit.",
+      "en": "Attack the big piece that is stuck."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxa4",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/1pp3k1/p2p2pR/6P1/2n2PKP/8/P7/8 b - - 0 35",
+     "jawab": "Ne3+",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis yang ditutup buah lain.",
+      "en": "Look for a line another piece blocks."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1rb2rk1/3pbpp1/p3pq1p/7P/Nn2P3/3B1N2/1PPQ1PP1/1K1R3R w - - 4 18",
+     "jawab": "e5",
+     "balas": "Qf5",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang tidak punya jalan lari?",
+      "en": "Which piece has nowhere to run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxf5",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1k2r2r/p1p1b3/3p3n/2pP1b1p/2P3p1/QP4P1/P2N1P1P/qNB2RK1 w - - 0 20",
+     "jawab": "Bb2",
+     "balas": "Qxb2",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang buah besar yang terjepit.",
+      "en": "Attack the big piece that is stuck."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxb2",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3k1nr/1bpn1p2/pp1p4/3Pp2p/P3P1pq/2N1B3/1PPQ1PBP/R3R1K1 w kq - 0 15",
+     "jawab": "Bg5",
+     "balas": "Qxg5",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis yang ditutup buah lain.",
+      "en": "Look for a line another piece blocks."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxg5",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qkb1r/pppb2pp/5pnn/3P3Q/2B5/2PP4/PP2NPPP/RNB1K2R b KQkq - 3 10",
+     "jawab": "Bg4",
+     "balas": "Qxg4",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang tidak punya jalan lari?",
+      "en": "Which piece has nowhere to run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxg4",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/p7/P6p/2n2k1P/3p1P2/5K2/4B3 b - - 1 43",
+     "jawab": "d2",
+     "balas": "Bxd2+",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang buah besar yang terjepit.",
+      "en": "Attack the big piece that is stuck."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxd2",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1r1r2k1/p4pbp/6p1/8/5Nn1/2P1P1P1/P4P1P/R1B2RK1 b - - 1 17",
+     "jawab": "Bxc3",
+     "balas": "Ba3",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis yang ditutup buah lain.",
+      "en": "Look for a line another piece blocks."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxa1",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3rr1k1/1p2qp1n/p1ppbbp1/4p3/PPP1P3/2NPBPQp/4N2K/5RRB b - - 9 23",
+     "jawab": "Bh4",
+     "balas": "f4",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang tidak punya jalan lari?",
+      "en": "Which piece has nowhere to run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxg3+",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r5k1/p4pp1/1p2p2p/3pP3/P1rP2P1/2P2PKP/1Q6/2R1N1q1 w - - 3 31",
+     "jawab": "Ng2",
+     "balas": "Qxc1",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang buah besar yang terjepit.",
+      "en": "Attack the big piece that is stuck."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc1",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3kbnr/pp3p1p/4pqp1/1bppN1BQ/3P4/2P5/PP3PPP/RN2K2R w KQkq - 0 10",
+     "jawab": "Bxf6",
+     "balas": "gxh5",
+     "teks": {
+      "id": "Menangkan buah yang terjebak!",
+      "en": "Win the trapped piece!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Queen.",
+      "en": "Exactly! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari garis yang ditutup buah lain.",
+      "en": "Look for a line another piece blocks."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxh8",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,998 @@
+{
+ "id": "inisiatif",
+ "kode": "B4-05",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Inisiatif",
+  "en": "Initiative"
+ },
+ "ringkas": {
+  "id": "Buat ancaman terus, lawan tidak sempat.",
+  "en": "Keep making threats, give no time."
+ },
+ "sumber": "Kurikulum v2, B4-05",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "ancaman-beruntun",
+   "ikon": "q",
+   "judul": {
+    "id": "Ancaman beruntun",
+    "en": "Threat after threat"
+   },
+   "ringkas": {
+    "id": "Setiap langkah punya ancaman.",
+    "en": "Every move carries a threat."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r1bqkb1r/ppp2ppp/4pn2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+     "kudi": "senang",
+     "teks": {
+      "id": "**Inisiatif**: kamu mengancam, lawan hanya menjawab.",
+      "en": "The **initiative**: you threaten, they only answer."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ne5"
+     ],
+     "panah": [
+      "e5c6",
+      "e5f7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Hitam ingin b6 dan Bb7. Kudaku mencegahnya!",
+      "en": "Black wants b6 and Bb7. My Knight stops it!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bd6",
+      "Qf3",
+      "c6"
+     ],
+     "teks": {
+      "id": "Queen datang dengan ancaman. Hitam menutup.",
+      "en": "The Queen comes with a threat. Black blocks."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "c3",
+      "O-O",
+      "Bg5",
+      "Be7"
+     ],
+     "panah": [
+      "g5d8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Gajah mem-pin Kuda. Gajah Hitam harus mundur.",
+      "en": "My Bishop pins the Knight. Black must step back."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Yang terus mengancam",
+       "en": "The side making threats",
+       "ya": 1
+      },
+      {
+       "id": "Yang punya lebih banyak pion",
+       "en": "The side with more pawns"
+      },
+      {
+       "id": "Selalu Hitam",
+       "en": "Always Black"
+      }
+     ],
+     "teks": {
+      "id": "Siapa yang memegang inisiatif?",
+      "en": "Who holds the initiative?"
+     },
+     "benar": {
+      "id": "Betul! Lawan sibuk menjawab ancamanmu.",
+      "en": "Right! They are busy answering you."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Siapa yang memaksa siapa?",
+      "en": "Who is forcing whom?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q1rk1/ppp3pp/2n2np1/2b1p3/4P3/2P3PP/PP1NQP2/R1B1KB1R w KQ - 0 12",
+     "jawab": "Qc4+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "Ancam dua hal sekaligus dengan check!",
+      "en": "Threaten two things at once with a check!"
+     },
+     "benar": {
+      "id": "Hebat! Raja harus menjawab dulu.",
+      "en": "Great! The King must answer first."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen bisa check dan menatap Gajah.",
+      "en": "The Queen can check and eye the Bishop."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc5",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "memaksa-kelemahan",
+   "ikon": "b",
+   "judul": {
+    "id": "Memaksa kelemahan",
+    "en": "Forcing a weakness"
+   },
+   "ringkas": {
+    "id": "Ancaman membuat pion lawan goyah.",
+    "en": "Threats make the pawns wobble."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r1bqnrk1/pp2bppp/2p1p3/4N1B1/3P4/2PB1Q2/PP3PPP/R3K2R w KQ - 5 12",
+     "kudi": "mikir",
+     "teks": {
+      "id": "Raja Hitam belum bisa diserang langsung.",
+      "en": "The black King cannot be attacked directly yet."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qh3"
+     ],
+     "panah": [
+      "h3h7",
+      "d3h7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Queen dan Gajah menatap h7. Ada ancaman checkmate!",
+      "en": "Queen and Bishop eye h7. Checkmate is threatened!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "f5"
+     ],
+     "sorot": [
+      "e6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Hitam terpaksa maju f5. Pion e6 menjadi lemah.",
+      "en": "Black must push f5. The e6 pawn becomes weak."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bxe7",
+      "Qxe7",
+      "O-O",
+      "Rf6"
+     ],
+     "teks": {
+      "id": "Tukar, castling, lalu serang kelemahan itu.",
+      "en": "Trade, castle, then attack that weakness."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1b1k1nr/1pqp1ppp/p1n1p3/2N5/2P5/3P2P1/PP2PPBP/R2QK1NR b KQkq - 0 9",
+     "jawab": "Qa5+",
+     "balas": "Qd2",
+     "teks": {
+      "id": "Kamu Hitam. Serang dua sasaran sambil check!",
+      "en": "You are Black. Hit two targets with a check!"
+     },
+     "benar": {
+      "id": "Bagus! Kuda Putih ikut diserang.",
+      "en": "Good! The white Knight is hit too."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen, Raja, dan Kuda di satu rank.",
+      "en": "Queen, King and Knight. Think of lines."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc5",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qk2r/ppp2pbp/1n2p1p1/4n3/2P3b1/BP3N2/P2NBPPP/R2Q1RK1 w kq - 0 12",
+     "jawab": "Nxe5",
+     "balas": "Bxe5",
+     "teks": {
+      "id": "Kuda Hitam di pusat menjaga apa? Bongkar!",
+      "en": "What does the central black Knight guard? Break it!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Kuda.",
+      "en": "Exactly! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Makan dulu, lalu lihat Gajah Hitam.",
+      "en": "Take first, then look at the black Bishop."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxg4",
+     "teks": {
+      "id": "Sekarang ambil hasilnya!",
+      "en": "Now collect your prize!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah mana yang ditinggalkan?",
+      "en": "Which piece was left behind?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "r3r1k1/ppq2p1p/3p2p1/2PR1b2/8/1B1n4/PB2Q1PP/K3R3 w - - 1 25",
+     "jawab": "Qxe8+",
+     "balas": "Rxe8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxe8#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqr1k1/p1p2p1p/2pb2p1/3p4/8/2Nn4/PPP1QPPP/R1B1RK2 w - - 0 15",
+     "jawab": "Qxe8+",
+     "balas": "Qxe8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Langkah mana yang memaksa lawan?",
+      "en": "Which move forces the opponent?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxe8+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan beri lawan waktu bernapas.",
+      "en": "Do not let them breathe."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2k3r1/p1p2pq1/4pP1p/3p4/3P4/P2PP1PP/1P6/R2Q1RK1 b - - 0 20",
+     "jawab": "Qxg3+",
+     "balas": "Kh1",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh3#",
+     "juga": {
+      "Qg2#": {
+       "id": "**Checkmate**! Hebat!",
+       "en": "**Checkmate**! Great!"
+      }
+     },
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5k2/r7/5p1r/4p2P/1p2P2K/1B1P4/2P3R1/8 w - - 8 44",
+     "jawab": "Rg8+",
+     "balas": "Ke7",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check atau ancaman.",
+      "en": "Start with a check or a threat."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rg7+",
+     "balas": "Kd6",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Langkah mana yang memaksa lawan?",
+      "en": "Which move forces the opponent?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxa7",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan beri lawan waktu bernapas.",
+      "en": "Do not let them breathe."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qkbnr/pp1nppp1/2p4p/5bB1/2NPp3/2P5/PP3PPP/R2QKBNR w KQkq - 0 7",
+     "jawab": "Nd6+",
+     "balas": "exd6",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Langkah mana yang memaksa lawan?",
+      "en": "Which move forces the opponent?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxd8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan beri lawan waktu bernapas.",
+      "en": "Do not let them breathe."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/pp2r1k1/2p5/3b1PP1/6K1/5R2/PP6/8 w - - 1 42",
+     "jawab": "f6+",
+     "balas": "Kf7",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan beri lawan waktu bernapas.",
+      "en": "Do not let them breathe."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "fxe7+",
+     "balas": "Bxf3+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check atau ancaman.",
+      "en": "Start with a check or a threat."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Kxf3",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Langkah mana yang memaksa lawan?",
+      "en": "Which move forces the opponent?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qk1nr/pp2ppbp/6p1/8/2nN4/4B3/PP3PPP/RN1Q1RK1 w kq - 3 12",
+     "jawab": "Qa4+",
+     "balas": "Qd7",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check atau ancaman.",
+      "en": "Start with a check or a threat."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc4",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Langkah mana yang memaksa lawan?",
+      "en": "Which move forces the opponent?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r4rk1/p2p1pp1/b1p5/5N1p/4nP2/P1q3P1/2P3KP/R2Q3R w - - 2 18",
+     "jawab": "Ne7+",
+     "balas": "Kh7",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh5#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2qkb1r/pp2pppp/8/2pBnb2/5B2/2P5/PP4PP/RN1QK1NR b KQkq - 1 10",
+     "jawab": "Nd3+",
+     "balas": "Qxd3",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan beri lawan waktu bernapas.",
+      "en": "Do not let them breathe."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxd3",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check atau ancaman.",
+      "en": "Start with a check or a threat."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rn1r2k1/pbpNn1bp/1p2ppp1/8/4PP2/2P3P1/PP4BP/RNBR2K1 w - - 2 13",
+     "jawab": "Nxf6+",
+     "balas": "Bxf6",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check atau ancaman.",
+      "en": "Start with a check or a threat."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxd8+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Langkah mana yang memaksa lawan?",
+      "en": "Which move forces the opponent?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1r3k1/ppb1qp1p/5p2/5Q2/1P2p3/P6R/2P2PPP/R5K1 w - - 2 21",
+     "jawab": "Qxh7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qh8#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r2q1rk1/pb2nppp/1p2p3/7P/1n1PN3/3Q1NP1/PP3P2/RB3RK1 w - - 3 18",
+     "jawab": "Nf6+",
+     "balas": "gxf6",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh7#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r3kb1r/ppp2ppp/3nb3/3pq1BQ/8/5P2/PPP1B1PP/RN2R1K1 w kq - 2 12",
+     "jawab": "Bb5+",
+     "balas": "Nxb5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check atau ancaman.",
+      "en": "Start with a check or a threat."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxe5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Langkah mana yang memaksa lawan?",
+      "en": "Which move forces the opponent?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1b3k1/p4rpp/2p2n2/2p5/2B2q2/2N5/PPP2PPP/3RK2R w K - 0 15",
+     "jawab": "Rd8+",
+     "balas": "Ne8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxe8#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2kr1bnr/pppb1ppp/3p1q2/4n1B1/4P3/2N2N2/PPP1BPPP/R2Q1RK1 b - - 6 9",
+     "jawab": "Nxf3+",
+     "balas": "Bxf3",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Kuda.",
+      "en": "Great! You captured the Knight."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan beri lawan waktu bernapas.",
+      "en": "Do not let them breathe."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxg5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check atau ancaman.",
+      "en": "Start with a check or a threat."
+     }
+    }
+   ]
+  }
+ ]
+}

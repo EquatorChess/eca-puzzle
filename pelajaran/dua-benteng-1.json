@@ -1,0 +1,395 @@
+{
+ "id": "dua-benteng-1",
+ "kode": "INT-06",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Dua Benteng dan pion 1",
+  "en": "Two Rooks and Pawns 1"
+ },
+ "ringkas": {
+  "id": "Dua Benteng aktif melawan pion lemah.",
+  "en": "Two active Rooks against weak pawns."
+ },
+ "sumber": "Kurikulum v2, INT-06",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "hentikan-rencana",
+   "ikon": "r",
+   "judul": {
+    "id": "Hentikan rencana lawan",
+    "en": "Stop their plan"
+   },
+   "ringkas": {
+    "id": "Langkah bagus sering mencegah.",
+    "en": "Good moves often prevent."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r4rk1/p5pp/2p5/3p1p2/2p5/2P1PP2/PPK2P1P/3R1R2 b - - 0 1",
+     "main": [
+      "Rae8"
+     ],
+     "sorot": [
+      "c6",
+      "c5"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Hitam ingin c5 supaya pionnya bebas.",
+      "en": "Black wants c5 to free the pawns."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rd4"
+     ],
+     "panah": [
+      "d4c4"
+     ],
+     "sorot": [
+      "c5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Capablanca: Benteng ke d4! Pion c tidak bisa maju.",
+      "en": "Capablanca: Rook to d4! The c-pawn cannot advance."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rf6",
+      "b3",
+      "cxb3+",
+      "axb3"
+     ],
+     "panah": [
+      "a1a7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Lalu b3: tukar pion dan buka a-file.",
+      "en": "Then b3: trade pawns and open the a-file."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Mengancam checkmate",
+       "en": "It threatens checkmate"
+      },
+      {
+       "id": "Menukar Benteng",
+       "en": "It trades Rooks"
+      },
+      {
+       "id": "Mencegah rencana Hitam",
+       "en": "It stops Black's plan",
+       "ya": 1
+      }
+     ],
+     "teks": {
+      "id": "Kenapa Benteng itu langkah yang kuat?",
+      "en": "Why was that Rook move strong?"
+     },
+     "benar": {
+      "id": "Betul! Cari dulu apa yang lawan inginkan.",
+      "en": "Right! First find what they want."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang ingin maju?",
+      "en": "Which pawn wants to advance?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "4r3/p4kpp/2p2r2/3p1p2/3R4/1PP1PP2/2K2P1P/5R2 w - - 1 5",
+     "jawab": "Ra1",
+     "teks": {
+      "id": "a-file terbuka. Serang pion Hitam!",
+      "en": "The a-file is open. Hit the black pawn!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng Hitam terpaksa bertahan.",
+      "en": "Right! A black Rook is forced to defend."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bawa Benteng kedua ke file terbuka.",
+      "en": "Bring the other Rook to the open file."
+     },
+     "juga": {
+      "Kd3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Ra4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rh1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tekan-pion-lemah",
+   "ikon": "p",
+   "judul": {
+    "id": "Tekan pion lemah",
+    "en": "Press weak pawns"
+   },
+   "ringkas": {
+    "id": "Satu Benteng lawan terikat, kita bebas.",
+    "en": "Tie one Rook down and you are free."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/p3r1pp/2p1kr2/3p1p2/3R4/1PPKPP2/5P1P/R7 w - - 5 7",
+     "main": [
+      "Ra6"
+     ],
+     "panah": [
+      "a6a7",
+      "a6c6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion a7 dan c6 lemah. Benteng masuk ke a6!",
+      "en": "The a7 and c6 pawns are weak. The Rook goes to a6!"
+     }
+    },
+    {
+     "t": "jelas",
+     "panah": [
+      "e7a7",
+      "f6c6"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Dua Benteng Hitam sibuk menjaga pion.",
+      "en": "Both black Rooks are busy guarding pawns."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "8/p1r4p/R1p1kr2/3p1pp1/R7/1PPKPP2/5P1P/8 w - - 0 9",
+     "main": [
+      "h4",
+      "gxh4",
+      "Rxh4"
+     ],
+     "panah": [
+      "h4h7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Lalu serang di sisi Raja juga: h4!",
+      "en": "Then strike on the King-side too: h4!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1r4k1/p4ppp/8/2p5/8/4P1P1/5P1P/3R2K1 w - - 0 1",
+     "jawab": "Ra1",
+     "teks": {
+      "id": "Serang pion yang paling lemah dari depan!",
+      "en": "Attack the weakest pawn from the front!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng Hitam harus menjaga.",
+      "en": "Good! The black Rook must guard it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion tepi tidak punya penjaga pion.",
+      "en": "The edge pawn has no pawn guard."
+     },
+     "juga": {
+      "Rd6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "8/p3r1pp/2p1kr2/3p1p2/3R4/1PPKPP2/5P1P/R7 w - - 5 7",
+     "jawab": "Ra6",
+     "teks": {
+      "id": "Tekan pion-pion lemah di sisi Queen!",
+      "en": "Press the weak pawns on the Queen-side!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng masuk lewat a-file.",
+      "en": "The Rook goes in on the a-file."
+     },
+     "juga": {
+      "Ra5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p1r4p/R1p1kr2/3p1pp1/R7/1PPKPP2/5P1P/8 w - - 0 9",
+     "jawab": "h4",
+     "teks": {
+      "id": "Buka medan kedua di sisi Raja!",
+      "en": "Open a second front on the King-side!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang pion g Hitam dengan pion.",
+      "en": "Attack Black's g-pawn with a pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/pr3r1p/R1pk4/3p1p1P/RP6/2P1P3/4KP2/8 b - - 0 14",
+     "jawab": "f4",
+     "teks": {
+      "id": "Kamu Hitam. Kesempatan terakhir: buka garis!",
+      "en": "You are Black. Last chance: open lines!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Dorong pion f.",
+      "en": "Push the f-pawn."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p5r1/2pk3p/3p1p1P/1P1K1P2/2P1P3/R5r1/R7 w - - 9 20",
+     "jawab": "Kd3",
+     "teks": {
+      "id": "Hitam mengajak tukar Benteng. Rajamu ke mana?",
+      "en": "Black offers a Rook trade. Where does your King go?"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jaga pion b, jangan tergesa.",
+      "en": "Keep an eye on the b-pawn, no hurry."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p1r4p/R1p1kr2/3p1p2/R5pP/1PPKPP2/5P2/8 w - - 0 10",
+     "jawab": "Ke2",
+     "teks": {
+      "id": "Tahan pion g Hitam dengan Rajamu!",
+      "en": "Hold Black's g-pawn with your King!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja mendekat ke sisi Raja.",
+      "en": "The King steps towards the King-side."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6R1/p3r3/3k3p/2pp1p1P/1P3P2/2PKP3/8/8 w - - 0 25",
+     "jawab": "Rg6+",
+     "teks": {
+      "id": "Buka jalan masuk dengan check!",
+      "en": "Open the way in with a check!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bentengmu bisa menyerang Raja di rank 6.",
+      "en": "Your Rook can hit the King on the 6th rank."
+     }
+    }
+   ]
+  }
+ ]
+}
