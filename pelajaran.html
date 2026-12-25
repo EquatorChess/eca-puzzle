@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=cec836bf"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=279b80e4"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -45,7 +45,7 @@
   </div>
   <div class="pl-kerja">
    <div class="pl-maju" id="maju" role="progressbar" aria-valuemin="0"></div>
-   <div class="pl-gel" id="gel"><div class="pl-kepala"><svg class="pl-ik" id="ikn" viewBox="0 0 24 24" aria-hidden="true"></svg><b id="lbl"></b><span id="sisi"></span><button class="pl-hint" id="bHint" type="button"></button></div><p id="kata" aria-live="polite"></p></div>
+   <div class="pl-gel" id="gel"><div class="pl-kepala"><button class="pl-suara" id="bSuara" type="button" data-nosfx hidden></button><svg class="pl-ik" id="ikn" viewBox="0 0 24 24" aria-hidden="true"></svg><b id="lbl"></b><span id="sisi"></span><button class="pl-hint" id="bHint" type="button"></button></div><p id="kata" aria-live="polite"></p></div>
    <div class="boardwrap pl-papan" id="bw"><svg class="pl-bingkai" id="bingkai" viewBox="0 0 400 400" aria-hidden="true"></svg><svg id="bd" viewBox="0 0 800 800" role="img"></svg><div class="pl-kartu" id="kartu" hidden></div></div>
    <div class="pl-opsi" id="opsi"></div>
    <div class="pl-nav"><p class="pl-ajak" id="ajak"></p><button class="u2-tombol u2-tombol--krem" id="bMundur" type="button"></button><button class="u2-tombol u2-tombol--krem" id="bUlang" type="button"></button><button class="u2-tombol u2-tombol--emas" id="bLanjut" type="button"></button></div>
@@ -2565,6 +2565,7 @@ const TX = {
     gagal: 'Pelajaran tidak bisa dimuat. Cek koneksi internetmu, lalu muat ulang halaman.',
     back: 'Kembali',
     snd: 'Suara',
+    dengar: 'Dengarkan instruksi',
     papan: 'Papan catur',
     mulai: 'Mulai belajar',
     lanjutkan: 'Lanjutkan',
@@ -2691,6 +2692,7 @@ const TX = {
     gagal: 'The lesson could not be loaded. Check your internet connection and reload the page.',
     back: 'Back',
     snd: 'Sound',
+    dengar: 'Listen to the instruction',
     papan: 'Chess board',
     mulai: 'Start learning',
     lanjutkan: 'Continue',
@@ -2823,6 +2825,28 @@ function kudiBicara(k) {
   if (!AU.on) return;
   klip.src = 'suara/kudi_' + k + '_' + LANG + '.mp3';
   klip.play().catch(() => {});
+}
+/* instruksi dibacakan Kudi: teks.suara = nama klip di suara/pelajaran/ (diisi bangun_pelajaran.py). Baru ada dalam Bahasa Indonesia;
+   tanpa klip = diam dan tanpa tombol speaker. */
+const klipInstruksi = s => (AU.on && LANG === 'id' && s && s.teks.suara ? 'suara/pelajaran/' + s.teks.suara + '.mp3' : '');
+const siapan = new Audio(); /* mengunduh instruksi berikutnya lebih dulu, supaya langsung berbunyi saat Lanjut diketuk */
+siapan.preload = 'auto';
+function bacakan() {
+  const src = klipInstruksi(L[i].s),
+    berikutnya = klipInstruksi((L[i + 1] || {}).s),
+    seq = SEQ;
+  klip.pause();
+  if (!src) return;
+  klip.src = src;
+  klip.play().catch(e => {
+    /* halaman baru dibuka: browser baru mengizinkan suara setelah layar disentuh */
+    if (e.name !== 'NotAllowedError') return;
+    const coba = () => {
+      if (seq === SEQ && !$('main').hidden && !$('bSuara').hidden) klip.play().catch(() => {});
+    };
+    document.addEventListener('click', coba, { once: true });
+  });
+  if (berikutnya) siapan.src = berikutnya;
 }
 const sfx = i => AU.play(i.mate ? 'mate' : i.castle ? 'castle' : i.promo ? 'promo' : i.chk ? 'check' : i.cap ? 'cap' : 'move');
 
@@ -3088,6 +3112,7 @@ const IKON = {
   buku: '<path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
   daftar: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
   tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
+  suara: '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/>',
 };
 /* semua tombol: ikon + tulisan (permintaan Rahma 24 Des 2026) */
 const isiTombol = (id, ikon, t) => {
@@ -3309,6 +3334,7 @@ function kata(teks, jenis, judul) {
   $('lbl').textContent = judul;
   $('sisi').textContent = jenis === 'tugas' && L[i].s.t === 'jalan' ? tx(L[i].a.turn === 'w' ? 'gilW' : 'gilB') : '';
   $('kata').innerHTML = kaya(teks, papan && papan.turn);
+  $('bSuara').hidden = true; /* hanya tampil selama kartu berisi instruksi, lihat soal() */
   const gerak = jenis === 'no' ? ['translateX(-7px)', 'translateX(6px)', 'none'] : ['scale(.96)', 'scale(1.015)', 'none'];
   anim(
     e,
@@ -3405,6 +3431,8 @@ function soal() {
   const s = L[i].s,
     contoh = s.t === 'jelas';
   kata(T(s.teks), contoh ? 'contoh' : 'tugas', contoh ? tx(s.kartu ? 'ingat' : 'contoh') : judulTugas());
+  $('bSuara').hidden = !klipInstruksi(s);
+  bacakan();
   if (contoh) Adegan.jelaskan();
 }
 
@@ -3539,6 +3567,7 @@ const JATAH = 3,
   jatah = () => (P.jenis === 'soal' ? Math.max(0, JATAH - (maju(P).h || 0)) : 0);
 const bantuMaks = s => (s.t === 'ketuk' && s.petak.length < 2 ? 2 : 3);
 $('bUlang').onclick = () => ke(i);
+$('bSuara').onclick = bacakan;
 $('bHint').onclick = () => {
   if (!aktif) return;
   const l = L[i],
@@ -3795,6 +3824,8 @@ $('bBack').onclick = e => {
 $('snd').onclick = () => {
   AU.set(!AU.on);
   if (!AU.on) klip.pause();
+  /* tombol speaker ikut hilang; muncul lagi bersama instruksi berikutnya atau saat suara dinyalakan selagi instruksi masih tampil */
+  if (L && !$('main').hidden) $('bSuara').hidden = !$('gel').matches('.contoh,.tugas') || !klipInstruksi(L[i].s);
   kepala();
 };
 function kepala() {
@@ -3802,6 +3833,8 @@ function kepala() {
   $('bLang').textContent = LANG === 'id' ? 'EN' : 'ID';
   $('snd').setAttribute('aria-pressed', String(AU.on));
   $('snd').setAttribute('aria-label', tx('snd'));
+  $('bSuara').innerHTML = '<svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">' + IKON.suara + '</svg>';
+  $('bSuara').setAttribute('aria-label', tx('dengar'));
   $('bBack').setAttribute('aria-label', tx('back'));
   isiTombol('bVideo', 'main', 'Video');
   $('bVideo').setAttribute('aria-label', tx('vTonton'));

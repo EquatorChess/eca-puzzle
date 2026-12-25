@@ -88,6 +88,10 @@ html.ui2 .pl-hint{position:relative;flex:none;display:flex;align-items:center;ga
 html.ui2 .pl-hint span{font:inherit}
 html.ui2 .pl-hint::after{content:"";position:absolute;inset:-7px -4px}/* bidang sentuh 44px */
 html.ui2 .pl-hint .pl-ik{width:18px;height:18px}html.ui2 .pl-hint:disabled{opacity:.5;cursor:default}html.ui2 .pl-hint.sembunyi{display:none}
+/* speaker (dengarkan instruksi lagi) menempati tempat ikon kartu, supaya judul dan tombol Petunjuk tetap muat sebaris */
+html.ui2 .pl-suara{position:relative;flex:none;display:grid;place-items:center;width:36px;height:30px;margin-left:-6px;padding:0;border:0;border-radius:9px;background:var(--u2-ink);color:#fff;cursor:pointer}
+html.ui2 .pl-suara[hidden],html.ui2 .pl-suara:not([hidden])+.pl-ik{display:none}
+html.ui2 .pl-suara::after{content:"";position:absolute;inset:-7px -4px}html.ui2 .pl-suara .pl-ik{width:19px;height:19px}
 html.ui2 .pl-gel p{display:flow-root;align-content:center;min-height:60px;margin:0;padding:6px 14px 8px;font:800 1.14rem/1.22 var(--u2-hf)}
 html.ui2 .pl-gel p b{padding:0 2px;background:linear-gradient(transparent 58%,#FFD84A 58% 94%,transparent 94%)}
 
