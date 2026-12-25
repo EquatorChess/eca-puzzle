@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=279b80e4"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=8f5d9c49"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -48,7 +48,7 @@
    <div class="pl-gel" id="gel"><div class="pl-kepala"><button class="pl-suara" id="bSuara" type="button" data-nosfx hidden></button><svg class="pl-ik" id="ikn" viewBox="0 0 24 24" aria-hidden="true"></svg><b id="lbl"></b><span id="sisi"></span><button class="pl-hint" id="bHint" type="button"></button></div><p id="kata" aria-live="polite"></p></div>
    <div class="boardwrap pl-papan" id="bw"><svg class="pl-bingkai" id="bingkai" viewBox="0 0 400 400" aria-hidden="true"></svg><svg id="bd" viewBox="0 0 800 800" role="img"></svg><div class="pl-kartu" id="kartu" hidden></div></div>
    <div class="pl-opsi" id="opsi"></div>
-   <div class="pl-nav"><p class="pl-ajak" id="ajak"></p><button class="u2-tombol u2-tombol--krem" id="bMundur" type="button"></button><button class="u2-tombol u2-tombol--krem" id="bUlang" type="button"></button><button class="u2-tombol u2-tombol--emas" id="bLanjut" type="button"></button></div>
+   <div class="pl-nav"><div class="pl-tanggapan" id="tanggapan" aria-live="polite" hidden></div><p class="pl-ajak" id="ajak"></p><button class="u2-tombol u2-tombol--krem" id="bMundur" type="button"></button><button class="u2-tombol u2-tombol--krem" id="bUlang" type="button"></button><button class="u2-tombol u2-tombol--emas" id="bLanjut" type="button"></button></div>
   </div>
  </section>
  <section id="selesai" class="pl-selesai" hidden>
@@ -3324,9 +3324,9 @@ function tanda(s, ok) {
   mk('circle', { r: 27 }, g);
   mk('path', { d: ok ? 'M-12 1l8 9L12-9' : 'M-9-9L9 9M9-9L-9 9' }, g);
 }
-/* Kartu instruksi di atas papan. jenis menentukan warna dan ikonnya, supaya anak langsung tahu harus melihat, mengerjakan, atau mencoba lagi:
-   contoh (biru), tugas (emas), petunjuk (hijau toska), ya (hijau), no (merah) */
-const IKON_KARTU = { contoh: 'mata', tugas: 'sasaran', petunjuk: 'lampu', ya: 'cek', no: 'ulang' };
+/* kartu instruksi: contoh (biru), tugas (emas), ya (hijau). Selama soal belum terjawab, kartunya selalu berisi soal;
+   keterangan salah dan petunjuk tampil di kotak sendiri, lihat tanggap() */
+const IKON_KARTU = { contoh: 'mata', tugas: 'sasaran', petunjuk: 'lampu', ya: 'cek', no: 'silang', info: 'tangan' };
 function kata(teks, jenis, judul) {
   const e = $('gel');
   e.className = 'pl-gel ' + jenis;
@@ -3335,6 +3335,24 @@ function kata(teks, jenis, judul) {
   $('sisi').textContent = jenis === 'tugas' && L[i].s.t === 'jalan' ? tx(L[i].a.turn === 'w' ? 'gilW' : 'gilB') : '';
   $('kata').innerHTML = kaya(teks, papan && papan.turn);
   $('bSuara').hidden = true; /* hanya tampil selama kartu berisi instruksi, lihat soal() */
+  $('tanggapan').hidden = true;
+  anim(
+    e,
+    ['scale(.96)', 'scale(1.015)', 'none'].map(transform => ({ transform })),
+    { duration: 260 },
+  );
+}
+/* tanggapan untuk murid yang sedang mengerjakan: no (merah, salah), petunjuk (toska), info (biru). Tempatnya di baris bawah,
+   supaya soal di kartu instruksi tidak pernah tertutup dan papan tidak bergeser (Rahma, 25 Des 2026) */
+function tanggap(teks, jenis, judul) {
+  const e = $('tanggapan');
+  e.className = 'pl-tanggapan ' + jenis;
+  e.innerHTML =
+    '<svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">' + IKON[IKON_KARTU[jenis]] + '</svg><p><b></b><span></span></p>';
+  e.querySelector('b').textContent = judul || '';
+  e.querySelector('span').innerHTML = kaya(teks, papan && papan.turn);
+  e.hidden = false;
+  e.scrollIntoView({ block: 'nearest' }); /* HP sangat pendek dengan tiga pilihan: baris bawah bisa di luar layar */
   const gerak = jenis === 'no' ? ['translateX(-7px)', 'translateX(6px)', 'none'] : ['scale(.96)', 'scale(1.015)', 'none'];
   anim(
     e,
@@ -3356,6 +3374,7 @@ function tombol() {
   $('ajak').innerHTML =
     `<svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">${IKON.tangan}</svg><span>${tx(s.t === 'ketuk' ? 'ajakKetuk' : L[i].a.turn === 'w' ? 'ajakW' : 'ajakB')}</span>`;
   isiTombol('bMundur', 'mundur', tx('back'));
+  $('bMundur').setAttribute('aria-label', tx('back'));
   /* petunjuk ada di baris atas, jauh dari tempat Lanjut, supaya tidak tertekan karena kebiasaan (Rahma, 24 Des 2026) */
   const maks = tugas ? bantuMaks(s) : 3,
     x = bantu === 0 ? 'hint' : bantu < maks - 1 ? 'hint2' : 'hint3';
@@ -3469,7 +3488,7 @@ function pukulBoss() {
 function salah(teks) {
   noda();
   Adegan.goyah();
-  kata(teks, 'no', tx('salah'));
+  tanggap(teks, 'no', tx('salah'));
   AU.play('no');
   kudiBicara('coba_lagi');
   boardFx('shake');
@@ -3483,7 +3502,7 @@ async function langkahMurid(f, t) {
   sel = -1;
   if (!C.length) {
     pasang(l.a, l.la, l.balik);
-    kata(tx('tidakSah'), 'tugas', judulTugas());
+    tanggap(tx('tidakSah'), 'info');
     AU.play('no');
     return;
   } /* salah sentuh: tidak dihitung salah */
@@ -3527,7 +3546,7 @@ function ketuk(q) {
   if (dapat.length === s.petak.length) benar(T(s.benar), q);
   else {
     AU.play('ok');
-    kata(tx('lagiSatu'), 'tugas', judulTugas());
+    tanggap(tx('lagiSatu'), 'info');
   }
 }
 function opsi(s) {
@@ -3585,7 +3604,7 @@ $('bHint').onclick = () => {
     langkahTerakhir(l.la);
   }
   const akhir = bantu === bantuMaks(s);
-  kata(
+  tanggap(
     bantu === 1 ? T(s.petunjuk) : tx(akhir ? 'iniDia' : { jalan: 'buahIni', ketuk: 'iniSatu', pilih: 'sisaDua' }[s.t]),
     'petunjuk',
     tx(gratis || P.jenis !== 'soal' ? 'petunjuk' : 'ekstra'),
