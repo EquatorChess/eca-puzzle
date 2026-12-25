@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=4772bc26"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=cec836bf"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -2412,6 +2412,7 @@ const Adegan = (() => {
      pelajaran.js  tombol #bVideo di kepala halaman
      Video.buka({ id, judul, mulai, saatTutup })   layar penuh #video. mulai = alamat pelajaran, dibuka oleh "Lewati video";
                    tanpa itu tombolnya hanya menutup. Tombol ini sengaja kecil: yang menonjol hanya tombol Putar di tengah video
+   Video habis: tempat video jadi tombol "Tonton lagi", di bawahnya tombol besar "Mulai pelajaran" (atau "Kembali ke papan").
    YouTube baru dihubungi setelah murid mengetuk Putar. Tanda "sudah ditonton" hanya di HP: eca.video.<id murid> = { materi: id video },
    jadi video yang diganti dianggap belum ditonton. */
 const Video = (() => {
@@ -2428,32 +2429,93 @@ const Video = (() => {
     `<span><b>${tx(sudah(id) ? 'vLagi' : 'vTonton')}</b><small>${sudah(id) ? tx('vSudah') : judul}</small></span></button>`;
   const pasangGambar = (wadah, id) => Adegan.potret(wadah.querySelector('canvas'), id);
 
-  function putar(id) {
+  const ASAL = 'https://www.youtube-nocookie.com';
+  let kini = null; /* isi buka() yang sedang tampil */
+  function putar() {
+    const id = kini.id;
     klip.pause();
     LS.set(kunci(), { ...LS.get(kunci(), {}), [id]: untuk(id) });
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${untuk(id)}?autoplay=1&playsinline=1&rel=0&hl=${LANG}`;
+    f.src = `${ASAL}/embed/${untuk(id)}?autoplay=1&playsinline=1&rel=0&hl=${LANG}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     f.title = $('vJudul').textContent;
     f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin'; /* YouTube menolak pemutar tanpa alamat asal */
+    f.onload = () => dengarkan(f);
     $('vLayar').replaceChildren(f);
+    aksiKecil();
+  }
+  /* Pemutar YouTube mengabarkan keadaannya lewat postMessage setelah disapa "listening" (cara yang dipakai skrip IFrame API resminya,
+     tanpa memuat skrip luar). Sapaan diulang karena pemutar bisa belum siap saat onload. Keadaan 0 = video habis. */
+  function dengarkan(f) {
+    let sapaan = 0;
+    const kirim = isi =>
+      f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...isi }), ASAL);
+    const ulang = setInterval(() => {
+      if (!f.isConnected || ++sapaan > 40) return clearInterval(ulang);
+      kirim({ event: 'listening' });
+      kirim({ event: 'command', func: 'addEventListener', args: ['onStateChange'] });
+    }, 250);
+    addEventListener('message', function kabar(e) {
+      if (!f.isConnected) return removeEventListener('message', kabar);
+      if (e.origin !== ASAL || e.source !== f.contentWindow) return;
+      clearInterval(ulang);
+      let d;
+      try {
+        d = JSON.parse(e.data);
+      } catch {
+        return;
+      }
+      if ((d.event === 'onStateChange' ? d.info : d.info && d.info.playerState) === 0) habis();
+    });
+  }
+
+  /* tombol keluar dari video: ke pelajaran (mulai), atau hanya menutup layar video */
+  function tombolKeluar(kelas, ikon, teks) {
+    const e = document.createElement(kini.mulai ? 'a' : 'button');
+    e.className = kelas;
+    e.innerHTML = tombol(ikon, teks);
+    if (kini.mulai) e.href = kini.mulai;
+    else {
+      e.type = 'button';
+      e.onclick = () => $('video').close();
+    }
+    return e;
+  }
+  const teksKembali = () => tx($('main').hidden ? 'back' : 'vPapan');
+  /* gambar depan di tempat video; mengetuknya memutar video dari awal */
+  function sampul(ikon, teks) {
+    $('vLayar').innerHTML =
+      `<button type="button" class="pl-putar" aria-label="${teks}"><canvas></canvas><i>${ikon}</i><b>${teks}</b></button>`;
+    pasangGambar($('vLayar'), kini.id);
+    $('vLayar').firstChild.onclick = putar;
+  }
+  /* di bawah video, sebelum habis: jalan keluar yang kecil */
+  const aksiKecil = () =>
+    $('vAksi').replaceChildren(
+      kini.mulai ? tombolKeluar('pl-lewati', 'lewati', tx('vLewati')) : tombolKeluar('pl-lewati', 'mundur', teksKembali()),
+    );
+  /* video habis: pemutar dilepas (saran video lain dari YouTube tidak sempat muncul). Tempat video jadi tombol putar ulang,
+     ajakan mulai yang besar ada di bawahnya (Rahma, 25 Des 2026) */
+  function habis() {
+    sampul(`<svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">${IKON.ulang}</svg>`, tx('vLagi'));
+    $('vTeks').textContent = tx(kini.mulai ? 'vHabis' : 'vSimpan');
+    const emas = 'u2-tombol u2-tombol--emas';
+    $('vAksi').replaceChildren(
+      kini.mulai ? tombolKeluar(emas, 'main', tx('vMulai')) : tombolKeluar(emas, 'mundur', teksKembali()),
+    );
+    $('vAksi').firstChild.focus();
   }
   let selesai = null;
   function buka({ id, judul, mulai, saatTutup }) {
     klip.pause();
+    kini = { id, mulai };
     selesai = saatTutup;
     $('vJudul').textContent = judul;
     $('vTeks').textContent = tx(mulai ? 'vDulu' : 'vSimpan');
     $('vTutup').setAttribute('aria-label', tx('mYa'));
-    $('vLayar').innerHTML =
-      `<button type="button" class="pl-putar" aria-label="${tx('vPutar')}"><canvas></canvas><i>${PUTAR}</i><b>${tx('vPutar')}</b></button>`;
-    pasangGambar($('vLayar'), id);
-    $('vLayar').firstChild.onclick = () => putar(id);
-    $('vAksi').innerHTML = mulai
-      ? `<a class="pl-lewati" href="${mulai}">${tombol('lewati', tx('vLewati'))}</a>`
-      : `<button type="button" class="pl-lewati">${tombol('mundur', tx($('main').hidden ? 'back' : 'vPapan'))}</button>`;
-    if (!mulai) $('vAksi').firstChild.onclick = () => $('video').close();
+    sampul(PUTAR, tx('vPutar'));
+    aksiKecil();
     $('video').showModal();
     $('vLayar').firstChild.focus();
   }
@@ -2580,6 +2642,8 @@ const TX = {
     vSimpan: 'Langkahmu tersimpan. Tonton lagi sesukamu.',
     vPutar: 'Putar video',
     vLewati: 'Lewati video',
+    vHabis: 'Hebat! Sekarang coba di papan.',
+    vMulai: 'Mulai pelajaran',
     vPapan: 'Kembali ke papan',
     /* peta (peta.js) */
     pKini: 'pelajaranmu sekarang',
@@ -2704,6 +2768,8 @@ const TX = {
     vSimpan: 'Your progress is saved. Watch as often as you like.',
     vPutar: 'Play the video',
     vLewati: 'Skip the video',
+    vHabis: 'Great! Now try it on the board.',
+    vMulai: 'Start the lesson',
     vPapan: 'Back to the board',
     /* map (peta.js) */
     pKini: 'your next lesson',
