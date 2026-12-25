@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=094c42c9"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=6ca86d98"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -2410,7 +2410,8 @@ const Adegan = (() => {
    Materi tanpa video tidak menampilkan apa pun. Pemakai berkas ini:
      peta.js       Video.TANDA di petak pertama, Video.baris(id) di lembar pelajarannya
      pelajaran.js  tombol #bVideo di kepala halaman
-     Video.buka({ id, judul, mulai, saatTutup })   layar penuh #video. mulai = alamat pelajaran; tanpa itu tombolnya hanya menutup
+     Video.buka({ id, judul, mulai, saatTutup })   layar penuh #video. mulai = alamat pelajaran, dibuka oleh "Lewati video";
+                   tanpa itu tombolnya hanya menutup. Tombol ini sengaja kecil: yang menonjol hanya tombol Putar di tengah video
    YouTube baru dihubungi setelah murid mengetuk Putar. Tanda "sudah ditonton" hanya di HP: eca.video.<id murid> = { materi: id video },
    jadi video yang diganti dianggap belum ditonton. */
 const Video = (() => {
@@ -2446,12 +2447,12 @@ const Video = (() => {
     $('vTeks').textContent = tx(mulai ? 'vDulu' : 'vSimpan');
     $('vTutup').setAttribute('aria-label', tx('mYa'));
     $('vLayar').innerHTML =
-      `<button type="button" class="pl-putar" aria-label="${tx('vPutar')}"><canvas></canvas><i>${PUTAR}</i></button>`;
+      `<button type="button" class="pl-putar" aria-label="${tx('vPutar')}"><canvas></canvas><i>${PUTAR}</i><b>${tx('vPutar')}</b></button>`;
     pasangGambar($('vLayar'), id);
     $('vLayar').firstChild.onclick = () => putar(id);
     $('vAksi').innerHTML = mulai
-      ? `<a class="u2-tombol u2-tombol--emas" href="${mulai}">${tombol('main', tx('vMulai'))}</a>`
-      : `<button type="button" class="u2-tombol u2-tombol--emas">${tombol('mundur', tx($('main').hidden ? 'back' : 'vPapan'))}</button>`;
+      ? `<a class="pl-lewati" href="${mulai}">${tombol('lewati', tx('vLewati'))}</a>`
+      : `<button type="button" class="pl-lewati">${tombol('mundur', tx($('main').hidden ? 'back' : 'vPapan'))}</button>`;
     if (!mulai) $('vAksi').firstChild.onclick = () => $('video').close();
     $('video').showModal();
     $('vLayar').firstChild.focus();
@@ -2578,7 +2579,7 @@ const TX = {
     vDulu: 'Tonton dulu, lalu coba di papan.',
     vSimpan: 'Langkahmu tersimpan. Tonton lagi sesukamu.',
     vPutar: 'Putar video',
-    vMulai: 'Mulai pelajaran',
+    vLewati: 'Lewati video',
     vPapan: 'Kembali ke papan',
     /* peta (peta.js) */
     pKini: 'pelajaranmu sekarang',
@@ -2702,7 +2703,7 @@ const TX = {
     vDulu: 'Watch first, then try it on the board.',
     vSimpan: 'Your progress is saved. Watch as often as you like.',
     vPutar: 'Play the video',
-    vMulai: 'Start the lesson',
+    vLewati: 'Skip the video',
     vPapan: 'Back to the board',
     /* map (peta.js) */
     pKini: 'your next lesson',
@@ -3013,6 +3014,7 @@ const IKON = {
   baju: '<path d="M8 4L3 7l2 5 2-1v9h10v-9l2 1 2-5-5-3a4 4 0 0 1-8 0z"/>',
   cek: '<path d="M5 12.5l5 5 9-10"/>',
   main: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  lewati: '<path d="M5 5.5v13l9-6.5z" fill="currentColor"/><path d="M18.500 5.500v13"/>',
   lampu: '<path d="M9 18h6M10 21.2h4M8.8 15.2a6.3 6.3 0 1 1 6.4 0c-.5.4-.7 1-.7 1.6h-5c0-.6-.2-1.2-.7-1.6z"/>',
   mata: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
   ulang: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/>',
@@ -3801,11 +3803,22 @@ addEventListener('pageshow', e => {
 /* ===== Dunia peta belajar =====
    Bahan untuk peta.js: bab, letak petak, hiasan alam, dan gambar boss. Tidak tahu kemajuan murid dan tidak menyentuh halaman. */
 const Dunia = (() => {
+  /* ----- warna khas tiap level (Rahma, 25 Des 2026: pindah level harus langsung terlihat bedanya) -----
+     lantai: warna dasar peta dan layar "sedang dibangun"; papan: papan misi di atas peta; kabut: awan di depan bab terkunci.
+     Menjadi variabel CSS --lv-lantai, --lv-papan, --lv-kabut pada #peta. Hijau dan biru tidak dipakai untuk lantai. */
+  const WARNA_LEVEL = {
+    Starter: { lantai: '#B8693F', papan: '#6B3218', kabut: '#C99478' },
+    Beginner: { lantai: '#9A7652', papan: '#4A3228', kabut: '#A08777' },
+    Intermediate: { lantai: '#A65972', papan: '#6A2440', kabut: '#C08A9B' },
+    Advanced: { lantai: '#76609F', papan: '#3F2C66', kabut: '#9C8BBB' },
+    Elite: { lantai: '#B08A2E', papan: '#5C4308', kabut: '#C9AC66' },
+  };
   /* ----- bab -----
      Satu bab = beberapa materi berurutan dengan suasana yang sama; `mulai` = id materi pertamanya.
      Daftar ini memuat bab semua level; babDari hanya mengambil yang materinya ada di peta itu.
-     petak: dua warna lantai (selalu keluarga cokelat, tidak hijau atau biru: Rahma). hias: nama di ALAM. */
+     petak: dua warna lantai, selalu sekeluarga dengan warna khas levelnya (WARNA_LEVEL). hias: nama di ALAM. */
   const BAB = [
+    /* Beginner */
     {
       mulai: 'notasi',
       nama: { id: 'Desa Papan', en: 'Board Village' },
@@ -3821,50 +3834,50 @@ const Dunia = (() => {
     {
       mulai: 'opposition-1',
       nama: { id: 'Gunung Endgame', en: 'Endgame Mountain' },
-      petak: ['#87737B', '#786570'],
+      petak: ['#8E7862', '#7F6A55'],
       hias: ['gunung', 'batu', 'cemara', 'kristal'],
     },
     {
       mulai: 'kombinasi-mate',
       nama: { id: 'Istana Raja Hitam', en: "Black King's Palace" },
-      petak: ['#85534F', '#754542'],
+      petak: ['#84593F', '#754C34'],
       hias: ['menara', 'obor', 'panji', 'batu'],
     },
     /* Intermediate */
     {
       mulai: 'elementary-combinations',
       nama: { id: 'Kota Opening', en: 'Opening City' },
-      petak: ['#A37F5E', '#947050'],
+      petak: ['#B5667F', '#A65972'],
       hias: ['rumah', 'pagar', 'panji', 'semak'],
     },
     {
       mulai: 'menyerang-dengan-kuda',
       nama: { id: 'Lembah Serangan', en: 'Attack Valley' },
-      petak: ['#96684A', '#87593D'],
+      petak: ['#AB5C70', '#9C5064'],
       hias: ['batu', 'obor', 'cemara', 'panji'],
     },
     {
       mulai: 'minor-pieces',
       nama: { id: 'Padang Perwira', en: 'Minor Piece Plains' },
-      petak: ['#9C8350', '#8D7444'],
+      petak: ['#B56E78', '#A6616B'],
       hias: ['pohon2', 'jerami', 'semak', 'batu'],
     },
     {
       mulai: 'open-file',
       nama: { id: 'Kota Benteng', en: 'Rook City' },
-      petak: ['#857468', '#76655A'],
+      petak: ['#A2607C', '#93546F'],
       hias: ['menara', 'rumah', 'pagar', 'obor'],
     },
     {
       mulai: 'weak-pawns',
       nama: { id: 'Tambang Pion', en: 'Pawn Mines' },
-      petak: ['#8B6250', '#7C5443'],
+      petak: ['#9C566A', '#8D4A5D'],
       hias: ['jerami', 'kristal', 'batu', 'jamur'],
     },
     {
       mulai: 'benteng-dan-pion',
       nama: { id: 'Puncak Master', en: "Masters' Peak" },
-      petak: ['#7F6E72', '#706066'],
+      petak: ['#8F5577', '#804A6A'],
       hias: ['gunung', 'cemara', 'kristal', 'menara'],
     },
   ];
@@ -3986,7 +3999,7 @@ const Dunia = (() => {
         `<path d="M66 ${y - 20}L90 ${y - 10}M134 ${y - 20}L110 ${y - 10}" stroke="#271529" stroke-width="7" stroke-linecap="round"/></svg>`,
       );
   }
-  return { KOLOM, babDari, letak, siku, simbolAlam, acak, gambarBoss };
+  return { WARNA_LEVEL, KOLOM, babDari, letak, siku, simbolAlam, acak, gambarBoss };
 })();
 
 /* ===== Peta belajar RPG =====
@@ -4058,10 +4071,12 @@ const Peta = (() => {
   /* Kudi berdiri di petaknya; di depan boss ia menunggu di belokan jalan */
   const tempatKudi = l => (l > 0 && semua[l].boss && semua[l].p.st !== 'beres' ? Dunia.siku(titik(l - 1), titik(l)) : titik(l));
 
-  /* ----- jalur level: lima wajah pada satu garis, emas sampai level murid ----- */
+  /* ----- jalur level: lima wajah pada satu garis, emas sampai level murid; sekaligus memasang warna khas level yang dilihat ----- */
   function gambarLevel() {
     const murid = data.kelas < 0 ? 1 : data.kelas; /* tamu: Beginner */
     $('ptLevel').style.setProperty('--sampai', murid * 20 + '%');
+    for (const [bagian, warna] of Object.entries(Dunia.WARNA_LEVEL[pilihan]))
+      $('peta').style.setProperty('--lv-' + bagian, warna);
     $('ptLevel').innerHTML = NAMA_LEVEL.map((nama, i) => {
       const w = Tokoh.WAJAH[i],
         lewat = i < murid;
