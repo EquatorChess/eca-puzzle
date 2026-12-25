@@ -295,13 +295,13 @@ html.ui2 .pl-video .pl-layar{width:min(100% + 32px,900px,calc((100dvh - 250px)*1
 html.ui2 .pl-putar{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}html.ui2 .pl-putar i{width:78px;height:78px;border-radius:22px}html.ui2 .pl-putar i svg{width:40px;height:40px;margin-left:6px}
 html.ui2 .pl-putar b{position:absolute;left:50%;top:calc(50% + 48px);transform:translateX(-50%);padding:6px 12px 7px;border-radius:9px;background:rgba(36,24,19,.86);color:#fff;font:800 17px/1 var(--u2-hf);white-space:nowrap}
 /* jalan keluar dari video: sengaja kecil dan tanpa warna supaya tidak dikira tombol putar (Rahma, 25 Des 2026) */
-/* video habis: ajakan besar di atas gambar depan yang diredupkan */
-html.ui2 .pl-habis{position:relative;display:grid;place-items:center;height:100%}html.ui2 .pl-habis canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:brightness(.45)}
-html.ui2 .pl-habis .u2-tombol{position:relative;width:auto;gap:9px;min-height:60px;padding:0 26px 4px;font-size:1.25rem;text-decoration:none}
+html.ui2 .pl-putar i .pl-ik{width:44px;height:44px;margin:0;stroke-width:2.8}
+/* video habis: ajakan mulai yang besar di bawah video */
+html.ui2 #vAksi .u2-tombol{gap:9px;max-width:440px;margin:0 auto;min-height:56px;font-size:1.2rem;text-decoration:none}
 html.ui2 #vAksi{display:flex;justify-content:flex-end}
 html.ui2 .pl-lewati{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--u2-on-2);font:inherit;font-size:15px;text-decoration:none;cursor:pointer}html.ui2 .pl-lewati svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* HP direbahkan: judul sebaris dengan tombol tutup, sisanya untuk video */
-@media(max-height:480px) and (orientation:landscape){html.ui2 .pl-video{padding:16px 16px 8px}html.ui2 .pl-video[open]{gap:12px}html.ui2 .pl-video>div:first-of-type{width:100%;padding:0 0 4px 58px}html.ui2 .pl-video p{display:none}html.ui2 .pl-video .pl-layar{width:min(100%,calc((100dvh - 132px)*16/9))}}
+@media(max-height:480px) and (orientation:landscape){html.ui2 #vAksi .u2-tombol{min-height:46px}html.ui2 .pl-video{padding:16px 16px 8px}html.ui2 .pl-video[open]{gap:12px}html.ui2 .pl-video>div:first-of-type{width:100%;padding:0 0 4px 58px}html.ui2 .pl-video p{display:none}html.ui2 .pl-video .pl-layar{width:min(100%,calc((100dvh - 132px)*16/9))}}
 html.ui2 .pl-video :focus-visible{outline:4px solid #fff;outline-offset:2px}
 /* level tanpa isi, tombol ke Kudi */
 html.ui2 .pt-tunggu{max-width:430px;margin:0 auto;padding:60px 28px 50px;text-align:center}

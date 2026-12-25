@@ -14,7 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=6b581968"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=cec836bf"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -2412,7 +2412,7 @@ const Adegan = (() => {
      pelajaran.js  tombol #bVideo di kepala halaman
      Video.buka({ id, judul, mulai, saatTutup })   layar penuh #video. mulai = alamat pelajaran, dibuka oleh "Lewati video";
                    tanpa itu tombolnya hanya menutup. Tombol ini sengaja kecil: yang menonjol hanya tombol Putar di tengah video
-   Video habis: gambar depan kembali dengan tombol besar "Mulai pelajaran" (atau "Kembali ke papan"), "Tonton lagi" jadi yang kecil.
+   Video habis: tempat video jadi tombol "Tonton lagi", di bawahnya tombol besar "Mulai pelajaran" (atau "Kembali ke papan").
    YouTube baru dihubungi setelah murid mengetuk Putar. Tanda "sudah ditonton" hanya di HP: eca.video.<id murid> = { materi: id video },
    jadi video yang diganti dianggap belum ditonton. */
 const Video = (() => {
@@ -2443,7 +2443,7 @@ const Video = (() => {
     f.referrerPolicy = 'strict-origin-when-cross-origin'; /* YouTube menolak pemutar tanpa alamat asal */
     f.onload = () => dengarkan(f);
     $('vLayar').replaceChildren(f);
-    aksiKecil(false);
+    aksiKecil();
   }
   /* Pemutar YouTube mengabarkan keadaannya lewat postMessage setelah disapa "listening" (cara yang dipakai skrip IFrame API resminya,
      tanpa memuat skrip luar). Sapaan diulang karena pemutar bisa belum siap saat onload. Keadaan 0 = video habis. */
@@ -2483,30 +2483,28 @@ const Video = (() => {
     return e;
   }
   const teksKembali = () => tx($('main').hidden ? 'back' : 'vPapan');
-  /* baris kecil di bawah video */
-  function aksiKecil(sudahHabis) {
-    if (!sudahHabis)
-      return $('vAksi').replaceChildren(
-        kini.mulai ? tombolKeluar('pl-lewati', 'lewati', tx('vLewati')) : tombolKeluar('pl-lewati', 'mundur', teksKembali()),
-      );
-    $('vAksi').innerHTML = `<button type="button" class="pl-lewati">${tombol('ulang', tx('vLagi'))}</button>`;
-    $('vAksi').firstChild.onclick = putar;
+  /* gambar depan di tempat video; mengetuknya memutar video dari awal */
+  function sampul(ikon, teks) {
+    $('vLayar').innerHTML =
+      `<button type="button" class="pl-putar" aria-label="${teks}"><canvas></canvas><i>${ikon}</i><b>${teks}</b></button>`;
+    pasangGambar($('vLayar'), kini.id);
+    $('vLayar').firstChild.onclick = putar;
   }
-  /* video habis: pemutar dilepas (saran video lain dari YouTube tidak sempat muncul), ajakan mulai jadi yang menonjol */
+  /* di bawah video, sebelum habis: jalan keluar yang kecil */
+  const aksiKecil = () =>
+    $('vAksi').replaceChildren(
+      kini.mulai ? tombolKeluar('pl-lewati', 'lewati', tx('vLewati')) : tombolKeluar('pl-lewati', 'mundur', teksKembali()),
+    );
+  /* video habis: pemutar dilepas (saran video lain dari YouTube tidak sempat muncul). Tempat video jadi tombol putar ulang,
+     ajakan mulai yang besar ada di bawahnya (Rahma, 25 Des 2026) */
   function habis() {
-    const sampul = document.createElement('div'),
-      ajakan = tombolKeluar(
-        'u2-tombol u2-tombol--emas',
-        kini.mulai ? 'main' : 'mundur',
-        kini.mulai ? tx('vMulai') : teksKembali(),
-      );
-    sampul.className = 'pl-habis';
-    sampul.append(document.createElement('canvas'), ajakan);
-    $('vLayar').replaceChildren(sampul);
-    pasangGambar(sampul, kini.id);
+    sampul(`<svg class="pl-ik" viewBox="0 0 24 24" aria-hidden="true">${IKON.ulang}</svg>`, tx('vLagi'));
     $('vTeks').textContent = tx(kini.mulai ? 'vHabis' : 'vSimpan');
-    aksiKecil(true);
-    ajakan.focus();
+    const emas = 'u2-tombol u2-tombol--emas';
+    $('vAksi').replaceChildren(
+      kini.mulai ? tombolKeluar(emas, 'main', tx('vMulai')) : tombolKeluar(emas, 'mundur', teksKembali()),
+    );
+    $('vAksi').firstChild.focus();
   }
   let selesai = null;
   function buka({ id, judul, mulai, saatTutup }) {
@@ -2516,11 +2514,8 @@ const Video = (() => {
     $('vJudul').textContent = judul;
     $('vTeks').textContent = tx(mulai ? 'vDulu' : 'vSimpan');
     $('vTutup').setAttribute('aria-label', tx('mYa'));
-    $('vLayar').innerHTML =
-      `<button type="button" class="pl-putar" aria-label="${tx('vPutar')}"><canvas></canvas><i>${PUTAR}</i><b>${tx('vPutar')}</b></button>`;
-    pasangGambar($('vLayar'), id);
-    $('vLayar').firstChild.onclick = putar;
-    aksiKecil(false);
+    sampul(PUTAR, tx('vPutar'));
+    aksiKecil();
     $('video').showModal();
     $('vLayar').firstChild.focus();
   }
