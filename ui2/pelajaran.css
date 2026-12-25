@@ -50,7 +50,7 @@ html.ui2 .pl-ik{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;s
 /* ============================================================
    PEMUTAR: pelajaran dan Latihan. html.di-main = sedang bermain.
    HP     adegan piksel di atas (mengisi sisa tinggi), lalu kemajuan, kartu instruksi, papan, tombol.
-   Laptop adegan di kiri, semuanya yang lain di kanan.
+   Laptop papan di tengah dan sebesar mungkin, adegan hanya hiasan kecil; lihat blok min-width:900px.
    --pb     lebar papan beserta bingkainya, dihitung dari tinggi layar dikurangi --sisa (tinggi semua yang bukan papan)
    --bingkai tebal bingkai; sama dengan 16 dari 400 satuan di bingkai.js
    Dari JS (pasangTema): --sq-l/--sq-d petak, --sekitar, --garis, --langkah, --serang
@@ -138,15 +138,37 @@ html.ui2 .pl-ajak .pl-ik{flex:none;width:26px;height:26px;color:var(--u2-gold);a
 @media(max-width:899px) and (max-height:700px){html.ui2 .pl-main{--sisa:274px}html.ui2 .pl-main[data-t=pilih]{--sisa:418px}html.ui2 .pl-adegan{flex-basis:76px;min-height:76px}html.ui2 .pl-kerja{gap:6px;padding:7px 0}html.ui2 .pl-kepala{min-height:34px}html.ui2 .pl-gel p{min-height:52px;padding:4px 13px 5px;font-size:1.05rem}html.ui2 .pl-nav,html.ui2 .pl-nav .u2-tombol{min-height:46px}html.ui2 .pl-opsi{gap:5px}html.ui2 .pl-pil{min-height:44px}}
 /* layar sangat pendek: setelah dijawab, pilihan lain disembunyikan supaya Lanjut langsung terlihat */
 @media(max-width:899px) and (max-height:600px){html.ui2 .pl-main:has(.pl-gel.ya) .pl-pil:not(.ya){display:none}}
+/* laptop dan desktop: papan jadi pusat (Rahma, 25 Des 2026). --papan lebar papan, --samping lebar kolom di sebelahnya.
+   >= 1100px  tiga kolom: adegan kecil | papan | kemajuan, instruksi, pilihan, tombol
+   900-1099px dua kolom:  papan | adegan kecil di atas, lalu instruksi, pilihan, tombol */
 @media(min-width:900px){
- html.ui2 .pl-main{--sisa:270px;--pb:min(100vh - var(--sisa),100vw - 420px,760px);flex-direction:row;height:100vh}
- html.ui2 .pl-main[data-t=pilih]{--sisa:430px}
- html.ui2 .pl-adegan{flex:1;border-bottom:0;border-right:4px solid var(--garis)}
- html.ui2 .pl-hp{gap:14px;padding:12px 16px 14px;font-size:1.15rem}html.ui2 .pl-darah{height:22px}
- html.ui2 .pl-kerja{width:max(calc(var(--pb) + 40px),480px);justify-content:center;gap:12px;padding:14px 0}
- html.ui2.di-main .pl-hd{padding:12px;right:max(calc(min(100vh - 270px,100vw - 420px,760px) + 40px),480px)}html.ui2.di-main .pl-jd{font-size:1rem}
- html.ui2 .pl-gel p{min-height:66px;padding:8px 16px 10px;font-size:1.25rem}html.ui2 .pl-kepala{min-height:42px}
+ html.ui2.di-main{--jarak:16px;--samping:310px;--papan:min(100vh - 32px,100vw - var(--samping) - 3*var(--jarak),960px)}
+ html.ui2 .pl-main,html.ui2 .pl-main[data-t=pilih]{--pb:var(--papan);display:grid;grid-template:minmax(66px,1fr) repeat(4,auto) minmax(0,1fr)/var(--pb) minmax(0,480px);justify-content:center;gap:0 var(--jarak);height:100vh;min-height:0;box-sizing:border-box;padding:0 var(--jarak);overflow:clip}
+ html.ui2 .pl-kerja{display:contents}
+ html.ui2 .boardwrap{grid-area:1/1/-1/2;align-self:center;margin:0}
+ html.ui2 .pl-adegan{grid-area:1/2;align-self:end;height:min(200px,100% - 66px);min-height:0;margin-bottom:14px;border:3px solid var(--garis);border-radius:14px}
+ html.ui2 .pl-maju,html.ui2 .pl-gel,html.ui2 .pl-opsi,html.ui2 .pl-nav{grid-column:2;width:auto;margin-bottom:14px}
+ html.ui2 .pl-maju{grid-row:2}html.ui2 .pl-gel{grid-row:3}html.ui2 .pl-opsi{grid-row:4}html.ui2 .pl-nav{grid-row:5;margin-bottom:0;flex-wrap:wrap}
+ html.ui2 .pl-nav:has(#bUlang:not([hidden])) #bLanjut{flex-basis:100%}/* tiga tombol: Lanjut selebar kolom di baris bawah */
+ html.ui2 .pl-gel p{min-height:96px;padding:10px 16px 12px;font-size:1.25rem}html.ui2 .pl-kepala{min-height:42px}
+ html.ui2 .pl-hp{flex-wrap:wrap;gap:5px 9px}html.ui2 .pl-hp b{flex:1 0 100%}
+ html.ui2.di-main .pl-hd{left:auto;right:max(var(--jarak),calc((100vw - var(--papan) - var(--jarak) - 480px)/2));width:min(480px,100vw - var(--papan) - 3*var(--jarak));box-sizing:border-box;padding:14px 0 0}
 }
+@media(min-width:1100px){
+ html.ui2.di-main{--samping:clamp(240px,21vw,420px);--papan:min(100vh - 32px,100vw - 2*var(--samping) - 4*var(--jarak),960px)}
+ html.ui2 .pl-main,html.ui2 .pl-main[data-t=pilih]{grid-template:minmax(66px,1fr) repeat(4,auto) minmax(66px,1fr)/var(--samping) var(--pb) var(--samping)}
+ html.ui2 .boardwrap{grid-column:2}
+ html.ui2 .pl-adegan{grid-area:1/1/-1/2;align-self:center;height:calc(var(--samping)*.78);margin:0}
+ html.ui2 .pl-maju,html.ui2 .pl-gel,html.ui2 .pl-opsi,html.ui2 .pl-nav{grid-column:3}
+ html.ui2 .pl-gel p{font-size:max(1.2rem,calc(var(--samping)*.062))}
+ html.ui2.di-main .pl-hd{--tepi:calc((100vw - var(--papan) - 2*var(--samping) - 2*var(--jarak))/2);left:var(--tepi);right:var(--tepi);width:auto;pointer-events:none}html.ui2.di-main .pl-hd>*{pointer-events:auto}
+ html.ui2.di-main .pl-jd{max-width:calc(var(--samping) - 76px);font-size:1rem}
+}
+/* kolom samping sempit: "Putih jalan" sudah tertulis di ajakan bawah; judul tempat hanya bila cukup lebar */
+@media(min-width:1100px) and (max-width:1599px){html.ui2 .pl-kepala #sisi{display:none}}
+@media(min-width:900px) and (max-width:1099px){html.ui2.di-main .pl-jd{visibility:hidden}}
+/* HP besar yang direbahkan: gambar disembunyikan, darah boss tetap ada */
+@media(min-width:900px) and (max-width:1099px) and (max-height:560px){html.ui2 .pl-adegan{height:auto}html.ui2 .pl-adegan:has(.pl-hp[hidden]),html.ui2 .pl-adegan canvas{display:none}html.ui2 .pl-hp{flex-wrap:nowrap}html.ui2 .pl-hp b{flex:none}}
 
 /* menu bawah HP, hanya di daftar pelajaran (sama dengan menu beranda) */
 html.ui2 .pl-tab{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:4px;background:var(--u2-bar);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
