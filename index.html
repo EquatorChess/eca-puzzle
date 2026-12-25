@@ -1510,13 +1510,20 @@ if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(
 addEventListener('resize',function(){if(!root.classList.contains('kb'))kbH0=Math.max(innerHeight,kbTinggi())});
 addEventListener('pageshow',kbLepas);addEventListener('hashchange',kbLepas);
 document.addEventListener('visibilitychange',kbLepas);
+/* Server menjawab "keluar" (token tidak sah). Jangan langsung mengeluarkan murid: tanya sekali lagi setelah jeda singkat (jawaban keliru sesaat tidak boleh membuat murid terlempar),
+   dan catat sebabnya di eca.keluar.log supaya kejadian berikutnya bisa ditelusuri (bentuk token dan masa berlakunya; tanpa tanda tangan). Hanya bila dua kali "keluar" berturut-turut, jalankan fungsi `lanjut`. */
+function konfirmasiKeluar(dari,lanjut){var tk=token,p=String(tk||'').split('.'),exp=p.length===3?parseInt(p[1],36)*1000:0,
+  cat={t:Date.now(),dari:dari,bagian:p.length,exp:exp||null,lewat:exp?exp<Date.now():null,hal:location.pathname};
+  setTimeout(function(){if(token!==tk){return}api({aksi:'profil',token:tk}).then(function(j){
+    if(j&&j.keluar&&token===tk){cat.dikonfirmasi=1;ls.set('eca.keluar.log',cat);lanjut()}
+    else if(j&&j.ok){profil=j.profil;ls.set('eca.profil',profil);tampil()}},function(){})},1200)}
 function keluarkan(){ls.del('eca.per');ls.del('eca.ligaK');ligaK=null;token=profil=null;ls.del('eca.token');ls.del('eca.profil');bersihLokal();perJ=null;lihat('latihan',true);try{history.replaceState(null,'',location.pathname)}catch(e){}tampil()}
 /*cepat30*/function simpanan(k){var x=ls.get(k,null);return x&&x.j&&profil&&x.id===profil.id&&Date.now()-x.t<6048e5?x:null}
 function simpan(k,j){if(profil&&j&&j.ok)ls.set(k,{id:profil.id,t:Date.now(),j:j})}
 function infoSegar(box,t,gagal){if(!box)return;var e=box.querySelector('.segar-i');if(!e){e=document.createElement('p');e.className='segar-i';e.setAttribute('role','status');box.insertBefore(e,box.firstChild)}
   var d=new Date(t),jam=('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2);e.textContent=gagal?'Belum tersambung. Ini data pukul '+jam+'.':'Memperbarui… (data pukul '+jam+')'}
 function segarkan(){if(!token||Date.now()-sedot<20000)return;sedot=Date.now();
-  api({aksi:'profil',token:token}).then(function(j){if(j.keluar){keluarkan();return}if(j.ok){profil=j.profil;ls.set('eca.profil',profil);catatRating();tugasBox();tabDot();if(V==='tugas')isiTugas();if(V==='saya')isiSaya()}},function(){})}
+  api({aksi:'profil',token:token}).then(function(j){if(j.keluar){konfirmasiKeluar('segarkan',function(){keluarkan()});return}if(j.ok){profil=j.profil;ls.set('eca.profil',profil);catatRating();tugasBox();tabDot();if(V==='tugas')isiTugas();if(V==='saya')isiSaya()}},function(){})}
 function catatRating(){if(!profil||!profil.rating)return;var rt=ls.get('eca.lat.rating',{});rt[tglS(new Date())]=profil.rating;var ks=Object.keys(rt).sort();while(ks.length>45)delete rt[ks.shift()];ls.set('eca.lat.rating',rt)}
 function tugasBelum(){var T=(profil&&profil.akses&&profil.akses.tugas)||[];return T.filter(function(t){return !t.selesai})}
 function tabDot(){var n=token&&profil?tugasBelum().length:0;document.querySelectorAll('.tdot').forEach(function(d){d.hidden=!n;var b=d.parentNode;b.setAttribute('aria-label',n?'Tugas, '+n+' belum selesai':'Tugas')});tandaPer();tandaLiga()}
@@ -1820,7 +1827,7 @@ var mp=location.hash.match(/pelatih=([A-Za-z0-9._-]+)/);
 if(mp){api({aksi:'cekPelatih',token:mp[1]}).then(function(j){if(j.ok){ls.set('eca.pelatih',{token:mp[1],nama:j.nama});if(window.__pelatih)window.__pelatih(true);if(window.__sapa)window.__sapa('Halo, '+j.nama+'!','Mode pelatih sudah aktif. Ini tampilan beranda murid.')}else if(window.__sapa)window.__sapa('Tautan pelatih tidak berlaku','Buka lagi dari Ruang Pelatih ya.');try{history.replaceState(null,'',location.pathname)}catch(e){}},function(){})}
 else{var pl=ls.get('eca.pelatih',null);if(pl)api({aksi:'cekPelatih',token:pl.token}).then(function(j){if(!j.ok&&!j.galat){ls.del('eca.pelatih');if(window.__pelatih)window.__pelatih(false)}},function(){})}
 if(token)sedot=Date.now();
-if(token)api({aksi:'profil',token:token}).then(function(j){if(j.keluar){token=profil=null;ls.del('eca.token');ls.del('eca.profil')}else if(j.ok){profil=j.profil;ls.set('eca.profil',profil)}sedot=Date.now();tampil();tanyaNegara();var sp=sapaPR();if(sp&&window.__sapa)window.__sapa('Hai, '+profil.nama+'!',sp)},function(){});
+if(token)api({aksi:'profil',token:token}).then(function(j){if(j.keluar){konfirmasiKeluar('muat',keluarkan)}else if(j.ok){profil=j.profil;ls.set('eca.profil',profil)}sedot=Date.now();tampil();tanyaNegara();var sp=sapaPR();if(sp&&window.__sapa)window.__sapa('Hai, '+profil.nama+'!',sp)},function(){});
 })();
 </script>
 <script>/* Peta Petualangan tab Latihan (26 Nov 2026). Posisi = rating puncak. Pulau = 200 rating, petak = 10 rating. */
