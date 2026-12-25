@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script>/*ui2-bendera*/(function(){"/*ui2-param*/".slice(13);try{localStorage.removeItem('eca.ui')}catch(e){}window.ECA_UI2={aktif:1,dasar:"/*ui2-situs*/".slice(13)};var r=document.documentElement;r.classList.add('ui2','u2-tunggu');try{var s=document.createElement('style');s.textContent='html.u2-tunggu body{visibility:hidden}';document.head.appendChild(s)}catch(e){}var t=0,b=function(){if(!t){t=1;r.classList.remove('u2-tunggu')}};document.addEventListener('DOMContentLoaded',b);setTimeout(b,2500)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3B2B24">
 <meta name="color-scheme" content="only light">
@@ -13,6 +14,7 @@
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
 </style>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/pelajaran.css?v=094c42c9"><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="pl-hd">
@@ -1038,12 +1040,22 @@ const { BINGKAI, bingkaiDari } = (() => {
     api: (t, a) => lingkaran(9, 8, 11, t) + bidang('M9-3C16 4 17 16 9 17 1 16 2 8 6 5 6 9 9 8 9-3z', a),
     jam: (t, a) => lingkaran(9, 8, 11, a) + lingkaran(9, 8, 8.5, '#FFF6E4') + goresan('M9 3V8H13', t, 1.8),
   };
+  /* hiasan sudut berpusat di (9,8); digeser, tidak diputar, supaya mahkota dan perisai tegak di keempat sudut. Hanya siku yang diputar */
+  const tegak = s =>
+    [
+      [0, 0],
+      [382, 0],
+      [0, 384],
+      [382, 384],
+    ]
+      .map(([x, y]) => `<g transform="translate(${x} ${y})">${s}</g>`)
+      .join('');
   const bingkaiDari = ({ motif, sudut: hiasan, alas: w, tepi, aksen }) =>
     alas(w, 8) +
     garis(1.5, tepi, 7, 2) +
     garis(14.8, tepi, 1, 1.4) +
     sisi(MOTIF[motif](tepi, aksen)) +
-    sudut(SUDUT[hiasan](tepi, aksen));
+    (hiasan === 'siku' ? sudut(SUDUT.siku(tepi, aksen)) : tegak(SUDUT[hiasan](tepi, aksen)));
 
   const BINGKAI = {
     /* sampul buku: tepi halaman, sudut emas, pita pembatas */
