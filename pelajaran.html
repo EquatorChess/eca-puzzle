@@ -2529,6 +2529,54 @@ const Video = (() => {
   return { TANDA: `<span class="pt-video" aria-hidden="true">${PUTAR}Video</span>`, untuk, baris, pasangGambar, buka };
 })();
 
+/* ===== Versi baru situs =====
+   Tab yang dibiarkan terbuka tetap memakai halaman lama walau situs sudah diperbarui. Saat murid kembali ke tab ini (dan tiap 10 menit),
+   nomor versi halaman dibandingkan dengan pelajaran/versi.json; kalau berbeda, halaman dimuat ulang sendiri pada saat yang aman.
+   Kedua nomor ditulis bangun_pelajaran.py. */
+const Versi = (() => {
+  const INI = 'a359575a06',
+    JEDA = 10 * 60 * 1000,
+    KUNCI = 'eca.pelajaran.versi';
+  let baru = null;
+  /* sessionStorage mengingat versi yang sudah dicoba, supaya halaman tidak dimuat ulang berkali-kali */
+  const sudahDicoba = () => {
+    try {
+      return sessionStorage.getItem(KUNCI) === baru;
+    } catch (e) {
+      return true;
+    }
+  };
+  /* aman = langkah murid tersimpan (tulis), jadi setelah dimuat ulang ia kembali ke soal yang sama.
+     Tidak aman: video atau lembar lain sedang terbuka, layar selesai, dan mengulang pelajaran yang sudah selesai (langkahnya tidak disimpan). */
+  const aman = () => {
+    if (document.querySelector('dialog[open]') || !$('selesai').hidden || !$('muat').hidden) return false;
+    return $('main').hidden || !beres(P);
+  };
+  const muatUlang = () => {
+    if (!baru || sudahDicoba() || !aman()) return;
+    try {
+      sessionStorage.setItem(KUNCI, baru);
+    } catch (e) {
+      return;
+    }
+    location.replace(alamat(K && K.id, P && P.id)); /* daftar pelajaran memakai alamat materinya, bukan pelajaran terakhir */
+  };
+  const periksa = async () => {
+    try {
+      const r = await fetch('pelajaran/versi.json', { cache: 'no-store' });
+      const { versi } = await r.json();
+      baru = versi && versi !== INI ? versi : null;
+    } catch (e) {} /* sedang tanpa internet: dicoba lagi nanti */
+  };
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden) return;
+    await periksa();
+    muatUlang();
+  });
+  setInterval(() => document.hidden || periksa(), JEDA);
+  return { muatUlang };
+})();
+
 /* ===== Pelajaran interaktif Kudi =====
    Kudi menjelaskan di papan, lalu murid langsung mempraktikkannya. Isi pelajaran = data (pelajaran/<kursus>.json);
    pemutar ini tidak tahu apa pun tentang materinya. Format data: pelajaran/README.md.
@@ -3148,6 +3196,7 @@ function jalur() {
   P = null;
   klip.pause();
   layar('jalur');
+  Versi.muatUlang();
   const n = K.pelajaran.length,
     b = K.pelajaran.filter(beres).length,
     k = berikut();
@@ -3209,6 +3258,7 @@ function buka(x) {
   history.replaceState(null, '', alamat(K.id, P.id)); /* muat ulang halaman = tetap di pelajaran ini */
   papan = null;
   ke(Math.min(m.i, L.length - 1));
+  Versi.muatUlang();
 }
 /* warna papan, bingkai, dan adegan mengikuti tempat materi (tema.js) */
 function pasangTema() {
