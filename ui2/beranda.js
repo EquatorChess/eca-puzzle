@@ -174,7 +174,7 @@
     var nm = namaBot(slug), H;
     if (tamu) {
       H = '<div class="u2-bot-hd"><img class="u2-bot-av u2-redup" src="bot/avatar/gordon.webp" alt="" width="64" height="64">' +
-        '<div class="u2-bot-id"><div class="u2-lbl">' + t('Lawan Bot', 'Play a Bot') + '</div><h2 class="u2-bot-nm" id="botNm">' + t('31 bot menunggumu', '31 bots are waiting') + '</h2></div></div>' +
+        '<div class="u2-bot-id"><div class="u2-lbl">' + t('Lawan Bot', 'Play a Bot') + '</div><h2 class="u2-bot-nm" id="botNm">' + t('33 bot menunggumu', '33 bots are waiting') + '</h2></div></div>' +
         '<div class="u2-bot-kosong"><span class="u2-ib">' + ikon('kunci') + '</span><p><b>' + t('Khusus murid ECA.', 'For ECA students.') + '</b> ' +
         t('Masuk dulu untuk main lawan bot dan menyimpan analisis partaimu.', 'Sign in to play the bots and keep your game analysis.') + '</p></div>';
     } else {
