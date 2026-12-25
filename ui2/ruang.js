@@ -446,6 +446,7 @@
       if (!a[1].ok) throw new Error('belajarPel');
       var dari = {}; a[1].murid.forEach(function (m) { dari[m.id] = m; });
       var materi = a[0].materi.filter(function (m) { return m.pel; });
+      materi.forEach(function (m) { m.level = m.level || a[0].level; });   // daftar.json lama di cache browser: satu level untuk semua
       return { materi: materi, level: LEVEL_BLJ.filter(function (l) { return materi.some(function (x) { return x.level === l; }); }), dari: dari };
     });
     BLJ.catch(function () { BLJ = null; });   // gagal: dicoba lagi saat halaman dibuka lagi
