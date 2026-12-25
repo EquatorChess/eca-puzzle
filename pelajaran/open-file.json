@@ -1,0 +1,916 @@
+{
+ "id": "open-file",
+ "kode": "IM-03",
+ "level": "Intermediate",
+ "judul": {
+  "id": "The Open File",
+  "en": "The Open File"
+ },
+ "ringkas": {
+  "id": "Buka satu file, lalu masuk dengan Benteng.",
+  "en": "Open a file, then go in with the Rook."
+ },
+ "sumber": "Kurikulum v2, IM-03",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "membuka-file",
+   "ikon": "p",
+   "judul": {
+    "id": "Membuka file",
+    "en": "Opening a file"
+   },
+   "ringkas": {
+    "id": "Pertukaran di pusat membuka garis.",
+    "en": "Trades in the centre open lines."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+     "kudi": "senang",
+     "teks": {
+      "id": "**Open file** = file tanpa pion. Jalan untuk Benteng!",
+      "en": "An **open file** has no pawns. A road for Rooks!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Be3",
+      "Bxe3",
+      "fxe3"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Aku mengajak tukar Gajah.",
+      "en": "I offer a trade of Bishops."
+     }
+    },
+    {
+     "t": "jelas",
+     "sorot": [
+      "f1",
+      "f2"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion f pindah ke e-file. f-file terbuka untukku!",
+      "en": "My f-pawn moved to the e-file. The f-file is open!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bq1rk1/ppp2ppp/2np1n2/4p3/2B1P3/2NPPN2/PPP3PP/R2QK2R w KQ - 1 8",
+     "jawab": "O-O",
+     "teks": {
+      "id": "Bawa Benteng ke file yang terbuka!",
+      "en": "Bring your Rook to the open file!"
+     },
+     "benar": {
+      "id": "Bagus! Satu langkah, Benteng langsung aktif.",
+      "en": "Good! One move and the Rook is active."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja dan Benteng bisa bergerak bersama.",
+      "en": "King and Rook can move together."
+     },
+     "juga": {
+      "Bb3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qd2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "r1bq1rk1/ppp2pp1/1bnp1n1p/4p3/2B1P3/2NPBN2/PPPQ1PPP/2KR3R w - - 0 9",
+     "sorot": [
+      "h6"
+     ],
+     "main": [
+      "h3",
+      "Re8",
+      "g4"
+     ],
+     "panah": [
+      "g4g5",
+      "g5h6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion lawan yang maju juga pegangan untuk membuka file.",
+      "en": "An advanced enemy pawn is a hook to open a file."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Supaya pion berkurang",
+       "en": "To have fewer pawns"
+      },
+      {
+       "id": "Supaya Raja bisa jalan",
+       "en": "So the King can walk"
+      },
+      {
+       "id": "Supaya Benteng bisa masuk",
+       "en": "So the Rook can go in",
+       "ya": 1
+      }
+     ],
+     "teks": {
+      "id": "Untuk apa kita membuka file?",
+      "en": "Why do we open a file?"
+     },
+     "benar": {
+      "id": "Betul! Benteng butuh jalan.",
+      "en": "Right! Rooks need roads."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Buah apa yang suka garis lurus?",
+      "en": "Which piece loves straight lines?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "masuk-lewat-file",
+   "ikon": "r",
+   "judul": {
+    "id": "Masuk lewat file",
+    "en": "Going in"
+   },
+   "ringkas": {
+    "id": "Tujuannya rank 7 dan 8.",
+    "en": "The goal is the 7th and 8th rank."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "1q5k/1p4p1/2p3P1/8/8/8/1P6/1KQ5 w - - 0 1",
+     "main": [
+      "Qh1+",
+      "Kg8",
+      "Qh7+",
+      "Kf8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Queen masuk lewat h-file sambil check.",
+      "en": "The Queen enters on the h-file with check."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qh8+",
+      "Ke7",
+      "Qxb8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Lalu ke rank 8. Raja pergi, Queen Hitam hilang!",
+      "en": "Then the 8th rank. The King goes, the Queen falls!"
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "rr4k1/8/7p/ppbPp1p1/4P1P1/6N1/PP1R4/1K2R3 w - - 0 1",
+     "main": [
+      "Rh2",
+      "Kh7",
+      "Reh1"
+     ],
+     "panah": [
+      "h2h6",
+      "h1h6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Kalau ada pion penghalang, tumpuk penyerang.",
+      "en": "If a pawn blocks the way, pile up attackers."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/7k/rr1b3p/pp2pNp1/4P1P1/8/PP5R/1K5R w - - 0 5",
+     "jawab": "Rxh6+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Pion Hitam menghalangi h-file. Bongkar!",
+      "en": "A black pawn blocks the h-file. Break it!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng depan makan, Benteng belakang mendukung.",
+      "en": "The front Rook takes, the back Rook supports."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh8+",
+     "balas": "Kf7",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng depan makan, Benteng belakang mendukung.",
+      "en": "The front Rook takes, the back Rook supports."
+     },
+     "juga": {
+      "Rg6+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "R1h7+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Dua Benteng di rank 7 dan 8.",
+      "en": "Great! Rooks on the 7th and 8th ranks."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng depan makan, Benteng belakang mendukung.",
+      "en": "The front Rook takes, the back Rook supports."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "2rb4/6k1/5p2/8/3N4/8/5R2/K4R2 w - - 0 1",
+     "main": [
+      "Ne6+",
+      "Kg6",
+      "Nxd8",
+      "Rxd8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Penjaga garis juga bisa ditukar dulu.",
+      "en": "You can also trade off the guard first."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxf6+",
+     "teks": {
+      "id": "Penjaganya hilang. Masuk!",
+      "en": "The guard is gone. Go in!"
+     },
+     "benar": {
+      "id": "Tepat! File itu sekarang milikmu.",
+      "en": "Right! The file is yours now."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Dua Bentengmu berdiri di satu file.",
+      "en": "Both your Rooks stand on one file."
+     },
+     "juga": {
+      "Ra2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rb2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg1+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg2+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "1q4k1/1p4p1/2p3P1/8/8/8/1P6/1K5Q w - - 2 2",
+     "jawab": "Qh7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "File mana yang bisa kamu kuasai?",
+      "en": "Which file can you control?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qh8+",
+     "balas": "Ke7",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Masuk ke rank 7 atau 8.",
+      "en": "Go to the 7th or 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxb8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "File mana yang bisa kamu kuasai?",
+      "en": "Which file can you control?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7Q/1p1qk1p1/2p3P1/8/8/8/1P6/1K6 w - - 6 4",
+     "jawab": "Qxg7+",
+     "balas": "Ke8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Masuk ke rank 7 atau 8.",
+      "en": "Go to the 7th or 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxd7+",
+     "balas": "Kxd7",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "File mana yang bisa kamu kuasai?",
+      "en": "Which file can you control?"
+     },
+     "juga": {
+      "Qg8+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qh8+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "g7",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Masuk ke rank 7 atau 8.",
+      "en": "Go to the 7th or 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "4k3/1p6/2p5/3p4/PP1P4/8/8/K1R5 w - - 0 1",
+     "jawab": "b5",
+     "teks": {
+      "id": "Buka c-file untuk Bentengmu dengan pion!",
+      "en": "Open the c-file for your Rook with a pawn!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang pion yang menutup jalan Benteng.",
+      "en": "Attack the pawn that blocks your Rook."
+     },
+     "juga": {
+      "Kb1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rc2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rc3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rc5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r4b2/7k/1r5p/pp1PpNp1/4P1P1/8/PP5R/1K5R w - - 6 4",
+     "jawab": "d6",
+     "teks": {
+      "id": "Tutup jalan Benteng Hitam yang menjaga h-file!",
+      "en": "Cut off the black Rook guarding the h-file!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Satu langkah pion bisa memutus penjagaan.",
+      "en": "One pawn move can cut the defence."
+     },
+     "juga": {
+      "Rc1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rc2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rd1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rd2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Re1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7R/7R/rr1b1k2/pp2pNp1/4P1P1/8/PP6/1K6 w - - 5 8",
+     "jawab": "Rg7",
+     "teks": {
+      "id": "Langkah tenang yang mengancam **checkmate**!",
+      "en": "A quiet move that threatens **checkmate**!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Satu Benteng di rank 8, satu di rank 7.",
+      "en": "One Rook on the 8th, one on the 7th."
+     },
+     "juga": {
+      "Rd7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rh6+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqk2r/ppp2ppp/2np1n2/4p3/2B1P3/2NPbN2/PPP2PPP/R2QK2R w KQkq - 0 7",
+     "jawab": "fxe3",
+     "teks": {
+      "id": "Makan balik dan buka file untuk Benteng!",
+      "en": "Take back and open a file for your Rook!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Gajah.",
+      "en": "Exactly! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang membuka f-file?",
+      "en": "Which pawn opens the f-file?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bq1rk1/ppp2pp1/1bnp1n1p/4p3/2B1P3/2NPBN2/PPPQ1PPP/2KR3R w - - 0 9",
+     "jawab": "h3",
+     "teks": {
+      "id": "Siapkan pion g untuk membuka file ke Raja!",
+      "en": "Prepare the g-pawn to open a file to the King!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Dukung pion g dengan pion lain.",
+      "en": "Support the g-pawn with another pawn."
+     },
+     "juga": {
+      "Bxb6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Kb1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rhe1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rhg1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "d4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bq1rk1/ppp2p1p/2np1np1/4p3/2B1P3/2NP1N2/PPPQ1PPP/2KR3R w - - 0 9",
+     "jawab": "h4",
+     "teks": {
+      "id": "Pion g Hitam sudah maju. Mulai buka h-file!",
+      "en": "The black g-pawn has moved. Start opening the h-file!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion h menjadi palu.",
+      "en": "The h-pawn is the hammer."
+     },
+     "juga": {
+      "Ng5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qh6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rde1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "d4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "6k1/1p1q2p1/2p3P1/8/8/8/1P6/1K5Q w - - 2 2",
+     "jawab": "Qh7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "File mana yang bisa kamu kuasai?",
+      "en": "Which file can you control?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qh8+",
+     "balas": "Ke7",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Masuk ke rank 7 atau 8.",
+      "en": "Go to the 7th or 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxg7+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "File mana yang bisa kamu kuasai?",
+      "en": "Which file can you control?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rr6/7k/7p/ppbPp1p1/4P1P1/6N1/PP5R/1K2R3 w - - 2 2",
+     "jawab": "Reh1",
+     "teks": {
+      "id": "Tumpuk Benteng di h-file!",
+      "en": "Double your Rooks on the h-file!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng kedua berdiri di belakang.",
+      "en": "The second Rook stands behind."
+     },
+     "juga": {
+      "Nf5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rc1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rc2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rd1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2rb4/8/4Npk1/8/8/8/5R2/K4R2 w - - 2 2",
+     "jawab": "Nxd8",
+     "balas": "Rxd8",
+     "teks": {
+      "id": "Singkirkan penjaga, lalu masuk lewat f-file!",
+      "en": "Remove the guard, then enter on the f-file!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kudamu bisa memakan penjaga itu.",
+      "en": "Your Knight can take that guard."
+     },
+     "juga": {
+      "Kb1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Ra2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rb2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg1+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg2+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxf6+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kudamu bisa memakan penjaga itu.",
+      "en": "Your Knight can take that guard."
+     },
+     "juga": {
+      "Ra2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rb2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg1+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg2+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

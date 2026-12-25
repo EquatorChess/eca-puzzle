@@ -1,0 +1,433 @@
+{
+ "id": "king-side-attack",
+ "kode": "LS-14",
+ "level": "Intermediate",
+ "judul": {
+  "id": "King-Side Attack",
+  "en": "King-Side Attack"
+ },
+ "ringkas": {
+  "id": "Buka garis ke Raja, lalu serbu.",
+  "en": "Open lines to the King, then storm in."
+ },
+ "sumber": "Kurikulum v2, LS-14",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "buka-h-file",
+   "ikon": "r",
+   "judul": {
+    "id": "Buka h-file",
+    "en": "Open the h-file"
+   },
+   "ringkas": {
+    "id": "Pion h menjadi palu.",
+    "en": "The h-pawn is the hammer."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r1bq1rk1/pppnppbp/3p1np1/8/3P1B2/3BPN2/PPPN1PPP/R2QK2R w KQ - 0 1",
+     "sorot": [
+      "g6"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Hitam sudah main g6. Itu pegangan untuk pion h!",
+      "en": "Black has played g6. That is a hook for the h-pawn!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "h4",
+      "Re8",
+      "h5",
+      "Nxh5"
+     ],
+     "panah": [
+      "h1h5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion h maju terus, sampai garisnya terbuka.",
+      "en": "The h-pawn runs until the file opens."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxh5",
+     "balas": "gxh5",
+     "teks": {
+      "id": "Korbankan Benteng untuk membuka Raja Hitam!",
+      "en": "Give up the Rook to open the black King!"
+     },
+     "benar": {
+      "id": "Berani! Pion pelindung Raja tercabut.",
+      "en": "Brave! The shield is torn away."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kuda Hitam di tepi menutup garismu.",
+      "en": "The black Knight on the edge blocks your file."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Bxh7+",
+     "teks": {
+      "id": "Teruskan! Buka jalan untuk Queen dan Kuda.",
+      "en": "Go on! Open the way for Queen and Knight."
+     },
+     "benar": {
+      "id": "Hebat! Raja Hitam dipaksa keluar.",
+      "en": "Great! The black King is forced out."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Gajahmu menatap pion di depan Raja.",
+      "en": "Your Bishop eyes a pawn next to the King."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Selalu, di setiap partai",
+       "en": "Always, in every game"
+      },
+      {
+       "id": "Saat Rajamu juga di sisi itu",
+       "en": "When your King is there too"
+      },
+      {
+       "id": "Lawan sudah main g6 atau h6",
+       "en": "They have played g6 or h6",
+       "ya": 1
+      }
+     ],
+     "teks": {
+      "id": "Kapan pion h baik untuk menyerang?",
+      "en": "When is the h-pawn a good attacker?"
+     },
+     "benar": {
+      "id": "Betul! Ada pegangan untuk membuka garis.",
+      "en": "Right! There is a hook to open a line."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat pegangan tadi.",
+      "en": "Remember the hook."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tukar-gajah-penjaga",
+   "ikon": "b",
+   "judul": {
+    "id": "Tukar Gajah penjaga",
+    "en": "Trade the guard Bishop"
+   },
+   "ringkas": {
+    "id": "Qd2 lalu Bh6: petak gelap jadi lemah.",
+    "en": "Qd2 then Bh6: the dark squares get weak."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r2q1rk1/pbppnpbp/1pn1p1p1/4P3/3P4/2NBBN2/PPP2PPP/R2Q1RK1 w - - 0 1",
+     "sorot": [
+      "g7",
+      "f6",
+      "h6"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Gajah di g7 menjaga semua petak gelap.",
+      "en": "The g7 Bishop guards all the dark squares."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qd2",
+      "d6",
+      "Bh6"
+     ],
+     "panah": [
+      "h6g7",
+      "d2h6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Queen dan Gajah berbaris, lalu ajak tukar.",
+      "en": "Queen and Bishop line up, then offer a trade."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "dxe5",
+      "Bxg7",
+      "Kxg7",
+      "dxe5"
+     ],
+     "sorot": [
+      "f6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Setelah Gajah itu hilang, f6 menjadi petak Kudaku.",
+      "en": "Once that Bishop is gone, f6 belongs to my Knight."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bq1rk1/ppp1ppbp/2np1np1/8/3PP3/2N1BN2/PPPQ1PPP/R3KB1R w KQ - 0 1",
+     "jawab": "Bh6",
+     "teks": {
+      "id": "Ajak tukar Gajah penjaga Raja Hitam!",
+      "en": "Offer a trade for the black King's guard!"
+     },
+     "benar": {
+      "id": "Tepat! Petak gelap Hitam akan lemah.",
+      "en": "Right! Black's dark squares will be weak."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen sudah mendukung diagonal itu.",
+      "en": "The Queen already supports that diagonal."
+     },
+     "juga": {
+      "Be2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "O-O-O": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "d5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r4rk1/pbq2p2/1p2p1pQ/6N1/8/8/PPP2PPP/3R2K1 w - - 0 1",
+     "jawab": "Qh7#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kuda menjaga Queen.",
+      "en": "**Checkmate**! The Knight guards the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kudamu sudah menguasai petak di dekat Raja.",
+      "en": "Your Knight already controls squares near the King."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "r1bqr3/pppnppbk/3p4/7p/3P1B2/4PN2/PPPN1PP1/R2QK3 w Q - 0 5",
+     "jawab": "Ng5+",
+     "teks": {
+      "id": "Teruskan serangan ke Raja!",
+      "en": "Carry on the attack on the King!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check dengan Kuda membuka jalan Queen.",
+      "en": "A Knight check opens the way for the Queen."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "3r1r2/pb3pk1/1p3Npp/2q1PP2/2ppR1P1/5R2/PPPQ3P/6K1 w - - 5 20",
+     "jawab": "Qxh6+",
+     "balas": "Kxh6",
+     "teks": {
+      "id": "Teruskan serangan ke Raja!",
+      "en": "Carry on the attack on the King!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Korbankan Queen, Benteng yang menyelesaikan.",
+      "en": "Give up the Queen, the Rook finishes."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh3+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kejar Raja dengan kedua Kuda.",
+      "en": "Chase the King with both Knights."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqr3/pppn1pb1/3p2k1/4p1Np/3P1B2/4PN2/PPP2PP1/R2QK3 w Q - 0 7",
+     "jawab": "Nh4+",
+     "balas": "Kf6",
+     "teks": {
+      "id": "Teruskan serangan ke Raja!",
+      "en": "Carry on the attack on the King!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kejar Raja dengan kedua Kuda.",
+      "en": "Chase the King with both Knights."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nh7+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen dulu, lalu Rajamu castling.",
+      "en": "Queen first, then castle."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bqr3/pppn1p1N/3p4/3Ppk1p/5B2/4P3/PPP2PP1/R2QK3 w Q - 0 13",
+     "jawab": "Qxh5+",
+     "balas": "Ke4",
+     "teks": {
+      "id": "Teruskan serangan ke Raja!",
+      "en": "Carry on the attack on the King!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen dulu, lalu Rajamu castling.",
+      "en": "Queen first, then castle."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "O-O-O",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check dengan Kuda membuka jalan Queen.",
+      "en": "A Knight check opens the way for the Queen."
+     },
+     "juga": {
+      "Qf3+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qxf7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rd1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

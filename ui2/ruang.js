@@ -435,6 +435,7 @@
   /* ---------- 6d. Belajar: kemajuan pelajaran Kudi (permintaan Rahma 24 Des) ----------
      Data: aksi `belajarPel` ({id, t, k: {'materi/pelajaran': bintang}}) + pelajaran/daftar.json di situs (urutan dan judul materi).
      Dimuat saat halaman Belajar atau panel murid dibuka, sekali per "Segarkan data" (objek D baru). */
+  var LEVEL_BLJ = ['Starter', 'Beginner', 'Intermediate', 'Advanced', 'Elite'];   // urutan kelas, sama dengan LEVEL di pelajaran.js
   var BLJ = null, BLJ_D = null, BLJ_F = '', SEMINGGU = 7 * 864e5;
   function muatBelajar() {
     if (BLJ_D === D() && BLJ) return BLJ;
@@ -444,26 +445,32 @@
     BLJ = Promise.all([daftar, maju]).then(function (a) {
       if (!a[1].ok) throw new Error('belajarPel');
       var dari = {}; a[1].murid.forEach(function (m) { dari[m.id] = m; });
-      return { level: a[0].level, materi: a[0].materi.filter(function (m) { return m.pel; }), dari: dari };
+      var materi = a[0].materi.filter(function (m) { return m.pel; });
+      return { materi: materi, level: LEVEL_BLJ.filter(function (l) { return materi.some(function (x) { return x.level === l; }); }), dari: dari };
     });
     BLJ.catch(function () { BLJ = null; });   // gagal: dicoba lagi saat halaman dibuka lagi
     return BLJ;
   }
-  /* ringkasan satu murid: materi selesai, materi sekarang, dan statusnya */
+  /* ringkasan satu murid. Angkanya (tamat, kini, rinci) hanya untuk SATU level: level kelasnya, atau level berikutnya bila yang itu tamat;
+     sama dengan levelMurid() di pelajaran.js. semua = rincian tiap level untuk dialog. */
   function hitungBelajar(b, id) {
-    var m = b.dari[id], k = (m && m.k) || {}, kini = null, tamat = 0;
-    var rinci = b.materi.map(function (x) {
+    var m = b.dari[id], k = (m && m.k) || {}, kelas = LEVEL_BLJ.indexOf((petaM()[id] || {}).kelas);
+    var semua = b.materi.map(function (x) {
       var bt = x.pel.map(function (p) { return k[x.id + '/' + p] || 0; }), n = bt.filter(Boolean).length, beres = n === x.pel.length;
-      if (beres) tamat++; else if (!kini) kini = { x: x, n: n };
       return { x: x, bt: bt, n: n, beres: beres };
     });
+    var isi = function (l) { return semua.filter(function (r) { return r.x.level === l; }); };
+    var kiniDari = function (l) { return isi(l).filter(function (r) { return !r.beres; })[0]; };
+    var sampai = b.level.filter(function (l) { return LEVEL_BLJ.indexOf(l) <= kelas; }), mulai = Math.max(0, sampai.length - 1);
+    var level = b.level.slice(mulai).filter(kiniDari)[0] || b.level[b.level.length - 1];
+    var rinci = isi(level), kini = kiniDari(level), tamat = rinci.filter(function (r) { return r.beres; }).length;
     var st = !m ? 'belum' : !kini ? 'tamat' : Date.now() - m.t < SEMINGGU ? 'aktif' : 'berhenti';
-    return { t: m ? m.t : 0, rinci: rinci, tamat: tamat, kini: kini, st: st };
+    return { t: m ? m.t : 0, level: level, semua: semua, rinci: rinci, tamat: tamat, kini: kini, st: st };
   }
   var BLJ_ST = { aktif: ['Aktif minggu ini', ''], berhenti: ['Berhenti 7 hari+', 'bad'], belum: ['Belum mulai', ''], tamat: ['Tamat', 'ok'] };
   function posisiBelajar(h) {
     return h.st === 'belum' ? 'Belum membuka menu Belajar' : h.st === 'tamat' ? 'Semua materi selesai'
-      : 'Materi ' + h.kini.x.no + ': ' + esc(h.kini.x.judul.id) + ' · ' + h.kini.n + ' dari ' + h.kini.x.pel.length + ' pelajaran';
+      : h.level + ' ' + h.kini.x.no + ': ' + esc(h.kini.x.judul.id) + ' · ' + h.kini.n + ' dari ' + h.kini.x.pel.length + ' pelajaran';
   }
   /* satu ruas = satu materi: emas penuh = selesai, emas muda = sedang dikerjakan */
   function ruasBelajar(h) {
@@ -485,7 +492,7 @@
       var L = (data.murid || []).filter(function (m) { return m.status !== 'Nonaktif'; }).map(function (m) { return { m: m, h: hitungBelajar(b, m.id) }; });
       var n = function (st) { return L.filter(function (x) { return x.h.st === st; }).length; }, mulai = L.length - n('belum');
       var rata = mulai ? L.reduce(function (a, x) { return a + x.h.tamat; }, 0) / mulai : 0;
-      $('#u2rSub-belajar').textContent = 'Level ' + b.level + ' · ' + b.materi.length + ' materi. Ketuk nama untuk melihat bintang tiap materi.';
+      $('#u2rSub-belajar').textContent = b.level.map(function (l) { return l + ' ' + b.materi.filter(function (x) { return x.level === l; }).length + ' materi'; }).join(' · ') + '. Ketuk nama untuk melihat bintang tiap materi.';
       $('#u2rBjStat').innerHTML = [[mulai + '/' + L.length, 'Murid sudah mulai'], [n('aktif'), 'Aktif minggu ini'], [n('berhenti'), 'Berhenti 7 hari+'], [rata.toFixed(1).replace('.', ','), 'Rata-rata materi selesai']]
         .map(function (s) { return '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('');
       $('#u2rBjChip').innerHTML = [['', 'Semua', L.length]].concat(Object.keys(BLJ_ST).map(function (k) { return [k, BLJ_ST[k][0], n(k)]; }))
@@ -503,12 +510,16 @@
     var m = petaM()[id]; if (!m) return;
     muatBelajar().then(function (b) {
       var h = hitungBelajar(b, id);
-      $('#mIsi').innerHTML = '<div class="u2r-dlg-kepala">' + av(m) + '<div><h2>' + esc(m.nama) + ' · Belajar</h2><p>' + h.tamat + ' dari ' + h.rinci.length + ' materi selesai' + (h.t ? ' · terakhir ' + kapan(h.t) : '') + '</p></div></div>' + ruasBelajar(h) +
-        '<ol class="u2r-materi">' + h.rinci.map(function (r) {
-          var st = r.beres ? 'ya' : r.x === (h.kini && h.kini.x) && h.t ? 'kini' : r.n ? 'kini' : '';
+      $('#mIsi').innerHTML = '<div class="u2r-dlg-kepala">' + av(m) + '<div><h2>' + esc(m.nama) + ' · Belajar</h2><p>' + h.tamat + ' dari ' + h.rinci.length + ' materi ' + h.level + ' selesai' + (h.t ? ' · terakhir ' + kapan(h.t) : '') + '</p></div></div>' + ruasBelajar(h) +
+        b.level.map(function (l) {
+          /* level yang sedang dikerjakan, dan level lain yang sudah pernah disentuh */
+          var R = h.semua.filter(function (r) { return r.x.level === l; });
+          return l === h.level || R.some(function (r) { return r.n; }) ? '<h3 class="u2r-level">' + esc(l) + '</h3><ol class="u2r-materi">' + R.map(function (r) {
+          var st = r.beres ? 'ya' : r === h.kini && h.t ? 'kini' : r.n ? 'kini' : '';
           return '<li class="' + st + '"><span class="u2r-no">' + (r.beres ? ikon('cek') : r.x.no) + '</span><div class="u2r-tx"><b>' + esc(r.x.judul.id) + '</b><small>' + (r.beres ? 'Selesai' : r.n ? r.n + ' dari ' + r.x.pel.length + ' pelajaran' : st ? 'Berikutnya' : 'Belum') + '</small></div>' +
             '<div class="u2r-bt">' + r.bt.map(function (n, i) { return '<span class="' + (n ? 'ya' : '') + '" title="' + (i === r.bt.length - 1 ? 'Latihan' : 'Pelajaran ' + (i + 1)) + ': ' + (n ? n + ' dari 3 bintang' : 'belum') + '">' + ikon(i === r.bt.length - 1 ? 'piala' : 'bintang') + (n || '–') + '</span>'; }).join('') + '</div></li>';
-        }).join('') + '</ol><p class="u2r-kaki">' + ikon('bintang') + ' pelajaran · ' + ikon('piala') + ' Latihan akhir materi. Angkanya bintang terbaik, paling tinggi 3.</p><button class="btn" type="button" id="u2rBjProfil">Profil lengkap</button>';
+          }).join('') + '</ol>' : '';
+        }).join('') + '<p class="u2r-kaki">' + ikon('bintang') + ' pelajaran · ' + ikon('piala') + ' Latihan akhir materi. Angkanya bintang terbaik, paling tinggi 3.</p><button class="btn" type="button" id="u2rBjProfil">Profil lengkap</button>';
       $('#u2rBjProfil').onclick = function () { W.panelMurid(id); };
       $('#modal').classList.add('on'); W.scrollTo(0, 0);
     }, function () { if (W.toast) W.toast('Kemajuan Belajar belum bisa dimuat. Coba lagi.', true); });
@@ -519,7 +530,7 @@
     var k = d.createElement('div'); k.className = 'card mt'; k.id = 'u2rBjK';
     k.innerHTML = kartuKepala('Belajar', '', '<button class="u2r-tautan" type="button">Lihat bintang</button>') + '<div class="load">Memuat…</div>';
     sebelum.parentNode.insertBefore(k, sebelum); $('button', k).onclick = function () { bukaBelajar(id); };
-    muatBelajar().then(function (b) { var h = hitungBelajar(b, id); k.lastChild.className = ''; k.lastChild.innerHTML = ruasBelajar(h) + '<p class="small muted">' + h.tamat + ' dari ' + h.rinci.length + ' materi · ' + posisiBelajar(h) + '</p>'; },
+    muatBelajar().then(function (b) { var h = hitungBelajar(b, id); k.lastChild.className = ''; k.lastChild.innerHTML = ruasBelajar(h) + '<p class="small muted">' + h.tamat + ' dari ' + h.rinci.length + ' materi ' + h.level + ' · ' + posisiBelajar(h) + '</p>'; },
       function () { k.remove(); });
   }
 

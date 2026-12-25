@@ -230,6 +230,7 @@ html.ui2 .u2r-ruas i.kini{background:linear-gradient(90deg,var(--u2-gold) 50%,va
 html.ui2 .u2r-belajar .u2r-bjm{flex:0 1 300px;min-width:160px}
 html.ui2 .u2r-belajar .u2r-ang{width:76px}
 html.ui2 .u2r-belajar li.belum .u2r-bjm,html.ui2 .u2r-belajar li.belum .u2r-ang{opacity:.6}
+html.ui2 .u2r-level{margin:20px 0 -8px;font-size:18px}
 html.ui2 .u2r-materi{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:0 28px}
 html.ui2 .u2r-materi>li{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 0;border-bottom:1px solid var(--u2-line)}
 html.ui2 .u2r-no{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--u2-card-2);font:800 1rem/1 var(--u2-hf)}

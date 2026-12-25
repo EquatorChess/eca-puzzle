@@ -1,0 +1,595 @@
+{
+ "id": "minor-pieces",
+ "kode": "B5-01",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Kuda dan Gajah istimewa",
+  "en": "Special Knights and Bishops"
+ },
+ "ringkas": {
+  "id": "Kapan Kuda dan Gajah tidak cukup.",
+  "en": "When Knights and Bishops are not enough."
+ },
+ "sumber": "Kurikulum v2, B5-01",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "dua-kuda",
+   "ikon": "n",
+   "judul": {
+    "id": "Dua Kuda",
+    "en": "Two Knights"
+   },
+   "ringkas": {
+    "id": "Tanpa pion lawan, tidak bisa checkmate.",
+    "en": "No enemy pawn, no checkmate."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "k7/8/1K1NN3/8/8/8/8/8 w - - 0 1",
+     "main": [
+      "Nc8",
+      "Kb8",
+      "Na7",
+      "Ka8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Dua Kuda lawan Raja. Bisakah checkmate?",
+      "en": "Two Knights against a King. Can they checkmate?"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Nc5",
+      "Kb8",
+      "Nd7+",
+      "Ka8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Raja hanya bolak-balik di sudut. Hasilnya draw.",
+      "en": "The King just shuffles in the corner. A draw."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "k7/8/1K1N4/7p/7N/8/8/8 w - - 0 1",
+     "main": [
+      "Ng6",
+      "h4"
+     ],
+     "sorot": [
+      "h4"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Sekarang Hitam punya pion. Jangan dimakan!",
+      "en": "Now Black has a pawn. Do not take it!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ne5",
+      "h3",
+      "Nc6",
+      "h2"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Selama pion berjalan, dua Kuda membuat jaring.",
+      "en": "While the pawn runs, the Knights weave a net."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nb5",
+     "balas": "h1=Q",
+     "teks": {
+      "id": "Siapkan Kuda untuk **checkmate** berikutnya!",
+      "en": "Prepare a Knight for **checkmate** next!"
+     },
+     "benar": {
+      "id": "Bagus! Pion promotion pun sudah terlambat.",
+      "en": "Good! Even a promotion comes too late."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kuda harus bisa ke dekat Raja di langkah depan.",
+      "en": "The Knight must reach the King next move."
+     },
+     "juga": {
+      "Ne8": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nc7#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Queen Hitam terlambat.",
+      "en": "**Checkmate**! The black Queen is too late."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gajah-pion-tepi",
+   "ikon": "b",
+   "judul": {
+    "id": "Gajah dan pion tepi",
+    "en": "Bishop and edge pawn"
+   },
+   "ringkas": {
+    "id": "Warna petak promotion itu penting.",
+    "en": "The promotion square colour matters."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "7k/8/8/6K1/8/3B4/7P/8 w - - 0 1",
+     "main": [
+      "h4",
+      "Kg8",
+      "h5",
+      "Kh8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Putih punya Gajah dan pion. Pasti menang?",
+      "en": "White has a Bishop and a pawn. Surely winning?"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "h6",
+      "Kg8",
+      "Bc4+",
+      "Kh8"
+     ],
+     "sorot": [
+      "h8"
+     ],
+     "teks": {
+      "id": "Petak h8 gelap, Gajahnya petak terang. Lihat!",
+      "en": "h8 is dark, the Bishop is on light squares. Look!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Kg6"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Raja tidak bisa diusir. **Stalemate**, draw.",
+      "en": "The King cannot be driven out. **Stalemate**, a draw."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Gajah menguasai petak promotion",
+       "en": "The Bishop controls the promotion square",
+       "ya": 1
+      },
+      {
+       "id": "Selalu menang",
+       "en": "They always win"
+      },
+      {
+       "id": "Tidak pernah menang",
+       "en": "They never win"
+      }
+     ],
+     "teks": {
+      "id": "Kapan Gajah dan pion tepi menang?",
+      "en": "When do Bishop and edge pawn win?"
+     },
+     "benar": {
+      "id": "Betul! Warna Gajah harus cocok.",
+      "en": "Right! The Bishop colour must match."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bandingkan warna Gajah dan petak promotion.",
+      "en": "Compare the Bishop with the promotion square."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/8/6KP/8/8/6B1/8/8 w - - 0 1",
+     "jawab": "Be5+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Gajah ini warnanya cocok. Usir Raja dari sudut!",
+      "en": "This Bishop has the right colour. Chase the King out!"
+     },
+     "benar": {
+      "id": "Tepat! Raja harus keluar dari sudut.",
+      "en": "Right! The King must leave the corner."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Gajahmu bisa menyerang petak sudut.",
+      "en": "Your Bishop can hit the corner square."
+     },
+     "juga": {
+      "Bb8": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bc7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bd6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bf4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bh4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "h7+",
+     "teks": {
+      "id": "Dorong pionmu!",
+      "en": "Push your pawn!"
+     },
+     "benar": {
+      "id": "Hebat! Pion segera menjadi Queen.",
+      "en": "Great! The pawn will soon be a Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak promotion dijaga Gajahmu.",
+      "en": "Your Bishop guards the promotion square."
+     },
+     "juga": {
+      "Bb8": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bc7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bd6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bf4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bg3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kuda-lawan-pion",
+   "ikon": "n",
+   "judul": {
+    "id": "Kuda lawan pion",
+    "en": "Knight against pawns"
+   },
+   "ringkas": {
+    "id": "Raja terkurung pionnya sendiri.",
+    "en": "A King trapped by its own pawn."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/8/5Np1/8/8/7p/5K2/7k b - - 0 1",
+     "main": [
+      "Kh2",
+      "Ng4+",
+      "Kh1"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Kuda sendirian melawan dua pion. Siapa menang?",
+      "en": "One Knight against two pawns. Who wins?"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Kf1",
+      "g5",
+      "Kf2",
+      "h2"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Raja Putih menunggu. Pion Hitam terpaksa maju.",
+      "en": "The white King waits. Black pawns must move."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ne3",
+      "g4",
+      "Nf1",
+      "g3+"
+     ],
+     "sorot": [
+      "h1",
+      "h2"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Raja Hitam terkurung oleh pionnya sendiri!",
+      "en": "The black King is locked in by its own pawn!"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nxg3#",
+     "teks": {
+      "id": "Akhiri dengan Kuda: **checkmate**!",
+      "en": "Finish with the Knight: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Satu Kuda pun cukup.",
+      "en": "**Checkmate**! One Knight was enough."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kudamu bisa makan sambil menyerang Raja.",
+      "en": "Your Knight can take and attack the King."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "k7/8/1KN5/1N6/8/8/7p/8 w - - 0 1",
+     "jawab": "Nc7#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja terjebak di sudut.",
+      "en": "**Checkmate**! Trapped in the corner."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/8/5NK1/6N1/8/8/p7/8 w - - 0 1",
+     "jawab": "Nf7#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Dua Kuda bekerja sama.",
+      "en": "**Checkmate**! Two Knights as a team."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/8/6p1/5K1p/5N1k w - - 0 1",
+     "jawab": "Nxg3#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Pionnya menutup jalan Raja.",
+      "en": "**Checkmate**! The pawn blocks its own King."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari buahmu yang bisa menyerang Raja.",
+      "en": "Find a piece that can attack the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/8/8/8/8/1p6/p1K5/k1N5 w - - 0 1",
+     "jawab": "Nxb3#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja terkurung.",
+      "en": "**Checkmate**! The King is locked in."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/5K2/8/4N1N1/8/8/p7/8 w - - 0 1",
+     "jawab": "Ng6#",
+     "teks": {
+      "id": "Temukan **checkmate**!",
+      "en": "Find **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja dan Kuda bekerja sama.",
+      "en": "**Checkmate**! King and Knights together."
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check mana yang tidak bisa dijawab?",
+      "en": "Which check has no answer?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "k7/8/PK6/8/8/8/4B3/8 w - - 0 1",
+     "jawab": "Bf3+",
+     "balas": "Kb8",
+     "teks": {
+      "id": "Gajahmu cocok warnanya. Usir Raja dari sudut!",
+      "en": "Your Bishop has the right colour. Chase the King out!"
+     },
+     "benar": {
+      "id": "Bagus! Raja harus pergi.",
+      "en": "Good! The King must leave."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang petak sudut dengan Gajah.",
+      "en": "Hit the corner square with the Bishop."
+     },
+     "juga": {
+      "Bb5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bc4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bd1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bf1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bg4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bh5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "a7+",
+     "teks": {
+      "id": "Dorong pionmu!",
+      "en": "Push your pawn!"
+     },
+     "benar": {
+      "id": "Hebat! Pion segera menjadi Queen.",
+      "en": "Great! The pawn will soon be a Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak promotion dijaga Gajahmu.",
+      "en": "Your Bishop guards the promotion square."
+     },
+     "juga": {
+      "Bd5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Be2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bg2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Bg4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

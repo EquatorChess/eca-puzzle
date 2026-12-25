@@ -1,0 +1,1207 @@
+{
+ "id": "rank-7-dan-8",
+ "kode": "IM-05",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Rank 7 dan 8",
+  "en": "The 7th and 8th Rank"
+ },
+ "ringkas": {
+  "id": "Benteng di rank 7 sangat berbahaya.",
+  "en": "A Rook on the 7th rank is a monster."
+ },
+ "sumber": "Kurikulum v2, IM-05",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "masuk-rank-7",
+   "ikon": "r",
+   "judul": {
+    "id": "Masuk rank 7",
+    "en": "Reaching the 7th"
+   },
+   "ringkas": {
+    "id": "Di sana Benteng menyerang banyak pion.",
+    "en": "There the Rook attacks many pawns."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "2r3k1/p1pR2pp/1p4n1/8/8/8/PPP3P1/2KR4 w - - 0 1",
+     "panah": [
+      "d7c7",
+      "d7g7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Benteng di rank 7 menyerang pion dan mengurung Raja.",
+      "en": "A Rook on the 7th hits pawns and locks in the King."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rd8+",
+      "Rxd8",
+      "Rxd8+",
+      "Nf8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Sasaranku pion c7. Aku tukar penjaganya dulu.",
+      "en": "My target is c7. First I trade its guard."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rc8",
+      "c5",
+      "Rc7"
+     ],
+     "panah": [
+      "c7a7",
+      "c7g7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Lewat rank 8, Bentengku kembali ke rank 7!",
+      "en": "Through the 8th rank, my Rook is back on the 7th!"
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "1q5k/R2R4/8/8/8/8/8/7K w - - 0 1",
+     "main": [
+      "Rh7+",
+      "Kg8",
+      "Rag7+",
+      "Kf8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Dua Benteng di rank 7? Lebih seram lagi.",
+      "en": "Two Rooks on the 7th? Even scarier."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rh8+",
+      "Kxg7",
+      "Rxb8"
+     ],
+     "panah": [
+      "h8b8"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Check dari rank 8. Queen Hitam jatuh!",
+      "en": "A check from the 8th rank. The Queen falls!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2rr3k/RR6/6P1/8/8/7P/6PK/5b2 w - - 0 1",
+     "jawab": "Rh7+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Dua Bentengmu di rank 7. Mulai dengan check!",
+      "en": "Both Rooks are on the 7th. Start with a check!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng yang dijaga pion bergerak dulu.",
+      "en": "Move the Rook to a square your pawn guards."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rag7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng yang dijaga pion bergerak dulu.",
+      "en": "Move the Rook to a square your pawn guards."
+     },
+     "juga": {
+      "Rhg7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rf7+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Sekarang Gajah Hitam ikut diserang.",
+      "en": "Great! Now the black Bishop is hit too."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng yang dijaga pion bergerak dulu.",
+      "en": "Move the Rook to a square your pawn guards."
+     },
+     "juga": {
+      "Ra7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rb7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "q4k2/6RR/8/8/8/8/r7/4B1K1 w - - 0 1",
+     "jawab": "Bb4+",
+     "balas": "Ke8",
+     "teks": {
+      "id": "**Checkmate** dalam dua langkah!",
+      "en": "**Checkmate** in two moves!"
+     },
+     "benar": {
+      "id": "Check! Sekarang selesaikan.",
+      "en": "Check! Now finish it."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh8#",
+     "juga": {
+      "Rg8#": {
+       "id": "**Checkmate**! Hebat!",
+       "en": "**Checkmate**! Great!"
+      }
+     },
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Kamu hebat!",
+      "en": "**Checkmate**! You are great!"
+     },
+     "salahUmum": {
+      "id": "Belum checkmate. Coba lagi!",
+      "en": "Not checkmate yet. Try again!"
+     },
+     "petunjuk": {
+      "id": "Lihat Raja lawan. Ke mana ia bisa lari?",
+      "en": "Look at the enemy King. Where can it run?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kejar-sasaran",
+   "ikon": "q",
+   "judul": {
+    "id": "Kejar sasaran",
+    "en": "Chase the target"
+   },
+   "ringkas": {
+    "id": "Check terus tanpa melepas sasaran.",
+    "en": "Keep checking, never lose the target."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r4rk1/5p2/5p2/5P1Q/3P4/4P3/8/5K1n w - - 0 1",
+     "sorot": [
+      "h1"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Aku ingin makan Kuda di h1 sambil check.",
+      "en": "I want to take the h1 Knight with check."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qg4+",
+      "Kh7",
+      "Qh3+",
+      "Kg7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Queen menggiring Raja, selangkah demi selangkah.",
+      "en": "The Queen drives the King, step by step."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Qg2+",
+      "Kh6",
+      "Qxh1+"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Sekarang Kuda kena, dan masih check!",
+      "en": "Now the Knight falls, still with check!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r4kr1/1R5p/6b1/2p5/4p3/1P6/1P6/1K2Q3 w - - 0 1",
+     "jawab": "Qf1+",
+     "balas": "Ke8",
+     "teks": {
+      "id": "Giring Raja, makan pion c, lalu **checkmate**!",
+      "en": "Drive the King, take the c-pawn, then **checkmate**!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai check di f-file.",
+      "en": "Start with a check on the f-file."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qb5+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai check di f-file.",
+      "en": "Start with a check on the f-file."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxc5+",
+     "balas": "Ke8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai check di f-file.",
+      "en": "Start with a check on the f-file."
+     },
+     "juga": {
+      "Qf1+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qe7#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai check di f-file.",
+      "en": "Start with a check on the f-file."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Raja terkurung, pion terancam",
+       "en": "King locked in, pawns in danger",
+       "ya": 1
+      },
+      {
+       "id": "Benteng tidak bisa dimakan",
+       "en": "The Rook cannot be taken"
+      },
+      {
+       "id": "Benteng bisa promotion",
+       "en": "The Rook can promote"
+      }
+     ],
+     "teks": {
+      "id": "Kenapa Benteng di rank 7 kuat?",
+      "en": "Why is a Rook on the 7th strong?"
+     },
+     "benar": {
+      "id": "Betul! Itu sebabnya kita ingin masuk ke sana.",
+      "en": "Right! That is why we want to get there."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Apa saja yang ada di rank 7?",
+      "en": "What stands on the 7th rank?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "2r3k1/p1pR2pp/1p4n1/8/8/8/PPP3P1/2KR4 w - - 0 1",
+     "jawab": "Rd8+",
+     "teks": {
+      "id": "Tukar penjaga pion Hitam lewat rank 8!",
+      "en": "Trade off the pawn's guard on the 8th rank!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check.",
+      "en": "Start with a check."
+     },
+     "juga": {
+      "R7d5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Re1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "b4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r6k/2RR4/8/p4N2/1p4P1/nr6/6K1/8 w - - 0 5",
+     "jawab": "Rh7+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak di samping Raja: siapa menjaga?",
+      "en": "The square beside the King: who guards it?"
+     },
+     "juga": {
+      "Nh6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rb7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rc6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rcg7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng boleh dikorbankan untuk membuka Raja.",
+      "en": "A Rook may be given up to open the King."
+     },
+     "juga": {
+      "Kh2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Nh6+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rb7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rhg7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh8#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Hebat sekali!",
+      "en": "**Checkmate**! Well done!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari rank 7 atau 8.",
+      "en": "Find a check on the 7th or 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rr3bk1/2R3p1/7p/8/pp2N3/4Q3/6PK/8 w - - 0 1",
+     "jawab": "Nf6+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng boleh dikorbankan untuk membuka Raja.",
+      "en": "A Rook may be given up to open the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh6+",
+     "balas": "gxh6",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari rank 7 atau 8.",
+      "en": "Find a check on the 7th or 8th rank."
+     },
+     "juga": {
+      "Qd3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qe6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh7#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja lawan terjebak.",
+      "en": "**Checkmate**! The enemy King is trapped."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak di samping Raja: siapa menjaga?",
+      "en": "The square beside the King: who guards it?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rr4k1/2R3pp/5p2/7Q/6P1/pq1P4/6PK/2R5 w - - 0 1",
+     "jawab": "Rxg7+",
+     "balas": "Kxg7",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan pion.",
+      "en": "Great! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari rank 7 atau 8.",
+      "en": "Find a check on the 7th or 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rc7+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak di samping Raja: siapa menjaga?",
+      "en": "The square beside the King: who guards it?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh7#",
+     "teks": {
+      "id": "Selesaikan: **checkmate**!",
+      "en": "Finish it: **checkmate**!"
+     },
+     "benar": {
+      "id": "**Checkmate**! Raja tidak bisa lari.",
+      "en": "**Checkmate**! The King cannot escape."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng boleh dikorbankan untuk membuka Raja.",
+      "en": "A Rook may be given up to open the King."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "7k/R5p1/4r3/1P6/8/1Q5b/3r4/7K w - - 0 1",
+     "jawab": "Qxh3+",
+     "balas": "Rh6",
+     "teks": {
+      "id": "Tukar Queen supaya rank 7 jadi milikmu!",
+      "en": "Trade Queens so that the 7th rank is yours!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Gajah.",
+      "en": "Great! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan makan sambil check.",
+      "en": "Start by taking with check."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qxh6+",
+     "balas": "gxh6",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan makan sambil check.",
+      "en": "Start by taking with check."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "b6",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan makan sambil check.",
+      "en": "Start by taking with check."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5k2/1R6/5N2/8/8/8/2ppp2K/8 w - - 0 1",
+     "jawab": "Rd7",
+     "balas": "e1=Q",
+     "teks": {
+      "id": "Tiga pion Hitam hampir promotion. Paksa draw!",
+      "en": "Three black pawns are about to promote. Force a draw!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tutup jalan Raja, lalu check terus.",
+      "en": "Cut off the King, then keep checking."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nh7+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tutup jalan Raja, lalu check terus.",
+      "en": "Cut off the King, then keep checking."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Nf6+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tutup jalan Raja, lalu check terus.",
+      "en": "Cut off the King, then keep checking."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "4k3/3R1R2/8/4p3/5p2/5b1P/7K/5r2 w - - 0 1",
+     "jawab": "Rfe7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Rajamu dalam bahaya. Paksa draw dengan check terus!",
+      "en": "Your King is in danger. Force a draw with checks!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan lepaskan Benteng yang menjaga d-file.",
+      "en": "Do not move the Rook that guards the d-file."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rf7+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan lepaskan Benteng yang menjaga d-file.",
+      "en": "Do not move the Rook that guards the d-file."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rg7+",
+     "balas": "Kh8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan lepaskan Benteng yang menjaga d-file.",
+      "en": "Do not move the Rook that guards the d-file."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh7+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan lepaskan Benteng yang menjaga d-file.",
+      "en": "Do not move the Rook that guards the d-file."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "1q5k/R2R4/8/8/8/8/8/7K w - - 0 1",
+     "jawab": "Rh7+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak di samping Raja: siapa menjaga?",
+      "en": "The square beside the King: who guards it?"
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rag7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng boleh dikorbankan untuk membuka Raja.",
+      "en": "A Rook may be given up to open the King."
+     },
+     "juga": {
+      "Rhg7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh8+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari rank 7 atau 8.",
+      "en": "Find a check on the 7th or 8th rank."
+     },
+     "juga": {
+      "Rb7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rr4k1/2RR4/5p2/3ppP2/2b5/7N/6PK/8 w - - 0 1",
+     "jawab": "Rg7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng boleh dikorbankan untuk membuka Raja.",
+      "en": "A Rook may be given up to open the King."
+     },
+     "juga": {
+      "Ng5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh7",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat! Lanjut.",
+      "en": "Right! Go on."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari rank 7 atau 8.",
+      "en": "Find a check on the 7th or 8th rank."
+     },
+     "juga": {
+      "Ng5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rcf7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rgf7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rcg7+",
+     "balas": "Kf8",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak di samping Raja: siapa menjaga?",
+      "en": "The square beside the King: who guards it?"
+     },
+     "juga": {
+      "Ng5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rhg7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Ng5",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng boleh dikorbankan untuk membuka Raja.",
+      "en": "A Rook may be given up to open the King."
+     },
+     "juga": {
+      "Rc7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rd7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r6k/nppp1RR1/8/4p3/8/8/p6K/8 w - - 0 1",
+     "jawab": "Rh7+",
+     "balas": "Kg8",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Cari check dari rank 7 atau 8.",
+      "en": "Find a check on the 7th or 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rfg7+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak di samping Raja: siapa menjaga?",
+      "en": "The square beside the King: who guards it?"
+     },
+     "juga": {
+      "Rhg7+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p2R2p1/5p1p/r6P/3Pk3/6P1/5K2/8 b - - 0 1",
+     "jawab": "Ra2+",
+     "teks": {
+      "id": "Kamu Hitam. Rebut rank paling dekat Raja Putih!",
+      "en": "You are Black. Seize the rank near the white King!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Mulai dengan check.",
+      "en": "Start with a check."
+     },
+     "juga": {
+      "Rf5+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rxh5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

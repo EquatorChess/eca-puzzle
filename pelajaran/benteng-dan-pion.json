@@ -1,0 +1,494 @@
+{
+ "id": "benteng-dan-pion",
+ "kode": "INT-05",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Satu Benteng dan pion",
+  "en": "One Rook and Pawns"
+ },
+ "ringkas": {
+  "id": "Satu Benteng: aktif, tepat, sabar.",
+  "en": "One Rook: active, precise, patient."
+ },
+ "sumber": "Kurikulum v2, INT-05",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "kejar-pion-f",
+   "ikon": "r",
+   "judul": {
+    "id": "Benteng aktif",
+    "en": "The active Rook"
+   },
+   "ringkas": {
+    "id": "Check dari samping mengusir Raja.",
+    "en": "Side checks chase the King."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/7R/8/2k2P2/1p6/3r4/5PKP/8 w - - 0 1",
+     "main": [
+      "f6",
+      "Rd6",
+      "f7"
+     ],
+     "sorot": [
+      "f8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Pion f-ku maju. Benteng Hitam datang menahan.",
+      "en": "My f-pawn runs. The black Rook comes to stop it."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rg6+",
+      "Kf3",
+      "Rf6+",
+      "Ke3"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Hitam memberi check dari samping. Rajaku mendekat.",
+      "en": "Black checks from the side. My King comes closer."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Re6+",
+      "Kd3",
+      "Rf6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Raja Putih mengejar Benteng sampai check-nya habis.",
+      "en": "The white King walks until the checks run out."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh5+",
+     "balas": "Kb6",
+     "teks": {
+      "id": "Check dulu! Usir Raja Hitam.",
+      "en": "Check first! Chase the black King."
+     },
+     "benar": {
+      "id": "Bagus! Bentengmu siap menyerang Benteng Hitam.",
+      "en": "Good! Your Rook gets ready to hit the black Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pakai rank tempat Raja Hitam berdiri.",
+      "en": "Use the rank where the black King stands."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rh6",
+     "teks": {
+      "id": "Tantang Benteng Hitam!",
+      "en": "Challenge the black Rook!"
+     },
+     "benar": {
+      "id": "Hebat! Pion f pasti menjadi Queen.",
+      "en": "Great! The f-pawn will become a Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kalau Bentengmu dimakan, pionmu promotion.",
+      "en": "If your Rook is taken, your pawn promotes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "buah-aktif",
+   "ikon": "r",
+   "judul": {
+    "id": "Pindah medan serang",
+    "en": "Switch the attack"
+   },
+   "ringkas": {
+    "id": "Benteng bisa pindah sisi dengan cepat.",
+    "en": "A Rook changes sides quickly."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r1b3k1/p1p3pp/2p5/8/3pP3/6P1/PPP4P/RN3K2 b - - 0 1",
+     "main": [
+      "Rb8",
+      "b3"
+     ],
+     "panah": [
+      "b8b3"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Aku Hitam. Kelihatannya seri, tapi Bentengku aktif!",
+      "en": "I am Black. It looks drawn, but my Rook is active!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Rb5",
+      "c4",
+      "Rh5"
+     ],
+     "panah": [
+      "h5h2"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Benteng pindah menyerang sisi Raja.",
+      "en": "The Rook swings over to the King-side."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Kg1",
+      "c5",
+      "Nd2",
+      "Kf7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Lalu kembali ke sisi Queen: a-pawn lemah!",
+      "en": "Then back to the Queen-side: the a-pawn is weak!"
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Tidak bisa diserang",
+       "en": "It cannot be attacked"
+      },
+      {
+       "id": "Cepat pindah menyerang",
+       "en": "It switches targets fast",
+       "ya": 1
+      },
+      {
+       "id": "Bisa melompati pion",
+       "en": "It jumps over pawns"
+      }
+     ],
+     "teks": {
+      "id": "Apa kekuatan Benteng di endgame?",
+      "en": "What is the Rook's power in the endgame?"
+     },
+     "benar": {
+      "id": "Betul! Jangan biarkan Bentengmu pasif.",
+      "en": "Right! Never leave your Rook passive."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ingat ia menyerang kiri, lalu kanan.",
+      "en": "Remember: it hit the left, then the right."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/5P1R/3r4/2k5/1p6/8/5PKP/8 b - - 0 2",
+     "jawab": "Rd8",
+     "teks": {
+      "id": "Kamu Hitam. Tahan pion Putih!",
+      "en": "You are Black. Stop the white pawn!"
+     },
+     "benar": {
+      "id": "Tepat! Petak promotion dijaga.",
+      "en": "Right! The promotion square is guarded."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Benteng kembali ke rank paling belakang.",
+      "en": "The Rook goes to the back rank."
+     },
+     "juga": {
+      "Rf6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rg6+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "8/7R/5P2/2k5/1p6/3r4/5PKP/8 b - - 0 1",
+     "jawab": "Rd6",
+     "teks": {
+      "id": "Kamu Hitam. Hadapi passed pawn dari samping!",
+      "en": "You are Black. Face the passed pawn from the side!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Bentengmu menyerang pion itu.",
+      "en": "Your Rook attacks that pawn."
+     },
+     "juga": {
+      "Rd5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2R5/3r1P2/2k5/1p6/8/5PKP/8 b - - 2 2",
+     "jawab": "Kd4",
+     "teks": {
+      "id": "Kamu Hitam. Raja harus ke arah yang benar!",
+      "en": "You are Black. The King must go the right way!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Dampingi pion b, jangan mundur.",
+      "en": "Stay with your b-pawn, do not step back."
+     },
+     "juga": {
+      "Kd5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2R2P2/3r4/8/1p1k4/8/5PKP/8 b - - 0 3",
+     "jawab": "Rg6+",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Dari mana Bentengmu paling aktif?",
+      "en": "Where is your Rook most active?"
+     },
+     "juga": {
+      "Rf6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2b5/p1p2kpp/8/2p4r/2PpP3/1P4P1/P2N3P/R5K1 w - - 2 6",
+     "jawab": "a3",
+     "teks": {
+      "id": "Hentikan Benteng Hitam menyerang sisi Queen!",
+      "en": "Stop the black Rook hitting the Queen-side!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Satu langkah pion kecil.",
+      "en": "A small pawn move."
+     },
+     "juga": {
+      "Nf3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rb1": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf1+": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2b5/p1p1k1pp/r7/2p5/2PpP2P/PP4P1/3N4/R5K1 b - - 2 9",
+     "jawab": "Bg4",
+     "teks": {
+      "id": "Kamu Hitam. Aktifkan Gajahmu!",
+      "en": "You are Black. Activate your Bishop!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Batasi Kuda dan Raja Putih.",
+      "en": "Restrict the white Knight and King."
+     },
+     "juga": {
+      "Bh3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Kd6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/5P1R/5r2/2k5/1p6/3K4/5P1P/8 w - - 7 6",
+     "jawab": "Rh5+",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check dari samping atau dari belakang?",
+      "en": "Check from the side or from behind?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/2R2P2/1k3r2/8/1p6/8/5P1P/5K2 w - - 3 5",
+     "jawab": "Re7",
+     "teks": {
+      "id": "Dukung pionmu dari samping!",
+      "en": "Support your pawn from the side!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Siapkan check di rank 6.",
+      "en": "Prepare a check on the 6th rank."
+     },
+     "juga": {
+      "Rc4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p1p3pp/5r2/2p1k3/P1PpP1bP/1P4P1/3N2K1/4R3 b - - 4 13",
+     "jawab": "d3",
+     "teks": {
+      "id": "Kamu Hitam. Majukan passed pawn!",
+      "en": "You are Black. Push the passed pawn!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion d terus maju.",
+      "en": "The d-pawn keeps going."
+     },
+     "juga": {
+      "Bh5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Rf7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,495 @@
+{
+ "id": "french-caro-kann",
+ "kode": "LS-04",
+ "level": "Intermediate",
+ "judul": {
+  "id": "French dan Caro-Kann",
+  "en": "French and Caro-Kann"
+ },
+ "ringkas": {
+  "id": "Dua jawaban kokoh untuk 1.e4.",
+  "en": "Two solid answers to 1.e4."
+ },
+ "sumber": "Kurikulum v2, LS-04",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "french",
+   "ikon": "p",
+   "judul": {
+    "id": "French Defence",
+    "en": "French Defence"
+   },
+   "ringkas": {
+    "id": "Serang dasar pusat Putih dengan c5.",
+    "en": "Hit the base of White's centre with c5."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "awal",
+     "main": [
+      "e4",
+      "e6",
+      "d4",
+      "d5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "**French Defence**: Hitam main e6, lalu d5.",
+      "en": "The **French Defence**: Black plays e6, then d5."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "e5"
+     ],
+     "sorot": [
+      "d4"
+     ],
+     "teks": {
+      "id": "Putih maju e5. Apa kelemahannya? Pion d4!",
+      "en": "White pushes e5. The weak point? The d4 pawn!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "c5"
+     ],
+     "panah": [
+      "c5d4"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Hitam menyerang dasar rantai pion itu.",
+      "en": "Black attacks the base of that pawn chain."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "c3",
+      "Nc6",
+      "Nf3",
+      "Qb6"
+     ],
+     "panah": [
+      "b6d4",
+      "c6d4",
+      "c5d4"
+     ],
+     "teks": {
+      "id": "Lalu semua buah menekan d4.",
+      "en": "Then every piece presses d4."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+     "jawab": "Nc6",
+     "balas": "Nf3",
+     "teks": {
+      "id": "Kamu Hitam. Tambah satu penyerang ke pion d Putih!",
+      "en": "You are Black. Add an attacker to White's d-pawn!"
+     },
+     "benar": {
+      "id": "Bagus! Tekanannya bertambah.",
+      "en": "Good! The pressure grows."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Keluarkan buah yang menatap pion itu.",
+      "en": "Bring out a piece that eyes the pawn."
+     },
+     "juga": {
+      "Bd7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Ne7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qb6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Qc7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "cxd4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Qb6",
+     "teks": {
+      "id": "Tambah lagi satu penyerang!",
+      "en": "Add one more attacker!"
+     },
+     "benar": {
+      "id": "Tepat! Queen ikut menekan.",
+      "en": "Right! The Queen joins in."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Queen bisa menatap dua pion Putih.",
+      "en": "The Queen can eye two white pawns."
+     },
+     "juga": {
+      "Bd7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Nge7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Nh6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "cxd4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Tidak ada",
+       "en": "Nowhere"
+      },
+      {
+       "id": "Di dasarnya",
+       "en": "At its base",
+       "ya": 1
+      },
+      {
+       "id": "Di ujung depannya",
+       "en": "At its front tip"
+      }
+     ],
+     "teks": {
+      "id": "Di mana titik lemah rantai pion Putih?",
+      "en": "Where is White's pawn chain weak?"
+     },
+     "benar": {
+      "id": "Betul! Serang rantai pion dari dasarnya.",
+      "en": "Right! Attack a pawn chain at its base."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion mana yang menjaga pion lain?",
+      "en": "Which pawn guards the other?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "caro-kann",
+   "ikon": "b",
+   "judul": {
+    "id": "Caro-Kann",
+    "en": "Caro-Kann"
+   },
+   "ringkas": {
+    "id": "Gajah keluar dulu, baru e6.",
+    "en": "Bishop out first, then e6."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "awal",
+     "main": [
+      "e4",
+      "c6",
+      "d4",
+      "d5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "**Caro-Kann**: Hitam main c6, lalu d5.",
+      "en": "The **Caro-Kann**: Black plays c6, then d5."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "e5",
+      "Bf5"
+     ],
+     "panah": [
+      "c8f5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Bedanya: Gajah c8 bisa keluar sebelum e6.",
+      "en": "The difference: the c8 Bishop gets out before e6."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bd3",
+      "Bxd3",
+      "Qxd3",
+      "e6"
+     ],
+     "teks": {
+      "id": "Putih mengajak tukar. Hitam setuju, lalu main e6.",
+      "en": "White offers a trade. Black accepts, then plays e6."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+     "jawab": "Bf5",
+     "juga": {
+      "c5": {
+       "id": "Itu juga bagus: serang dasar rantai pion.",
+       "en": "Good too: hit the base of the chain."
+      },
+      "a6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     },
+     "teks": {
+      "id": "Kamu Hitam. Keluarkan Gajah sebelum jalannya tertutup!",
+      "en": "You are Black. Free your Bishop before it is shut in!"
+     },
+     "benar": {
+      "id": "Bagus! Gajah aktif di luar rantai pion.",
+      "en": "Good! The Bishop is active outside the chain."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Gajah petak terang, sebelum pion e maju.",
+      "en": "The light Bishop, before the e-pawn moves."
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "rnbq1rk1/ppp1nppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 1 7",
+     "sorot": [
+      "h7"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Awas, setelah castling ada pengorbanan terkenal!",
+      "en": "Careful, after castling there is a famous sacrifice!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bxh7+",
+      "Kxh7"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Gajah dikorbankan untuk menarik Raja keluar.",
+      "en": "The Bishop is given up to drag the King out."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Ng5+",
+     "teks": {
+      "id": "Teruskan serangannya dengan Kuda!",
+      "en": "Carry on the attack with the Knight!"
+     },
+     "benar": {
+      "id": "Hebat! Queen siap menyusul.",
+      "en": "Great! The Queen comes next."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Check, lalu Queen ikut menyerang.",
+      "en": "Check, then the Queen joins in."
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/3B4/PPP2PPP/RNBQK1NR b KQkq - 2 4",
+     "jawab": "Bxd3",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan Gajah.",
+      "en": "Exactly! You captured the Bishop."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Jangan biarkan lawan mengganggu Gajahmu.",
+      "en": "Do not let your Bishop be harassed."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+     "jawab": "c5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang dasar pusat lawan.",
+      "en": "Attack the base of the opponent's centre."
+     },
+     "juga": {
+      "Bd7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Ne7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Nh6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "h6": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bq1rk1/pp1n1ppp/2n1p3/2bpP3/5P2/2NB1N2/PPP3PP/R1BQK2R w KQ - 2 9",
+     "jawab": "Bxh7+",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat! Kamu memakan pion.",
+      "en": "Exactly! You captured the pawn."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Raja lawan sudah castling. Bisa dibuka?",
+      "en": "The enemy King has castled. Can you open it?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "r1bq1rk1/pp1n1pp1/2n1p3/2bpP1N1/5P2/2N5/PPP3PP/R1BQK2R w KQ - 2 11",
+     "jawab": "Qh5",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Ajak Queen ikut menyerang.",
+      "en": "Bring the Queen into the attack."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "rn2kbnr/pp3ppp/1qp1p3/3pP3/3P4/3Q4/PPP1NPPP/RNB2RK1 b kq - 3 7",
+     "jawab": "Qa6",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tawarkan pertukaran Queen.",
+      "en": "Offer a trade of Queens."
+     },
+     "juga": {
+      "Nd7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Ne7": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "c5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

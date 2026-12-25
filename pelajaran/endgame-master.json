@@ -1,0 +1,526 @@
+{
+ "id": "endgame-master",
+ "kode": "LS-12",
+ "level": "Intermediate",
+ "judul": {
+  "id": "Endgame dari partai master",
+  "en": "Endings from Master Play"
+ },
+ "ringkas": {
+  "id": "Belajar endgame dari partai master.",
+  "en": "Learn endings from master games."
+ },
+ "sumber": "Kurikulum v2, LS-12",
+ "versi": 1,
+ "pelajaran": [
+  {
+   "id": "benteng-master",
+   "ikon": "r",
+   "judul": {
+    "id": "Benteng para master",
+    "en": "Rooks of the masters"
+   },
+   "ringkas": {
+    "id": "Benteng aktif membuat kelemahan.",
+    "en": "An active Rook creates weaknesses."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "r7/p1p1kppp/1p6/4P3/1R6/3P4/P1P3PP/5K2 w - - 0 1",
+     "main": [
+      "Rg4"
+     ],
+     "panah": [
+      "g4g7"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Steiner lawan Forgacz. Benteng Putih lebih bebas.",
+      "en": "Steiner against Forgacz. White's Rook is freer."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "g6"
+     ],
+     "sorot": [
+      "f6",
+      "h6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion g terpaksa maju. Petak f6 menjadi lemah!",
+      "en": "The g-pawn must move. The f6 square gets weak!"
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Ke2",
+      "Ke6",
+      "Rf4"
+     ],
+     "panah": [
+      "f4f6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Raja naik, Benteng menatap petak lemah itu.",
+      "en": "The King climbs, the Rook eyes that weak square."
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Supaya Benteng ditukar",
+       "en": "To trade the Rook"
+      },
+      {
+       "id": "Supaya muncul petak lemah",
+       "en": "To create a weak square",
+       "ya": 1
+      },
+      {
+       "id": "Supaya langsung checkmate",
+       "en": "To checkmate at once"
+      }
+     ],
+     "teks": {
+      "id": "Kenapa Benteng menyerang pion g?",
+      "en": "Why did the Rook attack the g-pawn?"
+     },
+     "benar": {
+      "id": "Betul! Pion yang maju meninggalkan lubang.",
+      "en": "Right! A pawn that moves leaves a hole."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Petak apa yang kini tidak dijaga pion?",
+      "en": "Which square lost its pawn guard?"
+     }
+    },
+    {
+     "t": "jelas",
+     "fen": "2r3k1/pp1qrpp1/7p/2p2Q1P/3pR3/3P4/PPP2PP1/4R1K1 w - - 0 1",
+     "main": [
+      "Qxd7",
+      "Rxd7"
+     ],
+     "panah": [
+      "e4e8"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Charousek menukar Queen, lalu masuk ke rank 8.",
+      "en": "Charousek trades Queens, then enters the 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Re8+",
+     "balas": "Rxe8",
+     "teks": {
+      "id": "Masuk lewat file terbuka sambil check!",
+      "en": "Go in on the open file with check!"
+     },
+     "benar": {
+      "id": "Tepat! Benteng menguasai rank 8.",
+      "en": "Right! The Rook takes the 8th rank."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Kedua Bentengmu menatap e-file.",
+      "en": "Both your Rooks eye the e-file."
+     },
+     "juga": {
+      "Kh2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "b3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "f4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Rxe8+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Bagus! Benteng Putih jauh lebih aktif.",
+      "en": "Good! White's Rook is far more active."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Makan balik dengan Benteng kedua.",
+      "en": "Take back with the other Rook."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pion-master",
+   "ikon": "p",
+   "judul": {
+    "id": "Pion para master",
+    "en": "Pawns of the masters"
+   },
+   "ringkas": {
+    "id": "Pion lebih di satu sisi jadi passed pawn.",
+    "en": "An extra pawn on one side becomes passed."
+   },
+   "langkah": [
+    {
+     "t": "jelas",
+     "fen": "8/pp2kppp/3p4/3P4/1PP5/P3KNP1/7P/1b6 b - - 0 13",
+     "sorot": [
+      "a3",
+      "b4",
+      "c4",
+      "d5"
+     ],
+     "kudi": "mikir",
+     "teks": {
+      "id": "Blackburne unggul satu pion di sisi Queen.",
+      "en": "Blackburne has an extra pawn on the Queen-side."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Bf5",
+      "c5",
+      "Bd7",
+      "Kd4"
+     ],
+     "panah": [
+      "c5d6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Pion c maju, dan Raja naik ke pusat.",
+      "en": "The c-pawn advances and the King takes the centre."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "Be8",
+      "Nd2",
+      "Bd7",
+      "Nc4"
+     ],
+     "panah": [
+      "c4d6"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Kuda datang menekan pion d6.",
+      "en": "The Knight comes to press the d6 pawn."
+     }
+    },
+    {
+     "t": "jelas",
+     "main": [
+      "dxc5+",
+      "bxc5"
+     ],
+     "sorot": [
+      "c5",
+      "d5"
+     ],
+     "kudi": "senang",
+     "teks": {
+      "id": "Hitam terpaksa tukar. Dua **passed pawn** lahir!",
+      "en": "Black has to trade. Two **passed pawns** are born!"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/pp1k1p2/3p4/3P4/1PP2P2/4K3/8/8 w - - 0 1",
+     "jawab": "c5",
+     "teks": {
+      "id": "Giliranmu: buat **passed pawn** di sisi Queen!",
+      "en": "Your turn: make a **passed pawn** on the Queen-side!"
+     },
+     "benar": {
+      "id": "Tepat! Pion d Hitam ditekan.",
+      "en": "Right! Black's d-pawn is under pressure."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Serang pion d Hitam dengan pion.",
+      "en": "Attack Black's d-pawn with a pawn."
+     },
+     "juga": {
+      "Kd2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Ke2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Ke4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "Kf3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "f5": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    },
+    {
+     "t": "pilih",
+     "opsi": [
+      {
+       "id": "Majukan untuk membuat passed pawn",
+       "en": "Advance them to make a passed pawn",
+       "ya": 1
+      },
+      {
+       "id": "Diamkan saja",
+       "en": "Leave them alone"
+      },
+      {
+       "id": "Tukar dengan buah lawan",
+       "en": "Swap them for pieces"
+      }
+     ],
+     "teks": {
+      "id": "Pionmu lebih banyak di satu sisi. Lalu?",
+      "en": "You have more pawns on one side. Now what?"
+     },
+     "benar": {
+      "id": "Betul! Itulah rencana para master.",
+      "en": "Right! That is what the masters do."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion apa yang tidak bisa dihadang pion?",
+      "en": "Which pawn can no pawn stop?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "latihan",
+   "jenis": "soal",
+   "ikon": "r",
+   "judul": {
+    "id": "Latihan",
+    "en": "Practice"
+   },
+   "langkah": [
+    {
+     "t": "jalan",
+     "fen": "8/1pk4p/p4p2/P1PP1Pp1/3K4/7P/8/8 w - g6 0 30",
+     "jawab": "fxg6",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion lawan baru maju dua langkah. En passant?",
+      "en": "An enemy pawn just moved two steps. En passant?"
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "8/p7/1p2rkpp/2p1R3/3pKP2/3P4/PPP3P1/8 w - - 0 11",
+     "jawab": "Kd5",
+     "balas": "Rxe5+",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Rajamu ikut menyerang.",
+      "en": "Your King joins the attack."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "fxe5+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tukar buah bila pionmu lalu menang.",
+      "en": "Trade if your pawn then wins."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "5r2/p2k4/1p2R3/3PP1p1/6P1/3K1p2/P7/8 w - - 2 16",
+     "jawab": "Rf6",
+     "balas": "Rxf6",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Bagus, teruskan!",
+      "en": "Good, keep going!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tukar buah bila pionmu lalu menang.",
+      "en": "Trade if your pawn then wins."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "exf6",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Benteng.",
+      "en": "Great! You captured the Rook."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tukar dulu, lalu masuk rank 8.",
+      "en": "Trade first, then enter the 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "fen": "2r3k1/pp1qrpp1/7p/2p2Q1P/3pR3/3P4/PPP2PP1/4R1K1 w - - 0 1",
+     "jawab": "Qxd7",
+     "balas": "Rxd7",
+     "teks": {
+      "id": "Cari langkah terbaik!",
+      "en": "Find the best move!"
+     },
+     "benar": {
+      "id": "Hebat! Kamu memakan Queen.",
+      "en": "Great! You captured the Queen."
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Tukar dulu, lalu masuk rank 8.",
+      "en": "Trade first, then enter the 8th rank."
+     }
+    },
+    {
+     "t": "jalan",
+     "jawab": "Re8+",
+     "teks": {
+      "id": "Teruskan!",
+      "en": "Keep going!"
+     },
+     "benar": {
+      "id": "Tepat sekali!",
+      "en": "Exactly right!"
+     },
+     "salahUmum": {
+      "id": "Belum itu. Coba lagi!",
+      "en": "Not that one. Try again!"
+     },
+     "petunjuk": {
+      "id": "Pion lawan baru maju dua langkah. En passant?",
+      "en": "An enemy pawn just moved two steps. En passant?"
+     },
+     "juga": {
+      "Kh2": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "a4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "b3": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "f4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      },
+      "g4": {
+       "id": "Itu juga bagus! Kudi memilih jalan ini.",
+       "en": "That is good too! Kudi picks this way."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
