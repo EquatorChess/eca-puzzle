@@ -229,6 +229,16 @@ html.ui2 .toast{background:var(--u2-cream);color:var(--u2-ink);font:800 .98rem v
 html.ui2 .muat h2{font:800 1.5rem var(--u2-hf)}
 html.ui2 .spin{border:5px solid rgba(255,255,255,.2);border-top-color:var(--u2-gold);width:44px;height:44px}
 
+/* HP (26 Des 2026): papan selebar layar, lepas dari gutter 16px halaman (huruf/angka kini di dalam petak, komponen.css) */
+@media(max-width:899px){
+  html.ui2 .a-board{margin:0 -16px}
+  html.ui2 .u2-papan,html.ui2 .a-board>.boardwrap{gap:4px}
+  html.ui2 .a-board .boardwrap{padding:3px;border-radius:0}
+  html.ui2 .a-board svg#bd{border-radius:0}
+  html.ui2 .giliran{min-height:28px;margin:0}
+  html.ui2 .aksi{margin:4px 0 2px}
+  html.ui2 .aksi button{min-height:50px;padding-top:4px;padding-bottom:4px}
+}
 /* ---------- 10. desktop ---------- */
 @media(min-width:900px){
   html.ui2 .u2-logo{display:block}

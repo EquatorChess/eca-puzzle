@@ -89,3 +89,10 @@ html.ui2 .catx textarea:focus{border-color:var(--u2-gold);outline:0}
 html.ui2 .evb{border-color:var(--u2-bd)}
 html.ui2 .boardwrap{background:var(--u2-sq-frame);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip)}
 html.ui2 .toast{background:var(--u2-bar)}
+
+/* HP (26 Des 2026): papan selebar layar; huruf/angka kini di dalam petak (komponen.css) */
+@media(max-width:899px){
+  html.ui2 .a-board{margin:0 -16px}
+  html.ui2 .a-board .boardwrap{padding:3px;border-radius:0}
+  html.ui2 .a-board svg#bd{border-radius:0}
+}

@@ -120,3 +120,29 @@ html.ui2.u2-an #aX{font:800 1.05rem var(--u2-hf)}
   html.ui2 .u2-antop{display:none!important}
   html.ui2 #aX{flex:1.4;background:var(--u2-gold);color:var(--u2-ink);box-shadow:inset 0 -4px 0 var(--u2-gold-e)}
 }
+
+/* ---- HP (26 Des 2026): papan selebar layar dan seluruh soal terlihat tanpa gulir bila muat ----
+   Sebab papan kecil: huruf/angka di luar petak (#40) menambah jalur 17-26px di kiri dan bawah, ditambah gutter halaman 16px.
+   Sekarang: papan lepas dari gutter (selebar layar), jalur tipis berbasis persen (komponen.css), kepala dan baris info dipadatkan,
+   tinggi papan dibatasi sisa layar di atas bilah bawah (#dock). */
+@media (max-width:899px){
+  html.ui2 .bar{row-gap:4px;padding-bottom:4px}
+  html.ui2 #bBack{height:36px;padding:0 14px 0 8px}
+  html.ui2 .hdt{font-size:1.15rem}
+  html.ui2 .stage{gap:6px}
+  html.ui2 .kudi{width:44px}
+  html.ui2 .bubble{padding:6px 12px;min-height:44px}
+  html.ui2 .kv{min-height:40px;padding:4px 10px}
+  html.ui2 .meta{margin:4px 0 0}
+  html.ui2 .pill{height:30px}
+  html.ui2 .meta2{margin:2px 0 0}
+  html.ui2 .rtc{grid-template-columns:auto auto auto 1fr}
+  html.ui2 .rtc .rtl{grid-column:auto}
+  html.ui2 .rtc b{font-size:1.7rem}
+  html.ui2 main{padding-bottom:calc(var(--dock) + 4px)}
+  html.ui2 .a-board{margin:0 -16px}
+  html.ui2 .a-board .boardwrap{padding:4px;border-radius:0}
+  html.ui2 .a-board .boardwrap{max-width:min(100vw,max(300px,calc(100svh - var(--u2-atas,232px) - var(--dock,84px))))}
+  html.ui2 #dock{padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+  html.ui2 .dk-b .btn.tool{min-height:48px}
+}

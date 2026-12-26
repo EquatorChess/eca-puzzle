@@ -182,7 +182,7 @@ efektif:function(){var m=this.get();return m||'terang'},
 set:function(m){try{if(m)localStorage.setItem('eca.tema',m);else localStorage.removeItem('eca.tema')}catch(e){}this.pasang()},
 pasang:function(){var m=this.get();sc().forEach(function(x){x.media.mediaText=m==='gelap'?'all':m==='terang'?'not all':'(prefers-color-scheme: dark)'});var e=this.efektif();document.documentElement.setAttribute('data-tema',e);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',e==='gelap'?'#161C47':'#F1ECE5')}};
 ECA_tema.pasang()})();</script>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=d378f94a"><link rel="stylesheet" href="'+b+'ui2/lawan-bot.css?v=59346b71"><script src="'+b+'ui2/lawan-bot.js?v=57df82b1" defer><\/script><script src="'+b+'ui2/klik.js?v=8cf61240" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=02d74274"><link rel="stylesheet" href="'+b+'ui2/lawan-bot.css?v=725f48db"><script src="'+b+'ui2/lawan-bot.js?v=57df82b1" defer><\/script><script src="'+b+'ui2/klik.js?v=e4cf048d" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="hd"><div class="bar">
@@ -355,7 +355,7 @@ function buildBoard(){svg.innerHTML='';
  for(let i=0;i<8;i++){const fc=flip?7-i:i,rr=flip?7-i:i;
   const a=mk('text',{x:i*100+7,y:793,'font-size':23,'font-family':'Gabarito,sans-serif','font-weight':800,fill:'#3F322F',stroke:'#F2DBD5','stroke-width':4,'stroke-opacity':.8,'paint-order':'stroke','stroke-linejoin':'round'},svg);a.textContent=F[fc];
   const b=mk('text',{x:793,y:i*100+24,'text-anchor':'end','font-size':23,'font-family':'Gabarito,sans-serif','font-weight':800,fill:'#3F322F',stroke:'#F2DBD5','stroke-width':4,'stroke-opacity':.8,'paint-order':'stroke','stroke-linejoin':'round'},svg);b.textContent=8-rr}
- view={hl:mk('g',{},svg),wd:mk('g',{},svg),ck:mk('g',{},svg),arr:mk('g',{},svg),pcs:mk('g',{},svg),dots:mk('g',{},svg),bd:mk('g',{style:'pointer-events:none'},svg),fx:mk('g',{style:'pointer-events:none'},svg),pieces:[],nid:0}}
+ view={hl:mk('g',{},svg),wd:mk('g',{},svg),ck:mk('g',{},svg),arr:mk('g',{},svg),pcs:mk('g',{},svg),dots:mk('g',{},svg),bd:mk('g',{style:'pointer-events:none'},svg),fx:mk('g',{style:'pointer-events:none'},svg),pieces:[],nid:0};/* huruf dan angka di atas buah (gaya chess.com) */svg.querySelectorAll(':scope>text').forEach(t=>svg.appendChild(t))}
 function loadPos(pos){view.pcs.innerHTML='';view.pieces=[];for(let s=0;s<64;s++){const x=pos.b[s];if(x)addPiece(x,s)}}
 function addPiece(x,s){const g=mk('g',{class:'pc'},view.pcs);const[px,py]=xy(s);g.style.transform=`translate(${px}px,${py}px)`;
  mk('use',{href:'#'+(isW(x)?'w':'b')+x.toLowerCase(),width:86,height:101,x:7,y:0},g);
