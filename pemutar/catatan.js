@@ -47,8 +47,10 @@ function buatCatatan(p, J, S) {
     out.push(...catatanBuku(p, S));
   } else {
     const L = notasi(p.fen, utama);
+    const lanjutan = catatanLangkah(p, L, S);
     jawab.blok.push({ dep: 0, isi: isiPintar(p.exp.idea, utama, L, 1) });
-    out.push(...catatanLangkah(p, L, S));
+    if (!p.exp.idea && lanjutan.length) satukan(jawab, lanjutan.shift());
+    out.push(...lanjutan);
   }
   lengkapi(out, { u: utama, n: 0 });
   if (p.cp) {
@@ -57,6 +59,19 @@ function buatCatatan(p, J, S) {
     out.push({ judul: S.cekPaham, warna: '', dep: 0, blok: [], mv: [], dari: pos, akhir: pos, langkah: [], petak: [], tanya: { q, benar, salah, balas } });
   }
   return out;
+}
+
+/** Soal tanpa `idea` (semua Homework v2): penjelasan pertama langsung ditulis di catatan jawaban.
+    Tanpa ini catatan pertama hanya berisi notasi, dan murid bisa lewat tanpa membaca alasannya. */
+function satukan(jawab, c) {
+  const awal = c.blok[0].isi[0];
+  const adaJawaban = c.mv.some((m) => m.n === 1) || (awal.m && awal.m.n === 1);
+  if (adaJawaban) jawab.blok = c.blok; // notasi jawaban sudah ada di dalam penjelasannya
+  else jawab.blok.push(...c.blok);
+  if (c.mv.length) jawab.mv = c.mv;
+  jawab.perLangkah = c.perLangkah && adaJawaban;
+  jawab.judul = jawab.judul || c.judul;
+  jawab.khusus = 0; // petak dilingkari dan kata kunci distabilo, sama seperti catatan penjelasan biasa
 }
 
 /** Murid menjawab dengan langkah lain yang juga benar. */
