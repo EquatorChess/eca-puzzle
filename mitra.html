@@ -216,11 +216,12 @@ function garis(seri){
 
 /* ---------- muat ---------- */
 /* Buka situs puzzle seperti murid (mode pelatih: puzzle bisa dicoba tanpa mencatat hasil). Jendela dibuka dulu secara sinkron supaya tidak diblokir pop-up. */
-function bukaSitus(btn){var w=null,got=false;try{w=window.open('about:blank','_blank')}catch(e){}
+function bukaSitus(btn,hal){var w=null,got=false;try{w=window.open('about:blank','_blank')}catch(e){}
   if(btn)btn.disabled=true;
   run(MODE==='admin'?'tokenPelatih':'tokenSitus',[],function(r){got=true;if(btn)btn.disabled=false;
-    if(w&&!w.closed){w.location.href=r.url;toast('Situs puzzle dibuka. Kamu melihatnya seperti murid.')}
-    else{var k=$('#kesitus');k.href=r.url;k.style.display='';k.textContent='Klik di sini untuk membuka situs puzzle';toast('Tautan siap, klik di pojok atas')}});
+    var u=hal?r.url.replace('#',hal+'#'):r.url;
+    if(w&&!w.closed){w.location.href=u;toast(hal?'Halaman Partai murid dibuka di tab baru.':'Situs puzzle dibuka. Kamu melihatnya seperti murid.')}
+    else{var k=$('#kesitus');k.href=u;k.style.display='';k.textContent=hal?'Klik di sini untuk membuka Partai murid':'Klik di sini untuk membuka situs puzzle';toast('Tautan siap, klik di pojok atas')}});
   setTimeout(function(){if(btn)btn.disabled=false;if(!got&&w&&!w.closed){try{w.close()}catch(e){}}},9000)}
 $('#bSitus').onclick=function(){bukaSitus(this)};
 
