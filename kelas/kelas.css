@@ -2130,3 +2130,28 @@ input[type='range'] {
     display: none;
   }
 }
+.tst:not(.on) button {
+  visibility: hidden;
+}
+.tst.on button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -6px -6px -6px 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff3;
+  color: inherit;
+  font-weight: 700;
+  pointer-events: auto;
+}
+/* Desktop: di kiri bawah, supaya tidak menutupi papan dan tombol Chapter berikutnya. */
+@media (min-width: 1101px) {
+  .tst {
+    left: 24px;
+    transform: translateY(20px);
+  }
+  .tst.on {
+    transform: none;
+  }
+}
