@@ -253,14 +253,18 @@ const AU = (() => {
     if (!C) return null;
     ctx = new C();
     const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -20;
-    comp.knee.value = 14;
-    comp.ratio.value = 8;
-    comp.attack.value = 0.002;
-    comp.release.value = 0.18;
+    comp.threshold.value = -14;
+    comp.knee.value = 20;
+    comp.ratio.value = 3;
+    comp.attack.value = 0.01;
+    comp.release.value = 0.2;
+    const lpf = ctx.createBiquadFilter();
+    lpf.type = 'lowpass';
+    lpf.frequency.value = 3000;
     out = ctx.createGain();
-    out.gain.value = 1.5;
-    out.connect(comp);
+    out.gain.value = 0.85;
+    out.connect(lpf);
+    lpf.connect(comp);
     comp.connect(ctx.destination);
     const n = ctx.sampleRate;
     noise = ctx.createBuffer(1, n, ctx.sampleRate);
@@ -332,87 +336,23 @@ const AU = (() => {
     s.start(t, Math.random() * 0.5);
     s.stop(t + d + 0.02);
   }
-  const tock = (t, k = 1) => {
-    nz(t, 0.07, { f: 2000, q: 0.7, g: 0.7 * k });
-    nz(t, 0.05, { f: 700, q: 0.6, g: 0.5 * k });
-    tone(190, t, 0.1, { g: 0.9 * k, to: 85 });
-  };
-  const S = {
-    move(t) {
-      tock(t);
-    },
-    hoof(t) {
-      tock(t, 0.9);
-      tock(t + 0.1, 0.6);
-      tone(260, t + 0.1, 0.06, { g: 0.25, to: 150 });
-    },
-    cap(t) {
-      nz(t, 0.16, { f: 1100, q: 0.5, g: 1 });
-      tone(140, t, 0.2, { g: 1, to: 55 });
-      tock(t + 0.075, 0.7);
-    },
-    castle(t) {
-      tock(t);
-      tock(t + 0.13, 0.8);
-    },
-    promo(t) {
-      tock(t);
-      [523, 659, 784, 1047].forEach((f, i) => tone(f, t + 0.1 + i * 0.07, 0.25, { type: 'triangle', g: 0.4 }));
-    },
-    check(t) {
-      tock(t);
-      tone(1320, t + 0.05, 0.45, { g: 0.28, type: 'triangle' });
-      tone(1980, t + 0.05, 0.3, { g: 0.14 });
-    },
-    mate(t) {
-      S.cap(t);
-      tone(1568, t + 0.08, 0.7, { g: 0.3, type: 'triangle' });
-      tone(2349, t + 0.08, 0.5, { g: 0.15 });
-      tone(98, t + 0.05, 0.5, { g: 0.6, to: 60 });
-    },
-    ok(t, n = 1) {
-      const k = Math.min(Math.max(n, 1), 8) - 1,
-        b = 659.25 * Math.pow(2, (k * 2) / 12);
-      tone(b, t, 0.22, { type: 'triangle', g: 0.7 });
-      tone(b * 2, t, 0.2, { g: 0.18 });
-      tone(b * 1.498, t + 0.1, 0.4, { type: 'triangle', g: 0.7 });
-      tone(b * 2.996, t + 0.1, 0.3, { g: 0.16 });
-      nz(t + 0.1, 0.12, { f: 6000, q: 2, g: 0.08 });
-    },
-    solved(t) {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        tone(f, t + i * 0.085, 0.55, { type: 'triangle', g: 0.6 });
-        tone(f * 2, t + i * 0.085, 0.35, { g: 0.14 });
-      });
-      nz(t + 0.3, 0.3, { f: 7000, q: 3, g: 0.1 });
-    },
-    bad(t) {
-      tone(207, t, 0.26, { type: 'sawtooth', g: 0.55, to: 155, lp: 1100 });
-      tone(155, t + 0.15, 0.42, { type: 'sawtooth', g: 0.6, to: 92, lp: 800 });
-      nz(t, 0.12, { f: 300, q: 0.5, g: 0.6 });
-    },
-    no(t) {
-      tone(250, t, 0.09, { type: 'square', g: 0.22, lp: 700 });
-      tone(215, t + 0.1, 0.12, { type: 'square', g: 0.22, lp: 700 });
-    },
-    hint(t) {
-      tone(880, t, 0.12, { type: 'triangle', g: 0.45 });
-      tone(1318, t + 0.08, 0.18, { type: 'triangle', g: 0.45 });
-    },
-    tick(t) {
-      tone(1100, t, 0.04, { type: 'triangle', g: 0.3 });
-    },
-    finish(t) {
-      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => {
-        tone(f, t + i * 0.11, 0.7, { type: 'triangle', g: 0.55 });
-        tone(f / 2, t + i * 0.11, 0.5, { g: 0.25 });
-      });
-      tone(1046.5, t + 0.75, 1.2, { type: 'triangle', g: 0.5 });
-      tone(1318.5, t + 0.75, 1.2, { type: 'triangle', g: 0.4 });
-      tone(1568, t + 0.75, 1.2, { type: 'triangle', g: 0.35 });
-      nz(t + 0.7, 0.6, { f: 8000, q: 2, g: 0.12 });
-    },
-  };
+ const pop=(t,f,g,d=.1)=>tone(f*1.35,t,d,{to:f,g,a:.012,lp:1500}),ch=(t,f,d,g)=>{tone(f,t,d,{g,a:.015});tone(f*2,t,d*.6,{g:g*.22,a:.015})},nt=n=>659.25*Math.pow(2,(Math.min(Math.max(n,1),8)-1)*2/12);
+  /* paket Bulat (dipilih Rahma 26 Des 2026): pop bulat + lonceng sinus lembut */
+  const S={
+   move(t){pop(t,180,.5,.13)},
+   hoof(t){pop(t,200,.4,.11);pop(t+.1,165,.3,.11)},
+   cap(t){pop(t,150,.55,.17);pop(t+.06,240,.26,.1)},
+   castle(t){pop(t,180,.45,.13);pop(t+.14,160,.38,.12)},
+   promo(t){pop(t,180,.36,.12);[523,659,784,1047].forEach((f,i)=>ch(t+.12+i*.08,f,.5,.17))},
+   check(t){pop(t,180,.36,.12);ch(t+.07,880,.55,.2);ch(t+.17,1175,.45,.1)},
+   mate(t){S.cap(t);ch(t+.1,523,1.1,.15);ch(t+.1,784,1.1,.11);ch(t+.1,1047,1,.07)},
+   ok(t,n=1){const b=nt(n);ch(t,b,.35,.24);ch(t+.1,b*1.498,.55,.24)},
+   solved(t){[523.25,659.25,783.99,1046.5].forEach((f,i)=>ch(t+i*.095,f,.8,.2))},
+   bad(t){tone(330,t,.3,{to:294,g:.26,a:.02,lp:900});tone(262,t+.15,.45,{to:233,g:.26,a:.02,lp:800})},
+   no(t){tone(240,t,.14,{g:.26,a:.014,lp:800})},
+   hint(t){ch(t,1046,.35,.16);ch(t+.09,1318,.45,.16)},
+   tick(t){pop(t,700,.14,.05)},
+   finish(t){[523.25,659.25,783.99,1046.5,1318.5,1568].forEach((f,i)=>ch(t+i*.12,f,.9,.18))}};
   function play(name, arg) {
     const c = ready();
     if (!c) return;
