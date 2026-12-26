@@ -315,7 +315,7 @@ function run(fn,args,ok){
     if(!j.ok){toast(j.pesan||'Gagal. Coba lagi.',true);return}
     ok(j.data)},function(){toast('Tidak tersambung ke server. Coba lagi.',true)})}
 function papi(o,cb){fetch(API_URL,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json()}).then(cb,function(){$('#lPesan').textContent='Tidak tersambung ke server. Coba lagi.'})}
-function keluar(){try{localStorage.removeItem('eca.mitra')}catch(e){}location.href=location.pathname}
+function keluar(){/* hapus SEMUA kunci sesi coach, termasuk mode pelatih di situs (docs/sesi-coach.md) */try{['eca.mitra','eca.pelatih','eca.coach'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.href=location.pathname}
 function boot(){
   if(typeof google!=='undefined'&&google.script&&google.script.run){MODE='admin';gs('tokenApi',[],function(t){TP=t.token;API_URL=t.api;muat()});return}
   MODE='mitra';API_URL=API_PUB;var tk=null;try{tk=localStorage.getItem('eca.mitra')}catch(e){}
