@@ -10,7 +10,7 @@ box('err','Halaman belum berjalan penuh / The page did not fully load','Coba mua
 function st(){try{localStorage.setItem('eca.__t','1');localStorage.removeItem('eca.__t');return true}catch(x){return false}}
 if(!st()){box('st','Penyimpanan data situs diblokir / Site data is blocked','Hasil dan login tidak bisa tersimpan. Matikan "Blokir cookie" di pengaturan browser atau keluar dari Mode Rahasia, lalu muat ulang. / Turn off cookie blocking or leave Private mode, then reload.')}
 })();</script>
-<title>Ruang Mitra ECA</title>
+<title>Ruang Coach ECA</title>
 <base target="_top">
 <meta charset="utf-8">
 <script>/*ui2-bendera*/(function(){"/*ui2-param*/".slice(13);try{localStorage.removeItem('eca.ui')}catch(e){}window.ECA_UI2={aktif:1,dasar:"/*ui2-situs*/".slice(13)};var r=document.documentElement;r.classList.add('ui2','u2-tunggu');try{var s=document.createElement('style');s.textContent='html.u2-tunggu body{visibility:hidden}';document.head.appendChild(s)}catch(e){}var t=0,b=function(){if(!t){t=1;r.classList.remove('u2-tunggu')}};document.addEventListener('DOMContentLoaded',b);setTimeout(b,2500)})();</script>
@@ -89,7 +89,7 @@ h2{font-size:20px}h3{font-size:16px}
 #masuk input{width:100%;margin-top:10px;font-size:18px}
 #masuk .btn{width:100%;margin-top:14px}
 </style>
-<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=f7e00c07"><link rel="stylesheet" href="'+b+'ui2/ruang.css?v=d78de5fd"><script src="'+b+'ui2/ikon.js?v=c405577a" defer><\/script><script src="'+b+'ui2/ikon-pelatih.js?v=c702ad49" defer><\/script><script src="'+b+'ui2/ruang.js?v=c99b1681" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=f7e00c07"><link rel="stylesheet" href="'+b+'ui2/ruang.css?v=d78de5fd"><script src="'+b+'ui2/ikon.js?v=c405577a" defer><\/script><script src="'+b+'ui2/ikon-pelatih.js?v=c702ad49" defer><\/script><script src="'+b+'ui2/ruang.js?v=a76c94d0" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="top"><div class="w"><b>Ruang Pelatih ECA</b><span class="sp"></span><span id="siapa" class="small"></span><a id="kesitus" href="#" target="_blank" style="display:none">Buka situs puzzle</a><button class="btn" id="bSitus" title="Membuka situs dalam mode pelatih: beranda seperti yang dilihat murid, puzzle bisa dicoba tanpa mencatat hasil">Lihat sebagai murid</button><button class="btn k" id="bKeluar" style="display:none">Keluar</button></div></header>
@@ -97,7 +97,7 @@ h2{font-size:20px}h3{font-size:16px}
   <nav class="tabs" id="tabs"></nav>
   <div id="memuat" class="load">Memuat data…</div>
   <div id="masuk" style="display:none"><div class="card" style="max-width:380px;margin:50px auto">
-    <h2>Ruang Mitra ECA</h2><p class="small muted">Masuk dengan kode dari admin ECA untuk melihat hasil murid di grupmu.</p>
+    <h2>Ruang Coach ECA</h2><p class="small muted">Masuk dengan kode dari admin ECA untuk melihat hasil murid di grupmu.</p>
     <p id="lSapa" style="font-weight:700;color:var(--maroon)"></p>
     <input id="lKode" placeholder="Kode masuk, mis. COACH-42" autocomplete="off">
     <div id="lPinBox" style="display:none"><input id="lPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN 4 angka"></div>
@@ -170,8 +170,8 @@ h2{font-size:20px}h3{font-size:16px}
   </section>
 
   <section id="pelatih">
-    <div class="row"><button class="btn pri" id="pTambah">Tambah mitra</button><span class="small muted">Admin masuk dengan akun Google. Mitra masuk dengan kode + PIN, hanya melihat murid di grupnya dan memberi tugas ke grup itu.</span></div>
-    <div class="card mt" id="pForm" style="display:none"><h3>Tambah mitra</h3><div class="row mt"><input id="pNama" placeholder="Nama mitra (wajib)"><button class="btn pri" id="pSimpan">Simpan dan buat kode masuk</button><button class="btn" id="pBatal">Batal</button></div><div id="pHasil" class="mt"></div></div>
+    <div class="row"><button class="btn pri" id="pTambah">Tambah Coach ECA</button><span class="small muted">Admin masuk dengan akun Google. Coach ECA masuk dengan kode + PIN, hanya melihat murid di grupnya dan memberi tugas ke grup itu.</span></div>
+    <div class="card mt" id="pForm" style="display:none"><h3>Tambah Coach ECA</h3><div class="row mt"><input id="pNama" placeholder="Nama Coach ECA (wajib)"><button class="btn pri" id="pSimpan">Simpan dan buat kode masuk</button><button class="btn" id="pBatal">Batal</button></div><div id="pHasil" class="mt"></div></div>
     <div class="card mt"><div id="pDaftar"></div></div>
   </section>
 </div>
@@ -333,13 +333,13 @@ $('#lMasuk').onclick=function(){var kode=$('#lKode').value.trim().toUpperCase(),
   if(lTahap==='buat'){if(pin!==$('#lPin2').value.trim()){P.textContent='Kedua PIN harus sama.';return}
     papi({aksi:'pelBuatPin',kode:kode,pin:pin},function(r){if(!r.ok){P.textContent=r.pesan;return}selesaiMasuk(r)});return}
   papi({aksi:'pelMasuk',kode:kode,pin:pin},function(r){if(!r.ok){P.textContent=r.pesan;return}selesaiMasuk(r)})};
-$('#bKeluar').onclick=function(){if(confirm('Keluar dari Ruang Mitra di perangkat ini?'))keluar()};
+$('#bKeluar').onclick=function(){if(confirm('Keluar dari Ruang Coach ECA di perangkat ini?'))keluar()};
 
 /* ---------- tab, muat, segarkan ---------- */
 function tabs(){var L=(MODE==='mitra'?[['situs','Situs puzzle \u2197']]:[]).concat([['beranda','Beranda'],['murid','Murid'],['grup','Grup'],['tugas','Tugas']]).concat(ADM?[['akses','Akses puzzle'],['musim','Musim']]:[]).concat([['kelas','Kelas']]).concat(ADM?[['pelatih','Pelatih']]:[]);
   $('#tabs').innerHTML=L.map(function(x){return '<button data-s="'+x[0]+'" aria-pressed="'+(x[0]===TAB_AKTIF)+'">'+x[1]+'</button>'}).join('')}
 function muat(){run('muatAwal',[],function(d){D=d;muatRak().then(function(){if(TAB_AKTIF==='tugas')gambarTugas()});ADM=d.pelatih.peran==='Admin';$('#memuat').style.display='none';
-  $('#siapa').textContent=d.pelatih.nama+' · '+d.pelatih.peran;$('#kesitus').href=d.situs;
+  $('#siapa').textContent=d.pelatih.nama+' · '+peranTampil(d.pelatih.peran);$('#kesitus').href=d.situs;
   $('#bSitus').style.display='';$('#bSitus').textContent=MODE==='mitra'?'Lihat situs puzzle':'Lihat sebagai murid';$('#bKeluar').style.display=MODE==='mitra'?'':'none';$('#bTambah').style.display=ADM?'':'none';
   var ko=d.kelas.map(function(k){return '<option>'+esc(k.nama)+'</option>'}).join('');$('#fKelas').innerHTML='<option value="">Semua kelas</option>'+ko;$('#tKelas').innerHTML=ko;$('#kPilih').innerHTML=ko;
   $('#tGrup').innerHTML=D.grup.map(function(g){return '<label class="chk"><input type="checkbox" value="'+esc(g.id)+'"> '+esc(g.nama)+'</label>'}).join('')||'<span class="small muted">Belum ada grup.</span>';
@@ -399,6 +399,8 @@ function petaPuzzle(){var o={};D.puzzle.forEach(function(p){o[p.kode]=p});
   D.tugas.forEach(function(t){var q=String(t.kode).split(':');if(q[0]==='lat'&&!o[t.kode])o[t.kode]={kode:t.kode,lat:true,judul:'Latihan: '+namaRak(q[1]),soal:q[2]}});return o}
 function labelPuzzle(p){if(p.lat)return '<b>Latihan</b> · '+esc(p.judul.replace('Latihan: ',''))+' · '+esc(p.soal)+' soal';return '<b>'+esc(p.kode.toUpperCase())+'</b> · '+esc(p.judul)+(p.rating?' · rating ±'+esc(p.rating):'')+' · '+esc(p.soal)+' soal'}
 function tagPuzzle(p){return p.level!==''&&p.level!=null?'<span class="pill">Level '+esc(p.level)+'</span>':'<span class="pill mid">PR '+esc(p.kelas)+'</span>'}
+/* nama peran di layar: peran internal 'Mitra' tampil sebagai 'Coach ECA' (docs/coach-eca/README.md) */
+function peranTampil(r){return r==='Admin'?'Admin':'Coach ECA'}
 function grupNama(m){var P={};D.grup.forEach(function(g){P[g.id]=g.nama});return (m.grup||[]).map(function(id){return esc(P[id]||id)}).join(', ')||'–'}
 function modal(html){$('#mIsi').innerHTML=html;$('#modal').classList.add('on');window.scrollTo(0,0)}
 /* daftar puzzle bercentang, dikelompokkan. sel = objek kode->true. info(p) opsional menambah keterangan status. */
@@ -426,7 +428,7 @@ function dialogGrup(id){var g=id?D.grup.filter(function(x){return x.id===id})[0]
   modal('<h2>'+(id?'Ubah grup':'Tambah grup')+'</h2><div class="row mt"><input id="eNama" placeholder="Nama grup, mis. Grup A Online Beginner" value="'+esc(g.nama)+'" style="flex:1;min-width:240px"><select id="eKelas"><option value="">Kelas: bebas</option>'+D.kelas.map(function(k){return '<option'+(k.nama===g.kelas?' selected':'')+'>'+esc(k.nama)+'</option>'}).join('')+'</select>'+
     (id?'<select id="eStatus"><option>Aktif</option><option>Nonaktif</option></select>':'')+'</div>'+
     '<textarea id="eCatatan" class="mt" placeholder="Catatan (opsional), mis. jadwal">'+esc(g.catatan)+'</textarea>'+
-    '<h3 class="mt">Pelatih yang memegang grup ini</h3><div class="card mt">'+D.daftarPelatih.filter(function(p){return p.status!=='Nonaktif'}).map(function(p){return '<label class="chk"><input type="checkbox" data-pel="'+esc(p.id)+'"'+(pel[p.id]?' checked':'')+'> '+esc(p.nama)+' <span class="small muted">'+esc(p.peran)+'</span></label>'}).join('')+'</div>'+
+    '<h3 class="mt">Pelatih yang memegang grup ini</h3><div class="card mt">'+D.daftarPelatih.filter(function(p){return p.status!=='Nonaktif'}).map(function(p){return '<label class="chk"><input type="checkbox" data-pel="'+esc(p.id)+'"'+(pel[p.id]?' checked':'')+'> '+esc(p.nama)+' <span class="small muted">'+esc(peranTampil(p.peran))+'</span></label>'}).join('')+'</div>'+
     '<h3 class="mt">Anggota</h3><div class="row mt"><input id="eCari" placeholder="Cari murid" style="flex:1"><span class="small muted" id="eJum"></span></div><div class="card mt" id="eMurid" style="max-height:300px;overflow:auto"></div>'+
     '<div class="row mt"><button class="btn pri" id="eSimpan">Simpan grup</button><button class="btn" id="eBatal">Batal</button></div>');
   if(id)$('#eStatus').value=g.status||'Aktif';
@@ -507,13 +509,13 @@ function keAkses(id){AK={jenis:'Murid',id:id,sel:{}};$('#modal').classList.remov
 function gambarPelatih(){
   $('#pDaftar').innerHTML='<table><tr><th>Nama</th><th>Peran</th><th>Masuk lewat</th><th>Status</th><th></th></tr>'+D.daftarPelatih.map(function(p){
     var lewat=p.peran==='Admin'?'Akun Google '+esc(p.email):(p.kode?'Kode <span class="kode">'+esc(p.kode)+'</span> '+(p.pin?'<span class="pill ok">PIN dibuat</span>':'<span class="pill mid">Belum masuk</span>'):'–');
-    return '<tr><td><b>'+esc(p.nama)+'</b><div class="small muted">'+esc(p.id)+'</div></td><td><span class="pill">'+esc(p.peran)+'</span></td><td class="small">'+lewat+'</td><td>'+(p.status==='Nonaktif'?'<span class="pill bad">Nonaktif</span>':'<span class="pill ok">Aktif</span>')+'</td>'+
+    return '<tr><td><b>'+esc(p.nama)+'</b><div class="small muted">'+esc(p.id)+'</div></td><td><span class="pill">'+esc(peranTampil(p.peran))+'</span></td><td class="small">'+lewat+'</td><td>'+(p.status==='Nonaktif'?'<span class="pill bad">Nonaktif</span>':'<span class="pill ok">Aktif</span>')+'</td>'+
      '<td><div class="row">'+(p.peran==='Mitra'?'<button class="btn" data-pk="'+esc(p.id)+'">Kode &amp; tautan</button><button class="btn warn" data-pr="'+esc(p.id)+'">Reset PIN</button>':'')+'<button class="btn" data-ps="'+esc(p.id)+'">'+(p.status==='Nonaktif'?'Aktifkan':'Nonaktifkan')+'</button><button class="btn warn" data-ph="'+esc(p.id)+'">Hapus</button></div></td></tr>'}).join('')+'</table>'}
-function pesanMitra(nama,kode,link){return 'Halo '+nama+'! Ini akun Ruang Mitra ECA kamu untuk melihat hasil murid.\n\n1. Buka tautan ini: '+link+'\n2. Buat PIN 4 angka sendiri (jangan sampai lupa ya).\n\nKode masuk kamu: '+kode}
+function pesanMitra(nama,kode,link){return 'Halo '+nama+'! Ini akun Ruang Coach ECA kamu untuk melihat hasil murid.\n\n1. Buka tautan ini: '+link+'\n2. Buat PIN 4 angka sendiri (jangan sampai lupa ya).\n\nKode masuk kamu: '+kode}
 function kartuMitra(nama,kode,link){var msg=pesanMitra(nama,kode,link);return '<div class="card" style="background:var(--soft)"><div class="row"><img alt="Kode QR masuk" width="120" height="120" src="https://quickchart.io/qr?size=240&margin=1&text='+encodeURIComponent(link)+'"><div><div>Kode masuk: <span class="kode">'+esc(kode)+'</span></div><div class="small mt">Tautan: <a href="'+esc(link)+'" target="_blank">'+esc(link)+'</a></div><div class="row mt"><button class="btn" data-salin="'+esc(msg)+'">Salin pesan WA</button><a class="btn" target="_blank" href="https://wa.me/?text='+encodeURIComponent(msg)+'">Buka WhatsApp</a></div></div></div></div>'}
 $('#pTambah').onclick=function(){$('#pForm').style.display='block';$('#pHasil').innerHTML='';$('#pNama').focus()};
 $('#pBatal').onclick=function(){$('#pForm').style.display='none'};
-$('#pSimpan').onclick=function(){var b=this,nama=$('#pNama').value;b.disabled=true;run('simpanPelatih',[{nama:nama,peran:'Mitra'}],function(r){b.disabled=false;toast('Mitra ditambahkan');$('#pHasil').innerHTML=kartuMitra(nama,r.kode,r.link);$('#pNama').value='';segarkan()});setTimeout(function(){b.disabled=false},6000)};
+$('#pSimpan').onclick=function(){var b=this,nama=$('#pNama').value;b.disabled=true;run('simpanPelatih',[{nama:nama,peran:'Mitra'}],function(r){b.disabled=false;toast('Coach ECA ditambahkan');$('#pHasil').innerHTML=kartuMitra(nama,r.kode,r.link);$('#pNama').value='';segarkan()});setTimeout(function(){b.disabled=false},6000)};
 function cariP(id){return D.daftarPelatih.filter(function(p){return p.id===id})[0]}
 
 /* ---------- aksi klik (tugas, grup, pelatih) ---------- */
@@ -522,11 +524,11 @@ document.addEventListener('click',function(e){var t;
   if(t=e.target.closest('[data-bt]')){if(confirm('Batalkan tugas ini? Murid tidak akan melihatnya lagi.'))run('batalTugas',[t.dataset.bt],function(){toast('Tugas dibatalkan');segarkan()});return}
   if(t=e.target.closest('[data-lt]')){$('#modal').classList.remove('on');dialogTugas({jenis:'Murid',id:t.dataset.lm,rak:t.dataset.lt});return}
   if(t=e.target.closest('[data-gh]')){var gg=D.grup.filter(function(x){return x.id===t.dataset.gh})[0];if(gg&&confirm('Hapus grup "'+gg.nama+'" secara permanen?\n\nKeanggotaan grup dihapus dan tugas yang diberikan ke grup ini dibatalkan. Muridnya tidak ikut terhapus.\nTindakan ini tidak bisa dibatalkan.'))run('hapusGrup',[gg.id],function(){toast('Grup dihapus');segarkan()});return}
-  if(t=e.target.closest('[data-ph]')){var pp=cariP(t.dataset.ph);if(pp&&confirm('Hapus '+pp.peran.toLowerCase()+' "'+pp.nama+'" secara permanen?\n\nAkses masuknya dicabut dan ia dikeluarkan dari semua grup. Tindakan ini tidak bisa dibatalkan.'))run('hapusPelatih',[pp.id],function(){toast('Pelatih dihapus');segarkan()});return}
+  if(t=e.target.closest('[data-ph]')){var pp=cariP(t.dataset.ph);if(pp&&confirm('Hapus '+(pp.peran==='Admin'?'admin':'Coach ECA')+' "'+pp.nama+'" secara permanen?\n\nAkses masuknya dicabut dan ia dikeluarkan dari semua grup. Tindakan ini tidak bisa dibatalkan.'))run('hapusPelatih',[pp.id],function(){toast('Pelatih dihapus');segarkan()});return}
   if(t=e.target.closest('[data-gt]')){dialogTugas({jenis:'Grup',id:t.dataset.gt});return}
   if(t=e.target.closest('[data-ge]')){dialogGrup(t.dataset.ge);return}
-  if(t=e.target.closest('[data-pk]')){var p=cariP(t.dataset.pk);if(p){modal('<h2>'+esc(p.nama)+'</h2><p class="small muted">Kirim kode dan tautan ini ke mitra.</p><div class="mt">'+kartuMitra(p.nama,p.kode,p.link)+'</div>')}return}
-  if(t=e.target.closest('[data-pr]')){var q=cariP(t.dataset.pr);if(q&&confirm('Reset PIN '+q.nama+'? Mitra akan membuat PIN baru dan semua sesi lamanya keluar.'))run('resetPinPelatih',[q.id],function(){toast('PIN direset');segarkan()});return}
+  if(t=e.target.closest('[data-pk]')){var p=cariP(t.dataset.pk);if(p){modal('<h2>'+esc(p.nama)+'</h2><p class="small muted">Kirim kode dan tautan ini ke Coach ECA.</p><div class="mt">'+kartuMitra(p.nama,p.kode,p.link)+'</div>')}return}
+  if(t=e.target.closest('[data-pr]')){var q=cariP(t.dataset.pr);if(q&&confirm('Reset PIN '+q.nama+'? Coach ECA akan membuat PIN baru dan semua sesi lamanya keluar.'))run('resetPinPelatih',[q.id],function(){toast('PIN direset');segarkan()});return}
   if(t=e.target.closest('[data-ps]')){var r=cariP(t.dataset.ps);if(r)run('simpanPelatih',[{id:r.id,nama:r.nama,email:r.email,peran:r.peran,status:r.status==='Nonaktif'?'Aktif':'Nonaktif'}],function(){toast('Status diubah');segarkan()});return}
 });
 

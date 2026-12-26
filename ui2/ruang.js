@@ -28,6 +28,8 @@
   function D() { return W.D; }
   var ASLI = {};
   ['tabs', 'buka', 'beranda', 'berandaLat', 'daftarMurid', 'gambarTugas', 'dialogTugas'].forEach(function (n) { if (typeof W[n] === 'function') ASLI[n] = W[n]; });
+  /* peran internal 'Mitra' tampil sebagai 'Coach ECA' (nama tampilan saja) */
+  function peran(r) { return r === 'Admin' ? 'Admin' : 'Coach ECA'; }
   var MITRA = function () { return W.MODE === 'mitra'; };
 
   /* ---------- pembantu tampilan ---------- */
@@ -77,15 +79,15 @@
   }
   function isiSiapa() {
     var s = $('#siapa'), x = D(); if (!s || !x) return;
-    s.innerHTML = '<span class="u2r-inisial" aria-hidden="true">' + esc(String(x.pelatih.nama || '?').charAt(0)) + '</span><span>' + esc(x.pelatih.nama) + '</span><small class="small" style="display:none">' + esc(x.pelatih.peran) + '</small>';
-    s.title = x.pelatih.nama + ' · ' + x.pelatih.peran;
-    var l = $('#u2rLabel'); if (l) l.textContent = MITRA() ? 'Ruang Mitra' : 'Ruang Pelatih';
+    s.innerHTML = '<span class="u2r-inisial" aria-hidden="true">' + esc(String(x.pelatih.nama || '?').charAt(0)) + '</span><span>' + esc(x.pelatih.nama) + '</span><small class="small" style="display:none">' + esc(peran(x.pelatih.peran)) + '</small>';
+    s.title = x.pelatih.nama + ' · ' + peran(x.pelatih.peran);
+    var l = $('#u2rLabel'); if (l) l.textContent = MITRA() ? 'Ruang Coach ECA' : 'Ruang Pelatih';
   }
 
   /* ---------- 2. menu samping + tab bawah ---------- */
-  var IK = { beranda: 'rumah', murid: 'murid', belajar: 'bintang', grup: 'grup', tugas: 'tugas', kelas: 'kelas', akses: 'kunci', musim: 'piala', liga: 'bola', pelatih: 'orang',
+  var IK = { beranda: 'rumah', murid: 'murid', belajar: 'bintang', grup: 'grup', tugas: 'tugas', kelas: 'kelas', akses: 'kunci', musim: 'piala', liga: 'bola', pelatih: 'orang', coach: 'orang',
     classroom: 'latihan', partai: 'robot', situs: 'mata', 'x-lihat': 'mata', 'x-segar': 'ulang', 'x-keluar': 'keluar', 'x-lainnya': 'lainnya' };
-  var NAMA = { pelatih: 'Pelatih & mitra', classroom: 'Class Room', partai: 'Partai murid', situs: 'Situs puzzle', 'x-lihat': 'Lihat sebagai murid', 'x-segar': 'Segarkan data', 'x-keluar': 'Keluar', 'x-lainnya': 'Lainnya' };
+  var NAMA = { coach: 'Coach ECA', pelatih: 'Akun coach & admin', classroom: 'Class Room', partai: 'Partai murid', situs: 'Situs puzzle', 'x-lihat': 'Lihat sebagai murid', 'x-segar': 'Segarkan data', 'x-keluar': 'Keluar', 'x-lainnya': 'Lainnya' };
   var LUAR = { classroom: 1, partai: 1, situs: 1, 'x-lihat': 1 };
   var UTAMA_HP = ['beranda', 'murid', 'tugas', 'kelas'];
   var DAFTAR = [];   // [{s, t}] dari tabs() asli (peran Admin/Mitra sudah dihitung di sana)
@@ -97,7 +99,7 @@
   function bangunMenu() {
     var nav = $('#tabs'), kel = { UTAMA: [], ADMIN: [], TAUTAN: [], AKUN: [] };
     DAFTAR.forEach(function (x) {
-      var g = /^(akses|musim|liga|pelatih)$/.test(x.s) ? 'ADMIN' : /^(partai|situs)$/.test(x.s) ? 'TAUTAN' : 'UTAMA';
+      var g = /^(coach|akses|musim|liga|pelatih)$/.test(x.s) ? 'ADMIN' : /^(partai|situs)$/.test(x.s) ? 'TAUTAN' : 'UTAMA';
       kel[g].push(tombolMenu(x.s, x.t));
     });
     if (!MITRA()) kel.TAUTAN.push(tombolMenu('x-lihat', ''));
@@ -162,12 +164,14 @@
     if (m >= 0) DAFTAR.splice(m + 1, 0, { s: 'belajar', t: 'Belajar' });
     var br = DAFTAR.map(function (x) { return x.s; }).indexOf('beranda');   // Class Room tepat setelah Beranda, untuk semua pelatih dan mitra
     DAFTAR.splice(br + 1, 0, { s: 'classroom', t: 'Class Room' });
+    var pl = DAFTAR.map(function (x) { return x.s; }).indexOf('pelatih');   // tab Coach ECA (Admin) tepat sebelum Akun coach & admin
+    if (pl >= 0) { DAFTAR.splice(pl, 0, { s: 'coach', t: 'Coach ECA' }); pasangCoach(); }
     pasangBelajar(); bangunMenu(); isiSiapa(); kepalaSemua();
   };
-  if (ASLI.buka) W.buka = function (s) { ASLI.buka.apply(this, arguments); tandaLainnya(); if (s === 'belajar') gambarBelajar(); };
+  if (ASLI.buka) W.buka = function (s) { ASLI.buka.apply(this, arguments); tandaLainnya(); if (s === 'belajar') gambarBelajar(); if (s === 'coach') bukaCoach(); };
 
   /* ---------- 3. kepala halaman ---------- */
-  var KEPALA = { murid: 'Murid', belajar: 'Belajar', grup: 'Grup', tugas: 'Tugas', kelas: 'Kelas', akses: 'Akses puzzle', musim: 'Musim', liga: 'Liga ECL', pelatih: 'Pelatih & mitra' };
+  var KEPALA = { murid: 'Murid', belajar: 'Belajar', grup: 'Grup', tugas: 'Tugas', kelas: 'Kelas', akses: 'Akses puzzle', musim: 'Musim', liga: 'Liga ECL', coach: 'Coach ECA', pelatih: 'Akun coach & admin' };
   var TOMBOL = { murid: '#bTambah', grup: '#gTambah', tugas: '#tBeri', pelatih: '#pTambah' };
   function kepalaSemua() {
     Object.keys(KEPALA).forEach(function (id) {
@@ -549,6 +553,30 @@
     sebelum.parentNode.insertBefore(k, sebelum); $('button', k).onclick = function () { bukaBelajar(id); };
     muatBelajar().then(function (b) { var h = hitungBelajar(b, id); k.lastChild.className = ''; k.lastChild.innerHTML = ruasBelajar(h) + '<p class="small muted">' + h.tamat + ' dari ' + h.rinci.length + ' materi ' + h.level + ' · ' + posisiBelajar(h) + '</p>'; },
       function () { k.remove(); });
+  }
+
+  /* ---------- 6e. Coach ECA (Admin): murid per coach (permintaan Rahma 26 Des) ----------
+     Kerangka halaman dibuat di sini; isi dan logika ada di coach.js (+ coach.css), dimuat malas saat tab dibuka pertama kali.
+     Dokumen: docs/coach-eca/README.md. */
+  var COACH_MUAT = null;
+  function pasangCoach() {
+    if (d.getElementById('coach')) return;
+    var sec = d.createElement('section'), sebelum = d.getElementById('pelatih'); sec.id = 'coach';
+    sec.innerHTML = '<div class="u2r-stat u2c-stat" id="u2cStat"></div><div class="u2c-grid"><aside class="u2c-kiri"><div class="u2c-cari" id="u2cCariWrap" hidden>' +
+      '<input id="u2cCariCoach" type="search" placeholder="Cari coach" aria-label="Cari coach"></div><ul class="u2r-baris u2c-daftar" id="u2cDaftar"></ul></aside><div class="u2c-kanan" id="u2cRinci"></div></div>';
+    sebelum.parentNode.insertBefore(sec, sebelum);
+  }
+  function muatCoach() {
+    if (W.ECA_COACH) return Promise.resolve();
+    if (!COACH_MUAT) COACH_MUAT = new Promise(function (ok, gagal) {
+      var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = dasar + 'ui2/coach.css'; d.head.appendChild(l);
+      var j = d.createElement('script'); j.src = dasar + 'ui2/coach.js'; j.onload = ok; j.onerror = function () { COACH_MUAT = null; gagal(); }; d.head.appendChild(j);
+    });
+    return COACH_MUAT;
+  }
+  function bukaCoach() {
+    var data = D(); if (!data || !data.pelatih || data.pelatih.peran !== 'Admin') return;
+    muatCoach().then(function () { if (data === D() && W.TAB_AKTIF === 'coach') W.ECA_COACH.gambar(); }, function () { W.toast('Tab Coach ECA gagal dimuat. Segarkan halaman.', true); });
   }
 
   /* ---------- 7. dialog Beri tugas ---------- */
