@@ -131,9 +131,13 @@ html.ui2.u2-an #aX{font:800 1.05rem var(--u2-hf)}
   html.ui2 #dock .dk-msg b{font-size:1.15rem}
   html.ui2 #dock .dk-msg small{font-size:.85rem;line-height:1.2}
   html.ui2 #dock .dk-msg .ic{width:28px;height:28px;font-size:.95rem}
-  html.ui2 .bar{row-gap:4px;padding-bottom:4px}
-  html.ui2 #bBack{height:36px;padding:0 14px 0 8px}
-  html.ui2 .hdt{font-size:1.15rem}
+  /* kepala satu baris: Beranda + judul di batang espresso (logo disembunyikan di sesi HP) supaya papan dapat tinggi */
+  html.ui2 .bar{row-gap:0;padding-bottom:0;flex-wrap:nowrap;align-items:center;min-height:58px}
+  html.ui2 .bar::before{display:none}
+  html.ui2 .u2-logo{display:none}
+  html.ui2 #bBack{order:0;height:38px;padding:0 12px 0 6px;margin:10px 0}
+  html.ui2 .hdt{order:1;font-size:1.05rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:8px;color:var(--u2-on)}
+  html.ui2 #bLang,html.ui2 #snd{order:2;margin:0 0 0 8px}
   html.ui2 .stage{gap:6px}
   html.ui2 .kudi{width:44px}
   html.ui2 .bubble{padding:6px 12px;min-height:44px}
@@ -148,7 +152,7 @@ html.ui2.u2-an #aX{font:800 1.05rem var(--u2-hf)}
   html.ui2 .a-board{margin:0 -16px}
   html.ui2 .a-board .boardwrap{padding:0;border-radius:0;background:none;box-shadow:none}
   html.ui2 .a-board svg#bd{border-radius:0}
-  html.ui2 .a-board .boardwrap{max-width:min(100vw,max(280px,calc(100svh - var(--u2-atas,228px) - var(--u2-dk))))}
+  html.ui2 .a-board .boardwrap{max-width:min(100vw,max(280px,calc(100svh - var(--u2-atas,182px) - var(--u2-dk))))}
   html.ui2 #dock{padding:6px 12px calc(8px + env(safe-area-inset-bottom))}
   html.ui2 .dk-b .btn.tool{min-height:44px;padding-top:3px;padding-bottom:3px}
 }

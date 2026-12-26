@@ -107,9 +107,10 @@ const papan = (() => {
     lapis.innerHTML = '';
     bidak = [];
     el.appendChild(lapis);
-    const urut = [1, 2, 3, 4, 5, 6, 7, 8], huruf = [...'abcdefgh'];
-    $('angka').innerHTML = (balik ? urut : urut.reverse()).map((x) => '<span>' + x + '</span>').join('');
-    $('huruf').innerHTML = (balik ? huruf.reverse() : huruf).map((x) => '<span>' + x + '</span>').join('');
+    /* notasi di dalam petak: angka di kolom kiri, huruf di baris bawah (urutan tampilan v = baris*8 + kolom) */
+    const tulis = (v, kelas, teks) => { const s = document.createElement('span'); s.className = kelas; s.textContent = teks; s.setAttribute('aria-hidden', 'true'); petak[balik ? 63 - v : v].appendChild(s); };
+    for (let r = 0; r < 8; r++) tulis(r * 8, 'nb', balik ? r + 1 : 8 - r);
+    for (let c = 0; c < 8; c++) tulis(56 + c, 'hf', 'abcdefgh'[balik ? 7 - c : c]);
   }
   /** Tampilkan posisi; bidak yang sama digeser, bukan digambar ulang. */
   function posisi(b, langsung) {
