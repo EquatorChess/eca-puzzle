@@ -83,7 +83,7 @@
     var semua = pilih === TANPA ? T.tanpa : c ? c.murid : [];
     Object.keys(S.dipilih).forEach(function (id) { if (!semua.some(function (m) { return m.id === id; })) delete S.dipilih[id]; });   // pilihan murid yang sudah tidak ada di daftar dibuang
     var n = nol(S.dipilih), kepala;
-    if (!pilih) { box.innerHTML = '<div class="u2c-kosong">Belum ada coach. Tambahkan lewat tab "Pelatih &amp; mitra".</div>'; return; }
+    if (!pilih) { box.innerHTML = '<div class="u2c-kosong">Belum ada coach. Tambahkan lewat tab "Akun coach &amp; admin".</div>'; return; }
     if (c) {
       kepala = '<div class="u2c-kep"><button type="button" class="btn u2c-balik" data-aksi="balik">' + ikon('kanan', 'u2r-balik') + '<span>Semua coach</span></button>' +
         '<div class="u2c-judul">' + inisial(c.p.nama) + '<div><h2>' + esc(c.p.nama) + '</h2><p>' + namaPeran(c.p) + ' · ' + c.murid.length + ' murid · ' + c.grup.length + ' grup' +

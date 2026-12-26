@@ -1469,9 +1469,9 @@ function tampil(){
   if(!token||!profil){if(V!=='latihan')lihat('latihan',true)}else if(V==='tugas')isiTugas();else if(V==='peringkat')isiPer();else if(V==='liga')isiLiga();else if(V==='saya')isiSaya();
   if(window.__ulang)window.__ulang();
 }
-/* tamu: boleh melihat beranda; menyentuh puzzle, tema, atau tab membuka jendela Masuk (Murid, Mitra, Coach/Admin) */
+/* tamu: boleh melihat beranda; menyentuh puzzle, tema, atau tab membuka jendela Masuk (Murid, Coach ECA, Admin) */
 function pilihMasuk(){
-  buka(kudiKecil()+'<h2 id="mjudul">Masuk dulu, ya</h2><p>Kamu masuk sebagai apa?</p></div></div><div class="msk"><button class="btn kun big" type="button" id="mMurid">Aku murid</button><a class="btn big" href="mitra.html">Aku mitra</a><a class="btn big" href="https://script.google.com/macros/s/AKfycbyzEejXKvwDQqybbybzaSJHQOsYdBRrbKnkI34lZNwDXXmDG4fLQCj79YtcWXiae98k1g/exec">Aku coach / admin</a></div>');
+  buka(kudiKecil()+'<h2 id="mjudul">Masuk dulu, ya</h2><p>Kamu masuk sebagai apa?</p></div></div><div class="msk"><button class="btn kun big" type="button" id="mMurid">Aku murid</button><a class="btn big" href="mitra.html">Aku Coach ECA</a><a class="btn big" href="https://script.google.com/macros/s/AKfycbyzEejXKvwDQqybbybzaSJHQOsYdBRrbKnkI34lZNwDXXmDG4fLQCj79YtcWXiae98k1g/exec">Aku admin</a></div>');
   $('#mMurid').onclick=function(){langkahKode('')}}
 $('#bMasuk').onclick=pilihMasuk;
 document.addEventListener('click',function(e){
@@ -2040,7 +2040,7 @@ window.__peta();
     'Mode pelatih sudah aktif. Ini tampilan beranda murid.': 'Coach mode is on. This is the student home page.', 'Tautan pelatih tidak berlaku': 'Coach link is not valid', 'Buka lagi dari Ruang Pelatih ya.': 'Please open it again from the Coach Room.',
     'Kudi menyarankan': 'Kudi suggests', 'Ikuti jalurku dan kerjakan PR Kelas, ya.': 'Follow my path and do the Class Homework.',
     /* masuk */
-    'Masuk dulu, ya': 'Please sign in', 'Kamu masuk sebagai apa?': 'Who are you signing in as?', 'Aku murid': "I'm a student", 'Aku mitra': "I'm a partner", 'Aku coach / admin': "I'm a coach / admin",
+    'Masuk dulu, ya': 'Please sign in', 'Kamu masuk sebagai apa?': 'Who are you signing in as?', 'Aku murid': "I'm a student", 'Aku Coach ECA': "I'm an ECA Coach", 'Aku admin': "I'm an admin",
     'Tulis kode masuk dari pelatihmu.': 'Type the sign-in code from your coach.', 'Lanjut': 'Continue', 'Masukkan PIN 4 angka milikmu.': 'Enter your 4-digit PIN.', 'Pilih teman avatarmu, lalu buat PIN 4 angka.': 'Pick your avatar buddy, then create a 4-digit PIN.',
     'Buat PIN': 'Create PIN', '(jangan beri tahu teman)': '(do not tell friends)', 'Ulangi PIN': 'Repeat PIN', 'Simpan dan mulai': 'Save and start', 'PIN harus 4 angka.': 'The PIN must be 4 digits.',
     'Kedua PIN harus sama.': 'Both PINs must match.', 'Tidak tersambung. Cek internet, lalu coba lagi.': 'Not connected. Check your internet, then try again.', 'Tidak tersambung. Coba lagi nanti.': 'Not connected. Try again later.',
