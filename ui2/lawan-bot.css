@@ -233,7 +233,7 @@ html.ui2 .spin{border:5px solid rgba(255,255,255,.2);border-top-color:var(--u2-g
 @media(max-width:899px){
   html.ui2 .a-board{margin:0 -16px}
   html.ui2 .u2-papan,html.ui2 .a-board>.boardwrap{gap:4px}
-  html.ui2 .a-board .boardwrap{padding:3px;border-radius:0}
+  html.ui2 .a-board .boardwrap{padding:0;border-radius:0;background:none;box-shadow:none}
   html.ui2 .a-board svg#bd{border-radius:0}
   html.ui2 .giliran{min-height:28px;margin:0}
   html.ui2 .aksi{margin:4px 0 2px}

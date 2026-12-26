@@ -182,7 +182,7 @@ efektif:function(){var m=this.get();return m||'terang'},
 set:function(m){try{if(m)localStorage.setItem('eca.tema',m);else localStorage.removeItem('eca.tema')}catch(e){}this.pasang()},
 pasang:function(){var m=this.get();sc().forEach(function(x){x.media.mediaText=m==='gelap'?'all':m==='terang'?'not all':'(prefers-color-scheme: dark)'});var e=this.efektif();document.documentElement.setAttribute('data-tema',e);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',e==='gelap'?'#161C47':'#F1ECE5')}};
 ECA_tema.pasang()})();</script>
-<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=f7e00c07"><link rel="stylesheet" href="'+b+'ui2/lawan-bot.css?v=725f48db"><script src="'+b+'ui2/lawan-bot.js?v=57df82b1" defer><\/script><script src="'+b+'ui2/klik.js?v=e4cf048d" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
+<script>/*ui2-aset*/window.__klik=1;if(window.ECA_UI2)(function(b){document.write('<link rel="stylesheet" href="'+b+'ui2/token.css?v=e339b84f"><link rel="stylesheet" href="'+b+'ui2/komponen.css?v=f7e00c07"><link rel="stylesheet" href="'+b+'ui2/lawan-bot.css?v=42d4989b"><script src="'+b+'ui2/lawan-bot.js?v=57df82b1" defer><\/script><script src="'+b+'ui2/klik.js?v=e4cf048d" defer><\/script>')})(window.ECA_UI2.dasar||'');</script>
 </head>
 <body>
 <header class="hd"><div class="bar">
