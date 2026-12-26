@@ -46,7 +46,7 @@
   "soal": 10,
   "level": "Beginner",
   "topik": "Pawn Promotion: Raja di Depan Pion",
-  "topik_en": "Pawn Promotion: Raja di Depan Pion"
+  "topik_en": "Pawn Promotion: the King in Front of the Pawn"
  },
  "B1-04": {
   "kode": "v2-b1-04",
@@ -102,7 +102,7 @@
   "soal": 10,
   "level": "Intermediate",
   "topik": "Fakta Penting tentang Pion",
-  "topik_en": "Fakta Penting tentang Pion"
+  "topik_en": "Some Salient Points About Pawns"
  },
  "B3-06": {
   "kode": "v2-b3-06",
@@ -151,14 +151,14 @@
   "soal": 10,
   "level": "Beginner",
   "topik": "Kekuatan Ancaman",
-  "topik_en": "Kekuatan Ancaman"
+  "topik_en": "The Force of the Threatened Attack"
  },
  "B4-07": {
   "kode": "v2-b4-07",
   "soal": 10,
   "level": "Intermediate",
   "topik": "Bahaya Posisi yang Terasa Aman",
-  "topik_en": "Bahaya Posisi yang Terasa Aman"
+  "topik_en": "The Danger of a Safe Position"
  },
  "B4-08": {
   "kode": "v2-b4-08",
@@ -179,7 +179,7 @@
   "soal": 10,
   "level": "Intermediate",
   "topik": "Gajah atau Kuda",
-  "topik_en": "Gajah atau Kuda"
+  "topik_en": "Bishop or Knight"
  },
  "B5-03": {
   "kode": "v2-b5-03",

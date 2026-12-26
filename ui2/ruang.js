@@ -537,6 +537,47 @@
 
   /* ---------- 7. dialog Beri tugas ---------- */
   var RAKJ = null;
+  /* ---- 8. Daftar puzzle di dialog Beri tugas / Akses (permintaan Rahma 26 Des: pengelompokan tidak membingungkan coach) ----
+     Tiga bagian berurutan: (1) "Homework materi" = set v2-<kode materi> dari Kurikulum v2 (pemutar_pr/homework_v2), dipecah per level;
+     (2) "Puzzle tema" = set Latihan bertema; (3) "Homework kelas lama" = PR Kelas sebelum Kurikulum v2.
+     Menggantikan W.pilihPuzzle/labelPuzzle/tagPuzzle lama (fungsi lama di mitra.html dan gas/pelatih/Halaman.html tetap sebagai cadangan). */
+  var LV = ['Starter', 'Beginner', 'Intermediate', 'Advanced', 'Elite'];
+  function adaV2(p) { return /^v2-/i.test(String(p.kode)); }
+  function kodeTampil(p) { return String(p.kode).replace(/^v2-/i, '').toUpperCase(); }
+  function judulBersih(p) { return String(p.judul || '').replace(/^Homework [A-Za-z0-9-]+:\s*/, ''); }
+  if (typeof W.labelPuzzle === 'function') {
+    var labelAsli = W.labelPuzzle;
+    W.labelPuzzle = function (p) {
+      if (!p || p.lat || !adaV2(p)) return labelAsli.apply(this, arguments);
+      return '<b>' + esc(kodeTampil(p)) + '</b> · ' + esc(judulBersih(p)) + ' · ' + esc(p.soal) + ' soal';
+    };
+  }
+  if (typeof W.tagPuzzle === 'function') {
+    var tagAsli = W.tagPuzzle;
+    W.tagPuzzle = function (p) { return p && adaV2(p) ? '' : tagAsli.apply(this, arguments); };   // level sudah ada di judul grup
+  }
+  function grupPuzzle(p) {   // -> [urutan bagian, urutan dalam bagian, judul grup]
+    if (adaV2(p)) return [0, Math.max(0, LV.indexOf(p.kelas)), 'Homework materi · ' + (p.kelas || 'Lainnya')];
+    if (p.rak === 'PR Kelas') return [2, 0, 'Homework kelas lama · ' + (p.keluarga || 'Lainnya')];
+    return [1, 0, 'Puzzle tema · ' + (p.keluarga || 'Lainnya') + (p.tema ? ' · ' + p.tema : '')];
+  }
+  if (typeof W.pilihPuzzle === 'function') W.pilihPuzzle = function (box, cari, sel, info, onUbah) {
+    var x = D(), q = String(cari || '').toLowerCase(), grup = {}, daftar = [];
+    (x && x.puzzle || []).forEach(function (p) {
+      if (q && (p.kode + ' ' + kodeTampil(p) + ' ' + p.judul + ' ' + p.tema + ' ' + p.keluarga + ' ' + p.kelas).toLowerCase().indexOf(q) < 0) return;
+      var g = grupPuzzle(p), k = g[2];
+      if (!grup[k]) { grup[k] = { o: g[0] * 10 + g[1], j: k, p: [] }; daftar.push(grup[k]); }
+      grup[k].p.push(p);
+    });
+    daftar.sort(function (a, b) { return a.o - b.o || (a.j < b.j ? -1 : 1); });
+    box.innerHTML = daftar.length ? daftar.map(function (g) {
+      return '<div class="gp"><b class="small muted">' + esc(g.j) + ' (' + g.p.length + ')</b>' + g.p.sort(function (a, b) { return a.kode < b.kode ? -1 : 1; }).map(function (p) {
+        var i = info ? info(p) : '';
+        return '<label class="chk pz"><input type="checkbox" value="' + esc(p.kode) + '"' + (sel[p.kode] ? ' checked' : '') + '> <span>' + W.labelPuzzle(p) + ' ' + W.tagPuzzle(p) + '</span>' + (i ? '<span class="ket">' + i + '</span>' : '') + '</label>';
+      }).join('') + '</div>';
+    }).join('') : '<div class="empty small">Tidak ada puzzle yang cocok.</div>';
+    box.onchange = function (e) { var c = e.target; if (c.type === 'checkbox') { if (c.checked) sel[c.value] = true; else delete sel[c.value]; if (onUbah) onUbah(); } };
+  };
   function muatRakLengkap() {   // indeks rak dengan keluarga + ikon (muatRak() lama membuang keduanya)
     if (!RAKJ) RAKJ = fetch(situs() + 'latihan/rak/indeks.json').then(function (r) { return r.json(); }).catch(function () { RAKJ = null; return null; });
     return RAKJ;
