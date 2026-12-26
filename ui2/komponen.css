@@ -70,16 +70,13 @@ html.ui2 .u2-modal{width:100%;max-height:92vh;overflow:auto;background:var(--u2-
 @media(min-width:700px){html.ui2 .u2-scrim{align-items:center}html.ui2 .u2-modal{max-width:440px;border-radius:24px;box-shadow:0 6px 0 var(--u2-cream-e)}}
 
 /* ===== huruf dan angka papan (latihan, materi, lawan bot, partai) =====
-   Ditaruh DI LUAR petak, angka di kiri dan huruf di bawah, supaya tidak pernah tertutup buah (Rahma, 24 Des 2026).
-   v3/core.js (buildBoard) menulisnya di dalam petak sebagai <text> tanpa kelas: huruf di x=i*100+7 y=793, angka di x=793 y=i*100+24.
-   Di sini tulisan itu digeser ke jalur --u2-tepi di sekeliling petak. Satuan px di dalam svg = 1/800 lebar papan.
-   Papan pelajaran (.pl-papan) punya aturannya sendiri: pelajaran.css dan pelajaran/halaman/papan.js. */
-html.ui2 .boardwrap:not(.pl-papan){--u2-tepi:clamp(17px,4.8vw,26px);padding:6px 6px var(--u2-tepi) var(--u2-tepi)}
-html.ui2 .boardwrap:not(.pl-papan)>svg#bd{overflow:visible;border-radius:0}
-html.ui2 svg#bd>text:not([class]){font-size:34px;fill:var(--u2-cream);stroke:none;text-anchor:middle;pointer-events:none}
-html.ui2 svg#bd>text:not([class]):not([text-anchor]){transform:translate(43px,37px)}
-html.ui2 svg#bd>text[text-anchor=end]:not([class]){transform:translate(-816px,38px)}
-@media(min-width:900px){html.ui2 svg#bd>text:not([class]){font-size:27px}html.ui2 svg#bd>text:not([class]):not([text-anchor]){transform:translate(43px,33px)}html.ui2 svg#bd>text[text-anchor=end]:not([class]){transform:translate(-812px,36px)}}
+   Gaya chess.com (Rahma, 26 Des 2026): huruf/angka DI DALAM petak di tepi papan, supaya papan selebar mungkin.
+   v3/core.js (buildBoard) menulisnya sebagai <text> tanpa kelas langsung di <svg id=bd>: huruf di x=i*100+7 y=793, angka di x=793 y=i*100+24.
+   Papan pelajaran (.pl-papan) memakai jalur sendiri di luar petak (pelajaran.css, buildBoard di pelajaran.html). */
+html.ui2 svg#bd>text:not([class]){font-size:25px;paint-order:stroke;pointer-events:none}
+/* posisi seperti chess.com: angka di kiri atas petak kolom a, huruf di kanan bawah petak baris bawah */
+html.ui2 svg#bd>text[text-anchor=end]:not([class]){text-anchor:start;transform:translateX(-786px)}
+html.ui2 svg#bd>text:not([class]):not([text-anchor]){text-anchor:end;transform:translateX(86px)}
 
 /* fokus keyboard jelas di atas coklat */
 html.ui2 :focus-visible{outline:3px solid var(--u2-gold);outline-offset:3px}
