@@ -1,0 +1,61 @@
+/* ============================================================
+   UI v2 — COACH ECA (Admin). Pasangan coach.js; dimuat malas oleh ruang.js. Kelas berawalan .u2c-.
+   Memakai token + komponen yang sama dengan ruang.css (.u2r-stat, .u2r-baris, .u2r-chip, .btn).
+   Tata letak: desktop = daftar coach (kiri) + rincian (kanan); HP = satu kolom, rincian menutupi daftar (.u2c-rinci pada section).
+   ============================================================ */
+html.ui2 .u2c-stat .u2c-bad{border-color:#B5473D}
+html.ui2 .u2c-stat .u2c-bad b{color:#FFC9C3}
+html.ui2 .u2c-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media(min-width:900px){html.ui2 .u2c-grid{grid-template-columns:minmax(280px,360px) minmax(0,1fr)}}
+html.ui2 .u2c-kiri,html.ui2 .u2c-kanan{background:var(--u2-card);border:1.5px solid var(--u2-bd);border-radius:var(--u2-r-kartu);box-shadow:0 var(--u2-bibir) 0 var(--u2-lip);padding:6px var(--u2-pad) var(--u2-pad)}
+html.ui2 .u2c-kiri{padding-top:6px}
+html.ui2 .u2c-kanan{padding-top:var(--u2-pad)}
+html.ui2 .u2c-cari{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+html.ui2 .u2c-cari input{flex:1 1 200px}
+html.ui2 .u2c-cari[hidden]{display:none}
+/* baris daftar: coach, murid, pilihan dialog */
+html.ui2 .u2c-daftar>li,html.ui2 .u2c-murid>li{cursor:pointer;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;transition:background .12s}
+html.ui2 .u2c-daftar>li:hover,html.ui2 .u2c-murid>li[role=button]:hover{background:rgba(255,255,255,.06)}
+html.ui2 .u2c-daftar>li:focus-visible,html.ui2 .u2c-murid>li:focus-visible{outline:3px solid var(--u2-gold);outline-offset:-3px}
+html.ui2 .u2c-daftar>li[aria-pressed=true]{background:rgba(255,255,255,.1)}
+html.ui2 .u2c-daftar>li>div,html.ui2 .u2c-murid>li>div{flex:1;min-width:0}
+html.ui2 .u2c-daftar b,html.ui2 .u2c-murid b{display:block;font:800 1rem/1.2 var(--u2-hf);overflow-wrap:anywhere}
+html.ui2 .u2c-daftar small,html.ui2 .u2c-murid small{display:block;margin-top:3px;color:var(--u2-on-2);font-size:.85rem;line-height:1.3}
+html.ui2 .u2c-n{flex:none;min-width:34px;text-align:center;padding:5px 10px;border-radius:999px;background:var(--u2-card-2);font:800 .95rem/1 var(--u2-hf)}
+html.ui2 .u2c-n.bad{background:rgba(226,87,76,.3);color:#FFC9C3}
+html.ui2 .u2c-tanpa>.u2-ikon{width:28px;height:28px;flex:none;color:var(--u2-gold)}
+html.ui2 .u2c-kosong{display:block!important;min-height:0!important;color:var(--u2-on-2);padding:18px 4px!important;cursor:default!important}
+/* rincian coach */
+html.ui2 .u2c-kep{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+html.ui2 .u2c-judul{display:flex;align-items:center;gap:12px;flex:1 1 260px;min-width:0}
+html.ui2 .u2c-judul h2{margin:0;font-size:1.3rem;line-height:1.15}
+html.ui2 .u2c-judul p{margin:4px 0 0;color:var(--u2-on-2);font-size:.9rem}
+html.ui2 .u2c-judul>.u2-ikon{width:40px;height:40px;flex:none;color:var(--u2-gold)}
+html.ui2 .u2c-balik{display:none}
+html.ui2 .u2c-balik .u2r-balik{transform:scaleX(-1)}
+html.ui2 .u2c-grup{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+html.ui2 .u2c-pil{padding:6px 12px;border-radius:999px;border:1.5px solid var(--u2-line);font:700 .85rem/1.2 var(--u2-bf)}
+html.ui2 .u2c-pil i{font-style:normal;color:var(--u2-on-2)}
+html.ui2 .u2c-ket{color:var(--u2-on-2);font-size:.88rem}
+/* bilah tindakan murid terpilih (menempel di atas daftar) */
+html.ui2 .u2c-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--u2-card-2);border:1.5px solid var(--u2-gold)}
+html.ui2 .u2c-bar b{margin-right:auto;font:800 1rem/1 var(--u2-hf)}
+/* kotak centang / radio buatan (area klik = seluruh baris) */
+html.ui2 .u2c-cek,html.ui2 .u2c-radio{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--u2-on-2);display:grid;place-items:center}
+html.ui2 .u2c-radio{border-radius:50%}
+html.ui2 .u2c-murid>li[aria-pressed=true] .u2c-cek,html.ui2 .u2c-murid>li[aria-pressed=true] .u2c-radio{background:var(--u2-gold);border-color:var(--u2-gold)}
+html.ui2 .u2c-murid>li[aria-pressed=true] .u2c-cek::after{content:"";width:6px;height:12px;border:solid var(--u2-ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+html.ui2 .u2c-murid>li[aria-pressed=true] .u2c-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--u2-ink)}
+html.ui2 .u2c-murid>li[aria-pressed=true]{background:rgba(255,200,0,.1)}
+/* dialog */
+html.ui2 .u2c-dlg h2{margin:0 60px 8px 0}
+html.ui2 .u2c-dlg-daftar{max-height:46vh;overflow:auto;-webkit-overflow-scrolling:touch}
+html.ui2 .u2c-isian{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* HP: satu kolom; rincian menutupi daftar coach, tombol "Semua coach" kembali */
+@media(max-width:899px){
+  html.ui2 #coach .u2c-grid .u2c-kanan{display:none}
+  html.ui2 #coach.u2c-rinci .u2c-kiri{display:none}
+  html.ui2 #coach.u2c-rinci .u2c-kanan{display:block}
+  html.ui2 .u2c-balik{display:inline-flex;align-items:center;gap:8px;flex:0 0 100%}
+  html.ui2 #coach.u2c-rinci .u2c-bar{top:0}
+}
