@@ -642,27 +642,27 @@ const fmt=v=>String(v).replace('.',LANG==='id'?',':'.');
 /* ===== SFX (keputusan coach 22 Nov 17.35): master 60% -> lowpass 6000 Hz -> compressor ===== */
 const SX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('eca_snd')!=='0'}catch(e){}
  function init(){if(ctx)return ctx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ctx=new C();
-  master=ctx.createGain();master.gain.value=0.6;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6000;
+  master=ctx.createGain();master.gain.value=0.85;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;
   const comp=ctx.createDynamicsCompressor();master.connect(lp);lp.connect(comp);comp.connect(ctx.destination);return ctx}
  const R=()=>1+(Math.random()-0.5)*0.03;
  function osc(f,t,d,o={}){const{type='sine',v=0.3,a=0.005,f2=null}=o;const s=ctx.createOscillator(),g=ctx.createGain();s.type=type;s.frequency.setValueAtTime(f,t);if(f2)s.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(g);g.connect(master);s.start(t);s.stop(t+d+0.05)}
  function noise(t,d,o={}){const{f=1500,q=1,v=0.2,type='bandpass',f2=null}=o;const n=Math.floor(ctx.sampleRate*d),b=ctx.createBuffer(1,n,ctx.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const s=ctx.createBufferSource();s.buffer=b;const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q;const g=ctx.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+d)}
- const mar=(f,t,d=0.35,v=0.28)=>{osc(f,t,d,{v});osc(f*4,t,d*0.25,{v:v*0.18})};
- const bell=(f,t,d=0.9,v=0.16)=>{osc(f,t,d,{v,a:0.004});osc(f*2.76,t,d*0.5,{v:v*0.35});osc(f*5.4,t,d*0.25,{v:v*0.12})};
- const wood=(t,f=180,v=0.35)=>{noise(t,0.04,{f:1800,q:2,v:v*0.5});osc(f,t,0.09,{v,f2:f*0.7})};
+ /* paket Bulat (dipilih Rahma 26 Des 2026): pop bulat + lonceng sinus lembut */
+ const pop=(t,f,v,d=0.1)=>osc(f*1.35,t,d,{v,a:0.012,f2:f});
+ const ch=(f,t,d,v)=>{osc(f,t,d,{v,a:0.015});osc(f*2,t,d*0.6,{v:v*0.22,a:0.015})};
  const pent=[523,587,659,784,880,1046,1175];
  const SFX={
-  langkah:t=>wood(t,170*R()),
-  makan:t=>{osc(300,t,0.14,{v:0.3,f2:750});noise(t,0.03,{f:3000,v:0.08})},
-  skak:t=>{mar(659,t,0.2,0.2);mar(880,t+0.09,0.3,0.2)},
-  rokade:t=>{wood(t,190);wood(t+0.12,160)},
-  promosi:t=>[523,659,784,1046].forEach((f,i)=>mar(f,t+i*0.07,0.3,0.2)),
-  benar:t=>[784,988,1175].forEach((f,i)=>bell(f,t+i*0.08,0.8,0.09)),
-  salah:t=>{mar(392,t,0.2,0.16);mar(330,t+0.12,0.3,0.16)},
-  petunjuk:t=>bell(1318,t,0.6,0.08),
-  beruntun:(t,s)=>{const f=pent[Math.min(s,6)];mar(f,t,0.25,0.2);mar(f*1.5,t+0.1,0.4,0.18)},
-  klik:t=>{osc(1500,t,0.05,{v:0.1,a:0.004,f2:950})},
-  selesai:t=>[523,659,784,1046,784,1046].forEach((f,i)=>mar(f,t+i*0.09,i===5?0.6:0.25,0.2))};
+  langkah:t=>pop(t,180,0.5,0.13),
+  makan:t=>{pop(t,150,0.55,0.17);pop(t+0.06,240,0.26,0.1)},
+  skak:t=>{pop(t,180,0.36,0.12);ch(880,t+0.07,0.55,0.2);ch(1175,t+0.17,0.45,0.1)},
+  rokade:t=>{pop(t,180,0.45,0.13);pop(t+0.14,160,0.38,0.12)},
+  promosi:t=>{pop(t,180,0.36,0.12);[523,659,784,1047].forEach((f,i)=>ch(f,t+0.12+i*0.08,0.5,0.17))},
+  benar:t=>{ch(659,t,0.35,0.24);ch(988,t+0.1,0.55,0.24)},
+  salah:t=>{osc(330,t,0.3,{v:0.26,a:0.02,f2:294});osc(262,t+0.15,0.45,{v:0.26,a:0.02,f2:233})},
+  petunjuk:t=>{ch(1046,t,0.35,0.16);ch(1318,t+0.09,0.45,0.16)},
+  beruntun:(t,s)=>{const f=pent[Math.min(s,6)];ch(f,t,0.35,0.24);ch(f*1.5,t+0.1,0.55,0.24)},
+  klik:t=>pop(t,520,0.14,0.06),
+  selesai:t=>[523.25,659.25,783.99,1046.5,1318.5,1568].forEach((f,i)=>ch(f,t+i*0.12,0.9,0.18))};
  /* Dibuka lewat ketukan: resume + 1 bunyi hening + elemen audio hening (iPhone: tanpa ini WebAudio ikut MUTE saat tombol senyap aktif). */
  let silent=null,bukaCb=[];
  function unlock(){const c=init();if(!c)return;

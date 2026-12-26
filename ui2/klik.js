@@ -18,11 +18,11 @@
   function nada(t, dari, ke, lama, keras) {
     var o = ctx.createOscillator(),
       g = ctx.createGain();
-    o.type = 'triangle';
+    o.type = 'sine';
     o.frequency.setValueAtTime(dari, t);
     o.frequency.exponentialRampToValueAtTime(ke, t + lama);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(keras, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(keras, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + lama);
     o.connect(g);
     g.connect(ctx.destination);
@@ -41,8 +41,7 @@
       }
       var bunyi = function () {
         var t = ctx.currentTime + 0.005;
-        nada(t, 520, 880, 0.07, 0.38);
-        nada(t + 0.035, 1040, 1320, 0.06, 0.16);
+        nada(t, 700, 520, 0.07, 0.12);
       };
       if (ctx.state === 'running') bunyi();
       else ctx.resume().then(bunyi, function () {});
