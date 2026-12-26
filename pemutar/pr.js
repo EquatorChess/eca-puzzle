@@ -618,7 +618,12 @@ function gambarSoal() {
   if (cur.pesan === 'tidak') { q = S.tidakBisa; sub = p.q; }
   if (cur.pesan === 'lanjut') { q = DATA.txt[LANG].cont; sub = S.lanjutSub; }
   if (cur.pesan === 'petunjuk') { q = cur.hl === 1 ? (cur.step ? DATA.txt[LANG].deeper : p.hint) : cur.hl === 2 ? S.p2 : S.p3; sub = ''; }
+  /* soal Homework v2 sering hanya "White to move.": cukup ditulis sekali, di baris giliran */
+  const hanyaGiliran = q.replace(/\.$/, '') === S[p.side];
+  $('kartuSoal').classList.toggle('salah', cur.pesan === 'salah');
+  $('kartuSoal').classList.toggle('hanyaGiliran', hanyaGiliran);
   $('q').textContent = q;
+  $('q').hidden = hanyaGiliran;
   $('sub').textContent = sub;
   $('sub').hidden = !sub;
   $('hintT').innerHTML = sisa ? '<span class="dsk">' + S.petunjuk(sisa) + '</span><span class="hp">' + S.petunjukHp(sisa) + '</span>' : S.lihatJawaban;
