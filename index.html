@@ -1452,7 +1452,7 @@ function langkahBuatPin(kode,nama){
    Antrean kiriman TIDAK dibuang: setiap item membawa token pemiliknya sendiri. */
 var LOKAL_AKUN=['eca.lat.murid','eca.lat.lihat','eca.lat.gagal','eca.lat.rating','eca.lat.tema','eca.lat.riwayat','eca.lat.hari','eca.lat.runtun','eca.lat.hero','eca.peta','eca.peta.pk','eca.per','eca.ligaK','eca.neg.tanya'];
 function bersihLokal(){LOKAL_AKUN.forEach(function(k){ls.del(k)});ls.del('eca.lat.milik')}
-function berhasil(j){if(ls.get('eca.lat.milik',null)!==j.profil.id)bersihLokal();ls.set('eca.lat.milik',j.profil.id);token=j.token;profil=j.profil;ls.set('eca.token',token);ls.set('eca.profil',profil);tutup();
+function berhasil(j){if(ls.get('eca.lat.milik',null)!==j.profil.id)bersihLokal();['eca.pelatih','eca.coach','eca.mitra'].forEach(function(k){ls.del(k)});if(window.__pelatih)window.__pelatih(false);/* masuk sebagai murid = akhiri sesi coach di perangkat ini (docs/sesi-coach.md) */ls.set('eca.lat.milik',j.profil.id);token=j.token;profil=j.profil;ls.set('eca.token',token);ls.set('eca.profil',profil);tutup();
   var balik=ls.get('eca.balik',null);if(balik){ls.del('eca.balik');location.href=balik;return}
   tampil();
   if(window.__sapa)window.__sapa('Hai, '+profil.nama+'!',sapaPR()||'Rating-mu '+profil.rating+'. Ayo kita latihan!');
@@ -2194,7 +2194,7 @@ window.__peta();
   ready(start);
 })();
 </script>
-<script>(function(){try{var q=JSON.parse(localStorage.getItem('eca.pelatih')||'null'),a=document.querySelector('.pp-r .pp-b.k');if(q&&/^P\d+\.s/.test(q.token||'')&&a){a.href='mitra.html';a.removeAttribute('target');a.textContent='Ruang Coach ECA'}}catch(e){}var b=document.getElementById('pelKeluar');if(b)b.onclick=function(){try{localStorage.removeItem('eca.pelatih');localStorage.removeItem('eca.coach')}catch(e){}location.href=location.pathname}})();</script>
+<script>(function(){try{var q=JSON.parse(localStorage.getItem('eca.pelatih')||'null'),a=document.querySelector('.pp-r .pp-b.k');if(q&&/^P\d+\.s/.test(q.token||'')&&a){a.href='mitra.html';a.removeAttribute('target');a.textContent='Ruang Coach ECA'}}catch(e){}var b=document.getElementById('pelKeluar');if(b)b.onclick=function(){try{localStorage.removeItem('eca.pelatih');localStorage.removeItem('eca.coach');localStorage.removeItem('eca.mitra')}catch(e){}location.href=location.pathname}})();</script>
 <script>(function(){var b=document.getElementById('bTema');if(!b||!window.ECA_tema)return;
 var MO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>',SU='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
 function g(){var d=ECA_tema.efektif()==='gelap';b.innerHTML=d?SU:MO;var t=d?'Ganti ke mode terang':'Ganti ke mode gelap';b.setAttribute('aria-label',t);b.title=t}
