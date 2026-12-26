@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Reset perangkat · Equator Chess Academy</title>
+<!-- Halaman darurat (docs/sesi-coach.md): menampilkan lalu MENGHAPUS semua data situs di perangkat ini
+     (localStorage, sessionStorage, cache, service worker) agar murid selalu bisa keluar dari sesi coach/murid lama.
+     Tanpa ketergantungan pada skrip situs lain. Buka: equatorchess.pages.dev/keluar -->
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#3B2B24;color:#F4EBDD;margin:0;padding:20px}main{max-width:460px;margin:0 auto}
+button{font:700 17px system-ui;background:#FFC800;color:#2A1B15;border:0;border-radius:14px;padding:14px;width:100%;margin-top:14px}
+pre{background:#2A1B15;padding:10px;border-radius:10px;white-space:pre-wrap;word-break:break-all;font-size:12px}</style></head>
+<body><main><h1>Reset perangkat</h1>
+<p>Halaman ini menghapus semua data situs ECA di perangkat ini (sesi murid dan coach), lalu membuka beranda sebagai tamu. Isi saat ini:</p>
+<pre id="isi">…</pre><button id="b" type="button">Hapus semua &amp; buka beranda</button></main>
+<script>
+(function(){var isi=document.getElementById('isi'),L=[];
+try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('eca.')!==0)continue;var v=localStorage.getItem(k)||'';L.push(k+(k.indexOf('token')>=0||k==='eca.pelatih'||k==='eca.mitra'?' = (disembunyikan)':' = '+v.slice(0,120)))}}catch(e){L.push('localStorage tidak bisa dibaca: '+e.message)}
+isi.textContent=L.length?L.join('\n'):'(kosong: tidak ada sesi tersimpan)';
+document.getElementById('b').onclick=function(){
+ try{localStorage.clear();sessionStorage.clear()}catch(e){}
+ var t=[];try{if(window.caches)t.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}
+ try{if(navigator.serviceWorker)t.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}
+ Promise.all(t).catch(function(){}).then(function(){location.replace('/')})}})();
+</script></body></html>

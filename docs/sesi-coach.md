@@ -20,3 +20,11 @@ dalam mode pelatih (kelas `s-pelatih`, panel pelatih, tombol Ruang Coach ECA). P
 
 ## Langkah manual bila masih tersangkut
 Buka situs, lalu di Safari: Pengaturan > Safari > Lanjutan > Data Situs Web > cari equatorchess > Hapus.
+
+## Halaman darurat `/keluar` (26 Des 2026)
+`keluar.html` menampilkan kunci `eca.*` yang tersimpan di perangkat, lalu tombolnya menghapus localStorage,
+sessionStorage, cache, dan service worker, dan membuka beranda sebagai tamu. Dipakai bila mode pelatih tetap muncul
+walau sudah keluar. Mode pelatih hanya bisa menyala lagi dari tautan berisi `#pelatih=<token>` (dibuat tombol
+"Lihat sebagai murid"/"Partai murid" di Ruang Pelatih); sumbernya kini dicatat di `eca.pelatih.asal`
+(`dari`, `ref`, `waktu`) agar kasus berulang bisa dilacak. Uji Chrome (permintaan API disimulasikan):
+tautan `#pelatih=` menyalakan mode, Keluar mode pelatih mengosongkan localStorage, tautan polos berikutnya = tamu.

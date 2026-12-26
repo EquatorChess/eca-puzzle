@@ -893,7 +893,7 @@ async function masukDariRuang(){
  const m=/[#&]pelatih=([^&]+)/.exec(location.hash||'');if(!m||!API_URL||API_URL.indexOf('__')===0)return;
  const token=decodeURIComponent(m[1]);try{history.replaceState(null,'',location.pathname)}catch(e){}
  try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({aksi:'cekPelatih',token})});const j=JSON.parse(await r.text());
-  if(j&&j.ok)localStorage.setItem('eca.pelatih',JSON.stringify({token,nama:j.nama}))}catch(e){}}
+  if(j&&j.ok){localStorage.setItem('eca.pelatih',JSON.stringify({token,nama:j.nama}));localStorage.setItem('eca.pelatih.asal',JSON.stringify({dari:'hash-partai',ref:document.referrer||'',waktu:new Date().toISOString()}))}}catch(e){}}
 async function awal(){
  await masukDariRuang();
  if(API_URL&&API_URL.indexOf('__')!==0&&!PEL()){document.documentElement.style.display='none';location.replace('index.html');return}   /* bukan pelatih: kembali ke beranda */
