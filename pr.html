@@ -112,7 +112,7 @@ window.__klik = 1; // suara klik memakai ui2/klik.js, bukan yang lama di sync.js
   window.__pr.p.then(function (j) {
     window.ECA_RT = j.rt || {}; // rating tiap soal, dipakai sync.js
     window.DATA = j;
-    document.title = 'Homework ' + j.meeting + ' ' + (j.judul || j.topic) + ' | Equator Chess Academy';
+    document.title = 'Homework ' + String(j.meeting).replace(/^V2-/i, '') + ' ' + (j.judul || j.topic) + ' | Equator Chess Academy';
     urut(0);
   }, gagal);
 })();
