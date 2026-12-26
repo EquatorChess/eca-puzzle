@@ -26,7 +26,7 @@
       '<a id="ecaMasuk" href="index.html#masuk" style="display:block;background:#5A0F1A;color:#fff;text-decoration:none;font:800 1.05rem Atkinson,system-ui,sans-serif;padding:14px;border-radius:16px;box-shadow:0 4px 0 #3A0A12">Masuk</a>' +
       '<p style="margin:14px 0 0;font-size:.88rem;color:#7A6B66">Belum punya kode masuk? Tanyakan ke pelatihmu.</p></div>';
     document.body.appendChild(gb);
-    document.getElementById('ecaMasuk').addEventListener('click', function () { ls.set('eca.balik', location.pathname.split('/').pop() || 'index.html'); });
+    document.getElementById('ecaMasuk').addEventListener('click', function () { ls.set('eca.balik', (location.pathname.split('/').pop() || 'index.html') + location.search); });
     document.documentElement.style.overflow = 'hidden';
   }
   function bukaGerbang() { if (gb) { gb.remove(); gb = null; document.documentElement.style.overflow = ''; } }

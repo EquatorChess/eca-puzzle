@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<!-- Pemutar homework bersama untuk semua set: pr.html?k=<kode>. Panduan: pemutar_pr/README.md di repo eca-puzzle-tools. -->
+<script>/*compat-25nov*/(function(){var d=document,shown={};function box(id,h,m){if(shown[id])return;shown[id]=1;
+function go(){var b=d.createElement('div');b.setAttribute('role','alert');b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;background:#5A0F1A;color:#F1ECE5;font:600 14px/1.4 sans-serif;padding:12px 40px 12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.4)';
+b.innerHTML='<b style="display:block;font-size:15px;margin-bottom:3px"></b><span></span>';b.firstChild.textContent=h;b.lastChild.textContent=m;
+var x=d.createElement('button');x.type='button';x.setAttribute('aria-label','Tutup');x.textContent='✕';x.style.cssText='position:absolute;top:6px;right:8px;background:none;border:0;color:#F1ECE5;font-size:20px;padding:4px 8px;cursor:pointer';x.onclick=function(){b.parentNode&&b.parentNode.removeChild(b)};b.appendChild(x);(d.body||d.documentElement).appendChild(b)}
+if(d.body)go();else d.addEventListener('DOMContentLoaded',go)}
+window.addEventListener('error',function(e){if(!e||(e.target&&e.target!==window))return;
+box('err','Halaman belum berjalan penuh / The page did not fully load','Coba muat ulang, atau perbarui browser (Samsung Internet / Chrome). Kode: '+String(e.message||'').slice(0,90)+' · '+(e.lineno||'')+':'+(e.colno||''))});
+function st(){try{localStorage.setItem('eca.__t','1');localStorage.removeItem('eca.__t');return true}catch(x){return false}}
+if(!st()){box('st','Penyimpanan data situs diblokir / Site data is blocked','Hasil dan login tidak bisa tersimpan. Matikan "Blokir cookie" di pengaturan browser atau keluar dari Mode Rahasia, lalu muat ulang. / Turn off cookie blocking or leave Private mode, then reload.')}
+})();</script>
+<meta charset="utf-8">
+<script>/*pr-awal*/(function(){var m=/[?&]k=([a-z][0-9]-[0-9]{2}(?:-[0-9])?)(?:&|$)/i.exec(location.search),k=m?m[1].toLowerCase():'';window.__pr={k:k,p:k?fetch('pr/'+k+'.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}):Promise.reject(new Error('tanpa kode'))};window.__pr.p.catch(function(){})})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3B2B24">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<style>@media (prefers-color-scheme:dark){:root{color-scheme:light}}:root{color-scheme:light dark}</style>
+<title>Homework | Equator Chess Academy</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/patrick-hand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pemutar/pr.css?v=f4c6deb8">
+</head>
+<body class="kerja">
+<header class="kepala">
+ <a class="bulat" href="index.html" data-a="beranda"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+ <img class="logo dsk" src="logo.svg" alt="Equator Chess Academy">
+ <div class="tgh"><h1 id="judul"></h1><small id="kodeSet"></small></div>
+ <div class="status dsk" id="status" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span id="statusT"></span></div>
+ <button type="button" class="bulat hp" id="bukaLembar" data-a="bukaLembar"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17H6zM9 8h6M9 12h6M9 16h4"/></svg></button>
+ <button type="button" class="bulat" id="bahasa" data-a="bahasa">ID</button>
+ <button type="button" class="bulat" id="suara"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500zM16 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>
+</header>
+<main class="utama" id="main">
+ <section class="lembar" aria-labelledby="hLembar">
+  <div class="atas"><h2 id="hLembar" data-t="lembar"></h2><div class="nm"><span data-t="nama"></span><span class="nama"></span></div></div>
+  <div class="daftar" id="daftar"></div>
+  <div class="kaki"><span><span data-t="terisi"></span> <b class="jmlIsi"></b></span><span><b class="jmlBtg"></b> <span class="btg">★</span></span></div>
+ </section>
+ <div class="strip"><div class="stripIsi" id="strip"></div><button type="button" id="bukaLembar2" data-a="bukaLembar"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17H6zM9 8h6M9 12h6M9 16h4"/></svg></button></div>
+ <section class="papan" id="papan" data-a="papan"><div class="angka" id="angka" aria-hidden="true"></div><div class="kotak" id="papanKotak"></div><div class="huruf" id="huruf" aria-hidden="true"></div></section>
+ <section class="samping">
+  <div class="kerjaan">
+   <div class="sapaBaris">
+    <div class="sapa"><img src="maskot/kudi.svg" alt="Kudi"><div><b id="noSoal"></b><span id="dariSoal"></span></div></div>
+    <div class="gelembung"><span id="giliran"><i></i><span id="giliranT"></span></span><div id="q" aria-live="polite"></div><div id="sub"></div></div>
+   </div>
+   <div class="aksi">
+    <button type="button" class="btn krem" id="hint"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.6.5-.9 1-.9 1.700v.3H9.400v-.3c0-.7-.3-1.200-.9-1.700z"/></svg><span id="hintT"></span></button>
+    <button type="button" class="btn gelap" id="lewat"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l8 7-8 7zM18 5v14"/></svg><span class="dsk" data-t="lewati"></span><span class="hp" data-t="lewatiHp"></span></button>
+   </div>
+  </div>
+  <div class="bahasan">
+   <img class="kudiKertas" src="maskot/kudi.svg" alt="">
+   <div class="kertas" id="lembarKertas">
+    <div class="catatan" id="kertas" role="region" data-a="catatan" tabindex="0"></div>
+    <button type="button" class="tab" id="tab" aria-pressed="false"><svg class="ik i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="ik i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span id="tabT"></span></button>
+   </div>
+   <div class="kendali">
+    <div class="nav">
+     <button type="button" id="nAwal" data-a="awal"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg></button>
+     <button type="button" id="nMundur" data-a="mundur"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <button type="button" id="nMaju" data-a="maju"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+     <button type="button" id="nAkhir" data-a="akhir"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button>
+    </div>
+    <div class="lanjutan"><button type="button" class="btn gelap" id="kbl" data-t="kembali"></button><button type="button" class="btn emas" id="ljt"><span id="ljtT"></span><span id="ljtN"></span></button></div>
+   </div>
+  </div>
+ </section>
+</main>
+<main class="akhir" id="akhir" hidden>
+ <section class="lembar">
+  <div class="atas2"><h2 data-t="lembar"></h2><div id="hasilInfo"></div><div class="nm"><span data-t="nama"></span><span class="nama"></span></div></div>
+  <div class="dua"><div id="hasilA"></div><div id="hasilB"></div></div>
+  <div class="kaki"><span><span data-t="bintang"></span> <b id="hasilBtg"></b></span><span><span class="dsk" data-t="pertama"></span><span class="hp" data-t="pertamaHp"></span> <b id="hasilPertama"></b></span></div>
+  <div class="cap2" data-t="selesai"></div>
+ </section>
+ <section class="penutup"><img src="maskot/kudi.svg" alt="Kudi"><div id="sum"></div></section>
+</main>
+<div class="laci" id="laci" hidden>
+ <section class="lembar" role="dialog" aria-modal="true" data-a="lembar">
+  <div class="atas"><h2 data-t="lembar"></h2><div class="nm"><span data-t="nama"></span><span class="nama"></span></div></div>
+  <button type="button" class="bulat" id="laciTutup" data-a="tutupLembar"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="daftar" id="laciDaftar"></div>
+  <div class="kaki"><span><span data-t="terisi"></span> <b class="jmlIsi"></b></span><span><b class="jmlBtg"></b> <span class="btg">★</span></span></div>
+ </section>
+</div>
+<script>
+/* Pemuat: tunggu pr/<kode>.json (diunduh di kepala halaman), lalu pasang skrip berurutan. sync.js harus terakhir. */
+window.ECA_API = 'https://eca-api.equatorchess.workers.dev/';
+window.__klik = 1; // suara klik memakai ui2/klik.js, bukan yang lama di sync.js
+(function () {
+  var SKRIP = ['pemutar/mesin.js?v=d5e5823b', 'pemutar/catatan.js?v=9b62e80e', 'pemutar/pr.js?v=765d0113', 'ui2/klik.js?v=5b7d44e8', 'sync.js'];
+  function gagal() {
+    var d = document.createElement('div');
+    d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;inset:0;z-index:50;background:#7A6153;display:flex;align-items:center;justify-content:center;padding:18px';
+    d.innerHTML = '<div style="background:#FFF8EC;color:#2A1708;border-radius:18px;max-width:420px;padding:24px 20px;text-align:center"><b style="display:block;font:800 20px Gabarito,sans-serif;margin-bottom:8px">Homework belum bisa dimuat / Could not load the homework</b>Periksa sinyal, lalu coba lagi. / Check your connection and try again.<button type="button" class="btn emas" style="width:100%;margin-top:14px" onclick="location.reload()">Coba lagi / Try again</button><a class="btn gelap" style="margin-top:10px" href="index.html">Beranda / Home</a></div>';
+    document.body.appendChild(d);
+  }
+  function urut(i) {
+    if (i >= SKRIP.length) return;
+    var s = document.createElement('script');
+    s.src = SKRIP[i];
+    s.onload = function () { urut(i + 1); };
+    s.onerror = i < 3 ? gagal : s.onload;
+    document.body.appendChild(s);
+  }
+  window.__pr.p.then(function (j) {
+    window.ECA_RT = j.rt || {}; // rating tiap soal, dipakai sync.js
+    window.DATA = j;
+    document.title = 'Homework ' + j.meeting + ' ' + (j.judul || j.topic) + ' | Equator Chess Academy';
+    urut(0);
+  }, gagal);
+})();
+</script>
+</body>
+</html>

@@ -1159,7 +1159,7 @@ function pickTema(t){
   var nx=-1;x.sets.some(function(it,k){if(!seen[it.c]&&!kunci(it.c)){nx=k;return true}});
   lv.innerHTML=x.sets.map(function(it,k){var lk=kunci(it.c),cls='lc'+(seen[it.c]?' vs':'')+(k===nx?' nx':'')+(lk?' lock':'');
     if(lk)return '<span class="'+cls+'" style="--d:'+(k*38)+'ms" title="Terkunci"><b>'+lvName(it)+'</b><span>Belum dibuka pelatih</span></span>';
-    return '<a class="'+cls+'" href="'+it.c+'.html" data-c="'+it.c+'" style="--d:'+(k*38)+'ms">'+(k===nx?'<i class="tag">Berikutnya</i>':'')+'<b>'+lvName(it)+'</b><span>'+it.c.toUpperCase()+' · rating ±'+it.r+' · '+it.n+' soal</span></a>'}).join('');
+    return '<a class="'+cls+'" href="pr.html?k='+it.c+'" data-c="'+it.c+'" style="--d:'+(k*38)+'ms">'+(k===nx?'<i class="tag">Berikutnya</i>':'')+'<b>'+lvName(it)+'</b><span>'+it.c.toUpperCase()+' · rating ±'+it.r+' · '+it.n+' soal</span></a>'}).join('');
   requestAnimationFrame(function(){requestAnimationFrame(function(){lv.classList.add('sh')})});
   if(/s-(pelatih|terbuka)/.test(root.className)){try{history.replaceState(null,'','#'+x.id)}catch(e){}}
 }
@@ -1176,7 +1176,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){hero.
 function pelTag(c){var t=window.ECA_tugas&&window.ECA_tugas(c);return t?'<span class="pel'+(t.selesai?' ok':'')+'">'+(t.selesai?'✓ PR selesai':'📌 PR dari pelatih')+'</span>':''}
 function rows(its,gid,f,e,kl){return '<ul class="pl">'+its.map(function(it){var lab=it.lv?lvName(it)+' · rating ±'+it.r+' · ':'',q=esc((it.c+' '+it.t+' '+(gid||'')).toLowerCase()),cd='<span class="cd">'+it.c.toUpperCase()+(kl?'<span class="kl">'+kl+'</span>':'')+'</span>';
   if(window.ECA_kunci&&window.ECA_kunci(it.c))return '<li class="pr lock" data-q="'+q+'"><span class="tt">'+cd+'<b>'+esc(it.t)+'</b><span>🔒 Belum dibuka pelatih</span></span></li>';
-  return '<li class="pr" data-q="'+q+'"><input type="checkbox" class="pk" value="'+it.c+'" aria-label="Pilih '+it.c.toUpperCase()+'"><span class="tt">'+cd+'<b>'+esc(it.t)+pelTag(it.c)+'</b><span>'+lab+it.n+' soal'+(seen[it.c]?' · <span style="color:var(--ok)">✓ pernah dibuka</span>':'')+'</span></span><a class="btn go" href="'+it.c+'.html" data-c="'+it.c+'">Main</a></li>'}).join('')+'</ul>'}
+  return '<li class="pr" data-q="'+q+'"><input type="checkbox" class="pk" value="'+it.c+'" aria-label="Pilih '+it.c.toUpperCase()+'"><span class="tt">'+cd+'<b>'+esc(it.t)+pelTag(it.c)+'</b><span>'+lab+it.n+' soal'+(seen[it.c]?' · <span style="color:var(--ok)">✓ pernah dibuka</span>':'')+'</span></span><a class="btn go" href="pr.html?k='+it.c+'" data-c="'+it.c+'">Main</a></li>'}).join('')+'</ul>'}
 function card(id,icon,title,meta,body,f,e,chip){return '<div class="theme" id="t-'+id+'" style="--f:'+f+';--e:'+e+'"><div class="th">'+icon+'<div class="sp"><h3>'+esc(title)+'</h3><p>'+meta+'</p></div><span class="tr">'+(chip?'<span class="chip">'+chip+'</span>':'')+'<button class="btn ser" data-all="'+id+'">Pilih semua</button></span></div>'+body+'</div>'}
 function cnt(its){return its.length+' puzzle · '+its.reduce(function(a,b){return a+b.n},0)+' soal'}
 function prs(){$('#h-pr').textContent='PR Kelas '+K.id;
@@ -1382,7 +1382,7 @@ function kartuT(t){var ALL=window.ECA_all||{},seen={};try{seen=JSON.parse(localS
   if(t.selesai)return '<div class="nf-c done"><div class="tx"><span class="st">Selesai</span><b>'+esc(judul)+'</b><small>'+info+'</small></div><span class="go" aria-hidden="true">'+CEK+'</span></div>';
   var hari=Math.max(0,Math.floor((Date.now()-new Date(t.waktu))/864e5)),lama=!seen[t.kode]&&hari>=2;
   var pg=t.m&&t.n>0,st=pg?'Sedang '+t.n+'/'+t.m:seen[t.kode]?'Sedang dikerjakan':lama?'Sudah '+hari+' hari belum disentuh':'Baru';
-  return '<a class="nf-c" href="'+(t.lat?'latihan.html?rak='+encodeURIComponent(t.lat):esc(t.kode)+'.html')+'" data-c="'+esc(t.kode)+'" aria-label="'+esc((seen[t.kode]?'Lanjutkan ':'Kerjakan ')+judul)+'"><div class="tx"><span class="st'+(lama?' lama':'')+'">'+esc(st)+'</span><b>'+esc(judul)+'</b><small>'+info+'</small>'+(pg?'<div class="nf-pg" role="progressbar" aria-valuemin="0" aria-valuemax="'+t.m+'" aria-valuenow="'+t.n+'"><i style="width:'+Math.round(t.n/t.m*100)+'%"></i></div>':'')+'</div><span class="go" aria-hidden="true">'+PENSIL+'</span></a>'}
+  return '<a class="nf-c" href="'+(t.lat?'latihan.html?rak='+encodeURIComponent(t.lat):'pr.html?k='+esc(t.kode))+'" data-c="'+esc(t.kode)+'" aria-label="'+esc((seen[t.kode]?'Lanjutkan ':'Kerjakan ')+judul)+'"><div class="tx"><span class="st'+(lama?' lama':'')+'">'+esc(st)+'</span><b>'+esc(judul)+'</b><small>'+info+'</small>'+(pg?'<div class="nf-pg" role="progressbar" aria-valuemin="0" aria-valuemax="'+t.m+'" aria-valuenow="'+t.n+'"><i style="width:'+Math.round(t.n/t.m*100)+'%"></i></div>':'')+'</div><span class="go" aria-hidden="true">'+PENSIL+'</span></a>'}
 function tugasBox(){var el=$('#tugasBox');if(!el)return;
   var T=(token&&profil&&profil.akses)?profil.akses.tugas:[];
   var belum=T.filter(function(t){return !t.selesai}).sort(function(a,b){return new Date(a.waktu)-new Date(b.waktu)});
