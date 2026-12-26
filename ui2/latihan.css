@@ -126,6 +126,11 @@ html.ui2.u2-an #aX{font:800 1.05rem var(--u2-hf)}
    Sekarang: papan lepas dari gutter (selebar layar), jalur tipis berbasis persen (komponen.css), kepala dan baris info dipadatkan,
    tinggi papan dibatasi sisa layar di atas bilah bawah (#dock). */
 @media (max-width:899px){
+  /* tinggi cadangan bilah umpan balik: TETAP, supaya papan tidak berubah ukuran saat muncul "Salah"/petunjuk (Rahma, 26 Des 2026) */
+  html.ui2{--u2-dk:116px}
+  html.ui2 #dock .dk-msg b{font-size:1.15rem}
+  html.ui2 #dock .dk-msg small{font-size:.85rem;line-height:1.2}
+  html.ui2 #dock .dk-msg .ic{width:28px;height:28px;font-size:.95rem}
   html.ui2 .bar{row-gap:4px;padding-bottom:4px}
   html.ui2 #bBack{height:36px;padding:0 14px 0 8px}
   html.ui2 .hdt{font-size:1.15rem}
@@ -139,10 +144,11 @@ html.ui2.u2-an #aX{font:800 1.05rem var(--u2-hf)}
   html.ui2 .rtc{grid-template-columns:auto auto auto 1fr}
   html.ui2 .rtc .rtl{grid-column:auto}
   html.ui2 .rtc b{font-size:1.7rem}
-  html.ui2 main{padding-bottom:calc(var(--dock) + 4px)}
+  html.ui2 main{padding-bottom:calc(var(--u2-dk) + 4px)}
   html.ui2 .a-board{margin:0 -16px}
-  html.ui2 .a-board .boardwrap{padding:4px;border-radius:0}
-  html.ui2 .a-board .boardwrap{max-width:min(100vw,max(300px,calc(100svh - var(--u2-atas,232px) - var(--dock,84px))))}
-  html.ui2 #dock{padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-  html.ui2 .dk-b .btn.tool{min-height:48px}
+  html.ui2 .a-board .boardwrap{padding:0;border-radius:0;background:none;box-shadow:none}
+  html.ui2 .a-board svg#bd{border-radius:0}
+  html.ui2 .a-board .boardwrap{max-width:min(100vw,max(280px,calc(100svh - var(--u2-atas,228px) - var(--u2-dk))))}
+  html.ui2 #dock{padding:6px 12px calc(8px + env(safe-area-inset-bottom))}
+  html.ui2 .dk-b .btn.tool{min-height:44px;padding-top:3px;padding-bottom:3px}
 }
