@@ -4,7 +4,7 @@
    Prinsip sama dengan beranda.js: data, panggilan server (run/beriTugas/...), dan penangan klik lama
    TIDAK disalin. Berkas ini hanya mengganti cara menggambar beberapa bagian:
      1. header      : logo negatif resmi + label RUANG PELATIH/MITRA, chip nama
-     2. menu        : menu samping desktop berkelompok + tab bawah HP (Beranda, Murid, Tugas, Kelas, Lainnya)
+     2. menu        : menu samping desktop berkelompok + tab bawah HP (Beranda, Murid, Tugas, Kelas, Lainnya); Class Room dibuka di tab baru (26 Des)
      3. kepala      : judul tiap halaman, tombol utama dipindah ke kanan judul
      4. beranda     : sapaan, 4 statistik, Latihan terbaru (utama, kolom kiri lebar), Jawaban homework terbaru,
                       Partai lawan bot, Perlu dibantu (ringkas, kanan bawah) (permintaan Rahma 19 Des)
@@ -84,9 +84,9 @@
 
   /* ---------- 2. menu samping + tab bawah ---------- */
   var IK = { beranda: 'rumah', murid: 'murid', belajar: 'bintang', grup: 'grup', tugas: 'tugas', kelas: 'kelas', akses: 'kunci', musim: 'piala', liga: 'bola', pelatih: 'orang',
-    partai: 'robot', situs: 'mata', 'x-lihat': 'mata', 'x-segar': 'ulang', 'x-keluar': 'keluar', 'x-lainnya': 'lainnya' };
-  var NAMA = { pelatih: 'Pelatih & mitra', partai: 'Partai murid', situs: 'Situs puzzle', 'x-lihat': 'Lihat sebagai murid', 'x-segar': 'Segarkan data', 'x-keluar': 'Keluar', 'x-lainnya': 'Lainnya' };
-  var LUAR = { partai: 1, situs: 1, 'x-lihat': 1 };
+    classroom: 'latihan', partai: 'robot', situs: 'mata', 'x-lihat': 'mata', 'x-segar': 'ulang', 'x-keluar': 'keluar', 'x-lainnya': 'lainnya' };
+  var NAMA = { pelatih: 'Pelatih & mitra', classroom: 'Class Room', partai: 'Partai murid', situs: 'Situs puzzle', 'x-lihat': 'Lihat sebagai murid', 'x-segar': 'Segarkan data', 'x-keluar': 'Keluar', 'x-lainnya': 'Lainnya' };
+  var LUAR = { classroom: 1, partai: 1, situs: 1, 'x-lihat': 1 };
   var UTAMA_HP = ['beranda', 'murid', 'tugas', 'kelas'];
   var DAFTAR = [];   // [{s, t}] dari tabs() asli (peran Admin/Mitra sudah dihitung di sana)
   function tombolMenu(s, t) {
@@ -126,6 +126,19 @@
     d.addEventListener('keydown', esc_);
     d.body.appendChild(sc); var f = $('button', sc); if (f) f.focus();
   }
+  /* Class Room (class-room.html, panduan: kelas/README.md) dibuka seperti halaman Partai, dengan token pelatih di alamat.
+     bukaSitus ada di Halaman.html (Apps Script) dan pesannya selalu menyebut "Partai murid", jadi namanya diganti di sini. */
+  function bukaClassRoom(b) {
+    var toast = W.toast, tautan = $('#kesitus');
+    function pulih() { if (W.toast === ganti) W.toast = toast; }
+    function ganti(s) {
+      var a = [].slice.call(arguments); a[0] = String(s).replace(/(Halaman )?Partai murid/, 'Class Room');
+      if (tautan) tautan.textContent = tautan.textContent.replace('Partai murid', 'Class Room');
+      pulih(); return toast.apply(W, a);
+    }
+    if (toast) { W.toast = ganti; setTimeout(pulih, 9000); }
+    W.bukaSitus(b, 'class-room.html');
+  }
   /* semua klik menu (samping, bawah, lembar) lewat sini; dipasang di fase capture supaya penangan lama #tabs tidak ikut jalan */
   d.addEventListener('click', function (e) {
     var b = e.target.closest('#tabs [data-s], #u2rBawah [data-s], #u2rLembar [data-s]'); if (!b) return;
@@ -139,6 +152,7 @@
     if (s === 'x-keluar') return $('#bKeluar') && $('#bKeluar').click();
     if (s === 'situs') return W.bukaSitus(b);
     if (s === 'partai') return W.bukaSitus(b, 'partai.html');
+    if (s === 'classroom') return bukaClassRoom(b);
     W.buka(s); W.scrollTo(0, 0);
   }, true);
   if (ASLI.tabs) W.tabs = function () {
@@ -146,6 +160,8 @@
     DAFTAR = $$('#tabs button').map(function (b) { return { s: b.dataset.s, t: b.textContent }; });
     var m = DAFTAR.map(function (x) { return x.s; }).indexOf('murid');   // tab Belajar milik v2, tepat setelah Murid
     if (m >= 0) DAFTAR.splice(m + 1, 0, { s: 'belajar', t: 'Belajar' });
+    var br = DAFTAR.map(function (x) { return x.s; }).indexOf('beranda');   // Class Room tepat setelah Beranda, untuk semua pelatih dan mitra
+    DAFTAR.splice(br + 1, 0, { s: 'classroom', t: 'Class Room' });
     pasangBelajar(); bangunMenu(); isiSiapa(); kepalaSemua();
   };
   if (ASLI.buka) W.buka = function (s) { ASLI.buka.apply(this, arguments); tandaLainnya(); if (s === 'belajar') gambarBelajar(); };
