@@ -481,13 +481,13 @@ h1 {
   justify-content: center;
   padding: 10px 12px 24px;
   column-gap: 0;
-  grid-template-columns: var(--sisi) calc(var(--ko) + 12px + var(--s)) 24px minmax(300px, 420px);
+  grid-template-columns: var(--sisi) calc(12px + var(--s)) 24px minmax(300px, 420px);
   grid-template-rows: var(--s) auto;
   grid-template-areas: 'sisi papan bar kan' 'sisi bwh bwh knt';
 }
 .kls.tanpaCh {
   --sisi: 0px;
-  grid-template-columns: 0 calc(var(--ko) + 12px + var(--s)) 24px minmax(300px, 480px);
+  grid-template-columns: 0 calc(12px + var(--s)) 24px minmax(300px, 480px);
 }
 .sisi {
   grid-area: sisi;
@@ -627,7 +627,7 @@ h1 {
 }
 .pw {
   grid-area: papan;
-  padding-left: calc(var(--ko) + 12px);
+  padding-left: 12px;
   position: relative;
 }
 .papan {
@@ -639,15 +639,18 @@ h1 {
   -webkit-user-select: none;
   --t: #f1e1c6;
   --g: #a9805b;
+  --tulis: #7d5636; /* huruf dan angka di petak terang; di petak gelap memakai --t */
   background: conic-gradient(var(--g) 25%, var(--t) 0 50%, var(--g) 0 75%, var(--t) 0) 0 0/25% 25%;
 }
 .papan.hijau {
   --t: #eeeed2;
   --g: #6f9150;
+  --tulis: #4c6a33;
 }
 .papan.biru {
   --t: #dee6ec;
   --g: #7793ae;
+  --tulis: #4b6883;
 }
 .papan:focus {
   outline: 0;
@@ -718,23 +721,25 @@ h1 {
   z-index: 6;
   overflow: hidden;
 }
+/* Notasi di dalam petak, gaya chess.com (docs/aturan-papan.md di repo situs):
+   angka di kiri atas petak kolom kiri, huruf di kanan bawah petak baris bawah. */
 .krd b,
 .krd i {
   position: absolute;
-  font: 600 14px/20px 'Atkinson Hyperlegible Next';
-  color: var(--on2);
+  width: 12.5%;
+  height: 12.5%;
+  padding: calc(var(--s) * 0.004) calc(var(--s) * 0.007);
+  font: 700 clamp(10px, calc(var(--s) * 0.026), 19px) / 1 'Atkinson Hyperlegible Next';
+  color: var(--tulis);
 }
 .krd b {
-  top: 100%;
-  width: 12.5%;
-  text-align: center;
-}
-.krd i {
-  right: calc(100% + 4px);
-  width: 16px;
-  height: 12.5%;
+  bottom: 0;
   display: grid;
-  place-items: center;
+  place-items: end;
+}
+.krd b:nth-of-type(odd),
+.krd i:nth-of-type(even) {
+  color: var(--t);
 }
 .evb {
   grid-area: bar;
@@ -760,6 +765,7 @@ h1 {
   left: 0;
   right: 0;
   bottom: 0;
+  height: var(--nilai, 50%);
   background: #f5ebdd;
   transition: height 0.25s;
 }
@@ -1080,7 +1086,7 @@ s {
 }
 .bwh {
   grid-area: bwh;
-  margin: calc(var(--ko) + 6px) 0 0 calc(var(--ko) + 12px);
+  margin: 6px 0 0 12px;
   width: var(--s);
   min-width: 0;
 }
@@ -1108,7 +1114,7 @@ s {
   margin: 0;
 }
 .tanpaBw .bwh {
-  margin-top: var(--ko);
+  margin-top: 0;
 }
 .tpk {
   display: flex;
@@ -1257,7 +1263,7 @@ s {
   border-radius: 8px;
 }
 .tanpaBw .bwh {
-  margin-top: calc(var(--ko) + 4px);
+  margin-top: 4px;
 }
 @media (max-width: 899px) {
   .tgx {
@@ -1804,7 +1810,7 @@ input[type='range'] {
 @media (max-width: 1100px) and (min-width: 900px) {
   .kls {
     --sisi: 0px;
-    grid-template-columns: 0 calc(var(--ko) + 12px + var(--s)) 24px minmax(280px, 420px);
+    grid-template-columns: 0 calc(12px + var(--s)) 24px minmax(280px, 420px);
   }
   aside.sisi {
     display: none;
@@ -1921,24 +1927,42 @@ input[type='range'] {
   }
   .kls,
   .kls.tanpaCh {
-    padding: 6px 0 20px;
-    grid-template-columns: calc(var(--ko) + 4px + var(--s)) auto;
+    padding: 0 0 20px;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: 'papan bar' 'knt knt' 'kan kan' 'bwh bwh';
-    justify-content: start;
+    grid-template-areas: 'papan' 'bar' 'knt' 'kan' 'bwh';
   }
   aside.sisi,
   .tarik {
     display: none;
   }
   .pw {
-    padding-left: calc(var(--ko) + 4px);
+    padding-left: 0;
+    justify-self: center;
   }
+  /* papan selebar layar, jadi bilah nilai engine rebah di bawah papan */
   .evb {
-    margin-left: 4px;
+    width: 100%;
+    height: 8px;
+    margin: 0;
+    border-radius: 0;
+  }
+  .evb::after {
+    inset: 0 auto 0 50%;
+    width: 2px;
+    height: auto;
+  }
+  .evb i {
+    inset: 0 auto 0 0;
+    width: var(--nilai, 50%);
+    height: auto;
+    transition: width 0.25s;
+  }
+  .evb.balik i {
+    inset: 0 0 0 auto;
   }
   .knt {
-    margin: calc(var(--ko) + 6px) 8px 0;
+    margin: 6px 8px 0;
     border-radius: 8px 8px 0 0;
     width: calc(100vw - 16px);
   }
@@ -2149,6 +2173,7 @@ input[type='range'] {
 @media (min-width: 1101px) {
   .tst {
     left: 24px;
+    bottom: 4px;
     transform: translateY(20px);
   }
   .tst.on {

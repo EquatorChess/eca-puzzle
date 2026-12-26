@@ -13,6 +13,6 @@
 | `lawan-bot.html` | sama | `ui2/lawan-bot.css` |
 | `partai.html` | sama | `ui2/partai.css` |
 | `pr.html` (pemutar homework) | `pemutar/pr.js` `bangun()` menulis `.nb`/`.hf` di dalam tombol petak | `pemutar/pr.css` |
-| `class-room.html` | belum diubah (alat coach desktop, kelas `kelas/`) | - |
+| `class-room.html` | `.krd` di `kelas/kelas.css` (hasil bangun; sumbernya `kelas/halaman/` di repo tools) | `ukurPapan` di `kelas/halaman/layar.js` (repo tools); bilah nilai engine rebah di bawah papan |
 
 Setelah mengubah CSS/JS, perbarui `?v=` (8 hex pertama sha1 berkas) di html yang memuatnya.
