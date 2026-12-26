@@ -1519,6 +1519,8 @@ function segarkan(){if(!token||Date.now()-sedot<20000)return;sedot=Date.now();
   api({aksi:'profil',token:token}).then(function(j){if(j.keluar){keluarkan();return}if(j.ok){profil=j.profil;ls.set('eca.profil',profil);catatRating();tugasBox();tabDot();if(V==='tugas')isiTugas();if(V==='saya')isiSaya()}},function(){})}
 function catatRating(){if(!profil||!profil.rating)return;var rt=ls.get('eca.lat.rating',{});rt[tglS(new Date())]=profil.rating;var ks=Object.keys(rt).sort();while(ks.length>45)delete rt[ks.shift()];ls.set('eca.lat.rating',rt)}
 function tugasBelum(){var T=(profil&&profil.akses&&profil.akses.tugas)||[];return T.filter(function(t){return !t.selesai})}
+/* judul set homework Kurikulum v2 (v2-<kode>) tidak ada di data beranda: ambil dari katalog, lalu gambar ulang tugas. Tanpa ini semua tertulis "Tugas dari Coach". */
+fetch('katalog_publik.json').then(function(r){return r.json()}).then(function(j){var A=Object.assign({},window.ECA_all);j.set.forEach(function(x){if(!A[x.kode])A[x.kode]={t:x.judul,n:x.soal}});window.ECA_all=A;tugasBox();if(V==='tugas')isiTugas()}).catch(function(){});
 function tabDot(){var n=token&&profil?tugasBelum().length:0;document.querySelectorAll('.tdot').forEach(function(d){d.hidden=!n;var b=d.parentNode;b.setAttribute('aria-label',n?'Tugas, '+n+' belum selesai':'Tugas')});tandaPer();tandaLiga()}
 /* halaman Tugas */
 function kosongHtml(judul,teks){return '<div class="kosong"><svg viewBox="0 0 232 270" aria-hidden="true"><use href="#kudiS" width="220" height="260"/></svg><h2>'+esc(judul)+'</h2><p>'+esc(teks)+'</p><button class="btn kun" type="button" data-go="latihan">Ke Latihan</button></div>'}

@@ -1,0 +1,471 @@
+{
+ "ADV-01": {
+  "kode": "v2-adv-01",
+  "soal": 4,
+  "level": "Advanced",
+  "topik": "Pawn Chain II",
+  "topik_en": "Pawn Chain II"
+ },
+ "ADV-02": {
+  "kode": "v2-adv-02",
+  "soal": 3,
+  "level": "Advanced",
+  "topik": "Pawn Chain Games",
+  "topik_en": "Pawn Chain Games"
+ },
+ "ADV-03": {
+  "kode": "v2-adv-03",
+  "soal": 2,
+  "level": "Advanced",
+  "topik": "Prophylaxis and the Centre",
+  "topik_en": "Prophylaxis and the Centre"
+ },
+ "ADV-04": {
+  "kode": "v2-adv-04",
+  "soal": 2,
+  "level": "Advanced",
+  "topik": "The Centre and Its Games",
+  "topik_en": "The Centre and Its Games"
+ },
+ "B1-01": {
+  "kode": "v2-b1-01",
+  "soal": 10,
+  "level": "Starter",
+  "topik": "Mate dasar I: Benteng dan Raja",
+  "topik_en": "Basic mates I: Rook and King"
+ },
+ "B1-02": {
+  "kode": "v2-b1-02",
+  "soal": 10,
+  "level": "Starter",
+  "topik": "Mate dasar II: Menteri dan Dua Gajah",
+  "topik_en": "Basic mates II: Queen and Two Bishops"
+ },
+ "B1-03": {
+  "kode": "v2-b1-03",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Pawn Promotion: Raja di Depan Pion",
+  "topik_en": "Pawn Promotion: the King in Front of the Pawn"
+ },
+ "B1-04": {
+  "kode": "v2-b1-04",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Passed Pawn dan Balapan Promotion",
+  "topik_en": "Passed pawn and the Promotion Race"
+ },
+ "B2-01": {
+  "kode": "v2-b2-01",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Strategi Opening",
+  "topik_en": "Opening Strategy"
+ },
+ "B2-02": {
+  "kode": "v2-b2-02",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Kontrol Pusat",
+  "topik_en": "Control of the Centre"
+ },
+ "B3-01": {
+  "kode": "v2-b3-01",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Pion Akhir: Dua Pion Lawan Satu",
+  "topik_en": "Pawn Endings"
+ },
+ "B3-02": {
+  "kode": "v2-b3-02",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Satu Pion Menahan Dua dan Akhir Klasik",
+  "topik_en": "One Pawn Holds Two"
+ },
+ "B3-03": {
+  "kode": "v2-b3-03",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Opposition I: Raja Berhadapan",
+  "topik_en": "Opposition I"
+ },
+ "B3-04": {
+  "kode": "v2-b3-04",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Opposition II: Distant Opposition",
+  "topik_en": "Opposition II"
+ },
+ "B3-05": {
+  "kode": "v2-b3-05",
+  "soal": 10,
+  "level": "Intermediate",
+  "topik": "Fakta Penting tentang Pion",
+  "topik_en": "Some Salient Points About Pawns"
+ },
+ "B3-06": {
+  "kode": "v2-b3-06",
+  "soal": 6,
+  "level": "Beginner",
+  "topik": "Tes Modul Pion dan Opposition",
+  "topik_en": "Test: Pawn Module and Opposition"
+ },
+ "B4-01": {
+  "kode": "v2-b4-01",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Kombinasi Mate dan Jebakan",
+  "topik_en": "Mating Combinations and Traps"
+ },
+ "B4-02": {
+  "kode": "v2-b4-02",
+  "soal": 10,
+  "level": "Intermediate",
+  "topik": "Menyerang Tanpa dan Dengan Kuda",
+  "topik_en": "Attacking Without and With a Knight"
+ },
+ "B4-03": {
+  "kode": "v2-b4-03",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Serangan Langsung dengan Kekuatan Penuh",
+  "topik_en": "Direct Attack with Full Force"
+ },
+ "B4-04": {
+  "kode": "v2-b4-04",
+  "soal": 6,
+  "level": "Intermediate",
+  "topik": "Memutus Perwira dari Medan",
+  "topik_en": "Cutting Off Pieces from the Scene of Action"
+ },
+ "B4-05": {
+  "kode": "v2-b4-05",
+  "soal": 10,
+  "level": "Intermediate",
+  "topik": "Inisiatif: Memegang Kendali Permainan",
+  "topik_en": "The Initiative"
+ },
+ "B4-06": {
+  "kode": "v2-b4-06",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Kekuatan Ancaman",
+  "topik_en": "The Force of the Threatened Attack"
+ },
+ "B4-07": {
+  "kode": "v2-b4-07",
+  "soal": 10,
+  "level": "Intermediate",
+  "topik": "Bahaya Posisi yang Terasa Aman",
+  "topik_en": "The Danger of a Safe Position"
+ },
+ "B4-08": {
+  "kode": "v2-b4-08",
+  "soal": 10,
+  "level": "Intermediate",
+  "topik": "Serangan Tidak Langsung: Memenangkan Pion",
+  "topik_en": "Indirect Attack: Winning a Pawn"
+ },
+ "B4-09": {
+  "kode": "v2-b4-09",
+  "soal": 6,
+  "level": "Intermediate",
+  "topik": "Tes Modul Jebakan dan Serangan",
+  "topik_en": "Test: Traps and Attack Module"
+ },
+ "B5-02": {
+  "kode": "v2-b5-02",
+  "soal": 10,
+  "level": "Intermediate",
+  "topik": "Gajah atau Kuda",
+  "topik_en": "Bishop or Knight"
+ },
+ "B5-03": {
+  "kode": "v2-b5-03",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Mate dengan Gajah dan Kuda",
+  "topik_en": "Mate with Bishop and Knight"
+ },
+ "B5-04": {
+  "kode": "v2-b5-04",
+  "soal": 10,
+  "level": "Starter",
+  "topik": "Nilai Relatif Buah Catur",
+  "topik_en": "Relative Values of the Pieces"
+ },
+ "B5-05": {
+  "kode": "v2-b5-05",
+  "soal": 10,
+  "level": "Intermediate",
+  "topik": "Menteri melawan Benteng",
+  "topik_en": "Queen against Rook"
+ },
+ "B5-06": {
+  "kode": "v2-b5-06",
+  "soal": 6,
+  "level": "Intermediate",
+  "topik": "Tes Modul Perwira Ringan dan Benteng",
+  "topik_en": "Test: Minor Pieces and Rook Module"
+ },
+ "BN-01": {
+  "kode": "v2-bn-01",
+  "soal": 20,
+  "level": "Beginner",
+  "topik": "Notasi Aljabar: Petak, Langkah, Simbol Khusus, dan Mencatat Partai",
+  "topik_en": "Squares and Moves"
+ },
+ "BT-01": {
+  "kode": "v2-bt-01",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Hanging Piece",
+  "topik_en": "Hanging Piece"
+ },
+ "BT-02": {
+  "kode": "v2-bt-02",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Fork",
+  "topik_en": "Fork"
+ },
+ "BT-03": {
+  "kode": "v2-bt-03",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Pin",
+  "topik_en": "Pin"
+ },
+ "BT-04": {
+  "kode": "v2-bt-04",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Skewer",
+  "topik_en": "Skewer"
+ },
+ "BT-05": {
+  "kode": "v2-bt-05",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Discovered Attack dan Double Check",
+  "topik_en": "Discovered Attack and Double Check"
+ },
+ "BT-06": {
+  "kode": "v2-bt-06",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Removing the Defender dan Deflection",
+  "topik_en": "Removing the Defender and Deflection"
+ },
+ "BT-07": {
+  "kode": "v2-bt-07",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Decoy dan Trapped Piece",
+  "topik_en": "Decoy and Trapped Piece"
+ },
+ "BT-08": {
+  "kode": "v2-bt-08",
+  "soal": 10,
+  "level": "Beginner",
+  "topik": "Tactics Test",
+  "topik_en": "Tactics Test"
+ },
+ "IM-03": {
+  "kode": "v2-im-03",
+  "soal": 8,
+  "level": "Intermediate",
+  "topik": "The Open File",
+  "topik_en": "The Open File"
+ },
+ "IM-04": {
+  "kode": "v2-im-04",
+  "soal": 8,
+  "level": "Intermediate",
+  "topik": "Outpost dan Springboard",
+  "topik_en": "Outpost and Springboard"
+ },
+ "IM-05": {
+  "kode": "v2-im-05",
+  "soal": 8,
+  "level": "Intermediate",
+  "topik": "7th dan 8th Rank",
+  "topik_en": "7th and 8th Rank"
+ },
+ "IM-06": {
+  "kode": "v2-im-06",
+  "soal": 4,
+  "level": "Intermediate",
+  "topik": "Passed Pawn dan Blockade",
+  "topik_en": "Passed Pawn and Blockade"
+ },
+ "IM-07": {
+  "kode": "v2-im-07",
+  "soal": 8,
+  "level": "Intermediate",
+  "topik": "Blockader dan Frontal Attack",
+  "topik_en": "Blockader and Frontal Attack"
+ },
+ "IM-08": {
+  "kode": "v2-im-08",
+  "soal": 8,
+  "level": "Intermediate",
+  "topik": "Privileged Passed Pawn",
+  "topik_en": "Privileged Passed Pawn"
+ },
+ "IM-09": {
+  "kode": "v2-im-09",
+  "soal": 4,
+  "level": "Intermediate",
+  "topik": "Exchanging",
+  "topik_en": "Exchanging"
+ },
+ "IM-11": {
+  "kode": "v2-im-11",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Welding dan General Advance",
+  "topik_en": "Welding and General Advance"
+ },
+ "IM-14": {
+  "kode": "v2-im-14",
+  "soal": 4,
+  "level": "Beginner",
+  "topik": "Discovered Check",
+  "topik_en": "Discovered Check"
+ },
+ "INT-01": {
+  "kode": "v2-int-01",
+  "soal": 2,
+  "level": "Advanced",
+  "topik": "Relinquishing the Initiative",
+  "topik_en": "Relinquishing the Initiative"
+ },
+ "INT-02": {
+  "kode": "v2-int-02",
+  "soal": 2,
+  "level": "Advanced",
+  "topik": "A Player's Motives Criticised I",
+  "topik_en": "A Player's Motives Criticised I"
+ },
+ "INT-03": {
+  "kode": "v2-int-03",
+  "soal": 4,
+  "level": "Advanced",
+  "topik": "A Player's Motives Criticised II",
+  "topik_en": "A Player's Motives Criticised II"
+ },
+ "INT-04": {
+  "kode": "v2-int-04",
+  "soal": 3,
+  "level": "Intermediate",
+  "topik": "Attack from a Different Side",
+  "topik_en": "Attack from a Different Side"
+ },
+ "INT-05": {
+  "kode": "v2-int-05",
+  "soal": 3,
+  "level": "Intermediate",
+  "topik": "One Rook and Pawns",
+  "topik_en": "One Rook and Pawns"
+ },
+ "INT-06": {
+  "kode": "v2-int-06",
+  "soal": 3,
+  "level": "Intermediate",
+  "topik": "Two Rooks and Pawns I",
+  "topik_en": "Two Rooks and Pawns I"
+ },
+ "INT-07": {
+  "kode": "v2-int-07",
+  "soal": 3,
+  "level": "Intermediate",
+  "topik": "Two Rooks and Pawns II",
+  "topik_en": "Two Rooks and Pawns II"
+ },
+ "INT-08": {
+  "kode": "v2-int-08",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Ruy Lopez Developments",
+  "topik_en": "Ruy Lopez Developments"
+ },
+ "INT-09": {
+  "kode": "v2-int-09",
+  "soal": 3,
+  "level": "Advanced",
+  "topik": "The Influence of a Hole",
+  "topik_en": "The Influence of a Hole"
+ },
+ "LS-01": {
+  "kode": "v2-ls-01",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Elementary Combinations",
+  "topik_en": "Elementary Combinations"
+ },
+ "LS-02": {
+  "kode": "v2-ls-02",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Mobility and Development",
+  "topik_en": "Mobility and Development"
+ },
+ "LS-03": {
+  "kode": "v2-ls-03",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Open Games and Ruy Lopez",
+  "topik_en": "Open Games and Ruy Lopez"
+ },
+ "LS-04": {
+  "kode": "v2-ls-04",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "French and Caro-Kann",
+  "topik_en": "French and Caro-Kann"
+ },
+ "LS-05": {
+  "kode": "v2-ls-05",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Queen's Pawn Openings",
+  "topik_en": "Queen's Pawn Openings"
+ },
+ "LS-09": {
+  "kode": "v2-ls-09",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Weak Pawns in Endings",
+  "topik_en": "Weak Pawns in Endings"
+ },
+ "LS-11": {
+  "kode": "v2-ls-11",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Rook and Queen Endings",
+  "topik_en": "Rook and Queen Endings"
+ },
+ "LS-12": {
+  "kode": "v2-ls-12",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Endings from Master Play",
+  "topik_en": "Endings from Master Play"
+ },
+ "LS-13": {
+  "kode": "v2-ls-13",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "Choosing the Objective",
+  "topik_en": "Choosing the Objective"
+ },
+ "LS-14": {
+  "kode": "v2-ls-14",
+  "soal": 2,
+  "level": "Intermediate",
+  "topik": "King-Side Attack",
+  "topik_en": "King-Side Attack"
+ }
+}

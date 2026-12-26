@@ -11,7 +11,7 @@
      5. murid       : daftar baris + chip kelas
      6. tugas       : daftar baris dengan bilah kemajuan; ketuk baris = tinjau jawaban murid (19 Des)
      6d. Belajar    : halaman kemajuan menu Belajar per murid + kartu di panel murid (24 Des)
-     7. Beri tugas  : dialog baru (Jenis, Untuk default Murid, tema Latihan + topik spesifik)
+     7. Beri tugas  : satu layar dua langkah: cari penerima, lalu Homework materi / Latihan tema (26 Des)
    Fungsi lama di-"bungkus" lewat window.<nama> (deklarasi function tingkat atas = properti window),
    jadi semua pemanggil lama otomatis memakai versi v2. Halaman Mitra yang lebih lama (tanpa fungsi
    tertentu) tetap jalan karena setiap pembungkus memeriksa fungsi aslinya ada.
@@ -537,84 +537,203 @@
 
   /* ---------- 7. dialog Beri tugas ---------- */
   var RAKJ = null;
+  /* ---- 8. Daftar puzzle di dialog Beri tugas / Akses (permintaan Rahma 26 Des: pengelompokan tidak membingungkan coach) ----
+     Tiga bagian berurutan: (1) "Homework materi" = set v2-<kode materi> dari Kurikulum v2 (pemutar_pr/homework_v2), dipecah per level;
+     (2) "Puzzle tema" = set Latihan bertema; (3) "Homework kelas lama" = PR Kelas sebelum Kurikulum v2.
+     Menggantikan W.pilihPuzzle/labelPuzzle/tagPuzzle lama (fungsi lama di mitra.html dan gas/pelatih/Halaman.html tetap sebagai cadangan). */
+  var LV = ['Starter', 'Beginner', 'Intermediate', 'Advanced', 'Elite'];
+  function adaV2(p) { return /^v2-/i.test(String(p.kode)); }
+  function kodeTampil(p) { return String(p.kode).replace(/^v2-/i, '').toUpperCase(); }
+  function judulBersih(p) {   // set bertema: pakai nama tema Inggris (judul lamanya masih Indonesia, mis. "Serangan Ganda")
+    return p.rak === 'Tema' && p.tema && p.level ? p.tema + ', Level ' + p.level : String(p.judul || '').replace(/^Homework [A-Za-z0-9-]+:\s*/, '');
+  }
+  if (typeof W.labelPuzzle === 'function') {
+    var labelAsli = W.labelPuzzle;
+    W.labelPuzzle = function (p) {
+      if (!p || p.lat || !adaV2(p)) return labelAsli.apply(this, arguments);
+      return '<b>' + esc(kodeTampil(p)) + '</b> · ' + esc(judulBersih(p)) + ' · ' + esc(p.soal) + ' soal';
+    };
+  }
+  if (typeof W.tagPuzzle === 'function') {
+    var tagAsli = W.tagPuzzle;
+    W.tagPuzzle = function (p) { return p && adaV2(p) ? '' : tagAsli.apply(this, arguments); };   // level sudah ada di judul grup
+  }
+  function grupPuzzle(p) {   // -> [urutan bagian, urutan dalam bagian, judul grup]
+    if (adaV2(p)) return [0, Math.max(0, LV.indexOf(p.kelas)), 'Homework materi · ' + (p.kelas || 'Lainnya')];
+    if (p.rak === 'PR Kelas') return [2, 0, 'Homework kelas lama · ' + (p.keluarga || 'Lainnya')];
+    return [1, 0, 'Puzzle tema · ' + (p.keluarga || 'Lainnya') + (p.tema ? ' · ' + p.tema : '')];
+  }
+  if (typeof W.pilihPuzzle === 'function') W.pilihPuzzle = function (box, cari, sel, info, onUbah) {
+    var x = D(), q = String(cari || '').toLowerCase(), grup = {}, daftar = [];
+    (x && x.puzzle || []).forEach(function (p) {
+      if (q && (p.kode + ' ' + kodeTampil(p) + ' ' + p.judul + ' ' + p.tema + ' ' + p.keluarga + ' ' + p.kelas).toLowerCase().indexOf(q) < 0) return;
+      var g = grupPuzzle(p), k = g[2];
+      if (!grup[k]) { grup[k] = { o: g[0] * 10 + g[1], j: k, p: [] }; daftar.push(grup[k]); }
+      grup[k].p.push(p);
+    });
+    daftar.sort(function (a, b) { return a.o - b.o || (a.j < b.j ? -1 : 1); });
+    box.innerHTML = daftar.length ? daftar.map(function (g) {
+      return '<div class="gp"><b class="small muted">' + esc(g.j) + ' (' + g.p.length + ')</b>' + g.p.sort(function (a, b) { return a.kode < b.kode ? -1 : 1; }).map(function (p) {
+        var i = info ? info(p) : '';
+        return '<label class="chk pz"><input type="checkbox" value="' + esc(p.kode) + '"' + (sel[p.kode] ? ' checked' : '') + '> <span>' + W.labelPuzzle(p) + ' ' + W.tagPuzzle(p) + '</span>' + (i ? '<span class="ket">' + i + '</span>' : '') + '</label>';
+      }).join('') + '</div>';
+    }).join('') : '<div class="empty small">Tidak ada puzzle yang cocok.</div>';
+    box.onchange = function (e) { var c = e.target; if (c.type === 'checkbox') { if (c.checked) sel[c.value] = true; else delete sel[c.value]; if (onUbah) onUbah(); } };
+  };
   function muatRakLengkap() {   // indeks rak dengan keluarga + ikon (muatRak() lama membuang keduanya)
     if (!RAKJ) RAKJ = fetch(situs() + 'latihan/rak/indeks.json').then(function (r) { return r.json(); }).catch(function () { RAKJ = null; return null; });
     return RAKJ;
   }
+  /* ---------- 7. Beri tugas (rancang ulang 26 Des, permintaan Rahma) ----------
+     Dua langkah dalam satu layar: kiri "Untuk siapa?" (cari nama), kanan "Tugas apa?" (Homework materi / Latihan tema).
+     - Tidak ada penerima bawaan: pelatih harus memilih, supaya tugas tidak terkirim ke nama pertama di daftar.
+     - Semua yang dipilih (homework maupun tema) tampil sebagai pil di bilah bawah, dan SEMUA pil itulah yang dikirim.
+     - Desktop: dua kolom setinggi layar, daftar bergulir sendiri. HP: langkah 2 muncul setelah penerima dipilih.
+     Server tidak berubah: aksi beriTugas {jenis, id, kode[], catatan}; Latihan memakai kode lat:<rak>:<jumlah>. */
+  var JENIS_TUGAS = [
+    ['hw', 'tugas', 'Homework materi', 'Soal tetap dari materi kelas. Semua murid mengerjakan soal yang sama.'],
+    ['lat', 'latihan', 'Latihan tema', 'Kamu pilih tema dan jumlah soal. Soalnya menyesuaikan rating tiap murid.']
+  ];
+  var SET_LAMA = 'Set lama';
+  function levelSet(p) { return adaV2(p) ? p.kelas : SET_LAMA; }   // penyaring daftar homework
+  function namaEn(o) { return o.nama_en || o.nama || o.id; }       // istilah catur selalu Inggris (keputusan Rahma)
+  function namaRakEn(r) { return r.id === 'campur' ? 'Mixed (semua tema)' : namaEn(r); }
+  function cocok(teks, q) { teks = String(teks).toLowerCase(); return q.toLowerCase().split(/\s+/).every(function (k) { return teks.indexOf(k) >= 0; }); }
+
   if (ASLI.dialogTugas) W.dialogTugas = function (pre) {
-    var x = D(); if (!x || typeof W.run !== 'function' || typeof W.pilihPuzzle !== 'function') return ASLI.dialogTugas.apply(this, arguments);
-    var S = { tipe: pre && pre.rak ? 'lat' : 'puzzle', jenis: (pre && pre.jenis) || 'Murid', sel: {}, fam: null, rak: {} };   // Untuk: default satu murid (komentar Rahma)
-    if (pre && pre.rak) S.rak[pre.rak] = true;
-    var J = [['Murid', 'Murid'], ['Grup', 'Grup']].concat(W.ADM ? [['Kelas', 'Kelas']] : []);
-    W.modal('<div class="u2r-dlg"><div class="u2r-dlg-kepala"><div><h2>Beri tugas</h2><p id="u2dUntuk"></p></div></div>' +
-      '<div class="card"><span class="u2-lbl">Jenis</span><div class="u2r-seg" id="u2dTipe"><button type="button" data-v="puzzle">Puzzle</button><button type="button" data-v="lat">Latihan</button></div>' +
-      '<span class="u2-lbl">Untuk</span><div class="u2r-seg" id="u2dJenis">' + J.map(function (j) { return '<button type="button" data-v="' + j[0] + '">' + j[1] + '</button>'; }).join('') + '</div>' +
-      '<select id="dTarget" class="mt" aria-label="Penerima tugas"></select></div>' +
-      '<div class="card" id="u2dPz"><div class="u2r-kartu-kepala"><h3>Pilih puzzle</h3><small class="u2r-kanan" id="dJum">0 dipilih</small></div>' +
-      '<input id="dCari" type="search" placeholder="M1-03 atau Garpu" aria-label="Cari puzzle" class="mt"><div id="dPuzzle" class="u2r-pz"></div></div>' +
-      '<div class="card" id="u2dLat" hidden><h3>Pilih tema Latihan</h3><div class="u2r-tema mt" id="u2dFam" role="group" aria-label="Tema"><div class="load">Memuat tema…</div></div>' +
-      '<span class="u2-lbl" id="u2dTopikL"></span><div class="u2r-topik" id="u2dTopik" role="group"></div>' +
-      '<span class="u2-lbl">Jumlah soal per topik</span><input id="dN" type="number" min="3" max="50" value="10" inputmode="numeric">' +
-      '<p class="small muted">Murid membuka topik itu di Latihan. Tugas selesai setelah mengerjakan jumlah soal berbeda yang kamu tentukan. Tiap topik yang dipilih menjadi satu tugas.</p></div>' +
-      '<div class="card"><span class="u2-lbl">Catatan untuk murid (opsional)</span><textarea id="dCatatan" maxlength="200" placeholder="Mis. kerjakan sebelum Sabtu"></textarea></div>' +
-      '<div class="u2r-kirim"><button type="button" class="u2-tombol u2-tombol--emas" id="dKirim">' + ikon('kirim') + '<span id="u2dKirimT">Beri tugas</span></button></div></div>');
-    var tg = $('#dTarget');
-    function seg(id, v) { $$('#' + id + ' button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); }); }
-    function isiTarget() {
-      var o = S.jenis === 'Grup' ? x.grup.map(function (g) { return [g.id, g.nama + ' (' + g.anggota.length + ' murid)', g.nama]; })
-        : S.jenis === 'Murid' ? x.murid.filter(function (m) { return m.status !== 'Nonaktif'; }).map(function (m) { return [m.id, m.nama + ' · ' + m.kelas, m.nama]; })
-        : x.kelas.map(function (k) { return [k.nama, 'Kelas ' + k.nama, 'kelas ' + k.nama]; });
-      tg.innerHTML = o.length ? o.map(function (v) { return '<option value="' + esc(v[0]) + '" data-n="' + esc(v[2]) + '">' + esc(v[1]) + '</option>'; }).join('') : '<option value="">(belum ada)</option>';
-      if (pre && pre.id && S.jenis === pre.jenis) tg.value = pre.id;
-      label();
+    var x = D(); if (!x || typeof W.run !== 'function') return ASLI.dialogTugas.apply(this, arguments);
+    pre = pre || {};
+    var S = { siapa: pre.jenis || 'Murid', target: null, tipe: pre.rak ? 'lat' : 'hw', hw: {}, rak: {}, n: 10, level: null, levelManual: false }, RAKS = {};
+    if (pre.rak) S.rak[pre.rak] = true;
+    var ORANG = {
+      Murid: x.murid.filter(function (m) { return m.status !== 'Nonaktif'; }).map(function (m) { return { id: m.id, nama: m.nama, ket: m.kelas + (m.rating ? ' · ' + m.rating : ''), cari: m.nama + ' ' + (m.namaLengkap || '') + ' ' + m.kelas, kelas: m.kelas }; })
+        .sort(function (a, b) { return a.nama.localeCompare(b.nama); }),
+      Grup: x.grup.map(function (g) { return { id: g.id, nama: g.nama, ket: g.anggota.length + ' murid' + (g.kelas ? ' · ' + g.kelas : ''), cari: g.nama + ' ' + g.kelas, kelas: g.kelas }; }),
+      Kelas: x.kelas.map(function (k) { return { id: k.nama, nama: 'Kelas ' + k.nama, ket: x.murid.filter(function (m) { return m.kelas === k.nama && m.status !== 'Nonaktif'; }).length + ' murid', cari: k.nama, kelas: k.nama }; })
+    };
+    var PZ = {}; x.puzzle.forEach(function (p) { PZ[p.kode] = p; });
+    var LEVEL = LV.concat(SET_LAMA).filter(function (l) { return x.puzzle.some(function (p) { return levelSet(p) === l; }); });
+
+    W.modal('<div class="u2t"><h2>Beri tugas</h2><div class="u2t-kolom">' +
+      '<section class="card u2t-siapa" aria-label="Untuk siapa"><h3>Untuk siapa?</h3>' +
+        '<div class="u2t-dipilih"><span id="u2tDipilih"></span><button type="button" class="u2-tombol u2-tombol--kecil" id="u2tGanti">Ganti</button></div>' +
+        '<div class="u2t-cariorang"><div class="u2t-seg" id="u2tSiapa">' + ['Murid', 'Grup'].concat(W.ADM ? ['Kelas'] : []).map(function (j) { return '<button type="button" data-v="' + j + '">' + j + '</button>'; }).join('') + '</div>' +
+        '<input id="u2tCariOrang" type="search" autocomplete="off"></div><div class="u2t-daftar" id="u2tOrang"></div></section>' +
+      '<section class="card u2t-apa" aria-label="Tugas apa"><h3>Tugas apa?</h3>' +
+        '<div class="u2t-tipe" id="u2tTipe">' + JENIS_TUGAS.map(function (t) { return '<button type="button" data-v="' + t[0] + '">' + ikon(t[1]) + '<span><b>' + t[2] + '</b><small>' + t[3] + '</small></span></button>'; }).join('') + '</div>' +
+        '<div class="u2t-panel" id="u2tHw"><input id="u2tCariHw" type="search" autocomplete="off" placeholder="Cari judul atau kode" aria-label="Cari homework">' +
+          '<div class="u2t-level" id="u2tLevel" role="group" aria-label="Level"></div><div class="u2t-daftar" id="u2tSet"></div></div>' +
+        '<div class="u2t-panel" id="u2tLat"><div class="u2t-baris"><input id="u2tCariRak" type="search" autocomplete="off" placeholder="Cari tema, mis. Fork" aria-label="Cari tema">' +
+          '<div class="u2t-jumlah"><label for="u2tN">Soal per tema</label><button type="button" data-n="-5" aria-label="Kurangi 5 soal">−</button><input id="u2tN" type="number" min="3" max="50" value="10" inputmode="numeric"><button type="button" data-n="5" aria-label="Tambah 5 soal">+</button></div></div>' +
+          '<div class="u2t-daftar" id="u2tRak"><div class="load">Memuat tema…</div></div></div></section></div>' +
+      '<div class="u2t-kaki"><div class="u2t-pil" id="u2tPil" aria-live="polite"></div>' +
+        '<div class="u2t-kirim"><input id="dCatatan" maxlength="200" placeholder="Catatan untuk murid (opsional), mis. kerjakan sebelum Sabtu" aria-label="Catatan untuk murid, opsional">' +
+        '<button type="button" class="u2-tombol u2-tombol--emas" id="dKirim">' + ikon('kirim') + '<span id="u2tKirimT"></span></button></div></div></div>');
+    var akar = $('.u2t');
+
+    /* ---- langkah 1: penerima ---- */
+    function gambarOrang() {
+      var q = $('#u2tCariOrang').value.trim(), L = ORANG[S.siapa].filter(function (o) { return cocok(o.cari, q); });
+      $('#u2tOrang').innerHTML = L.map(function (o) { return '<button type="button" class="u2t-orang" data-id="' + esc(o.id) + '"><b>' + esc(o.nama) + '</b><small>' + esc(o.ket) + '</small>' + ikon('cek') + '</button>'; }).join('') ||
+        '<p class="u2t-kosong">' + (q ? 'Tidak ada yang cocok dengan "' + esc(q) + '".' : 'Belum ada ' + S.siapa.toLowerCase() + '.') + '</p>';
+      tandai();
     }
-    function label() {
-      var op = tg.options[tg.selectedIndex], n = op && op.value ? op.getAttribute('data-n') : '';
-      $('#u2dUntuk').textContent = n ? 'Untuk ' + op.textContent : 'Pilih penerimanya';
-      var jml = S.tipe === 'lat' ? Object.keys(S.rak).length : Object.keys(S.sel).length;
-      $('#u2dKirimT').textContent = (S.tipe === 'lat' ? 'Beri latihan' : 'Beri tugas') + (n ? ' ke ' + n : '') + (jml > 1 ? ' (' + jml + ')' : '');
-      $('#dJum').textContent = Object.keys(S.sel).length + ' dipilih';
+    function gantiJenisOrang(v) {
+      S.siapa = v; S.target = null; $('#u2tCariOrang').value = '';
+      $('#u2tCariOrang').placeholder = 'Cari ' + (v === 'Murid' ? 'nama murid' : v.toLowerCase()); $('#u2tCariOrang').setAttribute('aria-label', $('#u2tCariOrang').placeholder);
+      gambarOrang();
     }
-    function tipe(v) { S.tipe = v; seg('u2dTipe', v); $('#u2dPz').hidden = v !== 'puzzle'; $('#u2dLat').hidden = v !== 'lat'; label(); }
-    function gambarPz() { W.pilihPuzzle($('#dPuzzle'), $('#dCari').value, S.sel, null, label); }
-    function gambarTema(j) {
-      if (!j) { $('#u2dFam').innerHTML = '<div class="empty small">Tema belum bisa dimuat. Coba tutup lalu buka lagi.</div>'; return; }
-      /* istilah catur selalu bahasa Inggris (keputusan Rahma): pakai nama_en dari indeks rak */
-      var fams = [{ id: 'campur', nama_en: 'Mixed' }].concat(j.keluarga), rakF = {};
-      function nmEn(x) { return x.nama_en || x.nama || x.id; }
-      j.rak.forEach(function (r) { (rakF[r.keluarga] = rakF[r.keluarga] || []).push(r); });
-      fams = fams.filter(function (f) { return rakF[f.id]; });
-      if (!S.fam) { var awal = Object.keys(S.rak)[0]; S.fam = awal ? (j.rak.filter(function (r) { return r.id === awal; })[0] || {}).keluarga : null; }
-      $('#u2dFam').innerHTML = fams.map(function (f) {
-        var n = rakF[f.id].filter(function (r) { return S.rak[r.id]; }).length, ik = U.adaIkon('bidak-' + f.id) ? 'bidak-' + f.id : 'latihan';
-        return '<button type="button" data-f="' + esc(f.id) + '" aria-pressed="' + (S.fam === f.id) + '"><span class="u2r-bidak">' + ikon(ik) + '</span><b>' + esc(nmEn(f)) + '</b><small>' +
-          (n ? n + ' topik dipilih' : rakF[f.id].length + ' topik') + '</small></button>';
-      }).join('');
-      var T = S.fam ? rakF[S.fam] || [] : [], fn = nmEn(fams.filter(function (f) { return f.id === S.fam; })[0] || {});
-      $('#u2dTopikL').textContent = S.fam ? 'Topik spesifik (' + fn + ', boleh pilih lebih dari satu)' : 'Pilih tema dulu';
-      $('#u2dTopik').innerHTML = T.map(function (r) { var on = !!S.rak[r.id]; return '<button type="button" data-r="' + esc(r.id) + '" aria-pressed="' + on + '">' + (on ? ikon('cek') : '') + esc(nmEn(r)) + '</button>'; }).join('');
-      label();
+    function pilihOrang(id) {
+      S.target = ORANG[S.siapa].filter(function (o) { return o.id === id; })[0] || null;
+      if (S.target && !S.levelManual) S.level = levelAwal(S.target.kelas);
+      gambarSet();
     }
-    $('#u2dTipe').onclick = function (e) { var b = e.target.closest('button'); if (b) tipe(b.dataset.v); };
-    $('#u2dJenis').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.jenis = b.dataset.v; pre = null; seg('u2dJenis', S.jenis); isiTarget(); };
-    tg.onchange = label;
-    $('#dCari').oninput = gambarPz;
-    $('#u2dFam').onclick = function (e) { var b = e.target.closest('[data-f]'); if (!b) return; S.fam = b.dataset.f; muatRakLengkap().then(function (j) {
-      if (j && S.fam === 'campur') j.rak.forEach(function (r) { if (r.keluarga === 'campur') S.rak[r.id] = true; }); gambarTema(j); }); };
-    $('#u2dTopik').onclick = function (e) { var b = e.target.closest('[data-r]'); if (!b) return; if (S.rak[b.dataset.r]) delete S.rak[b.dataset.r]; else S.rak[b.dataset.r] = true; muatRakLengkap().then(gambarTema); };
-    seg('u2dJenis', S.jenis); isiTarget(); gambarPz(); tipe(S.tipe); muatRakLengkap().then(gambarTema);
-    $('#dKirim').onclick = function () {
-      var b = this, n = Math.max(3, Math.min(50, +$('#dN').value || 10));
-      var kode = S.tipe === 'lat' ? Object.keys(S.rak).map(function (r) { return 'lat:' + r + ':' + n; }) : Object.keys(S.sel);
-      if (!tg.value) { W.toast('Pilih penerimanya dulu.', true); return; }
-      if (!kode.length) { W.toast(S.tipe === 'lat' ? 'Pilih minimal satu topik Latihan.' : 'Pilih minimal satu puzzle.', true); return; }
-      b.disabled = true;
-      W.run('beriTugas', [{ jenis: S.jenis, id: tg.value, kode: kode, catatan: $('#dCatatan').value }], function (r) {
-        b.disabled = false; W.toast(r.baru + ' tugas diberikan' + (r.dilewati ? ' (' + r.dilewati + ' sudah ada)' : ''));
+    /* Level daftar mengikuti kelas penerima; kelas tanpa homework (mis. Elite) memakai level terdekat di bawahnya. */
+    function levelAwal(kelas) { for (var i = LV.indexOf(kelas); i >= 0; i--) if (LEVEL.indexOf(LV[i]) >= 0) return LV[i]; return LEVEL[0]; }
+    function sudahDiberi(kode) { return !!S.target && x.tugas.some(function (t) { return t.kode === kode && t.jenis === S.siapa && t.target === S.target.id && t.status !== 'Selesai'; }); }
+
+    /* ---- langkah 2a: homework materi ---- */
+    function gambarSet() {
+      var q = $('#u2tCariHw').value.trim(), grup = {}, urut = [];
+      x.puzzle.forEach(function (p) {
+        if (q ? !cocok(kodeTampil(p) + ' ' + p.judul + ' ' + p.tema + ' ' + p.keluarga, q) : levelSet(p) !== S.level) return;   // pencarian melihat semua level
+        var g = grupPuzzle(p), k = g[2]; if (!grup[k]) { grup[k] = { o: g[0] * 10 + g[1], j: k, p: [] }; urut.push(grup[k]); } grup[k].p.push(p);
+      });
+      urut.sort(function (a, b) { return a.o - b.o || (a.j < b.j ? -1 : 1); });
+      $('#u2tLevel').innerHTML = LEVEL.map(function (l) { return '<button type="button" data-l="' + esc(l) + '" aria-pressed="' + (!q && l === S.level) + '">' + esc(l) + '</button>'; }).join('');
+      $('#u2tSet').innerHTML = urut.map(function (g) {
+        return (q || S.level === SET_LAMA ? '<h4>' + esc(g.j) + '</h4>' : '') + g.p.sort(function (a, b) { return a.kode < b.kode ? -1 : 1; }).map(function (p) {
+          return '<button type="button" class="u2t-set" data-k="' + esc(p.kode) + '"><i>' + ikon('cek') + '</i><span class="u2t-kode">' + esc(kodeTampil(p)) + '</span><b>' + esc(judulBersih(p)) + '</b>' +
+            (sudahDiberi(p.kode) ? '<em>Sudah diberi</em>' : '') + '<small>' + esc(p.soal) + ' soal</small></button>';
+        }).join('');
+      }).join('') || '<p class="u2t-kosong">Tidak ada homework yang cocok.</p>';
+      tandai();
+    }
+
+    /* ---- langkah 2b: Latihan tema ---- */
+    function gambarRak(j) {
+      if (!j) { $('#u2tRak').innerHTML = '<p class="u2t-kosong">Tema belum bisa dimuat. Coba tutup lalu buka lagi.</p>'; return; }
+      j.rak.forEach(function (r) { RAKS[r.id] = r; });
+      var q = $('#u2tCariRak').value.trim();
+      $('#u2tRak').innerHTML = [{ id: 'campur', nama_en: 'Mixed' }].concat(j.keluarga).map(function (f) {
+        var T = j.rak.filter(function (r) { return r.keluarga === f.id && cocok(namaRakEn(r) + ' ' + (r.nama || '') + ' ' + namaEn(f), q); }), ik = 'bidak-' + f.id;
+        return T.length ? '<div class="u2t-fam"><h4>' + ikon(U.adaIkon(ik) ? ik : 'latihan') + esc(namaEn(f)) + '</h4><div>' + T.map(function (r) { return '<button type="button" data-r="' + esc(r.id) + '">' + esc(namaRakEn(r)) + '</button>'; }).join('') + '</div></div>' : '';
+      }).join('') || '<p class="u2t-kosong">Tidak ada tema yang cocok.</p>';
+      tandai();
+    }
+    function aturN(n) { S.n = Math.max(3, Math.min(50, Math.round(n) || 10)); $('#u2tN').value = S.n; tandai(); }
+
+    /* ---- keadaan terpilih, pil, dan tombol kirim (satu tempat) ---- */
+    function kodeTugas() { return Object.keys(S.hw).concat(Object.keys(S.rak).map(function (r) { return 'lat:' + r + ':' + S.n; })); }
+    function tekan(sel, uji) { $$(sel, akar).forEach(function (b) { b.setAttribute('aria-pressed', String(!!uji(b.dataset))); }); }
+    function tandai() {
+      tekan('#u2tSiapa button', function (d) { return d.v === S.siapa; });
+      tekan('#u2tTipe button', function (d) { return d.v === S.tipe; });
+      tekan('[data-id]', function (d) { return S.target && d.id === S.target.id; });
+      tekan('[data-k]', function (d) { return S.hw[d.k]; });
+      tekan('[data-r]', function (d) { return S.rak[d.r]; });
+      $('#u2tHw').hidden = S.tipe !== 'hw'; $('#u2tLat').hidden = S.tipe !== 'lat';
+      akar.classList.toggle('ada-target', !!S.target);
+      $('#u2tDipilih').innerHTML = S.target ? '<b>' + esc(S.target.nama) + '</b><small>' + esc(S.target.ket) + '</small>' : '';
+      var pil = Object.keys(S.hw).map(function (k) { return ['k', k, 'Homework ' + kodeTampil(PZ[k]) + ' ' + judulBersih(PZ[k])]; })
+        .concat(Object.keys(S.rak).map(function (r) { return ['r', r, 'Latihan ' + (RAKS[r] ? namaRakEn(RAKS[r]) : r) + ', ' + S.n + ' soal']; }));
+      $('#u2tPil').innerHTML = pil.map(function (p) { return '<button type="button" data-x' + p[0] + '="' + esc(p[1]) + '" aria-label="Hapus ' + esc(p[2]) + '">' + esc(p[2]) + ikon('tutup') + '</button>'; }).join('');
+      $('#u2tKirimT').textContent = !S.target ? 'Pilih ' + S.siapa.toLowerCase() + ' dulu' : !pil.length ? 'Pilih tugasnya dulu' : 'Beri ' + (pil.length > 1 ? pil.length + ' tugas' : 'tugas') + ' ke ' + S.target.nama;
+      $('#dKirim').disabled = !S.target || !pil.length;
+    }
+    function balik(o, k) { if (o[k]) delete o[k]; else o[k] = true; tandai(); }
+
+    /* ---- klik dan ketik ---- */
+    akar.onclick = function (e) {
+      var b = e.target.closest('button'), d = b && b.dataset; if (!b) return;
+      if (b.id === 'dKirim') return kirim(b);
+      if (b.id === 'u2tGanti') { S.target = null; tandai(); return $('#u2tCariOrang').focus(); }
+      if (b.closest('#u2tSiapa')) return gantiJenisOrang(d.v);
+      if (b.closest('#u2tTipe')) { S.tipe = d.v; return tandai(); }
+      if (d.id) return pilihOrang(d.id);
+      if (d.l) { S.level = d.l; S.levelManual = true; $('#u2tCariHw').value = ''; gambarSet(); $('#u2tSet').scrollTop = 0; return; }
+      if (d.k || d.xk) return balik(S.hw, d.k || d.xk);
+      if (d.r || d.xr) return balik(S.rak, d.r || d.xr);
+      if (d.n) return aturN(S.n + Number(d.n));
+    };
+    $('#u2tCariOrang').oninput = gambarOrang;
+    $('#u2tCariOrang').onkeydown = function (e) { var a = $('#u2tOrang [data-id]'); if (e.key === 'Enter' && this.value.trim() && a) pilihOrang(a.dataset.id); };   // Enter = hasil teratas
+    $('#u2tCariHw').oninput = function () { gambarSet(); $('#u2tSet').scrollTop = 0; };
+    $('#u2tCariRak').oninput = function () { muatRakLengkap().then(gambarRak); };
+    $('#u2tN').onchange = function () { aturN(+this.value); };
+    function kirim(b) {
+      aturN(+$('#u2tN').value); b.disabled = true;
+      W.run('beriTugas', [{ jenis: S.siapa, id: S.target.id, kode: kodeTugas(), catatan: $('#dCatatan').value }], function (r) {
+        W.toast(r.baru + ' tugas diberikan' + (r.dilewati ? ' (' + r.dilewati + ' sudah ada)' : ''));
         $('#modal').classList.remove('on'); W.buka('tugas'); W.segarkan();
       });
-      setTimeout(function () { b.disabled = false; }, 6000);
-    };
+      setTimeout(function () { b.disabled = false; }, 6000);   // run() tidak memberi tahu bila gagal: buka lagi supaya bisa dicoba ulang
+    }
+
+    S.level = LEVEL[0];
+    gantiJenisOrang(S.siapa); gambarSet(); muatRakLengkap().then(function (j) { if (akar.isConnected) gambarRak(j); });
+    if (pre.id) { pilihOrang(pre.id); var t = $('#u2tOrang [aria-pressed=true]'); if (t) $('#u2tOrang').scrollTop = t.offsetTop - $('#u2tOrang').offsetTop; }
+    else if (W.matchMedia('(min-width:900px)').matches) $('#u2tCariOrang').focus();
   };
 
   /* ---------- modal: sembunyikan tab bawah saat modal terbuka ---------- */

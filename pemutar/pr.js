@@ -634,6 +634,8 @@ function gambar() {
 }
 
 /* ===== lembar penuh ===== */
+/** Kode untuk layar: set homework Kurikulum v2 memakai V2-BT-03 di server, murid cukup melihat BT-03. */
+function tampilKode() { return String(DATA.meeting).replace(/^V2-/i, ''); }
 const judulSet = () => (LANG === 'en' ? DATA.topic_en : DATA.judul || DATA.topic);
 /** Dibungkus sync.js: setelah ini ia mengirim ringkasan, menaruh tombol #ecaKembali setelah h2, dan kartu rating di awal #sum. */
 function summary() {
@@ -648,7 +650,7 @@ function summary() {
   $('hasilB').innerHTML = P.slice(belah).map((_, k) => htmlBaris(k + belah)).join('');
   $('hasilB').hidden = belah >= N;
   document.documentElement.style.setProperty('--brs', belah);
-  $('hasilInfo').textContent = judulSet() + ' · ' + S.set + ' ' + DATA.meeting + ' · ' + tanggal();
+  $('hasilInfo').textContent = judulSet() + ' · ' + S.set + ' ' + tampilKode() + ' · ' + tanggal();
   $('hasilBtg').textContent = totalBintang() + '/' + N * 3;
   $('hasilPertama').textContent = pertamaBenar() + '/' + N;
   $('sum').innerHTML = '<h2>' + S.penuh + '</h2><p class="saran">' + amanHtml(pola.length ? S.latih(pola) : S.sempurna) + '</p><button type="button" class="btn emas" id="bagi">' + IKON.bagi + '<span>' + S.bagikan + '</span></button><p id="bagiInfo" role="status" hidden></p>' +
@@ -684,7 +686,7 @@ async function gambarLembarPng() {
   g.fillStyle = '#3B2B24';
   g.fillRect(0, 0, W, 110);
   tx('Equator Chess Academy', m, 70, '800 40px ' + HD, '#FFF8EC');
-  tx(S.homework + ' ' + DATA.meeting, W - m, 69, '30px ' + ISI, '#EBD9CC', 'right');
+  tx(S.homework + ' ' + tampilKode(), W - m, 69, '30px ' + ISI, '#EBD9CC', 'right');
   g.fillStyle = '#D9C7AE';
   g.fillRect(m - 20, 150, W - 2 * m + 40, H - 200 + 10);
   g.fillStyle = '#FFF8EC';
@@ -738,7 +740,7 @@ async function bagikan() {
     const nama = 'lembar-jawaban-' + DATA.meeting.toLowerCase() + '.png', blob = await gambarLembarPng();
     const file = typeof File === 'function' ? new File([blob], nama, { type: 'image/png' }) : null;
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: S.lembar + ' ' + DATA.meeting });
+      await navigator.share({ files: [file], title: S.lembar + ' ' + tampilKode() });
       return;
     }
     const a = document.createElement('a');
@@ -774,7 +776,7 @@ function pasangBahasa() {
   document.querySelectorAll('[data-a]').forEach((e) => e.setAttribute('aria-label', S[e.dataset.a]));
   document.querySelectorAll('.nama').forEach((e) => (e.textContent = namaMurid()));
   $('judul').textContent = judulSet();
-  $('kodeSet').innerHTML = S.homework + ' ' + DATA.meeting + '<span class="dsk"> · ' + amanHtml(DATA.theme) + '</span>';
+  $('kodeSet').innerHTML = S.homework + ' ' + tampilKode() + '<span class="dsk"> · ' + amanHtml(DATA.theme) + '</span>';
   $('bahasa').textContent = LANG.toUpperCase();
   const murid = !!bacaJson('eca.token');
   $('statusT').textContent = murid ? S.tersimpan : bacaJson('eca.pelatih') ? S.pelatih : '';
