@@ -236,6 +236,57 @@ button:disabled {
 .lv.on small {
   color: #6b5344;
 }
+.kiri {
+  display: grid;
+  gap: 22px;
+}
+/* Kotak "Room saya" di bawah daftar level */
+.rsy {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+.rsy h2 {
+  font-size: 20px;
+}
+.rsy .info {
+  margin: 0;
+}
+.rsy ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.rsy li button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--card2);
+}
+.rsy li span {
+  min-width: 0;
+}
+.rsy li b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rsy li small {
+  color: var(--on2);
+}
+.smua {
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--gold);
+}
 .daftar {
   padding: 20px;
 }
